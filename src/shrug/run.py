@@ -6,6 +6,7 @@ import datetime
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -15,8 +16,11 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from .card import Card, Result, group, seal
+from .card import Card, Result, group, run_id, seal
+from .local import Local
+from .memory import run_entry, words_entry
 from .plugin import RESULTS_ENV
+from .replay import runner
 from .scrub import scrub
 
 
@@ -65,7 +69,9 @@ def make_card(recorded: dict[str, Any], tree: str, started: str, seconds: float)
     workers = recorded["workers"]
     root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
     return Card(
-        project=scrub(project_name(git("remote", "get-url", "origin"), root)),
+        project=scrub(
+            os.environ.get("SHRUG_PROJECT") or project_name(git("remote", "get-url", "origin"), root)
+        ),
         commit=git("rev-parse", "HEAD"),
         tree=tree,
         branch=scrub(git("rev-parse", "--abbrev-ref", "HEAD")),
@@ -77,37 +83,63 @@ def make_card(recorded: dict[str, Any], tree: str, started: str, seconds: float)
         exit_code=recorded["exit_code"],
         workers={w: group(Result(scrub(t), o) for t, o in rows) for w, rows in workers.items()},
         order_seed=recorded["order_seed"],
-        conditions={
-            "workers": str(max(len(workers), 1)),
-            "tz": time.strftime("%z"),
-            "hash_seed": os.environ.get("PYTHONHASHSEED", "random"),
-        },
+        conditions={"workers": str(max(len(workers), 1)), **recorded["conditions"]},
         versions=recorded["versions"],
+        whole=recorded.get("whole"),
     )
 
 
-def run(command: list[str], store: Path) -> int:
-    """One card for each pytest run in the command. A failure to write one never changes the exit code."""
+def shuffle_options(seed: str) -> str:
+    """Files in a random order, tests inside a file together. Added to what pytest already gets."""
+    ours = f"-p random_order --random-order-bucket=module --random-order-seed={seed}"
+    return f"{os.environ.get('PYTEST_ADDOPTS', '')} {ours}".strip()
+
+
+def run(command: list[str], store: Path, shuffle: bool = False) -> tuple[int, list[str]]:
+    """Exit code and the ids of the new cards, one for each pytest run in the command.
+
+    A failure to write a card never changes the exit code.
+    """
+    local, typed = Local(store), shlex.join(command)
     tree = tree_hash()
     started = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    env = dict(os.environ)
+    if shuffle:
+        seed = os.environ.get("SHRUG_SEED") or str(int.from_bytes(os.urandom(4), "big"))
+        env["PYTEST_ADDOPTS"] = shuffle_options(seed)
     t0 = time.monotonic()
-    with tempfile.TemporaryDirectory() as tmp:
+    where = store if runner() else None  # a container sees this folder, but not the system's temporary one
+    if where:
+        local.make()
+    with tempfile.TemporaryDirectory(dir=where and where.resolve()) as tmp:
         out = Path(tmp) / "results.jsonl"
         try:
-            code = execute(command, {**os.environ, RESULTS_ENV: str(out)})
+            code = execute([*runner(), *command], {**env, RESULTS_ENV: str(out)})
         except OSError as e:
-            print(f"shrug: can't start {command[0]}: {e.strerror}", file=sys.stderr)
-            return 127
+            print(f"shrug: can't start {(runner() or command)[0]}: {e.strerror}", file=sys.stderr)
+            return 127, []
         seconds = time.monotonic() - t0
         lines = out.read_text("utf-8").splitlines() if out.exists() else []
+    ids: list[str] = []
     try:
-        cards = [make_card(json.loads(line), tree, started, seconds) for line in lines]
+        recorded = [json.loads(line) for line in lines]
+        cards = [make_card(r, tree, started, seconds) for r in recorded]
         if cards:
-            store.mkdir(parents=True, exist_ok=True)
-            with (store / "cards.jsonl").open("a", encoding="utf-8") as f:
-                f.writelines(json.dumps({"card": seal(c)}) + "\n" for c in cards)
+            note_silent(local, typed, tree)
+        for card, r in zip(cards, recorded, strict=True):
+            messages = {scrub(t): scrub(m) for t, m in r.get("messages", {}).items()}
+            local.append("cards.jsonl", {"card": seal(card), "messages": messages, "command": scrub(typed)})
+            local.queue(run_entry(card, typed))
+            ids.append(run_id(card))
     except (OSError, ValueError) as e:
         print(f"shrug: this run was not recorded: {scrub(str(e))}", file=sys.stderr)
     if not lines and any("pytest" in part for part in command):
         print("shrug: no card. If tests ran, install shrug in the environment they run in.", file=sys.stderr)
-    return code
+    return code, ids
+
+
+def note_silent(local: Local, typed: str, tree: str) -> None:
+    """The same command again on unchanged files, after a failure: a shrug without words."""
+    last = next(reversed(local.runs()), None)
+    if last and last.card.failures() and tree and last.card.tree == tree and last.command == scrub(typed):
+        local.queue(words_entry(last.id, "silent", ""))
