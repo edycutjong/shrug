@@ -5,12 +5,17 @@ SQL makes the counts, beside the engine's own table builder; the two must agree.
 
 from __future__ import annotations
 
+import functools
+import time
 from collections.abc import Callable, Sequence
-from typing import Any
+from typing import Any, ParamSpec, TypeVar
 
 from .engine.pile import Run, prepare
 from .engine.pool import Counts, Table
 from .memory import Harvest
+
+P = ParamSpec("P")
+T = TypeVar("T")
 
 SCHEMA = """
 create table if not exists runs (
@@ -80,6 +85,24 @@ from entry group by x
 """
 
 
+def again(work: Callable[P, T]) -> Callable[P, T]:
+    """YugabyteDB may ask for a whole transaction to be run again (SQLSTATE 40001). Each of these is one."""
+
+    @functools.wraps(work)
+    def tried(*args: P.args, **kwargs: P.kwargs) -> T:
+        import psycopg
+
+        for pause in (0.1, 0.5, 2.0):
+            try:
+                return work(*args, **kwargs)
+            except psycopg.errors.SerializationFailure:
+                time.sleep(pause)
+        return work(*args, **kwargs)
+
+    return tried
+
+
+@again
 def rebuild(url: str, h: Harvest) -> str:
     """Drops everything and fills the table from what was read back from Meko."""
     import psycopg
@@ -106,6 +129,7 @@ def rebuild(url: str, h: Harvest) -> str:
     return ", ".join(counts)
 
 
+@again
 def read(url: str, project: str | None = None) -> list[Run]:
     """The runs as the table holds them, in the order in which they were made."""
     import psycopg
@@ -136,6 +160,7 @@ def read(url: str, project: str | None = None) -> list[Run]:
     ]
 
 
+@again
 def counts(url: str, runs: Sequence[Run]) -> dict[str, Counts]:
     """The counts of the pooling query, one row for each condition."""
     import psycopg
