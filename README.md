@@ -52,7 +52,7 @@ Shrug must be installed in the environment your tests run in. If it isn't, the t
 
 A card holds which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a few conditions such as time zone and number of workers. It holds no file contents. A test that was interrupted, or never started, is not on it. With a plugin that retries failed tests, the first attempt counts.
 
-With Meko on, these go there too: the sentence in which the agent waves the failure away, the first line of an error message when Shrug asks about it, and the text of an approved cause. Before that, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
+With Meko on, these go there too: your test command, the sentence in which the agent waves the failure away, the first line of an error message when Shrug asks about it, and the text of an approved cause. Before that, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
 
 ## Tests
 
