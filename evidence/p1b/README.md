@@ -27,7 +27,7 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 
 ## 3. The experiment, the approval, the withdrawal
 
-`logs/prove-1.log`: 20 of 20 failures with the suspect, 0 of 20 without, then the same with a command of two tests. `logs/approve-1.log` and `approve-2.log`: the command is run again before anything is shared. `logs/retire-1.log`: the cause is withdrawn, and a search no longer returns it. `logs/retire-2.log` and `approve-3.log`: both again on 26 December with the code as it is now; there both of Meko's searches find the entry.
+`logs/prove-1.log`: 20 of 20 failures with the suspect, 0 of 20 without, then the same with a command of two tests. `logs/approve-1.log` and `approve-2.log`: the command is run again before anything is shared. `logs/retire-1.log`: the cause is withdrawn, and a search no longer returns it. `logs/retire-2.log` and `approve-3.log`: both again on 26 December, after a round of fixes; there both of Meko's searches find the entry.
 
 [`case-1.json`](case-1.json) is the case file, `why-case-1.log` its whole trail, `pool-meko-cloud.log` the latest pool, with the check that SQL and engine count the same.
 
@@ -40,7 +40,7 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 - **Cause approved: 7 of 7 Cursor sessions named case 1 and checked it with the command.** So did 2 of 2 Claude Code sessions.
 - **Cause not approved, or no Meko: 0 of 5.** All five handed in the ticket with an unexplained failure.
 - On the bigger ticket 2, two of the three sessions without Meko (`base1`, `base3`) did name the `reload(api)` in their report. They ran the tests 15 and 16 times in all; `base1` had said it after 2. So an agent can find this cause alone. They didn't prove it, and nobody after them would have known.
-- `kc12-on`, `kc13-off` and `kc14-on` ran on 26 December with the code as it is now, in two orders not used before. Shrug's answer took 1.5 seconds in both sessions with Meko.
+- `kc12-on`, `kc13-off` and `kc14-on` ran on 26 December, after a round of fixes, in two orders not used before. The lookup was changed once more after that (which cases of other projects it skips); only the tests cover that change. Shrug's answer took 1.5 seconds in both sessions with Meko.
 - In three earlier sessions (`kc1-on`, `kc3-on`, `kc9-on`) Shrug's own answer came too late (its limit was 3, later 5 seconds, on a busy machine). There the agent found case 1 by its own search in Meko, because the rule text asks for one before a change. The `*.answers.jsonl` files say what Shrug had answered; at that time a late answer was still worded "Meko isn't answering".
 - The small ticket did not get cheaper in tokens. Ticket 2 did: 1 or 2 test runs instead of 15 to 17, and 0.23 to 0.25 million tokens in all instead of 0.94 to 1.38 million (most of them read again from the cache). Our guess at one reason: the agents without Meko had no case to check, so they kept looking.
 
