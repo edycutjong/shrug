@@ -122,4 +122,9 @@ Same number of test runs in every arm. Losses are published. Raw logs are in thi
 
 ## Changes after the first number
 
-None yet.
+**25 December 2026, after the pool of the agents' own runs, before any benchmark number.** The rules and lines above stay as they are.
+Added to the experiment: tests of one file that ran in exactly the same runs can't be told apart by the pile. If the named test is one of
+them, it is first dropped alone, 3 times. If the same failure still comes 3 of 3 times, and 0 of 3 times without all of them, the suspect
+is widened to all of them. The proof stays 20 and 20. Why: in run 44 of the pile a slow machine made both tests of `tests/test_utils.py`
+time out once. That broke their tie, and from then on only one of the two was named, although both do the same damage.
+Also made clear: one run can stand on both sides of the four counts, because it has tests before and after the suspect.

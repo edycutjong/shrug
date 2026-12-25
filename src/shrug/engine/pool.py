@@ -158,6 +158,14 @@ def name_of(tests: Sequence[str], runs: Sequence[Run]) -> str:
     return file if set(tests) == everything else ", ".join(tests)
 
 
+def twins(names: Sequence[str], runs: Sequence[Run]) -> tuple[str, ...]:
+    """These tests and those of the same files that ran in exactly the same runs. The pile can't tell
+    them apart if one breaks something, whichever scores best."""
+    ran = {t: frozenset(r.id for r in runs if t in r.ran) for t in {t for r in runs for t in r.ran}}
+    files, seen = {file_of(t) for t in names}, {ran.get(t) for t in names}
+    return tuple(sorted(t for t, where in ran.items() if file_of(t) in files and where in seen))
+
+
 def look(
     table: Table, factor: int, second: bool, deals: int = DEALS
 ) -> tuple[str, tuple[Suspect, ...], float, int]:
