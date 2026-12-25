@@ -1,0 +1,50 @@
+"""Shared by all commands: exit codes, who is speaking, the case files of this folder."""
+
+from __future__ import annotations
+
+import contextlib
+import os
+from pathlib import Path
+
+from . import memory
+from .case import Case, loads
+from .local import Local
+from .meko import MekoError, connect
+
+NOT_PROVEN, REFUSED, GONE, NOT_FINDABLE, NO_VERDICT = 3, 4, 5, 6, 7
+STORE = Path(".shrug")
+
+
+def say(text: str) -> None:
+    print(text, flush=True)
+
+
+def agent() -> str:
+    return os.environ.get("SHRUG_AGENT", "unknown")
+
+
+def as_maintainer() -> str:
+    return os.environ.get("SHRUG_AGENT", "shrug.maintainer.1")
+
+
+def keep_case(local: Local, c: Case) -> Path:
+    folder = local.folder / "cases"
+    local.make()
+    folder.mkdir(exist_ok=True)
+    path = folder / f"case-{c.number}.json"
+    path.write_text(c.dumps(), "utf-8")
+    return path
+
+
+def case_here(local: Local, number: int) -> Case | None:
+    """The copy that came with the answer, else the newest version from Meko."""
+    path = local.folder / "cases" / f"case-{number}.json"
+    if path.exists():
+        return loads(path.read_text("utf-8"))
+    with contextlib.suppress(MekoError), connect() as link:
+        c = memory.conversation_of(link, local, agent())
+        for r in memory.shared(link):
+            head = memory.HEAD.search(r["text"])
+            if head and int(head[1]) == number:
+                return memory.get_case(link, c, agent(), head[3])
+    return None

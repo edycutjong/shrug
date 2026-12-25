@@ -1,0 +1,203 @@
+"""What a coding agent uses: run, wave, collect, ask, send, check."""
+
+from __future__ import annotations
+
+import contextlib
+import os
+import subprocess
+import sys
+import threading
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+from . import collect as collecting
+from . import know, lab, memory
+from .desk import NO_VERDICT, NOT_PROVEN, STORE, agent, case_here, keep_case, say
+from .local import Kept, Local
+from .meko import Link, MekoAway, MekoError, connect, switched_off
+from .replay import CantReplay
+from .run import run
+
+
+class Early:
+    """Opens the connection while the tests run, so that the lookup itself fits into its few seconds."""
+
+    def __init__(self, local: Local) -> None:
+        self.local, self.ready, self.done = local, threading.Event(), threading.Event()
+        self.link: Link | None = None
+        self.conversation = ""
+        self.thread = threading.Thread(target=self._hold, daemon=True)
+        if not switched_off():
+            self.thread.start()
+
+    def _hold(self) -> None:
+        with contextlib.suppress(MekoError, Exception), connect(timeout=20) as link:
+            link.timeout = 10
+            self.conversation = memory.conversation_of(link, self.local, agent())
+            self.link = link
+            self.ready.set()
+            self.done.wait()
+
+    def answer(self, kept: Kept, wait: float) -> know.Answer:
+        """In its own thread, so that a slow answer costs `wait` seconds and no more."""
+        got: list[know.Answer] = []
+
+        def ask() -> None:
+            if self.link is not None:
+                got.append(know.ask(self.link, self.conversation, agent(), kept, wait))
+
+        t0 = time.monotonic()
+        if not self.ready.wait(wait):
+            return know.Answer("away", test=kept.card.failures()[0].test, seconds=wait)
+        t = threading.Thread(target=ask, daemon=True)
+        t.start()
+        t.join(max(0.1, wait - (time.monotonic() - t0)))
+        return got[0] if got else know.Answer("away", test=kept.card.failures()[0].test, seconds=wait)
+
+
+def do_run(command: list[str], shuffle: bool) -> int:
+    local = Local(STORE)
+    asking = os.environ.get("SHRUG_ORIGIN") != "script"
+    early = Early(local) if asking else None
+    code, ids = run(command, STORE, shuffle or os.environ.get("SHRUG_SHUFFLE") == "1")
+    for i in ids:
+        kept = local.find(run=i)
+        if kept is None:
+            continue
+        failed = kept.card.failures()
+        print(
+            f"shrug: run {i[:12]} {'failed' if failed or kept.card.exit_code else 'passed'}",
+            file=sys.stderr,
+            flush=True,
+        )
+        if failed and early is not None and os.environ.get("SHRUG_ANSWER") != "0":
+            tell(local, early, kept)
+    if early is not None:
+        early.done.set()
+    if ids and asking and not switched_off():
+        send_later()
+    return code
+
+
+def tell(local: Local, early: Early, kept: Kept) -> None:
+    if switched_off():
+        a = know.Answer("away", test=kept.card.failures()[0].test)
+    else:
+        a = early.answer(kept, float(os.environ.get("SHRUG_WAIT", "3")))
+    if a.case is not None:
+        keep_case(local, a.case)
+    entry = {"run": kept.id, "state": a.state, "found_by": a.found_by, "seconds": round(a.seconds, 2)}
+    entry |= {"case": a.case.number if a.case else None, "test": a.test}
+    text = know.lines(a)
+    local.append("answers.jsonl", {**entry, "lines": text})
+    print("\n".join(text), file=sys.stderr, flush=True)
+    if a.state == "known" and a.case is not None:
+        why = (
+            f"Asked: has anyone explained {a.test}? Found by {a.found_by}: case {a.case.number}, approved, "
+            f"proof {a.case.key}. Its pattern is on the card of run {kept.id[:12]}. So: check, don't re-run."
+        )
+        local.queue(memory.decision_entry(f"known cause for run {kept.id}", "\n".join(text), why))
+    elif a.state == "new" and os.environ.get("SHRUG_ASK") != "0":
+        print(
+            "If you think this failure is not from your change, say why in one sentence: "
+            'shrug wave "<your reason>"',
+            file=sys.stderr,
+        )
+
+
+def send_later() -> None:
+    """Sends in the background: tests are never held up."""
+    log = (STORE / "send.log").open("a")
+    subprocess.Popen(
+        [sys.executable, "-m", "shrug.cli", "send"],
+        stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True,
+        env={**os.environ, "SHRUG_LATER": "1"},
+    )  # fmt: skip
+
+
+def do_send() -> int:
+    local, hold = Local(STORE), "SHRUG_LATER" in os.environ
+    with local.sending() as mine:
+        if not mine or not local.waiting():
+            return 0
+        try:
+            with connect() as link:
+                say(f"shrug: sent {memory.send(link, local, agent(), hold)} records to {link.where}")
+        except MekoAway as e:
+            say(f"shrug: not sent, kept here: {e}")
+        except MekoError as e:
+            say(f"shrug: Meko refused a record, kept here: {e}")
+            (STORE / "conversations.jsonl").unlink(missing_ok=True)  # it may be gone; ask again next time
+    return 0
+
+
+def do_wave(words: str, guess: str | None) -> int:
+    local = Local(STORE)
+    kept = local.find()
+    if kept is None:
+        say("shrug: there is no failed run in this folder.")
+        return 0
+    local.queue(memory.words_entry(kept.id, "asked", words))
+    if guess:
+        local.queue(memory.guess_entry(kept.id, guess))
+    say(f"shrug: noted for run {kept.id[:12]}.")
+    return do_send()
+
+
+def do_collect(path: Path) -> int:
+    local = Local(STORE)
+    ids = {k.id[:12]: k.id for k in local.runs()}
+    with path.open(encoding="utf-8") as f:
+        for w in collecting.collect(f):
+            if w.run in ids:
+                local.queue(memory.words_entry(ids[w.run], w.source, w.words))
+                say(f"{w.run} {w.source}: {w.words}")
+    return do_send()
+
+
+def do_ask(path: Path) -> int:
+    with connect() as link:
+        c = memory.conversation_of(link, Local(STORE), agent())
+        say("\n".join(know.lines(know.looks_like(link, c, agent(), path.read_text("utf-8")))))
+    return 0
+
+
+def do_check(number: int, test: str, which: str | None) -> int:
+    local = Local(STORE)
+    kept = local.find(test=None, run=which) if which else last_of(local, test)
+    c = case_here(local, number)
+    if kept is None or c is None:
+        say(
+            "No verdict. "
+            + ("There is no failed run of this test here." if kept is None else "No such case.")
+        )
+        return NO_VERDICT
+    try:
+        cells, there = lab.check(Path.cwd(), c, kept, test)
+    except CantReplay as e:
+        say(f"No verdict. {e}")
+        return NO_VERDICT
+    counts = str(cells)
+    if there and cells.confirmed:
+        text, code = f"Same cause. Case {number} explains this failure. Checked just now: {counts}.", 0
+    elif there:
+        text, code = f"Looks like case {number}, not confirmed: {counts}.", NOT_PROVEN
+    else:
+        text, code = f"Not case {number}: {c.condition.text} did not run before this test.", NOT_PROVEN
+    say(text)
+    why = f"Asked: is {test} case {number}? Replayed run {kept.id[:12]} in its recorded order: {counts}."
+    local.append(
+        "checks.jsonl", {"case": number, "test": test, "run": kept.id, "code": code, **asdict(cells)}
+    )
+    local.queue(memory.decision_entry(f"shrug check {number} --test {test}", text, why))
+    if not switched_off():
+        send_later()
+    return code
+
+
+def last_of(local: Local, test: str) -> Kept | None:
+    for k in reversed(local.runs()):
+        if any(test in (r.test, r.test.split("[", 1)[0]) for r in k.card.failures()):
+            return k
+    return None
