@@ -11,7 +11,7 @@ test("failures are split by whether the file had already run", () => {
     ],
     "u.py",
   );
-  expect(t).toEqual({ runs: 3, failures: 1, tests: 1, after: 1, without: 0, chances: 1 });
+  expect(t).toEqual({ runs: 3, failures: 1, tests: 1, after: 1, before: 0, chances: 1 });
 });
 
 test("the recorded freezegun runs: every failure came after test_utils.py", () => {
@@ -21,7 +21,7 @@ test("the recorded freezegun runs: every failure came after test_utils.py", () =
     failures: 260,
     tests: 22,
     after: 260,
-    without: 0,
+    before: 0,
     chances: 726,
   });
 });

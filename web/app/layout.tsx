@@ -9,7 +9,7 @@ const code = M_PLUS_1_Code({ subsets: ["latin"], variable: "--code" });
 
 export const metadata: Metadata = {
   title: "Shrug",
-  description: "Your coding agents wave failing tests away. Shrug keeps those shrugs in one shared memory until the cause has a name.",
+  description: "Your coding agents wave failing tests away. Shrug is being built to keep those shrugs in one shared memory until the cause has a name.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
