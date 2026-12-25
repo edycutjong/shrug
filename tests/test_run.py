@@ -13,8 +13,9 @@ from pathlib import Path
 
 import pytest
 
+from conftest import git
 from shrug.card import Card, unseal
-from shrug.run import project_name, tree_hash
+from shrug.run import project_here, project_name, tree_hash
 from shrug.scrub import scrub
 
 SUITE = {
@@ -324,3 +325,17 @@ def test_an_edit_of_the_same_size_in_the_same_second_changes_the_tree_hash(
     edited = tree_hash()
     file.write_text(text)
     assert edited != tree_hash()
+
+
+@pytest.mark.parametrize("bare", [False, True])
+def test_all_worktrees_of_a_project_have_one_name(leak, tmp_path, monkeypatch, bare):
+    """No remote gives the name here, so it is the main folder's, not the worktree's."""
+    main = leak
+    if bare:
+        main = tmp_path / "shop-project.git"
+        subprocess.run(["git", "clone", "-q", "--bare", str(leak), str(main)], check=True)
+        git(main, "remote", "remove", "origin")
+    git(main, "worktree", "add", "-q", "-b", "side", str(tmp_path / "a-worktree"))
+    for folder in [tmp_path / "a-worktree", leak]:
+        monkeypatch.chdir(folder)
+        assert project_here() == "shop-project"

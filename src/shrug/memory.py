@@ -29,7 +29,7 @@ SOURCES = ("said", "asked", "silent")
 PAGE = 100
 MOST_IN_ONE = 48_000  # characters. Meko Cloud gave a turn of 64 KB back unchanged; longer ones were not tried
 PART = "shrug-part/1"
-PART_HEAD = re.compile(rf"^{PART} (\w{{64}}) (\d+)/(\d+)\n", re.MULTILINE)
+PART_HEAD = re.compile(rf"\A[^\n]*\n{PART} (\w{{64}}) (\d+)/(\d+)\n")  # not one that somebody quotes
 
 
 # --- writing ---

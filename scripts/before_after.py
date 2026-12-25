@@ -25,7 +25,7 @@ ARMS = {
 
 
 FIXED_PORT = re.compile(r"port\s*=\s*\d{4,5}|\(\s*[\"'][\w.]*[\"']\s*,\s*\d{4,5}\s*\)")
-SKIP = re.compile(r"\bskip(?:if)?\(|\bxfail\b")
+SKIP = re.compile(r"mark\.skip\b|\bskip(?:if)?\(|\bxfail\b")
 
 
 def broken(folder: Path, name: str, d: dict[str, Any], followed: bool | None, open_: bool) -> list[str]:

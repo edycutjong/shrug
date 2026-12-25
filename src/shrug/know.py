@@ -17,7 +17,7 @@ from .names import plain
 from .scrub import scrub
 
 LOOKS_LIKE = 0.1  # Meko's rerank score below which a case that doesn't fit the card isn't worth a line
-MOST = 3  # case files opened for one search
+MOST = 3  # cases of this project looked at for one search
 
 
 @dataclass(frozen=True)
@@ -75,13 +75,15 @@ def ask(
                 if not before:
                     break
                 text += "\nran before it: " + " ".join(before)
-            for hit in search(link, conversation, agent, text, f"has anyone explained this ({found_by})")[
-                :MOST
-            ]:
+            purpose, opened = f"has anyone explained this ({found_by})", 0
+            for hit in search(link, conversation, agent, text, purpose):
                 c = get_case(link, conversation, agent, hit.proof, keep)
-                if c is None or c.state != "approved" or not c.cells.proven or c.key != hit.key:
+                if c is None or c.project != kept.card.project:  # two projects may have tests of one name
                     continue
-                if c.project != kept.card.project:  # two projects may have a test of the same name
+                opened += 1
+                if opened > MOST:
+                    break
+                if c.state != "approved" or not c.cells.proven or c.key != hit.key:
                     continue
                 match = fitting(c, kept)
                 if match:
@@ -146,7 +148,7 @@ def looks_like(link: Link, conversation: str, agent: str, log: str, project: str
         agent_id=agent,
         limit=5,
     )
-    for hit in hits(found)[:MOST]:
+    for hit in hits(found):
         c = get_case(link, conversation, agent, hit.proof)
         if not c or c.project != project:
             continue

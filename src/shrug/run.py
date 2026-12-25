@@ -69,7 +69,8 @@ def project_here() -> str:
     """The project's name as it stands on the cards made in this folder."""
     root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
     shared = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir") or root / ".git")
-    root = shared.parent if shared.name == ".git" else root  # all worktrees of a project have one name
+    if shared.suffix == ".git" or shared.name == ".git":  # all worktrees of a project have one name
+        root = shared.parent if shared.name == ".git" else shared.with_suffix("")
     return scrub(os.environ.get("SHRUG_PROJECT") or project_name(git("remote", "get-url", "origin"), root))
 
 

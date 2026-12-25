@@ -80,6 +80,19 @@ def test_the_card_of_a_big_suite_travels_in_parts() -> None:
     assert not h.cards and h.rejected == 1, "a changed part spoils the card, it does not change it"
 
 
+def test_a_quoted_part_does_not_spoil_the_card() -> None:
+    many = [Result(f"tests/test_{i // 50}.py::test_a_rather_long_name_{i}", "passed") for i in range(3000)]
+    big = card(workers={"main": group(many)})
+    entries = memory.run_entries(big, "pytest")
+    h = memory.Harvest()
+    quoted = entries[0]["output"].split("\n", 1)[1][:200]
+    h.add("c", "m", "what is this?", f"An agent\nquotes this:\n{quoted}\n")
+    for e in entries:
+        h.add("c", "m", e["input"], e["output"])
+    assert h.cards == {run_id(big): big} and not h.parts
+    assert h.rejected == 1, "the quote is no card, and is counted as such"
+
+
 def test_a_small_card_stays_one_record() -> None:
     (one,) = memory.run_entries(card(), "pytest")
     assert one["seed"] == run_id(card()) and memory.PART not in one["output"]
