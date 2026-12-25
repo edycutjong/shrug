@@ -3,6 +3,9 @@
     python bench/prove_cases.py <case> ...      needs Docker; see bench/README.md
 
 The pile is all 60 shuffled runs of the recording. The pool nominates, the paired experiment decides.
+Where the
+pool names nothing that holds, the answer key is nominated by the shortening script instead
+(logs/ddmin-<case>.log), and the same experiment decides.
 """
 
 from __future__ import annotations
@@ -12,11 +15,13 @@ import os
 import subprocess
 import sys
 import time
+from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
 from cases import CASES, HERE, Project, kept, runs
 
+from shrug.case import Condition
 from shrug.engine.pool import judge
 from shrug.lab import prove
 from shrug.maintainer_side import nominations
@@ -32,6 +37,14 @@ def clone(project: Project) -> Path:
         subprocess.run(["git", "clone", "-q", project.url, str(to)], check=True)
     subprocess.run(["git", "-C", str(to), "checkout", "-q", project.commit], check=True)
     return to
+
+
+def shortened(name: str) -> list[Condition]:
+    """What the shortening script says is needed, the most frequent answer first."""
+    log = HERE / "logs" / f"ddmin-{name}.log"
+    rows = [json.loads(x) for x in log.read_text("utf-8").splitlines()] if log.exists() else []
+    found = Counter(tuple(r["needed"]) for r in rows if r.get("needed"))
+    return [Condition("test", names) for names, _ in found.most_common(3) if len(names) <= 3]
 
 
 def one(name: str) -> None:
@@ -59,6 +72,19 @@ def one(name: str) -> None:
         spent = c.experiment.get("runs", spent)
         found.append(json.loads(c.dumps()))
         say(f"{c.state}: {c.condition.text}; command: pytest {' '.join(c.command)}")
+    nominated = []
+    if not any(c["state"] == "proven" for c in found):
+        nominated = shortened(name)
+        say("nominated by the shortening script: " + ("; ".join(c.text for c in nominated) or "nothing"))
+        for condition in nominated:
+            try:
+                c = prove(repo, cards, pile, condition, on=project.commit, say=say)
+            except CantReplay as e:
+                say(f"No verdict for {condition.text}: {e}")
+                continue
+            spent += c.experiment.get("runs", 0)
+            found.append(json.loads(c.dumps()) | {"nominated_by": "shortening script"})
+            say(f"{c.state}: {c.condition.text}")
     OUT.mkdir(parents=True, exist_ok=True)
     result = {
         "case": name, "runs": v.runs, "failing_tests": list(v.failing_tests), "pool_state": v.state,

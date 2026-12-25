@@ -1,0 +1,8 @@
+{"test": "tests/test_model.py::TestAutoIdentifiers::test_no_ident", "seed": "1", "before": 58, "needed": ["tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"], "pytest_runs": 11, "s": 14.5}
+{"test": "tests/test_model.py::TestFactorySerialization::test_breadth", "seed": "1", "before": 59, "needed": ["tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"], "pytest_runs": 11, "s": 21.0}
+{"test": "tests/test_model.py::TestFactorySerialization::test_ordering", "seed": "1", "before": 62, "needed": ["tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"], "pytest_runs": 11, "s": 48.4}
+{"test": "tests/test_model.py::TestMagicMethods::test_validate_profile_off", "seed": "1", "before": 64, "needed": ["tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"], "pytest_runs": 11, "s": 22.3}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toJSON", "seed": "2", "before": 17, "needed": ["tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"], "pytest_runs": 8, "s": 8.3}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toString_fast", "seed": "2", "before": 39, "needed": ["tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"], "pytest_runs": 9, "s": 5.1}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toString", "seed": "2", "before": 44, "needed": ["tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"], "pytest_runs": 7, "s": 3.8}
+{"test": "tests/test_model.py::TestBaseResource::test_list_my_props", "seed": "2", "before": 61, "needed": ["tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"], "pytest_runs": 9, "s": 13.3}

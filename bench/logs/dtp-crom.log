@@ -1,0 +1,36 @@
+{"test": "tests/test_model.py::TestAutoIdentifiers::test_no_ident", "seed": "1", "rc": 0, "pytest_runs": 9, "s": 23.5, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_breadth", "seed": "1", "rc": 1, "pytest_runs": 2, "s": 3.3, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_ordering", "seed": "1", "rc": 1, "pytest_runs": 2, "s": 3.9, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestMagicMethods::test_validate_profile_off", "seed": "1", "rc": 1, "pytest_runs": 2, "s": 5.0, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toJSON", "seed": "2", "rc": 1, "pytest_runs": 2, "s": 5.2, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toString_fast", "seed": "2", "rc": 1, "pytest_runs": 2, "s": 9.5, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toString", "seed": "2", "rc": 1, "pytest_runs": 2, "s": 4.2, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestBaseResource::test_list_my_props", "seed": "2", "rc": 0, "pytest_runs": 9, "s": 20.9, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestBaseResource::test_multiplicity", "seed": "2", "rc": 0, "pytest_runs": 9, "s": 55.9, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_add_classification.py::TestAddClassification::test_add_classification", "seed": "2", "rc": 0, "pytest_runs": 9, "s": 15.3, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toJSON_fast", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 4.3, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestPropertyCache::test_cache_hierarchy", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 4.5, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_pipe_scoped", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 12.0, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestBaseResource::test_allows_multiple", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 2.6, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_production_mode", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 2.6, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_toJSON_normal", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 2.2, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestBaseResource::test_init_params", "seed": "3", "rc": 1, "pytest_runs": 2, "s": 1.9, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestMagicMethods::test_validation_wrong_type", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 9.4, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_model.py::TestMagicMethods::test_not_multiple_instance", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 12.9, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestMagicMethods::test_validate_multiplicity", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 10.2, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_collapse_json", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 15.1, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_multitype", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 17.2, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_boundary_setter", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 9.2, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 5.9, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_metatype", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 5.1, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 6.3, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts", "seed": "3", "rc": 0, "pytest_runs": 10, "s": 7.6, "last": "-> the polluting test is: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"}
+{"test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_est", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 9.1, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 8.6, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_start", "seed": "3", "rc": 1, "pytest_runs": 10, "s": 20.0, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_recursion", "seed": "5", "rc": 1, "pytest_runs": 2, "s": 1.4, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestFactorySerialization::test_string_list", "seed": "5", "rc": 1, "pytest_runs": 2, "s": 1.2, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestBaseResource::test_check_reference", "seed": "17", "rc": 1, "pytest_runs": 2, "s": 1.7, "last": "-> expected failure -- but it passed?"}
+{"test": "tests/test_model.py::TestBaseResource::test_check_prop", "seed": "18", "rc": 1, "pytest_runs": 10, "s": 5.5, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_reader.py::TestReader::test_read", "seed": "27", "rc": 1, "pytest_runs": 10, "s": 4.5, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_reader.py::TestReader::test_vocab_collision", "seed": "27", "rc": 1, "pytest_runs": 10, "s": 5.5, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}

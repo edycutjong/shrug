@@ -1,0 +1,8 @@
+{"test": "tests/test_class_import.py::test_import_after_start", "seed": "2", "before": 138, "needed": ["tests/test_utils.py::test_should_skip_non_cpython"], "pytest_runs": 14, "s": 26.0}
+{"test": "tests/test_datetimes.py::test_min_and_max", "seed": "6", "before": 105, "needed": ["tests/test_utils.py::test_should_skip_non_cpython"], "pytest_runs": 9, "s": 14.2}
+{"test": "tests/test_datetimes.py::test_simple_api", "seed": "6", "before": 108, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 85, "s": 69.3}
+{"test": "tests/test_datetimes.py::test_time_localtime", "seed": "6", "before": 123, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 66, "s": 63.8}
+{"test": "tests/test_datetimes.py::test_time_ns", "seed": "6", "before": 137, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 76, "s": 139.4}
+{"test": "tests/test_warnings.py::test_ignore_warnings_in_start", "seed": "6", "before": 145, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 95, "s": 219.1}
+{"test": "tests/test_warnings.py::test_ignore_warnings_in_stop", "seed": "6", "before": 146, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 93, "s": 119.5}
+{"test": "tests/test_errors.py::test_ignore_errors_in_start[TypeError]", "seed": "6", "before": 147, "needed": ["tests/test_utils.py::test_should_not_skip_cpython", "tests/test_datetimes.py::test_min_and_max"], "pytest_runs": 99, "s": 109.8}

@@ -1,0 +1,22 @@
+{"test": "tests/test_class_import.py::test_import_after_start", "seed": "2", "rc": 0, "pytest_runs": 11, "s": 21.9, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
+{"test": "tests/test_datetimes.py::test_min_and_max", "seed": "6", "rc": 0, "pytest_runs": 11, "s": 15.5, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
+{"test": "tests/test_datetimes.py::test_simple_api", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 16.4, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_datetimes.py::test_time_localtime", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 14.7, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_datetimes.py::test_time_ns", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 15.3, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_warnings.py::test_ignore_warnings_in_start", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 16.6, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_warnings.py::test_ignore_warnings_in_stop", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 23.2, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_errors.py::test_ignore_errors_in_start[TypeError]", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 27.1, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_errors.py::test_ignore_errors_in_start[ImportError]", "seed": "6", "rc": 1, "pytest_runs": 11, "s": 20.3, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_datetimes.py::test_context_manager", "seed": "7", "rc": 1, "pytest_runs": 11, "s": 41.0, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_datetimes.py::test_nested_context_manager", "seed": "7", "rc": 1, "pytest_runs": 11, "s": 37.8, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time", "seed": "7", "rc": 1, "pytest_runs": 1, "s": 3.4, "last": "-> test failed! (output printed above)"}
+{"test": "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time", "seed": "7", "rc": 1, "pytest_runs": 11, "s": 40.0, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_uuid.py::test_uuid1_future", "seed": "8", "rc": 1, "pytest_runs": 11, "s": 16.9, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_uuid.py::test_uuid1_past", "seed": "8", "rc": 1, "pytest_runs": 11, "s": 24.3, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets", "seed": "9", "rc": 1, "pytest_runs": 11, "s": 36.8, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_class_import.py::test_fake_uses_real_when_ignored", "seed": "11", "rc": 1, "pytest_runs": 11, "s": 43.4, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_class_import.py::test_can_ignore_email_module", "seed": "11", "rc": 1, "pytest_runs": 11, "s": 48.7, "last": "AssertionError: unreachable? unexpected pass? report a bug?"}
+{"test": "tests/test_ticking.py::test_ticking_monotonic[perf_counter]", "seed": "13", "rc": 0, "pytest_runs": 11, "s": 46.1, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
+{"test": "tests/test_ticking.py::test_ticking_monotonic[monotonic]", "seed": "13", "rc": 0, "pytest_runs": 11, "s": 45.3, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
+{"test": "tests/test_ticking.py::test_ticking_monotonic[monotonic_ns]", "seed": "13", "rc": 0, "pytest_runs": 11, "s": 65.6, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
+{"test": "tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns]", "seed": "13", "rc": 0, "pytest_runs": 11, "s": 75.1, "last": "-> the polluting test is: tests/test_utils.py::test_should_skip_non_cpython"}
