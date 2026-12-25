@@ -2,15 +2,20 @@
 
 import json
 import os
+import platform
 import shutil
+import signal
 import subprocess
 import sys
+import time
+from importlib import metadata
 from pathlib import Path
 
 import pytest
 
 from shrug.card import Card, unseal
-from shrug.run import project_name
+from shrug.run import project_name, tree_hash
+from shrug.scrub import scrub
 
 SUITE = {
     "tests/test_a.py": """
@@ -209,3 +214,113 @@ def test_a_command_killed_by_a_signal_reports_what_a_shell_would(project: Path) 
 )
 def test_the_project_name_is_never_a_path_or_an_address(remote: str, folder: str, name: str) -> None:
     assert project_name(remote, Path(folder)) == name
+
+
+def test_ctrl_c_leaves_a_card_without_the_test_it_stopped(project: Path) -> None:
+    (project / "tests/test_e.py").write_text(
+        "import time, pathlib\n"
+        "def test_first(): pass\n"
+        "def test_slow():\n    pathlib.Path('started').touch()\n    time.sleep(60)\n"
+    )
+    p = subprocess.Popen(
+        [sys.executable, "-m", "shrug.cli", "run", "--", *PYTEST, "tests/test_e.py"],
+        cwd=project, stdout=subprocess.PIPE, text=True, start_new_session=True,
+    )  # fmt: skip
+    deadline = time.monotonic() + 30
+    while not (project / "started").exists() and time.monotonic() < deadline:
+        time.sleep(0.05)
+    os.killpg(p.pid, signal.SIGINT)  # what Ctrl-C in a terminal does
+    out, _ = p.communicate(timeout=30)
+    assert p.returncode == 2 and "1 passed" in out
+    (c,) = cards(project)
+    assert c.exit_code == 2 and [r.test for r in c.results()] == ["tests/test_e.py::test_first"]
+
+
+def test_a_pytest_started_by_a_test_leaves_no_card_of_its_own(project: Path) -> None:
+    (project / "tests/test_f.py").write_text(
+        "import subprocess, sys, pytest\n"
+        "def test_outer():\n"
+        "    inner = [sys.executable, '-m', 'pytest', '-q', 'tests/test_a.py']\n"
+        "    assert subprocess.run(inner).returncode == 1\n"
+        "    assert pytest.main(['-q', 'tests/test_a.py::test_bad']) == 1\n"
+    )
+    assert shrug(project, *PYTEST, "tests/test_f.py").returncode == 0
+    (c,) = cards(project)
+    assert [(r.test, r.outcome) for r in c.results()] == [("tests/test_f.py::test_outer", "passed")]
+
+
+def test_a_damaged_package_does_not_break_the_run_or_lose_the_card(project: Path) -> None:
+    broken = project / "lib/broken-1.0.dist-info"
+    broken.mkdir(parents=True)
+    (broken / "METADATA").write_bytes(b"Metadata-Version: 2.1\nName: br\xff\xfeoken\nVersion: 1.0\n")
+    p = shrug(project, *PYTEST, "tests/test_a.py::test_ok", PYTHONPATH=str(project / "lib"))
+    assert p.returncode == 0
+    assert cards(project)[0].versions["pytest"] == metadata.version("pytest")
+
+
+def test_the_card_names_the_python_and_packages_the_tests_ran_with(project: Path) -> None:
+    shrug(project, *PYTEST, "tests/test_a.py::test_ok")
+    versions = cards(project)[0].versions
+    assert versions["python"] == platform.python_version()
+    assert versions["pytest"] == metadata.version("pytest")
+
+
+def test_equal_runs_have_different_ids(project: Path) -> None:
+    one = f"{sys.executable} -m pytest -q -p no:cacheprovider tests/test_a.py::test_ok"
+    shrug(project, "sh", "-c", f"{one}; {one}; {one}")
+    assert len({c.uid for c in cards(project)}) == 3
+    assert len(set((project / ".shrug/cards.jsonl").read_text().splitlines())) == 3
+
+
+def test_a_file_that_cannot_be_collected_shows_in_the_exit_code(project: Path) -> None:
+    (project / "tests/test_g.py").write_text("import no_such_module\n")
+    assert shrug(project, *PYTEST, "tests/test_g.py").returncode == 2
+    assert cards(project)[0].exit_code == 2
+
+
+def test_without_the_plugin_it_says_that_there_is_no_card(project: Path) -> None:
+    p = shrug(project, *PYTEST, "-p", "no:shrug", "tests/test_a.py::test_ok")
+    assert p.returncode == 0 and "no card" in p.stderr and cards(project) == []
+
+
+def test_an_unreadable_git_index_does_not_stop_the_tests(project: Path) -> None:
+    (project / ".git/index").chmod(0)
+    assert shrug(project, *PYTEST, "tests/test_a.py::test_ok").returncode == 0
+
+
+FAKE = "a1B2" * 9  # built here, so that no secret scanner takes this file for a leak
+
+
+@pytest.mark.parametrize(
+    "secret",
+    [
+        "sk_live_" + FAKE, "glpat-" + FAKE, "hf_" + FAKE, "npm_" + FAKE, "ghp_" + FAKE,
+        "eyJ" + FAKE + "." + FAKE + "." + FAKE,
+    ],
+)  # fmt: skip
+def test_known_key_formats_are_masked(secret: str) -> None:
+    assert scrub(f"tests/test_x.py::test[{secret}]", {}) == "tests/test_x.py::test[<key>]"
+
+
+def test_masking_leaves_ordinary_names_alone() -> None:
+    env = {"POSTGRES_PASSWORD": "postgres", "DB_PASS": "s3cret!"}
+    name = "tests/test_postgres.py::test_hf_download_model_files"
+    assert scrub(name, env) == name
+    assert scrub("test[postgres-s3cret!]", env) == "test[<secret>-<secret>]"
+    assert scrub(r"test[C:\Users\John Smith\x]", {}) == r"test[~\x]"
+
+
+def test_an_edit_of_the_same_size_in_the_same_second_changes_the_tree_hash(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(project)
+    file = project / "tests/test_a.py"
+    text = file.read_text()
+    time.sleep(1 - time.time() % 1)  # start of a second: git add and the edit below fall into the same one
+    file.write_text(text)
+    subprocess.run(["git", "add", "."], check=True)
+    file.write_text(text.replace("1 == 2", "2 == 3"))
+    time.sleep(1.1)
+    edited = tree_hash()
+    file.write_text(text)
+    assert edited != tree_hash()

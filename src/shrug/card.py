@@ -44,6 +44,8 @@ class Block:
 
 @dataclass(frozen=True)
 class Card:
+    """`exit_code` is pytest's own: 2 or more means tests are missing here. `uid` keeps equal runs apart."""
+
     project: str
     commit: str
     tree: str
@@ -52,6 +54,8 @@ class Card:
     agent: str
     started: str
     seconds: float
+    uid: str
+    exit_code: int
     workers: dict[str, tuple[Block, ...]]
     order_seed: str | None = None
     conditions: dict[str, str] = field(default_factory=dict)

@@ -6,10 +6,12 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +35,10 @@ def tree_hash() -> str:
         return ""
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "index"
-        copy.write_bytes(Path(index).read_bytes())
+        try:
+            shutil.copy2(index, copy)  # with its time: git needs it to notice an edit made in the same second
+        except OSError:
+            return ""
         env = {**os.environ, "GIT_INDEX_FILE": str(copy)}
         git("add", "-u", ":/", env=env)
         return git("write-tree", env=env)
@@ -68,6 +73,8 @@ def make_card(recorded: dict[str, Any], tree: str, started: str, seconds: float)
         agent=scrub(os.environ.get("SHRUG_AGENT", "unknown")),
         started=started,
         seconds=round(seconds, 2),
+        uid=uuid.uuid4().hex,
+        exit_code=recorded["exit_code"],
         workers={w: group(Result(scrub(t), o) for t, o in rows) for w, rows in workers.items()},
         order_seed=recorded["order_seed"],
         conditions={
@@ -101,4 +108,6 @@ def run(command: list[str], store: Path) -> int:
                 f.writelines(json.dumps({"card": seal(c)}) + "\n" for c in cards)
     except (OSError, ValueError) as e:
         print(f"shrug: this run was not recorded: {scrub(str(e))}", file=sys.stderr)
+    if not lines and any("pytest" in part for part in command):
+        print("shrug: no card. If tests ran, install shrug in the environment they run in.", file=sys.stderr)
     return code

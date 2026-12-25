@@ -12,8 +12,12 @@ uv sync                                  # Python 3.10, 3.12 and 3.14 are tested
 uv run shrug run -- pytest tests         # your pytest command, its own output and exit code, and a run card in .shrug/cards.jsonl
 ```
 
-A run card holds which tests ran in which order, what each one did, the versions of Python and its packages, the commit and branch, and a few conditions such as time zone and number of workers.
-It holds no file contents. Home folders, e-mail addresses, keys and the values of secret-looking environment variables are masked in every name before the card is written.
+Shrug must be installed in the environment your tests run in. If it isn't, the tests run as usual and Shrug says that there is no card.
+
+A run card holds which tests ran in which order, what each one did, pytest's exit code, the versions of Python and its packages, the commit and branch, and a few conditions such as time zone and number of workers.
+A test that was interrupted, or never started, is not on it. With a plugin that retries failed tests, the first attempt counts.
+
+A card holds no file contents. Before it is written, Shrug masks these in the names of tests, project, branch, tool and agent: home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
 
 ## Evidence so far
 

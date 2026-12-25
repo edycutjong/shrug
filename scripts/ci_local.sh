@@ -1,7 +1,7 @@
 #!/bin/bash
 # The steps of .github/workflows/ci.yml in Linux containers, for when hosted CI is not available. Works on the committed files.
 set -u
-cd "$(git rev-parse --show-toplevel)" || exit 1
+cd "$(dirname "$0")/.." || exit 1
 DOCKER=${DOCKER:-docker}
 code=0
 for v in 3.10 3.12 3.14; do

@@ -15,7 +15,8 @@ RUN = [
 def card(**change: object) -> Card:
     c = Card(
         project="demo", commit="c1", tree="t1", branch="main", tool="claude-code", agent="a1",
-        started="2026-12-25T00:00:00+00:00", seconds=1.5, workers={"main": group(RUN)}, order_seed="7",
+        started="2026-12-25T00:00:00+00:00", seconds=1.5, uid="u1", exit_code=1,
+        workers={"main": group(RUN)}, order_seed="7",
     )  # fmt: skip
     return dataclasses.replace(c, **change)  # type: ignore[arg-type]
 
