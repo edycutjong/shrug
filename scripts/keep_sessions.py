@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Keeps agent sessions as evidence: what the agent wrote, ran and got back; home folders and keys are masked.
+"""Keeps agent sessions as evidence: what the agent wrote, ran and got back.
+Home folders, the account name and keys are masked.
 
     keep_sessions.py <work folder> <target folder> <session> ...
 
@@ -7,7 +8,9 @@ Per session one file: first the counted facts, then one line per step. Long answ
 The thinking of the model and the system text of its tool are left out.
 """
 
+import getpass
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,6 +20,7 @@ from session_facts import calls, facts
 from shrug.scrub import scrub
 
 LONG = 3000
+ACCOUNT = re.compile(rf"(?<![A-Za-z0-9]){re.escape(getpass.getuser())}(?![A-Za-z0-9])")  # as in `ls -l`
 
 
 def cut(text: str) -> str:
@@ -55,7 +59,9 @@ def clean(x: Any) -> Any:
         return [clean(v) for v in x]
     if not isinstance(x, str):
         return x
-    return "\\n".join(scrub(part) for part in x.split("\\n"))  # an answer may hold JSON itself
+    return "\\n".join(
+        ACCOUNT.sub("<user>", scrub(part)) for part in x.split("\\n")
+    )  # an answer may hold JSON itself
 
 
 def keep(folder: Path, target: Path) -> dict[str, Any]:

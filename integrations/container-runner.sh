@@ -2,7 +2,7 @@
 # Runs a test command in a container without network. Shrug puts it in front of every test command:
 #   export SHRUG_RUNNER=/path/to/container-runner.sh SHRUG_IMAGE=<image with the project's test requirements>
 # The project is copied into the container, so tests can't change your files. Only the folder with Shrug's
-# result file is shared. No key and no other variable of yours goes in.
+# result file is shared. None of your variables goes in, but a .env file in the project does.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 io=$(dirname "$SHRUG_RESULTS")

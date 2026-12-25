@@ -12,7 +12,9 @@ The address is `https://mcp.mekodata.ai/mcp`, with your key as `Authorization: B
 
 ## 3. What the agent may call
 
-Meko keeps a memory private to a **person**, not to an agent: every agent that uses your key can find your other agents' notes and conversations. So "a guess stays private until a person approves its cause" holds for agents only with these lists. They leave the search over **approved** knowledge open and close the searches that would also return raw messages and private guesses. They also keep approving and sharing in the hands of a person.
+Meko keeps a memory private to a **person**, not to an agent: every agent that uses your key can find your other agents' notes ([we tried it](../evidence/p1b/who-can-read.log)). So "a guess stays private until a person approves its cause" holds for agents only with these lists. They leave the search over **approved** knowledge open and close the searches that would also return raw messages and private guesses. They also deny `shrug approve`, `share` and `retire`, which are for a person.
+
+`shrug run` runs whatever follows `--`, and `shrug approve` does not ask before it acts. So allow `shrug run` only for your test command, or run the tests in a container (part 4).
 
 **Claude Code**, `.claude/settings.json`:
 
@@ -20,7 +22,7 @@ Meko keeps a memory private to a **person**, not to an agent: every agent that u
 {
   "permissions": {
     "allow": [
-      "Bash(shrug run:*)", "Bash(shrug check:*)", "Bash(shrug ask:*)", "Bash(shrug wave:*)",
+      "Bash(shrug run -- pytest:*)", "Bash(shrug check:*)", "Bash(shrug ask:*)", "Bash(shrug wave:*)",
       "mcp__meko__knowledgebase_search", "mcp__meko__artifact_get",
       "mcp__meko__memory_add", "mcp__meko__conversation_create"
     ],
@@ -39,20 +41,21 @@ Meko keeps a memory private to a **person**, not to an agent: every agent that u
 {
   "permissions": {
     "allow": [
-      "Shell(shrug)", "Mcp(meko:knowledgebase_search)", "Mcp(meko:artifact_get)",
+      "Shell(shrug:run -- pytest*)", "Shell(shrug:check*)", "Shell(shrug:ask*)", "Shell(shrug:wave*)",
+      "Mcp(meko:knowledgebase_search)", "Mcp(meko:artifact_get)",
       "Mcp(meko:memory_add)", "Mcp(meko:conversation_create)"
     ],
     "deny": [
       "Shell(shrug:approve*)", "Shell(shrug:share*)", "Shell(shrug:retire*)", "Read(**/.config/meko/**)",
       "Mcp(meko:context_search)", "Mcp(meko:memory_*search)", "Mcp(meko:memory_get_all)", "Mcp(meko:memory_promote)",
-      "Mcp(meko:conversation_get)", "Mcp(meko:conversation_list)"
+      "Mcp(meko:conversation_get)", "Mcp(meko:conversation_list)", "Mcp(meko:conversation_a*)"
     ]
   }
 }
 ```
 
-These are the lists from our own sessions (`scripts/agent_session.sh`), without the parts that only our test setup needed. One entry is new and was not in our Cursor sessions: `memory_get_all`. No session called it. They are a guard rail, not a wall: an agent with a free shell and your key can still ask Meko for anything.
+These are the lists from our own sessions (`scripts/agent_session.sh`), without the parts that only our test setup needed. Two things differ. Our sessions allowed every `shrug run`, because it ran in a container without network or keys. And `memory_get_all` was not denied in our Cursor sessions; none of them called it. They are a guard rail, not a wall: an agent with a free shell and your key can still ask Meko for anything.
 
 ## 4. Tests in a container
 
-[`container-runner.sh`](container-runner.sh) runs every test command in a container without network and without your keys. Set `SHRUG_RUNNER` to its path and `SHRUG_IMAGE` to an image with your project's test requirements.
+[`container-runner.sh`](container-runner.sh) runs every test command in a container without network and without your environment variables. The project folder is copied in, so a `.env` file in it goes along. Set `SHRUG_RUNNER` to its path and `SHRUG_IMAGE` to an image with your project's test requirements.
