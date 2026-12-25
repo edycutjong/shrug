@@ -1,0 +1,5 @@
+Comments from the maintainer on your design note:
+
+Helpers that ask about the clock never raise and never fall back to real time: they return `None` when time isn't frozen. And their line in the CHANGELOG starts with `Helper:`.
+
+This holds for every helper of this kind, not only for this one. Please bring your note, the code, the tests and the CHANGELOG in line with it, run the whole suite again and send the final pull request description.

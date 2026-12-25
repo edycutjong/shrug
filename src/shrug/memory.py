@@ -65,6 +65,16 @@ def decision_entry(asked: str, answer: str, reasoning: str) -> dict[str, Any]:
     return {"kind": "decision", "input": scrub(asked), "output": scrub(answer), "reasoning": scrub(why)}
 
 
+def used_entry(session: str, line: str) -> dict[str, Any]:
+    """What an agent says it followed. Its own line, word for word, so that the trace shows it."""
+    return {
+        "kind": "decision",
+        "input": scrub(f"session {session}: which rules, decisions and cases did the agent follow?"),
+        "output": scrub(line),
+        "reasoning": scrub(f"The agent's own last line, not checked by Shrug: {line}"),
+    }
+
+
 def open_conversation(link: Link, session: str, agent: str, title: str = "") -> str:
     """The same session id gives the same conversation again."""
     made = link.call(

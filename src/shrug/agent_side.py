@@ -162,6 +162,10 @@ def do_collect(path: Path) -> int:
             if w.run in ids:
                 local.queue(memory.words_entry(ids[w.run], w.source, w.words))
                 say(f"{w.run} {w.source}: {w.words}")
+        f.seek(0)
+        if line := collecting.used(f):
+            local.queue(memory.used_entry(local.session, line))
+            say(line)
     return do_send()
 
 

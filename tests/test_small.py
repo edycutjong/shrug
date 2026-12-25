@@ -191,3 +191,14 @@ def test_silent_shrugs_travel_together():
     assert (
         h.words["run3"] == ("silent", "") and h.words["run0"] == ("said", "Unrelated.") and len(h.words) == 6
     )
+
+
+def test_what_an_agent_says_it_followed():
+    def said(text):
+        return json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}})
+
+    assert (
+        collect.used([said("Plan.\nUsed: nothing"), said("Done.\n**Used: rule 2 (`ab-1`)**")])
+        == "Used: rule 2 (`ab-1`)"
+    )
+    assert collect.used([said("I used: a hammer")]) == ""

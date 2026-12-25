@@ -2,7 +2,8 @@
 # One headless session of a coding agent in its own copy of a project. Its only way to run tests is `shrug`.
 #   agent_session.sh <name> <claude|cursor> <model> <project folder> <commit> <ticket file>
 # From the environment: SHRUG_* (see README), AGENT_MEKO=1 gives the agent four Meko tools of its own,
-# AGENT_RULE=<file> a rule text (integrations/agent-rule.md) where its tool reads such texts.
+# AGENT_RULE=<file> a rule text (integrations/agent-rule.md) where its tool reads such texts,
+# AGENT_REVIEW=<file> what the maintainer says after the first answer (Claude Code only).
 # Nothing of the user's own agent setup is loaded, and nothing in it is changed.
 set -u
 name=$1 tool=$2 model=$3 project=$4 commit=$5 ticket=$6
@@ -47,10 +48,15 @@ claude)
     "Bash(shrug retire:*)" "Read(~/.config/**)" WebFetch WebSearch Agent mcp__meko__context_search
     mcp__meko__memory_search mcp__meko__memory_get_all mcp__meko__memory_promote mcp__meko__conversation_get
     mcp__meko__conversation_list)
-  sealed env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 timeout "${LIMIT:-5400}" \
-    claude -p --model "$model" --setting-sources "" --mcp-config "$config" --strict-mcp-config \
-    ${rule:+--append-system-prompt "$rule"} --tools "Bash,Edit,Write,Read,Grep,Glob" --allowedTools "${allow[@]}" --disallowedTools "${deny[@]}" \
-    --output-format stream-json --verbose < "$ticket" > "$state/session.jsonl" 2> "$state/err.txt"
+  ask() { sealed env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 timeout "${LIMIT:-5400}" \
+    claude -p --model "$model" --setting-sources "" --mcp-config "$config" --strict-mcp-config "$@" \
+    ${rule:+--append-system-prompt "$rule"} --tools "Bash,Edit,Write,Read,Grep,Glob" --allowedTools "${allow[@]}" \
+    --disallowedTools "${deny[@]}" --output-format stream-json --verbose; }
+  ask < "$ticket" > "$state/session.jsonl" 2> "$state/err.txt"
+  if [ -n "${AGENT_REVIEW:-}" ]; then  # the maintainer's comments, in the same session
+    id=$(grep -o '"session_id":"[^"]*"' "$state/session.jsonl" | head -1 | cut -d'"' -f4)
+    ask --resume "$id" < "$AGENT_REVIEW" >> "$state/session.jsonl" 2>> "$state/err.txt"
+  fi
   code=$?; rm -f "$config";;
 cursor)
   home=${CURSOR_TEST_HOME:-$work/cursor-home}; mkdir -p .cursor "$home/.cursor"

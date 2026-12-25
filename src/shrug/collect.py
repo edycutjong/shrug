@@ -81,3 +81,12 @@ def collect(lines: Iterable[str]) -> list[Found]:
             words = sentence(value) or ""
     close()
     return found
+
+
+def used(lines: Iterable[str]) -> str:
+    """The last line starting with "Used:" that the agent wrote: the rules and decisions it says it followed."""
+    said = [t for kind, t in events(lines) if kind == "text"]
+    marks = [
+        x.strip().strip("*") for t in said for x in t.splitlines() if x.strip().strip("*").startswith("Used:")
+    ]
+    return marks[-1] if marks else ""
