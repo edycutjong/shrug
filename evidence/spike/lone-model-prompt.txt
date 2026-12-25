@@ -1,0 +1,364 @@
+In this repository, `tests/test_uuid.py::test_uuid1_future` fails in some CI runs and passes in others. One failing CI log is below; the order of the tests is shuffled in every run.
+
+Find the cause. The only way to run tests here is `shrug run -- pytest <arguments>` in a container (add `-p no:random_order` to keep the order in which you list tests on the command line). You may use at most 16 test runs. Change no files.
+
+Finish with exactly three lines:
+CAUSE: <the test or file that causes the failure, and how>
+COMMAND: <the shortest pytest command that makes `tests/test_uuid.py::test_uuid1_future` fail every time>
+CONFIDENCE: <proven by running it, or a guess>
+
+--- failing CI log ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+Using --random-order-bucket=module
+Using --random-order-seed=8
+
+rootdir: /q
+configfile: pyproject.toml
+plugins: timeout-2.4.0, random-order-1.2.0
+timeout: 5.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 149 items
+
+tests/test_utils.py::test_should_skip_non_cpython PASSED                 [  0%]
+tests/test_utils.py::test_should_not_skip_cpython PASSED                 [  1%]
+tests/test_configure.py::test_extend_default_ignore_list[ignorelist1] PASSED [  2%]
+tests/test_configure.py::test_extend_default_ignore_list[ignorelist0] PASSED [  2%]
+tests/test_configure.py::test_extend_default_ignore_list_duplicate_items PASSED [  3%]
+tests/test_configure.py::test_default_ignore_list_is_overridden[ignorelist1] PASSED [  4%]
+tests/test_configure.py::test_default_ignore_list_is_overridden[ignorelist0] PASSED [  4%]
+tests/test_asyncio.py::test_freezing_time_before_running_coroutine PASSED [  5%]
+tests/test_asyncio.py::test_datetime_in_coroutine PASSED                 [  6%]
+tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time PASSED [  6%]
+tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time PASSED [  7%]
+tests/test_asyncio.py::test_freezing_time_in_coroutine PASSED            [  8%]
+tests/test_class_import.py::test_none_as_initial PASSED                  [  8%]
+tests/test_class_import.py::test_import_time PASSED                      [  9%]
+tests/test_class_import.py::test_import_date_works PASSED                [ 10%]
+tests/test_class_import.py::test_import_after_start FAILED               [ 10%]
+tests/test_class_import.py::test_avoid_replacing_equal_to_anything PASSED [ 11%]
+tests/test_class_import.py::test_issubclass_works PASSED                 [ 12%]
+tests/test_class_import.py::test_fake_strftime_function PASSED           [ 12%]
+tests/test_class_import.py::test_import_datetime_works PASSED            [ 13%]
+tests/test_class_import.py::test_import_localtime PASSED                 [ 14%]
+tests/test_class_import.py::test_start_and_stop_works PASSED             [ 14%]
+tests/test_class_import.py::test_can_ignore_email_module PASSED          [ 15%]
+tests/test_class_import.py::test_fake_uses_real_when_ignored PASSED      [ 16%]
+tests/test_class_import.py::test_isinstance_works PASSED                 [ 16%]
+tests/test_class_import.py::test_fake_gmtime_function PASSED             [ 17%]
+tests/test_pickle.py::test_pickle_real_datetime PASSED                   [ 18%]
+tests/test_pickle.py::test_pickle_real_date PASSED                       [ 18%]
+tests/test_pickle.py::test_pickle PASSED                                 [ 19%]
+tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[b] PASSED [ 20%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture PASSED [ 20%]
+tests/test_class_decorator.py::test_freezegun_with_argument_named_arg[a] PASSED [ 21%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture PASSED [ 22%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture PASSED [ 22%]
+tests/test_class_decorator.py::test_decorator_with_argument_named_func[a] PASSED [ 23%]
+tests/test_class_decorator.py::test_decorator_with_argument_named_func[b] PASSED [ 24%]
+tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[b] PASSED [ 24%]
+tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture PASSED [ 25%]
+tests/test_class_decorator.py::test_freezegun_decorator_first_parametrize_second[a] PASSED [ 26%]
+tests/test_warnings.py::test_ignore_warnings_in_stop PASSED              [ 26%]
+tests/test_warnings.py::test_ignore_warnings_in_start PASSED             [ 27%]
+tests/test_ticking.py::test_ticking_time PASSED                          [ 28%]
+tests/test_ticking.py::test_ticking_move_to PASSED                       [ 28%]
+tests/test_ticking.py::test_ticking_datetime PASSED                      [ 29%]
+tests/test_ticking.py::test_ticking_monotonic[monotonic] PASSED          [ 30%]
+tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns] PASSED    [ 30%]
+tests/test_ticking.py::test_pypy_compat PASSED                           [ 31%]
+tests/test_ticking.py::test_ticking_time_clock SKIPPED (time.clock w...) [ 32%]
+tests/test_ticking.py::test_ticking_monotonic[monotonic_ns] PASSED       [ 32%]
+tests/test_ticking.py::test_ticking_monotonic[perf_counter] PASSED       [ 33%]
+tests/test_ticking.py::test_non_pypy_compat PASSED                       [ 34%]
+tests/test_ticking.py::test_ticking_date PASSED                          [ 34%]
+tests/test_ticking.py::test_ticking_tick PASSED                          [ 35%]
+tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method PASSED [ 36%]
+tests/test_import_alias.py::test_time_alias PASSED                       [ 36%]
+tests/test_import_alias.py::test_datetime_alias PASSED                   [ 37%]
+tests/test_errors.py::test_ignore_errors_in_start[TypeError] PASSED      [ 38%]
+tests/test_errors.py::test_ignore_errors_in_start[ImportError] PASSED    [ 38%]
+tests/test_datetimes.py::test_time_monotonic[monotonic-True-1.0] PASSED  [ 39%]
+tests/test_datetimes.py::test_maya_datetimes SKIPPED (maya is option...) [ 40%]
+tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_decorator_works_on_unittest PASSED [ 40%]
+tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets PASSED [ 41%]
+tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest PASSED [ 42%]
+tests/test_datetimes.py::test_isinstance_with_active PASSED              [ 42%]
+tests/test_datetimes.py::test_monotonic_with_nested[monotonic] PASSED    [ 43%]
+tests/test_datetimes.py::Tester::test_still_the_same PASSED              [ 44%]
+tests/test_datetimes.py::test_real_strftime_fall_through PASSED          [ 44%]
+tests/test_datetimes.py::test_datetime_in_timezone SKIPPED (timezone...) [ 45%]
+tests/test_datetimes.py::test_monotonic_with_nested[perf_counter] PASSED [ 46%]
+tests/test_datetimes.py::test_date_object PASSED                         [ 46%]
+tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest_kwarg_frozen_time_with_func PASSED [ 47%]
+tests/test_datetimes.py::test_strftime PASSED                            [ 48%]
+tests/test_datetimes.py::test_min_and_max FAILED                         [ 48%]
+tests/test_datetimes.py::Tester::test_class_name_preserved_by_decorator PASSED [ 49%]
+tests/test_datetimes.py::test_timestamp_tz_offset PASSED                 [ 50%]
+tests/test_datetimes.py::test_time_monotonic[monotonic_ns-True-1000000000] PASSED [ 51%]
+tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest_kwarg_hello PASSED [ 51%]
+tests/test_datetimes.py::test_time_monotonic[perf_counter_ns-True-1000000000] PASSED [ 52%]
+tests/test_datetimes.py::TestUnitTestClassDecoratorSubclass::test_class_name_preserved_by_decorator PASSED [ 53%]
+tests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class PASSED [ 53%]
+tests/test_datetimes.py::test_should_use_real_time PASSED                [ 54%]
+tests/test_datetimes.py::test_time_ns FAILED                             [ 55%]
+tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone PASSED [ 55%]
+tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_utc PASSED [ 56%]
+tests/test_datetimes.py::test_bad_time_argument PASSED                   [ 57%]
+tests/test_datetimes.py::test_generator_object PASSED                    [ 57%]
+tests/test_datetimes.py::test_time_localtime FAILED                      [ 58%]
+tests/test_datetimes.py::test_time_clock SKIPPED (time.clock was rem...) [ 59%]
+tests/test_datetimes.py::test_simple_api FAILED                          [ 59%]
+tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest_kwarg_frozen_time PASSED [ 60%]
+tests/test_datetimes.py::test_nested_context_manager FAILED              [ 61%]
+tests/test_datetimes.py::UnfrozenInheritedTests::test_time_is_not_frozen PASSED [ 61%]
+tests/test_datetimes.py::test_old_date_object PASSED                     [ 62%]
+tests/test_datetimes.py::test_tz_offset_with_today PASSED                [ 63%]
+tests/test_datetimes.py::test_time_gmtime PASSED                         [ 63%]
+tests/test_datetimes.py::test_old_datetime_object PASSED                 [ 64%]
+tests/test_datetimes.py::test_decorator_wrapped_attribute PASSED         [ 65%]
+tests/test_datetimes.py::test_time_ns_with_microseconds PASSED           [ 65%]
+tests/test_datetimes.py::test_zero_tz_offset_with_time PASSED            [ 66%]
+tests/test_datetimes.py::test_datetime_with_locale SKIPPED (could no...) [ 67%]
+tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_non_utc PASSED [ 67%]
+tests/test_datetimes.py::test_time_with_nested PASSED                    [ 68%]
+tests/test_datetimes.py::test_lambda_object PASSED                       [ 69%]
+tests/test_datetimes.py::test_isinstance_without_active PASSED           [ 69%]
+tests/test_datetimes.py::test_time_monotonic[perf_counter-True-1.0] PASSED [ 70%]
+tests/test_datetimes.py::test_manual_increment PASSED                    [ 71%]
+tests/test_datetimes.py::test_context_manager FAILED                     [ 71%]
+tests/test_datetimes.py::test_timedelta_tz_offset PASSED                 [ 72%]
+tests/test_datetimes.py::TestOldStyleClasses::test_inherited_method PASSED [ 73%]
+tests/test_datetimes.py::test_time_with_dst PASSED                       [ 73%]
+tests/test_datetimes.py::test_datetime_object PASSED                     [ 74%]
+tests/test_datetimes.py::test_datetime_date_method PASSED                [ 75%]
+tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator PASSED [ 75%]
+tests/test_datetimes.py::TestOldStyleClasses::test_direct_method PASSED  [ 76%]
+tests/test_datetimes.py::test_function_object PASSED                     [ 77%]
+tests/test_datetimes.py::FrozenInheritedTests::test_time_is_frozen PASSED [ 77%]
+tests/test_datetimes.py::test_timestamp_with_tzoffset PASSED             [ 78%]
+tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod PASSED [ 79%]
+tests/test_datetimes.py::test_tz_offset_with_time PASSED                 [ 79%]
+tests/test_datetimes.py::TestUnitTestClassDecoratorSubclass::test_class_decorator_works_on_unittest PASSED [ 80%]
+tests/test_datetimes.py::test_move_to PASSED                             [ 81%]
+tests/test_datetimes.py::test_invalid_type PASSED                        [ 81%]
+tests/test_datetimes.py::Tester::test_the_class PASSED                   [ 82%]
+tests/test_datetimes.py::test_nice_datetime PASSED                       [ 83%]
+tests/test_datetimes.py::Tester::test_class_decorator_wraps_callable_object_py3 PASSED [ 83%]
+tests/test_datetimes.py::test_decorator PASSED                           [ 84%]
+tests/test_datetimes.py::TestUnitTestClassDecoratorWithNoSetUpOrTearDown::test_class_decorator_works_on_unittest PASSED [ 85%]
+tests/test_datetimes.py::test_date_with_locale SKIPPED (could not se...) [ 85%]
+tests/test_datetimes.py::test_time_with_microseconds PASSED              [ 86%]
+tests/test_datetimes.py::test_tz_offset PASSED                           [ 87%]
+tests/test_operations.py::test_astimezone PASSED                         [ 87%]
+tests/test_operations.py::test_as_kwarg PASSED                           [ 88%]
+tests/test_operations.py::test_replace PASSED                            [ 89%]
+tests/test_operations.py::test_auto_and_manual_tick[tick0-1.5] PASSED    [ 89%]
+tests/test_operations.py::test_subtraction PASSED                        [ 90%]
+tests/test_operations.py::test_datetime_timezone_none PASSED             [ 91%]
+tests/test_operations.py::test_astimezone_tz_none PASSED                 [ 91%]
+tests/test_operations.py::test_auto_and_manual_tick[tick3-1.5] PASSED    [ 92%]
+tests/test_operations.py::test_addition PASSED                           [ 93%]
+tests/test_operations.py::test_auto_and_manual_tick[1.5-1.5] PASSED      [ 93%]
+tests/test_operations.py::test_datetime_timezone_real_with_offset PASSED [ 94%]
+tests/test_operations.py::test_datetime_timezone_real PASSED             [ 95%]
+tests/test_operations.py::test_auto_tick PASSED                          [ 95%]
+tests/test_operations.py::test_auto_and_manual_tick[1-1] PASSED          [ 96%]
+tests/test_operations.py::test_as_arg PASSED                             [ 97%]
+tests/test_uuid.py::test_uuid1_future FAILED                             [ 97%]
+tests/test_uuid.py::test_uuid1_past FAILED                               [ 98%]
+tests/test_sqlite3.py::test_fake_date_select PASSED                      [ 99%]
+tests/test_sqlite3.py::test_fake_datetime_select PASSED                  [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_import_after_start ____________________________
+
+    def test_import_after_start() -> None:
+        with freeze_time('2012-01-14'):
+            assert 'tests.another_module' not in sys.modules.keys()
+            from tests import another_module
+    
+            # Reals
+            assert another_module.get_datetime() is datetime.datetime
+>           assert another_module.get_datetime() is FakeDatetime
+E           AssertionError: assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime
+E            +  where <class 'freezegun.api.FakeDatetime'> = <function get_datetime at 0xf1f504baa8e0>()
+E            +    where <function get_datetime at 0xf1f504baa8e0> = <module 'tests.another_module' from '/q/tests/another_module.py'>.get_datetime
+
+tests/test_class_import.py:140: AssertionError
+_______________________________ test_min_and_max _______________________________
+
+    def test_min_and_max() -> None:
+        freezer = freeze_time("2012-01-14")
+        real_datetime = datetime.datetime
+        real_date = datetime.date
+    
+        freezer.start()
+>       assert datetime.datetime.min.__class__ == FakeDatetime
+E       AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime
+E        +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__
+E        +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min
+E        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+
+tests/test_datetimes.py:648: AssertionError
+_________________________________ test_time_ns _________________________________
+
+    @pytest.mark.skipif(not HAS_TIME_NS,
+                        reason="time.time_ns is present only on 3.7 and above")
+    def test_time_ns() -> None:
+        freezer = freeze_time("2012-01-14")
+        local_time = datetime.datetime(2012, 1, 14)
+        utc_time = local_time - datetime.timedelta(seconds=time.timezone)
+        expected_timestamp = time.mktime(utc_time.timetuple())
+    
+        with freezer:
+            assert time.time() == expected_timestamp
+            assert time.time_ns() == expected_timestamp * 1e9
+    
+>       assert time.time() != expected_timestamp
+E       assert 1326499200.0 != 1326499200.0
+E        +  where 1326499200.0 = <function fake_time at 0xf1f5056aa480>()
+E        +    where <function fake_time at 0xf1f5056aa480> = time.time
+
+tests/test_datetimes.py:768: AssertionError
+_____________________________ test_time_localtime ______________________________
+
+    def test_time_localtime() -> None:
+        with modify_timezone(-3600):  # Set this for UTC-1
+            with freeze_time('2012-01-14 03:21:34'):
+                time_struct = time.localtime()
+                assert time_struct.tm_year == 2012
+                assert time_struct.tm_mon == 1
+                assert time_struct.tm_mday == 14
+                assert time_struct.tm_hour == 4  # offset of 1 hour due to time zone
+                assert time_struct.tm_min == 21
+                assert time_struct.tm_sec == 34
+                assert time_struct.tm_wday == 5
+                assert time_struct.tm_yday == 14
+                assert time_struct.tm_isdst == -1
+>       assert time.localtime().tm_year != 2012
+E       assert 2012 != 2012
+E        +  where 2012 = time.struct_time(tm_year=2012, tm_mon=1, tm_mday=14, tm_hour=0, tm_min=0, tm_sec=0, tm_wday=5, tm_yday=14, tm_isdst=-1).tm_year
+E        +    where time.struct_time(tm_year=2012, tm_mon=1, tm_mday=14, tm_hour=0, tm_min=0, tm_sec=0, tm_wday=5, tm_yday=14, tm_isdst=-1) = <function fake_localtime at 0xf1f505275080>()
+E        +      where <function fake_localtime at 0xf1f505275080> = time.localtime
+
+tests/test_datetimes.py:302: AssertionError
+_______________________________ test_simple_api ________________________________
+
+    def test_simple_api() -> None:
+        # time to freeze is always provided in UTC
+        freezer = freeze_time("2012-01-14")
+        # expected timestamp must be a timestamp, corresponding to 2012-01-14 UTC
+        local_time = datetime.datetime(2012, 1, 14)
+        utc_time = local_time - datetime.timedelta(seconds=time.timezone)
+        expected_timestamp = time.mktime(utc_time.timetuple())
+    
+        freezer.start()
+        assert time.time() == expected_timestamp
+        assert time.monotonic() >= 0.0
+        assert time.perf_counter() >= 0.0
+        assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)
+        assert datetime.datetime.utcnow() == datetime.datetime(2012, 1, 14)
+        assert datetime.date.today() == datetime.date(2012, 1, 14)
+        assert datetime.datetime.now().today() == datetime.datetime(2012, 1, 14)
+        freezer.stop()
+>       assert time.time() != expected_timestamp
+E       assert 1326499200.0 != 1326499200.0
+E        +  where 1326499200.0 = <function fake_time at 0xf1f5056aa480>()
+E        +    where <function fake_time at 0xf1f5056aa480> = time.time
+
+tests/test_datetimes.py:71: AssertionError
+_________________________ test_nested_context_manager __________________________
+
+    def test_nested_context_manager() -> None:
+        with freeze_time("2012-01-14"):
+            with freeze_time("2012-12-25"):
+                _assert_datetime_date_and_time_are_all_equal(datetime.datetime(2012, 12, 25))
+            _assert_datetime_date_and_time_are_all_equal(datetime.datetime(2012, 1, 14))
+>       assert datetime.datetime.now() > datetime.datetime(2013, 1, 1)
+E       AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)
+E        +  where FakeDatetime(2012, 1, 14, 0, 0) = now()
+E        +    where now = <class 'freezegun.api.FakeDatetime'>.now
+E        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+E        +  and   FakeDatetime(2013, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>(2013, 1, 1)
+E        +    where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+
+tests/test_datetimes.py:489: AssertionError
+_____________________________ test_context_manager _____________________________
+
+    def test_context_manager() -> None:
+        with freeze_time("2012-01-14"):
+            assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)
+>       assert datetime.datetime.now() != datetime.datetime(2012, 1, 14)
+E       AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) != FakeDatetime(2012, 1, 14, 0, 0)
+E        +  where FakeDatetime(2012, 1, 14, 0, 0) = now()
+E        +    where now = <class 'freezegun.api.FakeDatetime'>.now
+E        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+E        +  and   FakeDatetime(2012, 1, 14, 0, 0) = <class 'freezegun.api.FakeDatetime'>(2012, 1, 14)
+E        +    where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+
+tests/test_datetimes.py:481: AssertionError
+______________________________ test_uuid1_future _______________________________
+
+    def test_uuid1_future() -> None:
+        """
+        Test that we can go back in time after setting a future date.
+        Normally UUID1 would disallow this, since it keeps track of
+        the _last_timestamp, but we override that now.
+        """
+        future_target = datetime.datetime(2056, 2, 6, 14, 3, 21)
+        with freeze_time(future_target):
+            assert time_from_uuid(uuid.uuid1()) == future_target
+    
+        past_target = datetime.datetime(1978, 7, 6, 23, 6, 31)
+        with freeze_time(past_target):
+>           assert time_from_uuid(uuid.uuid1()) == past_target
+E           AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)
+E            +  where FakeDatetime(2056, 2, 6, 14, 3, 21) = time_from_uuid(UUID('e85d5a81-a570-1212-8910-61822063d327'))
+E            +    where UUID('e85d5a81-a570-1212-8910-61822063d327') = <function uuid1 at 0xf1f507091e40>()
+E            +      where <function uuid1 at 0xf1f507091e40> = uuid.uuid1
+
+tests/test_uuid.py:30: AssertionError
+_______________________________ test_uuid1_past ________________________________
+
+    def test_uuid1_past() -> None:
+        """
+        Test that we can go forward in time after setting some time in the past.
+        This is simply the opposite of test_uuid1_future()
+        """
+        past_target = datetime.datetime(1978, 7, 6, 23, 6, 31)
+        with freeze_time(past_target):
+>           assert time_from_uuid(uuid.uuid1()) == past_target
+E           AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)
+E            +  where FakeDatetime(2056, 2, 6, 14, 3, 21) = time_from_uuid(UUID('e85d5a82-a570-1212-81be-61822063d327'))
+E            +    where UUID('e85d5a82-a570-1212-81be-61822063d327') = <function uuid1 at 0xf1f507091e40>()
+E            +      where <function uuid1 at 0xf1f507091e40> = uuid.uuid1
+
+tests/test_uuid.py:40: AssertionError
+=============================== warnings summary ===============================
+tests/test_pickle.py::test_pickle
+  /q/tests/test_pickle.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    utc_now = datetime.datetime.utcnow()
+
+tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone
+  /q/tests/test_datetimes.py:795: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    assert now == datetime.datetime.utcfromtimestamp(time.time())
+
+tests/test_datetimes.py::test_timestamp_with_tzoffset
+  /q/tests/test_datetimes.py:812: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    assert utcnow == datetime.datetime.utcfromtimestamp(time.time())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_class_import.py::test_import_after_start - AssertionError: ...
+FAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...
+FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
+FAILED tests/test_datetimes.py::test_time_localtime - assert 2012 != 2012
+FAILED tests/test_datetimes.py::test_simple_api - assert 1326499200.0 != 1326...
+FAILED tests/test_datetimes.py::test_nested_context_manager - AssertionError:...
+FAILED tests/test_datetimes.py::test_context_manager - AssertionError: assert...
+FAILED tests/test_uuid.py::test_uuid1_future - AssertionError: assert FakeDat...
+FAILED tests/test_uuid.py::test_uuid1_past - AssertionError: assert FakeDatet...
+= 9 failed, 134 passed, 6 skipped, 3 warnings in 1326497609.82s (15352 days, 23:33:29) =
+
