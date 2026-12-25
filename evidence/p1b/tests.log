@@ -1,0 +1,27 @@
+# scripts/ci_local.sh on commit 87f88db, 26 December 2026, in Linux containers. Shortened to the result lines.
+58 files already formatted
+All checks passed!
+Success: no issues found in 29 source files
+=============================== warnings summary ===============================
+158 passed, 8 skipped, 6 warnings in 384.51s (0:06:24)
+== python 3.10: pass
+58 files already formatted
+All checks passed!
+Success: no issues found in 29 source files
+=============================== warnings summary ===============================
+158 passed, 8 skipped, 6 warnings in 349.84s (0:05:49)
+== python 3.12: pass
+58 files already formatted
+All checks passed!
+Success: no issues found in 29 source files
+=============================== warnings summary ===============================
+158 passed, 8 skipped, 6 warnings in 392.74s (0:06:32)
+== python 3.14: pass
+      Tests  2 passed (2)
+== web: pass
+# The 8 skipped tests are tests/test_table.py. They need a database, and ran on YugabyteDB 2026.1.3.3 in a container (Python 3.13):
+$ SHRUG_TEST_DB=postgresql://yugabyte@127.0.0.1:5433/shrug_test pytest tests/test_table.py
+8 passed in 21.17s
+# Engine alone, branch coverage (Python 3.13): pytest tests/test_pool.py tests/test_dominoes.py tests/test_small.py tests/test_card.py --cov=shrug.engine --cov-branch
+TOTAL                            396      0    146      0   100%
+78 passed in 8.12s

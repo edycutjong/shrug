@@ -56,6 +56,11 @@ With Meko on, these go there too: the names of the project, the tool and the age
 
 ## Tests
 
-TESTS
+166 Python tests: 158 pass on Python 3.10, 3.12 and 3.14, and the 8 that need a database pass on YugabyteDB. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md). Last full run: [`tests.log`](evidence/p1b/tests.log).
+
+```bash
+uv run pytest                            # the database tests are skipped without SHRUG_TEST_DB
+bash scripts/ci_local.sh                 # the same steps as CI, in containers
+```
 
 Apache-2.0.

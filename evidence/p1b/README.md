@@ -60,6 +60,7 @@ With the cause withdrawn, two failures went onto Meko's self-learning list (`log
 ## Other files
 
 - `sessions/`: 42 sessions, the bad ones too. First line: the counted facts. Home folders, account name, e-mail addresses and keys are masked, long answers are cut.
+- `tests.log`: the last full test run. `who-can-read.log`: who sees what in Meko.
 - `decision-traces.jsonl`: Meko's own trace for 29 decisions. The `reasoning` in them was written by Shrug.
 - `rebuild-yugabytedb.log`: the run table dropped and filled again from Meko. This run found a counting error of ours, which is fixed and has a test. No number changed.
 - `logs/fix.log`: the same 20 orders without and with a small fix for `freezegun`: failures in 17 of 20 runs, then in 0 of 20. `logs/fix-plain-pytest.log`: a check without Shrug. The two-test command fails before the fix and passes after it; the suite in the project's own order passes both ways.
