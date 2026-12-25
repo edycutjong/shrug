@@ -32,6 +32,7 @@ packages = ["src/shrug"]
 [tool.ruff]
 line-length = 110
 src = ["src", "tests"]
+extend-exclude = ["evidence"]  # scripts there stay exactly as they ran
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
