@@ -11,7 +11,7 @@ here=$(cd "$(dirname "$0")/.." && pwd) work=${SHRUG_WORK:-$HOME/.cache/shrug/ses
 dir=$work/$name state=$work/$name.state
 [ -e "$dir" ] && { echo "$name exists already"; exit 1; }
 mkdir -p "$state" "$work/bin"; ln -sf "$here/scripts/shrug-in-container" "$work/bin/shrug" 2>/dev/null
-git clone -q "$project" "$dir" && cd "$dir" && git checkout -q -B "$name" "$commit" && git remote remove origin
+git clone -q "$project" "$dir" && cd "$dir" && git checkout -q -B "$name" "$commit" && git remote remove origin || exit 1
 git config user.name agent; git config user.email agent@example.invalid
 export PATH="$work/bin:$PATH" SHRUG_HOME=$HOME SHRUG_SHUFFLE=${SHRUG_SHUFFLE-1} SHRUG_PROJECT=$(basename "$project")
 export SHRUG_AGENT=${SHRUG_AGENT:-$tool.author.$name} SHRUG_TOOL=$tool SHRUG_SESSION=$name
