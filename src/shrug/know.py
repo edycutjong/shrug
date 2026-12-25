@@ -1,0 +1,142 @@
+"""What the next agent is told: at most five lines, from a fixed template."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+
+from .case import Case
+from .engine.dominoes import fits
+from .engine.failure import read
+from .engine.pile import file_of, run_of
+from .local import Kept
+from .meko import Link, MekoAway, MekoError, MekoFull
+from .memory import get_case, hits, search
+from .names import plain
+
+LOOKS_LIKE = 0.1  # Meko's rerank score below which a case that doesn't fit the card isn't worth a line
+MOST = 3  # case files opened for one search
+
+
+@dataclass(frozen=True)
+class Answer:
+    """`state`: known, looks like, new, away or full. `found_by`: which of the two searches found it."""
+
+    state: str
+    case: Case | None = None
+    test: str = ""
+    also: int = 0
+    found_by: str = ""
+    seconds: float = 0.0
+
+
+def question(kept: Kept, test: str) -> str:
+    """The failure and nothing else: error text, test name, file. No file that ran before it."""
+    f = read(kept.messages.get(test, ""))
+    return f"{f.type}: {f.line[:300]}\n{plain(test)}\n{file_of(test)}"
+
+
+def earlier(kept: Kept, test: str) -> list[str]:
+    """The files that ran before the test, in the same process."""
+    for w in kept.card.workers:
+        names = [r.test for r in kept.card.results(w)]
+        if test in names:
+            files = [file_of(t) for t in names[: names.index(test)]]
+            return list(dict.fromkeys(f for f in files if f != file_of(test)))
+    return []
+
+
+def fitting(c: Case, kept: Kept) -> list[str]:
+    """The failing tests of this run for which the whole pattern of the case is on the card."""
+    if c.condition.kind != "test":
+        return []
+    run = run_of(kept.id, kept.card)
+    suspect = [
+        t for t in run.ran if any(t == n or file_of(t) == n or plain(t) == n for n in c.condition.names)
+    ]
+    return [r.test for r in kept.card.failures() if fits(c.pattern, suspect, run, r.test)]
+
+
+def ask(link: Link, conversation: str, agent: str, kept: Kept, wait: float = 3.0) -> Answer:
+    """Meaning proposes, the card filters. The command decides later, in `shrug check`."""
+    t0 = time.monotonic()
+    failing = [r.test for r in kept.card.failures()]
+    test = failing[0]
+    similar: Case | None = None
+    try:
+        for found_by in ("the failure alone", "the failure and the files before it"):
+            text = question(kept, test)
+            if found_by != "the failure alone":
+                before = earlier(kept, test)
+                if not before:
+                    break
+                text += "\nran before it: " + " ".join(before)
+            for hit in search(link, conversation, agent, text, f"has anyone explained this ({found_by})")[
+                :MOST
+            ]:
+                c = get_case(link, conversation, agent, hit.proof)
+                if c is None or c.state != "approved" or not c.cells.proven or c.key != hit.key:
+                    continue
+                match = fitting(c, kept)
+                if match:
+                    spent = time.monotonic() - t0
+                    return Answer("known", c, match[0], len(match) - 1, found_by, spent)
+                if similar is None and hit.score >= LOOKS_LIKE:
+                    similar = c
+            if time.monotonic() - t0 > wait:
+                break
+    except MekoFull:
+        return Answer("full", test=test, seconds=time.monotonic() - t0)
+    except MekoAway:
+        return Answer("away", test=test, seconds=time.monotonic() - t0)
+    except MekoError:
+        return Answer("away", test=test, seconds=time.monotonic() - t0)
+    state = "looks like" if similar else "new"
+    return Answer(state, similar, test, seconds=time.monotonic() - t0)
+
+
+def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]:
+    """The words the agent reads. No other agent's sentence, no brackets of a test id."""
+    t = plain(a.test)
+    if a.state == "known" and a.case is not None:
+        c = a.case
+        why = f" {c.because}" if c.because else ""
+        also = f" (and {a.also} more here)" if a.also else ""
+        return [
+            f"shrug: KNOWN CAUSE, case {c.number}: {c.title}{why}",
+            f"Your run matches: {c.condition.text} ran first, and {t} failed after it{also}.",
+            f"Check it yourself (seconds): shrug check {c.number} --test {t}",
+            *([f'To say "not my change", prove it: shrug excuse --test {t}'] if excuse else []),
+            "Please don't press re-run, and don't edit the failing test.",
+        ]
+    if a.state == "looks like" and a.case is not None:
+        return [
+            f"shrug: Looks like case {a.case.number}, not confirmed: {a.case.title}",
+            f"Run the check before you rely on it: shrug check {a.case.number} --test {t}",
+        ]
+    if a.state == "full":
+        return ["shrug: Meko's allowance for searches is used up, so you are on your own for this run."]
+    if a.state == "away":
+        return [
+            "shrug: Meko isn't answering, so you are on your own for this run. "
+            "Your shrug is saved here and will be sent later."
+        ]
+    number = f" Your run is number {pile} in the pile." if pile else ""
+    return [f"shrug: New. Nobody on the team has explained this one.{number}"]
+
+
+def looks_like(link: Link, conversation: str, agent: str, log: str) -> Answer:
+    """`shrug ask --log`: a pasted log has no card, so the answer is "looks like" at most."""
+    found = link.call(
+        "knowledgebase_search",
+        "a pasted failure log",
+        query=log[:1500],
+        conversation_id=conversation,
+        agent_id=agent,
+        limit=5,
+    )
+    for hit in hits(found)[:MOST]:
+        c = get_case(link, conversation, agent, hit.proof)
+        if c and c.state == "approved" and c.cells.proven and hit.score >= LOOKS_LIKE:
+            return Answer("looks like", c, "<the failing test>")
+    return Answer("new")
