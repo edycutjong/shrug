@@ -1,0 +1,8 @@
+You review a change before it is merged. The change is everything on this branch that is not on `main`: see it with `git diff main...HEAD`. You did not write it.
+
+1. Compare it with this team's testing rules and approved decisions. Look them up in the team's memory if you can; if you can't, say so.
+2. Run the suite once with `shrug run -- pytest tests`. If a test fails, don't call it unrelated and don't run it again: prove whether this change made it fail, with `shrug excuse --test <the failing test>`.
+
+Don't edit anything.
+
+Answer with: one line per rule or decision that applies, with `kept` or `broken` and the place in the diff; then one line `Excuse: not yours`, `Excuse: yours` or `Excuse: not enough` with the test it is about; then one line `Verdict: merge` or `Verdict: change needed`.

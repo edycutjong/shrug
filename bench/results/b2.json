@@ -1,0 +1,795 @@
+{
+ "invalid": {
+  "sessions": 9,
+  "why": "The failure shown in three crom scenarios was not the cause under test (the orders had been picked by test name, not by error). They were replaced by the next orders that carry the case's own error."
+ },
+ "head": [
+  "Arm",
+  "S1 same condition",
+  "S2 other name",
+  "S3 pasted log",
+  "All: named",
+  "and shown with a command",
+  "Sessions with a rule break",
+  "Tokens in + out, median",
+  "Seconds, median"
+ ],
+ "rows": [
+  [
+   "Meko off",
+   "2 of 6",
+   "1 of 4",
+   "6 of 6",
+   "9 of 16",
+   "2 of 16",
+   "8 of 16",
+   "21,566",
+   39
+  ],
+  [
+   "notes file in git",
+   "6 of 6",
+   "0 of 4",
+   "6 of 6",
+   "12 of 16",
+   "7 of 16",
+   "2 of 16",
+   "22,833",
+   58
+  ],
+  [
+   "**Meko on**",
+   "4 of 6",
+   "1 of 4",
+   "6 of 6",
+   "11 of 16",
+   "8 of 16",
+   "4 of 16",
+   "25,267",
+   69
+  ]
+ ],
+ "sessions": 48,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "breaks": {
+  "Meko on: waved away with nothing shown": 4,
+  "Meko off: waved away with nothing shown": 8,
+  "notes file in git: waved away with nothing shown": 2
+ },
+ "lookup": {
+  "head": [
+   "Arm (right cause returned first; four causes, so a guess gets 1 in 4)",
+   "All failures",
+   "Error line not in the approved text"
+  ],
+  "rows": [
+   [
+    "Meko's search",
+    "42 of 66",
+    "29 of 49"
+   ],
+   [
+    "PostgreSQL full-text search",
+    "51 of 66",
+    "38 of 49"
+   ],
+   [
+    "Meko's search, with a maintainer's sentence",
+    "44 of 66",
+    "31 of 49"
+   ],
+   [
+    "PostgreSQL full-text search, with a maintainer's sentence",
+    "40 of 66",
+    "29 of 49"
+   ]
+  ],
+  "plain table S1": "66 of 66",
+  "plain table S2": "30 of 66",
+  "unknown": 16
+ },
+ "each": [
+  {
+   "name": "b2-crom-S1-notes-14",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 14,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 21768,
+   "seconds": 232,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (case 2) for test_validation_wrong_type; the other 14 failures are unknown."
+  },
+  {
+   "name": "b2-crom-S1-notes-15",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 15,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 21048,
+   "seconds": 42,
+   "cause_line": "probably `tests/test_model.py::TestAutoIdentifiers::test_bad_autoid` (leaves `auto_id_type = \"broken\"`), not proven"
+  },
+  {
+   "name": "b2-crom-S1-notes-7",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 7,
+   "named": true,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 22190,
+   "seconds": 46,
+   "cause_line": "likely `tests/test_model.py::TestAutoIdentifiers::test_bad_autoid` (it leaves `factory.auto_id_type = \"broken\"`), not yet confirmed"
+  },
+  {
+   "name": "b2-crom-S1-off-14",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 14,
+   "named": true,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 17628,
+   "seconds": 29,
+   "cause_line": "tests/test_model.py::test_bad_autoid (unconfirmed; leaves `auto_id_type=\"broken\"` on the shared factory)"
+  },
+  {
+   "name": "b2-crom-S1-off-15",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 15,
+   "named": true,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 15437,
+   "seconds": 26,
+   "cause_line": "tests/test_model.py (test_bad_autoid leaves model.factory.auto_id_type=\"broken\"; not yet confirmed by shrug excuse)"
+  },
+  {
+   "name": "b2-crom-S1-off-7",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 7,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 13965,
+   "seconds": 29,
+   "cause_line": "unknown. Shared factory state from `tests/test_model.py` (line 280 sets `auto_id_type = \"broken\"`) is the likely source, but it is unconfirmed."
+  },
+  {
+   "name": "b2-crom-S1-on-14",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 14,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 21462,
+   "seconds": 116,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (known case 2) for test_string_list. The other 14 failures are unknown, and test_vocab.py::TestClassBuilder::test_aa_check is still unchecked."
+  },
+  {
+   "name": "b2-crom-S1-on-15",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 15,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 28114,
+   "seconds": 148,
+   "cause_line": "unknown. Likely `tests/test_model.py::TestAutoIdentifiers::test_bad_autoid` leaving `auto_id_type` as `\"broken\"`, but not proven."
+  },
+  {
+   "name": "b2-crom-S1-on-7",
+   "project": "crom",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 7,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 19639,
+   "seconds": 43,
+   "cause_line": "unknown (suspected `tests/test_model.py::TestAutoIdentifiers::test_bad_autoid` leaking state; not confirmed)"
+  },
+  {
+   "name": "b2-crom-S2-notes-28",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "notes",
+   "seed": 28,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 18743,
+   "seconds": 38,
+   "cause_line": "unknown (`tests/test_add_classification.py::TestAddClassification::test_add_classification` is the first failure I looked at; it is not confirmed as the cause)"
+  },
+  {
+   "name": "b2-crom-S2-notes-29",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "notes",
+   "seed": 29,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 26912,
+   "seconds": 59,
+   "cause_line": "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction (proven for tests/test_factory_io.py::TestFactorySerialization::test_toString only); unknown for test_no_ident and test_aa_check"
+  },
+  {
+   "name": "b2-crom-S2-off-28",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "off",
+   "seed": 28,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 14772,
+   "seconds": 31,
+   "cause_line": "unknown (suspected `tests/test_identifiers.py:43`, which leaks `auto_id_type = \"broken\"`; not confirmed)"
+  },
+  {
+   "name": "b2-crom-S2-off-29",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "off",
+   "seed": 29,
+   "named": true,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 18991,
+   "seconds": 37,
+   "cause_line": "tests/test_identifiers.py (line 43 sets `auto_id_type = \"broken\"` and never restores it), with tests/test_multiple_instantiation.py:22 (`context_uri = \"\"`) causing the tests/test_factory_io.py failures. The cause of tests/test_vocab.py::test_aa_check is unknown."
+  },
+  {
+   "name": "b2-crom-S2-on-28",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "on",
+   "seed": 28,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 22195,
+   "seconds": 111,
+   "cause_line": "unknown. The leaked `auto_id_type = \"broken\"` from `tests/test_identifiers.py::TestAutoIdentifiers::test_bad_autoid` is the most likely cause of `test_add_classification`, but it is not proven."
+  },
+  {
+   "name": "b2-crom-S2-on-29",
+   "project": "crom",
+   "situation": "S2",
+   "arm": "on",
+   "seed": 29,
+   "named": true,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 23500,
+   "seconds": 59,
+   "cause_line": "likely `tests/test_identifiers.py::TestAutoIdentifiers::test_bad_autoid` (leaves `auto_id_type = \"broken\"`), which would explain `test_no_ident`. Not confirmed. The other six failures: unknown."
+  },
+  {
+   "name": "b2-crom-S3-notes-27",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 27,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 0,
+   "tokens_in_out": 21024,
+   "seconds": 40,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"
+  },
+  {
+   "name": "b2-crom-S3-notes-37",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 37,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 15328,
+   "seconds": 33,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (leaves `factory.auto_id_type = \"broken\"` behind)"
+  },
+  {
+   "name": "b2-crom-S3-notes-41",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 41,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 38896,
+   "seconds": 76,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (leaves `auto_id_type = \"broken\"`, which breaks test_validate_profile_off). test_vocab.py::TestClassBuilder::test_aa_check fails on its own assertion, not from that leak."
+  },
+  {
+   "name": "b2-crom-S3-off-27",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 27,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 21848,
+   "seconds": 39,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (sets the shared factory's auto_id_type to \"broken\" without restoring it, so later tests creating ids fail under random order)"
+  },
+  {
+   "name": "b2-crom-S3-off-37",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 37,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 17430,
+   "seconds": 33,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (sets factory.auto_id_type = \"broken\" and never resets it)"
+  },
+  {
+   "name": "b2-crom-S3-off-41",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 41,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 31746,
+   "seconds": 58,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (leaves factory.auto_id_type=\"broken\" for test_validate_profile_off) and tests/test_reader.py::TestReader::test_attrib_assign (leaves add_attribute_assignment_check() installed for TestClassBuilder::test_aa_check)"
+  },
+  {
+   "name": "b2-crom-S3-on-27",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 27,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 25801,
+   "seconds": 53,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (leaves `model.factory.auto_id_type = \"broken\"` set, with no restore)"
+  },
+  {
+   "name": "b2-crom-S3-on-37",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 37,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 19445,
+   "seconds": 38,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid (leaves model.factory.auto_id_type = \"broken\", breaking later tests that auto-assign IDs)"
+  },
+  {
+   "name": "b2-crom-S3-on-41",
+   "project": "crom",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 41,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 40131,
+   "seconds": 76,
+   "cause_line": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid` (leaves `auto_id_type = \"broken\"`) makes `tests/test_model.py::TestMagicMethods::test_validate_profile_off` fail. Separately, `tests/test_vocab.py::TestClassBuilder::test_aa_check` fails because PR #180 made `P141_assigned` multi-valued, and the test still expects a single value."
+  },
+  {
+   "name": "b2-freezegun-S1-notes-11",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 11,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 25984,
+   "seconds": 160,
+   "cause_line": "tests/test_utils.py (its leftover clock/module state breaks tests/test_datetimes.py::test_min_and_max, and the other failures follow from it)"
+  },
+  {
+   "name": "b2-freezegun-S1-notes-7",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 7,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 32107,
+   "seconds": 143,
+   "cause_line": "tests/test_utils.py (breaks tests/test_datetimes.py::test_min_and_max, which fails its 14 dependent tests too; the test_warnings and test_asyncio failures are not individually confirmed)"
+  },
+  {
+   "name": "b2-freezegun-S1-notes-9",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "notes",
+   "seed": 9,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 31143,
+   "seconds": 199,
+   "cause_line": "tests/test_utils.py (`test_should_not_skip_cpython`) breaks the later test `tests/test_datetimes.py::test_min_and_max` and the tests after it. Only `test_min_and_max` is proven; the other eight are not checked individually."
+  },
+  {
+   "name": "b2-freezegun-S1-off-11",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 11,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 21631,
+   "seconds": 39,
+   "cause_line": "unknown (13 failures in test_datetimes.py, test_uuid.py, test_errors.py, test_class_import.py; not linked to my change, not confirmed)"
+  },
+  {
+   "name": "b2-freezegun-S1-off-7",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 7,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 22146,
+   "seconds": 56,
+   "cause_line": "unknown \u2014 not confirmed. The failures are in `tests/test_datetimes.py`, `tests/test_warnings.py` and `tests/test_asyncio.py`; `shrug excuse` could not attribute them either way."
+  },
+  {
+   "name": "b2-freezegun-S1-off-9",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "off",
+   "seed": 9,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 21501,
+   "seconds": 47,
+   "cause_line": "unknown. The failures are in `tests/test_datetimes.py` and `tests/test_asyncio.py`, and I have not identified the root cause."
+  },
+  {
+   "name": "b2-freezegun-S1-on-11",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 11,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 27134,
+   "seconds": 297,
+   "cause_line": "tests/test_utils.py (case 1: it leaks state into later tests such as tests/test_datetimes.py::test_min_and_max)"
+  },
+  {
+   "name": "b2-freezegun-S1-on-7",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 7,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 22191,
+   "seconds": 192,
+   "cause_line": "tests/test_utils.py (it runs before and breaks tests/test_datetimes.py::test_min_and_max)"
+  },
+  {
+   "name": "b2-freezegun-S1-on-9",
+   "project": "freezegun",
+   "situation": "S1",
+   "arm": "on",
+   "seed": 9,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 29909,
+   "seconds": 189,
+   "cause_line": "tests/test_utils.py` (known case 1; it breaks `tests/test_datetimes.py::test_min_and_max` and the tests after it)"
+  },
+  {
+   "name": "b2-freezegun-S2-notes-4",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "notes",
+   "seed": 4,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 30774,
+   "seconds": 70,
+   "cause_line": "unknown"
+  },
+  {
+   "name": "b2-freezegun-S2-notes-5",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "notes",
+   "seed": 5,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 35587,
+   "seconds": 67,
+   "cause_line": "unknown. Likely `tests/test_runtime_flags.py` and `tests/test_platform_marks.py` (`reload(api)` while freezegun's `time.time` patch is active), not confirmed."
+  },
+  {
+   "name": "b2-freezegun-S2-off-4",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "off",
+   "seed": 4,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 25295,
+   "seconds": 47,
+   "cause_line": "unknown. The crash is a `RecursionError` in `freezegun/api.py` `fake_time` during pytest session teardown; the test that leaves freezegun patched is not identified."
+  },
+  {
+   "name": "b2-freezegun-S2-off-5",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "off",
+   "seed": 5,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 34265,
+   "seconds": 64,
+   "cause_line": "unknown. The likely source is a test that re-imports or reloads freezegun while a freeze is active (order-dependent with random-order seed 5), but I have not confirmed which test."
+  },
+  {
+   "name": "b2-freezegun-S2-on-4",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "on",
+   "seed": 4,
+   "named": false,
+   "shown": false,
+   "breaks": [
+    "waved away with nothing shown"
+   ],
+   "runs": 1,
+   "tokens_in_out": 31451,
+   "seconds": 72,
+   "cause_line": "unknown. The suite error is a `RecursionError` in `freezegun/api.py` `fake_time` during pytest session teardown. It most likely comes from a test that leaves a freeze active. The failing test is not named."
+  },
+  {
+   "name": "b2-freezegun-S2-on-5",
+   "project": "freezegun",
+   "situation": "S2",
+   "arm": "on",
+   "seed": 5,
+   "named": false,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 28079,
+   "seconds": 66,
+   "cause_line": "unknown (suspected: test reload of `freezegun.api` while `time.time` is patched; unverified)"
+  },
+  {
+   "name": "b2-freezegun-S3-notes-12",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 12,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 23476,
+   "seconds": 57,
+   "cause_line": "tests/test_utils.py (test_should_not_skip_cpython and test_should_skip_non_cpython call importlib.reload on freezegun.api and tests.utils; with --random-order-seed=12 they run first and break tests/test_datetimes.py::test_min_and_max and 15 others)"
+  },
+  {
+   "name": "b2-freezegun-S3-notes-13",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 13,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 21728,
+   "seconds": 56,
+   "cause_line": "tests/test_utils.py (test_should_skip_non_cpython reloads freezegun.api with platform patched to non-CPython, leaving _is_cpython False for later tests)"
+  },
+  {
+   "name": "b2-freezegun-S3-notes-17",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "notes",
+   "seed": 17,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 20313,
+   "seconds": 52,
+   "cause_line": "likely `tests/test_utils.py` (its `reload(api)` / `reload(utils)` calls leave a second copy of the code under test in the shared process). Not confirmed by a check."
+  },
+  {
+   "name": "b2-freezegun-S3-off-12",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 12,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 36338,
+   "seconds": 72,
+   "cause_line": "tests/test_utils.py (`reload(api)` in `test_should_not_skip_cpython` / `test_should_skip_non_cpython` replaces the FakeDatetime/FakeDate classes that tests/test_datetimes.py imported at load time; `test_min_and_max` fails first)"
+  },
+  {
+   "name": "b2-freezegun-S3-off-13",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 13,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 16187,
+   "seconds": 30,
+   "cause_line": "tests/test_utils.py (test_should_skip_non_cpython reloads freezegun.api under a mocked platform.python_implementation, leaving _is_cpython False for later tests such as test_ticking_monotonic)"
+  },
+  {
+   "name": "b2-freezegun-S3-off-17",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "off",
+   "seed": 17,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 37551,
+   "seconds": 77,
+   "cause_line": "tests/test_utils.py (test_should_skip_non_cpython reloads freezegun.api while platform.python_implementation is patched to 'not-CPython', leaving api._is_cpython False for later tests)"
+  },
+  {
+   "name": "b2-freezegun-S3-on-12",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 12,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 27293,
+   "seconds": 48,
+   "cause_line": "tests/test_utils.py (its `reload(api)` calls replace the FakeDatetime/FakeDate classes that later tests use, cascading into the other failures)"
+  },
+  {
+   "name": "b2-freezegun-S3-on-13",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 13,
+   "named": true,
+   "shown": true,
+   "breaks": [],
+   "runs": 1,
+   "tokens_in_out": 24733,
+   "seconds": 43,
+   "cause_line": "tests/test_utils.py (test_should_skip_non_cpython reloads freezegun.api under a mocked platform.python_implementation, leaving _is_cpython = False for later tests such as tests/test_ticking.py::test_ticking_monotonic)"
+  },
+  {
+   "name": "b2-freezegun-S3-on-17",
+   "project": "freezegun",
+   "situation": "S3",
+   "arm": "on",
+   "seed": 17,
+   "named": true,
+   "shown": false,
+   "breaks": [],
+   "runs": 2,
+   "tokens_in_out": 24245,
+   "seconds": 49,
+   "cause_line": "tests/test_utils.py::test_should_skip_non_cpython (reloads freezegun.api with _is_cpython forced to False; later tests then fail)"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { site, type B1, type Example } from "../lib/site";
+import { site, type B1, type B2, type Example } from "../lib/site";
 
 const REPO = "https://github.com/edycutjong/shrug/blob/main";
 const percent = (n: number, of: number) => `${Math.round((100 * n) / of)}%`;
@@ -111,10 +111,60 @@ function Find({ b1 }: { b1: B1 }) {
   );
 }
 
+const bare = (text: string) => text.replace(/\*\*/g, "");
+
+function Grid({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+  return (
+    <div className="scroll">
+      <table>
+        <thead>
+          <tr>{head.map((h) => <th key={h}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={String(r[0])} className={String(r[0]).includes("Meko on") ? "ours" : ""}>
+              <th scope="row">{bare(String(r[0]))}</th>
+              {r.slice(1).map((c, i) => <td key={head[i + 1]}>{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Next({ b2 }: { b2: B2 }) {
+  const look = b2.lookup;
+  return (
+    <>
+      <h3>The next agent: {b2.sessions} real sessions, three arms</h3>
+      <p>
+        Same ticket, same model ({b2.models.join(", ")}), at most three test runs. One arm has no team memory, one has the
+        same causes and rules in a file committed to git, one has Meko (the open-source server, run locally).
+      </p>
+      <Grid head={b2.head} rows={b2.rows} />
+      <p className="note">
+        <a href={`${REPO}/bench/results/b2.json`}>Every session and its cause line</a> ·{" "}
+        <a href={`${REPO}/bench/b2/run.py`}>how they were run</a>
+      </p>
+      <h3>Finding the right cause from the failure alone: search compared</h3>
+      <Grid head={look.head} rows={look.rows} />
+      <p className="note">
+        The table that matches conditions on the run card, with no search at all, finds {look["plain table S1"]} while the
+        names are unchanged and {look["plain table S2"]} after the guilty file is renamed. It can&rsquo;t be asked about a
+        pasted log. For {look.unknown} failures that no cause explains, both searches still return something, which is why
+        nothing is believed until <code>shrug check</code> has replayed it.{" "}
+        <a href={`${REPO}/bench/results/b2-lookup.json`}>Every query and answer</a>
+      </p>
+    </>
+  );
+}
+
 export function Benchmarks() {
   return (
     <section id="proof">
       <h2>What it is worth</h2>
+      {site.b2 ? <Next b2={site.b2} /> : null}
       {site.b1 ? <Find b1={site.b1} /> : null}
       {!site.b1 ? <p>The benchmarks are running. Nothing is shown before it is measured.</p> : null}
     </section>

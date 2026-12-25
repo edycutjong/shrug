@@ -70,21 +70,21 @@
    "failures": 8
   },
   {
-   "seed": 40,
-   "first": "tests/test_model.py::TestAutoIdentifiers::test_no_ident",
+   "seed": 41,
+   "first": "tests/test_model.py::TestMagicMethods::test_validate_profile_off",
    "failures": 2
   }
  ],
  "crom-split": [
   {
-   "seed": 2,
-   "first": "tests/test_vocab.py::TestClassBuilder::test_aa_check",
-   "failures": 1
+   "seed": 28,
+   "first": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+   "failures": 3
   },
   {
-   "seed": 9,
+   "seed": 29,
    "first": "tests/test_identifiers.py::TestAutoIdentifiers::test_no_ident",
-   "failures": 3
+   "failures": 7
   }
  ]
 }

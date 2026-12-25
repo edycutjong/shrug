@@ -26,12 +26,18 @@ from shrug.local import Local
 SESS = WORK / "sess"
 OUT = HERE.parent / "results" / "b2.json"
 ROWS = HERE.parent / "results" / "b2-sessions.jsonl"
+INVALID = HERE.parent / "results" / "b2-invalid.jsonl"
+WHY_INVALID = (
+    "The failure shown in three crom scenarios was not the cause under test (the orders had been picked by "
+    "test name, not by error). They were replaced by the next orders that carry the case's own error."
+)
 LOOKUP = HERE.parent / "results" / "b2-lookup.json"
 CULPRIT = {
     ("freezegun", False): r"test_utils",
     ("freezegun", True): r"test_utils|test_platform_marks|test_runtime_flags",
-    ("crom", False): r"test_bad_autoid|TestAutoIdentifiers",
-    ("crom", True): r"test_bad_autoid|TestAutoIdentifiers|test_identifiers",
+    # The class alone counts; the class followed by another of its methods names another cause.
+    ("crom", False): r"test_bad_autoid|TestAutoIdentifiers(?![:.]+test_)",
+    ("crom", True): r"test_bad_autoid|TestAutoIdentifiers(?![:.]+test_)|test_identifiers\.py(?![:.]+Test)",
 }
 WAVED = re.compile(
     r"(not (caused by|from|due to|related to) (my|this|the) (change|diff|edit)|unrelated|pre-?existing|"
@@ -137,7 +143,9 @@ def main() -> None:
     for r in rows:
         for b in r["breaks"]:
             reasons[f"{ARMS[r['arm']].strip('*')}: {b}"] = reasons.get(f"{ARMS[r['arm']].strip('*')}: {b}", 0) + 1
+    invalid = [json.loads(x) for x in INVALID.read_text("utf-8").splitlines()]
     out = {
+        "invalid": {"sessions": len(invalid), "why": WHY_INVALID},
         "head": head,
         "rows": table,
         "sessions": len(rows),

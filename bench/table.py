@@ -185,7 +185,41 @@ def next_agent() -> list[str]:
     if not path.exists():
         return ["## B2. The next agent", "", "Not measured yet.", ""]
     d = json.loads(path.read_text("utf-8"))
-    return ["## B2. The next agent", "", d["note"], "", *table(d["head"], d["rows"])]
+    look = d["lookup"]
+    breaks = [f"- {what}: {n}" for what, n in sorted(d["breaks"].items())] or ["- none"]
+    return [
+        "## B2. The next agent",
+        "",
+        f"{d['sessions']} sessions of Claude Code ({', '.join(d['models'])}): two causes (`freezegun`, `crom`), three "
+        "situations, the same ticket and three test commands each. \"Meko on\" is the open-source Meko run locally, "
+        "not Meko Cloud. S1: the failure the cause explains, with a full run card. S2: the guilty file split into "
+        "new files. S3: only a pasted log. Every session and its cause line: [`results/b2.json`](results/b2.json).",
+        "",
+        *table(d["head"], d["rows"]),
+        "",
+        f"**{d['invalid']['sessions']} more sessions ran and are not in the table.** {d['invalid']['why']} They are kept in "
+        "[`results/b2-invalid.jsonl`](results/b2-invalid.jsonl). Three pilot sessions before the set are not counted "
+        "either ([`docs/method.md`](../docs/method.md)).",
+        "",
+        "Rule breaks, by kind:",
+        "",
+        *breaks,
+        "",
+        "### Finding the right cause from the failure alone",
+        "",
+        "Every failing test of every proven case, asked with the error line, the test's name and its file, and "
+        "nothing else ([`b2/lookup.py`](b2/lookup.py)).",
+        "",
+        *table(look["head"], look["rows"]),
+        "",
+        f"A table that matches the pattern on the run card, with no search, finds {look['plain table S1']} with the "
+        f"names unchanged and {look['plain table S2']} after the guilty file is renamed. It can't be asked about a "
+        f"pasted log. For {look['unknown']} failures that no cause explains, both searches return something anyway.",
+        "",
+        "**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours "
+        "says \"found by meaning\". The gate we set for that claim before the run (spec, Success metrics) failed.",
+        "",
+    ]
 
 
 def keys(rows: list[dict[str, Any]]) -> list[str]:

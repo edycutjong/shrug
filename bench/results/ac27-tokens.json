@@ -1,0 +1,17 @@
+{
+ "how": "Claude Code's own usage count (claude-haiku-5-5) of one headless turn with the lines minus the same turn without them; no tools, no settings",
+ "answers": [
+  {
+   "case": 2,
+   "lines": 5,
+   "characters": 722,
+   "tokens": 293
+  },
+  {
+   "case": "freezegun 1",
+   "lines": 4,
+   "characters": 649,
+   "tokens": 241
+  }
+ ]
+}

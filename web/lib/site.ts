@@ -14,8 +14,14 @@ export type B1 = {
   cases: { case: string; development: boolean; key: string[]; rules: Record<string, Record<string, Counted>>; ownOrderFailures: number | null }[];
 };
 
+export type B2 = {
+  head: string[]; rows: (string | number)[][]; sessions: number; models: string[];
+  lookup: { head: string[]; rows: string[][]; "plain table S1": string; "plain table S2": string; unknown: number };
+};
+
 export const site = {
   ...data,
   b1: data.b1 as unknown as B1 | null,
+  b2: data.b2 as unknown as B2 | null,
   b3: data.b3 as unknown as B3 | null,
 };

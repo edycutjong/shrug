@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -115,5 +116,46 @@ def main() -> None:
     print("SEEDS-DONE")
 
 
+def replace_invalid() -> None:
+    """A flaw of `main` above, found after the first 48 sessions: it compared test names, not errors.
+
+    In three `crom` orders (S2 seeds 2 and 9, S3 seed 40) the failures shown are not the cause under test:
+    one is a failure the project has anyway, the other comes from `test_uuid` leaking another setting
+    (checked with a paired run). Each is replaced by the next order whose first failure carries the case's
+    own error. The nine sessions are kept in results/b2-invalid.jsonl.
+    """
+    found = json.loads(OUT.read_text("utf-8"))
+    base = make("crom")
+    for variant, keep, after in (("split", [], 9), ("main", [r for r in found["crom-main"] if r["seed"] != 40], 40)):
+        want = WANT[variant]
+        with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+            tree = Path(tmp) / "crom"
+            subprocess.run(["git", "clone", "-q", str(base), str(tree)], check=True)
+            subprocess.run(
+                ["git", "-C", str(tree), "checkout", "-q", "main" if variant == "main" else "origin/split"],
+                check=True,
+            )
+            rows = keep
+            for seed in range(after + 1, 301):
+                if len(rows) == want:
+                    break
+                output, results = run(tree, seed)
+                first = qualifies("crom", variant, results)
+                kept = Local(tree / ".shrug").runs()[-1]
+                broke = [r.test for r in kept.card.failures()]
+                if first is None or "Unknown auto-id type" not in kept.messages.get(broke[0], ""):
+                    continue
+                failures = sum(o in ("failed", "error") for _, o in results)
+                rows.append({"seed": seed, "first": first, "failures": failures})
+                print("crom", variant, seed, failures, first, flush=True)
+                if variant == "main":
+                    (LOGS / f"crom-{seed}.log").write_text(quote(output), "utf-8")
+            assert len(rows) == want, variant
+            found[f"crom-{variant}"] = rows
+    (LOGS / "crom-40.log").unlink()
+    OUT.write_text(json.dumps(found, indent=1) + "\n", "utf-8")
+    print("SEEDS-DONE")
+
+
 if __name__ == "__main__":
-    main()
+    replace_invalid() if "--replace-invalid" in sys.argv else main()
