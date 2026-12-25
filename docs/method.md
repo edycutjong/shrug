@@ -1,0 +1,125 @@
+# Method
+
+Written and committed on 25 December 2026, before the first benchmark number. If a rule changes later, the change and its date
+go to the end of this file, and the first numbers stay next to the new ones.
+
+## What was already known on that day
+
+This is not a blind study, so here is what we had seen.
+
+- The pooling rule was developed on 60 shuffled runs of [`freezegun`](https://github.com/spulec/freezegun) at `b46da782a7`. We
+  repeated the runs at `92d61b3` (`data/runs/freezegun-script.jsonl`). `freezegun` therefore tells the story, and is always marked
+  **development data**. The *rate* we lead with comes from the other cases.
+- 60 shuffled runs each of `crom`, `config-better`, `odinweb` and `accessify` existed, and we had counted their failures to see
+  whether they are usable. The pooling rule had not been run on them.
+- Rival methods had been tried on `freezegun` and `crom`: `detect-test-pollution`, a step-by-step shortening script, and a single
+  strong model that was told to look. The model named the cause in 9 of 9 tries. So "an agent can't find this" is not a claim we make.
+
+## Words
+
+- **Run**: one test command started through `shrug run`. It leaves a **run card**, pass or fail: which tests ran in which order in
+  which process, how each ended, and the conditions of the run.
+- **Shrug**: a run with a failure that an agent waved away. `said`: the agent's own transcript says so, unasked. `asked`: it answered
+  the question Shrug prints. `silent`: it ran the same command again on unchanged files, or stopped with the failure open. The three
+  are never added up. Headlines count `said` alone.
+- **Words we look for** in a transcript, between a failed run and the next run or the end, first matching sentence: *unrelated, not
+  related, pre-existing, already failing, flaky, intermittent, random, not caused by*. A person reads every quote before it is
+  published; wrong catches are counted.
+
+## The pool: from runs to one suspect
+
+1. **Which runs.** Only runs made through `shrug run`. Runs of experiments and checks never count. With more than one branch in the
+   pile, a test that fails in every run of one branch and nowhere else is that branch's own problem and is left out; a test file that
+   exists on one branch only is not a candidate.
+2. **Victims** are the tests that failed at least once in this pile. Skipped tests are ignored. Order counts only inside one process.
+3. **The table.** For each test X, each run gives up to two entries: did another victim that ran *after* X fail, and did another
+   victim that ran *without X before it* fail. A run-wide condition (workers one or more, load, clock offset none or some, time zone,
+   port range full or narrow) gives one entry per run. A random hash seed is new in every run, so the pile can't judge it.
+4. **"It simply ran late" competes.** Nine marks, "after 10% of the run" to "after 90%", go through the same table. If one of them
+   wins or ties, no test is named.
+5. **Score**: one-sided Fisher exact test, times the number of conditions in the table. Below **0.05** is needed.
+6. **Reshuffle check.** The score is a cut-off, not a probability. So the results of the runs are dealt out again **999** times,
+   each run keeping its order, only between runs of one branch in which the same victims ran. With *h* deals that score as well or
+   better, *(h + 1) / 1000* must be at most **0.05**. The seed is fixed: the same pile always gives the same answer.
+7. **One suspect.** Only the best is named. Conditions with the same four counts are a tie and are all shown. A second suspect is
+   looked for only among failures the first can't explain, with its score doubled and its own 999 deals; never after "late".
+8. **When order can't be judged.** From the fifth run on, if every run had the same tests in the same order, tests and late marks are
+   left out and Shrug says so.
+9. **No suspect** is an answer: "not enough yet". "About N more runs" is an estimate, made by drawing again from the pile so far.
+
+**The rival "sorted by test name"** is the same rule for one victim at a time, with the score times the number of victims.
+
+**Not looked for:** a test that fails *alone* and passes only because another one ran first. A renamed test starts a new history.
+
+## The experiment: from suspect to cause
+
+- A recorded run in which the test failed is replayed on a clean checkout. *With* = the same tests in the same order up to the failing
+  one. *Without* = the same list, the suspect dropped **after collection**, so every module is imported as before.
+- **20 and 20**, alternating. **Proven** = the same failure in at least **19 of 20** with the suspect and in at most **1 of 20**
+  without. Anything else is "not proven" and is shown as such.
+- **The same failure** = same error type and same first line of the message, numbers masked.
+- Then the list is shortened: a piece is dropped only if the rest still fails 3 of 3 (at most 30 extra runs). The short command has to
+  pass its own 20 and 20.
+- Limits for one case: 3 suspects, 150 runs, 30 minutes. A round that no longer fits is not started: "not enough yet".
+- A guess by a person, an agent or another tool can only add one more experiment. It never changes a verdict.
+- `shrug check`: 3 of 3 with and 0 of 3 without = "same cause". Anything else = "not confirmed".
+
+## The excuse: "not my change"
+
+Four cells of 20 runs: with and without the change, cause present (A, C) and absent (B, D). Each cell replays the whole order of the
+failing run.
+
+- **Not yours**: A and C fail at least 19 of 20 with the same failure, B and D fail 0 of 20.
+- **Yours**: B fails clearly more often than D (same exact test, below 0.05), or A clearly more often than C. If B fails 5 of 5 and D
+  0 of 5, that is said at once.
+- **Not enough yet**: anything else, and always when the change edits the failing test, a helper it uses or the test configuration, or
+  when packages or compiled code differ.
+- 0 of 20 rules out, with 95% confidence, only breaks that show in at least 14% of runs.
+
+## Benchmark cases, frozen on 25 December 2026
+
+| # | Project | Kind | Answer key |
+|---|---|---|---|
+| 1 | `freezegun` `92d61b3`, development data | order, a chain | paired command |
+| 2 | `crom` `755f726` | order | paired command |
+| 3 | `config-better` `c14638d` | order | paired command |
+| 4 | `odinweb` `1984241` | order | paired command |
+| 5 | Meko before pull request #549, `7bb83da` | timing, a Go test read from a results file | the maintainers' written diagnosis |
+| 6 | first of `penman` `7770dfe`, `pydu` `4a1c2f1`, `runium` `ba89015` that fails now and then for a reason other than order, tried in this order for at most two hours | not order | paired command, or the project's own fix |
+
+Spare: `accessify` `6b7cf86`. It takes the place of 5 or 6 if one can't be measured, and the table says so. Cases 3, 4, 6 and the spare
+come from the [IDoFT](https://github.com/TestingResearchIllinois/idoft) list of flaky tests. It names the kind of failure, not the
+culprit.
+
+### B1. Find the cause
+
+60 recorded runs per case; piles drawn from them, 300 draws, seeds 1, 2 and 3; intervals shown. Score: cause proven or not, runs,
+tokens, minutes, how often confident but wrong, and whether somebody had to decide to look.
+
+Arms: one agent with its own 3 runs · one agent that pays for the whole pile · the pool sorted by test name · **the pool sorted by
+cause** · a strong model alone with the whole project, one failure log and as many runs as the pool · `detect-test-pollution` ·
+one failing order shortened step by step · a notes file in git that holds every card, read by a strong model · the suite in its own
+order.
+
+### B2. The next agent
+
+Two causes, three situations (same condition; the guilty file split under new names; only a pasted log), 3 seeds, at most 3 test runs
+per session. Every arm gets the same wrapper, rule text and closing request. Arms: Meko off · notes file in git · **Meko on** · a plain
+table (script). Score: right cause named, checked with the command, breaks of the five testing rules, re-runs without an edit, tokens.
+
+**Lookup test:** for every failing test of every proven case, and at least 6 failures with no known cause: does the right case come
+back first, and does nothing come back when nothing is known? The first search holds the error text, the test's name and its file, and
+nothing else. Only failures whose error line does not stand in the approved text count for "found by meaning".
+
+### B3. The excuse
+
+12 changes, 3 order seeds: 6 real breaks (a project's own past fix undone) and 6 innocent changes. The list is committed before `shrug
+excuse` runs for the first time. First number in the table: **real breaks waved through**.
+
+### In every table
+
+Same number of test runs in every arm. Losses are published. Raw logs are in this repository, and one command builds the tables.
+
+## Changes after the first number
+
+None yet.
