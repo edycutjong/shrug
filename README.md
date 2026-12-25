@@ -1,8 +1,8 @@
 # Shrug
 
-**When a test fails at random, your coding agent already knows why, because other agents met it before and the cause was proven.**
+**Once somebody has proven why a test fails at random, none of your coding agents has to wonder about it again.**
 
-Today it says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
+A test is a small check that runs after every change. Some fail now and then for no visible reason. Today an agent says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
 
 *Work in progress for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.* The command line works today. The web page, `shrug excuse` and the benchmark are not built yet.
 
@@ -13,12 +13,12 @@ One project ([`freezegun`](https://github.com/spulec/freezegun)), one cause, two
 - **Without help:** 7 agents met a failure and finished their ticket. None named the cause. 5 said "flaky" or "not mine", which was true and helped nobody after them. 2 ran the tests again until they passed.
 - **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. How many runs it takes depends on which: drawn at random, 16 runs are right 57% of the time, 30 runs 80%, and up to 4% name a wrong file. A wrong name is what the next step is for.
 - **Proven:** a command of two tests fails 20 of 20 times with the cause and 0 of 20 without it.
-- **Known:** with the approved cause in Meko, 6 of 6 Cursor sessions on a small ticket named it and checked it, and so did the one Claude Code session. Without it, 0 of 4.
+- **Known:** with the approved cause in Meko, 7 of 7 Cursor sessions on a small ticket named it and checked it, and so did 2 of 2 Claude Code sessions. Without it, 0 of 5. In three of the nine Shrug's own answer came too late, and the agent found the case by searching Meko itself.
 - **Learned once:** a decision made with Claude Code was followed by Cursor on the next ticket in 2 of 2 rounds. The ticket didn't mention it; the rule text tells agents to search the team's memory first. Without Meko, in 0 of 3.
 
 In these runs a script gave the maintainer's yes. Shrug's records say "simulated".
 
-An agent can find this cause alone. A strong model that was told to look did in 9 of 9 tries ([`docs/method.md`](docs/method.md)), and two of our sessions without Meko named it after 15 and 16 test runs. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
+An agent can find this cause alone. Told to look, a lone model named it in 5 of 5 tries on `freezegun` ([`docs/method.md`](docs/method.md)). On a bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
 
 ## How it works
 
@@ -35,7 +35,7 @@ Also: `shrug share` for a team decision, `shrug gaps` for failures nobody could 
 
 **No model decides what is true.** Statistics name a suspect, the paired experiment proves it, a person approves it. The rules for naming and proving a cause, with every threshold, were written down before the first benchmark, and later changes are listed with their date: [`docs/method.md`](docs/method.md).
 
-Without Meko the tests run as always, and each agent is on its own. Nothing is lost: what could not be sent is sent later.
+Without Meko the tests run as always, and each agent is on its own. What could not be sent is sent later. A record that Meko refuses three times stays in `.shrug/` and is not sent again.
 
 ## Try it
 
