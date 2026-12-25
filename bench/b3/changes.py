@@ -5,6 +5,8 @@ whether the change is committed on the agent's branch or still in the working tr
 the answer key of a real break: what it damages. Every `old` text stands exactly once in its file.
 """
 
+# ruff: noqa: E501  (the edits are data: source lines of the project, quoted exactly)
+
 from dataclasses import dataclass
 
 API = "freezegun/api.py"

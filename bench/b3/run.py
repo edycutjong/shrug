@@ -109,9 +109,16 @@ def rivals(where: Path, change: Change, seed: int) -> dict[str, str]:
     }
 
 
+def done(change: Change) -> set[int]:
+    """The seeds already in the results, so that a run that was cut short goes on where it stopped."""
+    rows = [json.loads(x) for x in OUT.read_text("utf-8").splitlines()] if OUT.exists() else []
+    return {r["seed"] for r in rows if r["change"] == change.id}
+
+
 def one(change: Change) -> None:
-    used = 0
-    for seed in range(1, MOST + 1):
+    have = done(change)
+    used = len(have)
+    for seed in range(max(have, default=0) + 1, MOST + 1):
         if used == SEEDS:
             break
         t0 = time.monotonic()
