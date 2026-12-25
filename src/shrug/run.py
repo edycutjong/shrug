@@ -1,23 +1,28 @@
-"""`shrug run -- <test command>`: runs the command unchanged and leaves a run card."""
+"""`shrug run -- <test command>`: runs the command with its own output and exit code, leaves a run card."""
 
 from __future__ import annotations
 
 import datetime
 import json
 import os
-import platform
+import re
 import subprocess
+import sys
 import tempfile
 import time
-from importlib import metadata
 from pathlib import Path
+from typing import Any
 
 from .card import Card, Result, group, seal
 from .plugin import RESULTS_ENV
+from .scrub import scrub
 
 
-def git(*args: str) -> str:
-    p = subprocess.run(["git", *args], capture_output=True, text=True)
+def git(*args: str, env: dict[str, str] | None = None) -> str:
+    try:
+        p = subprocess.run(["git", *args], env=env, capture_output=True, text=True)
+    except OSError:  # no git on this machine
+        return ""
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
@@ -30,55 +35,70 @@ def tree_hash() -> str:
         copy = Path(tmp) / "index"
         copy.write_bytes(Path(index).read_bytes())
         env = {**os.environ, "GIT_INDEX_FILE": str(copy)}
-        subprocess.run(["git", "add", "-u", ":/"], env=env, capture_output=True)
-        p = subprocess.run(["git", "write-tree"], env=env, capture_output=True, text=True)
-        return p.stdout.strip()
+        git("add", "-u", ":/", env=env)
+        return git("write-tree", env=env)
 
 
-def project_name() -> str:
-    """The last part of the remote's address, else the folder name. Never a full path."""
-    remote = git("remote", "get-url", "origin")
-    name = remote or git("rev-parse", "--show-toplevel") or os.getcwd()
-    return name.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+def project_name(remote: str, folder: Path) -> str:
+    """The last part of the remote's address, else the folder's name. Never a path, never the user's name."""
+    name = re.split(r"[/\\:]", remote.rstrip("/"))[-1].removesuffix(".git") if remote else ""
+    return name or ("unnamed" if folder == Path.home() else folder.name)
 
 
-def versions() -> dict[str, str]:
-    found = {d.metadata["Name"].lower(): d.version for d in metadata.distributions() if d.metadata["Name"]}
-    return {"python": platform.python_version(), **dict(sorted(found.items()))}
+def execute(command: list[str], env: dict[str, str]) -> int:
+    """Runs the command. On Ctrl-C it waits, so that pytest can print its own summary."""
+    p = subprocess.Popen(command, env=env)
+    while True:
+        try:
+            code = p.wait()
+            return code if code >= 0 else 128 - code  # killed by a signal: what a shell would report
+        except KeyboardInterrupt:
+            continue
 
 
-def run(command: list[str], store: Path) -> int:
-    """Runs the command with its output untouched and returns its own exit code."""
-    tree = tree_hash()
-    started = datetime.datetime.now(datetime.timezone.utc)
-    t0 = time.monotonic()
-    with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "results.json"
-        code = subprocess.run(command, env={**os.environ, RESULTS_ENV: str(out)}).returncode
-        seconds = time.monotonic() - t0
-        recorded = json.loads(out.read_text("utf-8")) if out.exists() else None
-    if recorded is None:
-        return code  # not a pytest run with the plugin: nothing to record
+def make_card(recorded: dict[str, Any], tree: str, started: str, seconds: float) -> Card:
     workers = recorded["workers"]
-    card = Card(
-        project=project_name(),
+    root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
+    return Card(
+        project=scrub(project_name(git("remote", "get-url", "origin"), root)),
         commit=git("rev-parse", "HEAD"),
         tree=tree,
-        branch=git("rev-parse", "--abbrev-ref", "HEAD"),
-        tool=os.environ.get("SHRUG_TOOL", "unknown"),
-        agent=os.environ.get("SHRUG_AGENT", "unknown"),
-        started=started.isoformat(timespec="seconds"),
+        branch=scrub(git("rev-parse", "--abbrev-ref", "HEAD")),
+        tool=scrub(os.environ.get("SHRUG_TOOL", "unknown")),
+        agent=scrub(os.environ.get("SHRUG_AGENT", "unknown")),
+        started=started,
         seconds=round(seconds, 2),
-        workers={w: group(Result(t, o) for t, o in rows) for w, rows in workers.items()},
+        workers={w: group(Result(scrub(t), o) for t, o in rows) for w, rows in workers.items()},
         order_seed=recorded["order_seed"],
         conditions={
             "workers": str(max(len(workers), 1)),
             "tz": time.strftime("%z"),
             "hash_seed": os.environ.get("PYTHONHASHSEED", "random"),
         },
-        versions=versions(),
+        versions=recorded["versions"],
     )
-    store.mkdir(parents=True, exist_ok=True)
-    with (store / "cards.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"card": seal(card)}, ensure_ascii=False) + "\n")
+
+
+def run(command: list[str], store: Path) -> int:
+    """One card for each pytest run in the command. A failure to write one never changes the exit code."""
+    tree = tree_hash()
+    started = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    t0 = time.monotonic()
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "results.jsonl"
+        try:
+            code = execute(command, {**os.environ, RESULTS_ENV: str(out)})
+        except OSError as e:
+            print(f"shrug: can't start {command[0]}: {e.strerror}", file=sys.stderr)
+            return 127
+        seconds = time.monotonic() - t0
+        lines = out.read_text("utf-8").splitlines() if out.exists() else []
+    try:
+        cards = [make_card(json.loads(line), tree, started, seconds) for line in lines]
+        if cards:
+            store.mkdir(parents=True, exist_ok=True)
+            with (store / "cards.jsonl").open("a", encoding="utf-8") as f:
+                f.writelines(json.dumps({"card": seal(c)}) + "\n" for c in cards)
+    except (OSError, ValueError) as e:
+        print(f"shrug: this run was not recorded: {scrub(str(e))}", file=sys.stderr)
     return code

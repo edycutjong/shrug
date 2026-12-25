@@ -1,6 +1,8 @@
 """`shrug run` against real pytest runs in a throwaway project."""
 
 import json
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -8,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from shrug.card import Card, unseal
+from shrug.run import project_name
 
 SUITE = {
     "tests/test_a.py": """
@@ -44,8 +47,6 @@ def project(tmp_path: Path) -> Path:
 
 
 def shrug(cwd: Path, *command: str, **env: str) -> subprocess.CompletedProcess[str]:
-    import os
-
     return subprocess.run(
         [sys.executable, "-m", "shrug.cli", "run", "--", *command],
         cwd=cwd, env={**os.environ, **env}, capture_output=True, text=True,
@@ -136,3 +137,75 @@ def test_a_command_that_is_not_pytest_runs_and_leaves_nothing(project: Path) -> 
     p = shrug(project, sys.executable, "-c", "print('hi'); raise SystemExit(5)")
     assert (p.returncode, p.stdout) == (5, "hi\n")
     assert cards(project) == []
+
+
+def test_a_secret_or_a_home_folder_inside_a_test_id_is_masked(project: Path) -> None:
+    (project / "tests/test_c.py").write_text(
+        "import os, pytest\n"
+        "ids = [os.environ['MY_TOKEN'], '/home/alice/data.json', 'bob@example.com']\n"
+        "@pytest.mark.parametrize('x', ids)\n"
+        "def test_ids(x): pass\n"
+    )
+    shrug(project, *PYTEST, "tests/test_c.py", MY_TOKEN="hunter2-secret")
+    names = " ".join(r.test for r in cards(project)[0].results())
+    assert "hunter2" not in names and "alice" not in names and "bob@" not in names
+    assert "<secret>" in names and "~/data.json" in names and "<email>" in names
+
+
+def test_two_pytest_runs_in_one_command_leave_two_cards(project: Path) -> None:
+    one = f"{sys.executable} -m pytest -q -p no:cacheprovider tests/test_a.py::test_ok"
+    shrug(project, "sh", "-c", f"{one}; {one}")
+    assert [len(c.results()) for c in cards(project)] == [1, 1]
+
+
+def test_with_a_rerun_plugin_the_first_attempt_counts(project: Path) -> None:
+    (project / "tests/test_d.py").write_text(
+        "tries = []\ndef test_second_time_lucky():\n    tries.append(1)\n    assert len(tries) == 2\n"
+    )
+    p = shrug(project, *PYTEST, "--reruns", "1", "tests/test_d.py")
+    assert p.returncode == 0 and "1 rerun" in p.stdout
+    assert [r.outcome for r in cards(project)[0].results()] == ["failed"]
+
+
+def test_with_several_workers_each_keeps_its_own_order(project: Path) -> None:
+    p = shrug(project, *PYTEST, "-n", "2", "tests/test_a.py")
+    assert p.returncode == 1
+    (c,) = cards(project)
+    assert set(c.workers) <= {"gw0", "gw1"} and c.conditions["workers"] == str(len(c.workers))
+    assert sorted(r.test for w in c.workers for r in c.results(w)) == [
+        "tests/test_a.py::test_bad",
+        "tests/test_a.py::test_ok",
+        "tests/test_a.py::test_setup",
+        "tests/test_a.py::test_skipped",
+    ]
+
+
+def test_without_git_the_tests_still_run(project: Path) -> None:
+    p = shrug(project, *PYTEST, "tests/test_a.py::test_ok", PATH=str(project / "empty"))
+    assert p.returncode == 0
+    assert cards(project)[0].commit == ""
+
+
+def test_a_card_that_cannot_be_written_never_changes_the_exit_code(project: Path) -> None:
+    (project / ".shrug").write_text("a file is in the way")
+    p = shrug(project, *PYTEST, "tests/test_a.py::test_ok")
+    assert p.returncode == 0 and "not recorded" in p.stderr and "Traceback" not in p.stderr
+
+
+def test_a_command_killed_by_a_signal_reports_what_a_shell_would(project: Path) -> None:
+    assert shutil.which("sh")
+    assert shrug(project, "sh", "-c", "kill -9 $$").returncode == 137
+
+
+@pytest.mark.parametrize(
+    ("remote", "folder", "name"),
+    [
+        ("https://user:secret@example.com/team/app.git", "/x/y", "app"),
+        ("alice@myserver:app", "/x/y", "app"),
+        ("C:\\Users\\alice\\repos\\app", "/x/y", "app"),
+        ("", "/x/app", "app"),
+        ("", str(Path.home()), "unnamed"),
+    ],
+)
+def test_the_project_name_is_never_a_path_or_an_address(remote: str, folder: str, name: str) -> None:
+    assert project_name(remote, Path(folder)) == name

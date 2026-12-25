@@ -1,6 +1,6 @@
 """The run card: which tests ran in which order, what they did, and the conditions of the run.
 
-A fixed list of fields. No environment values, no file contents, no path with a user name.
+A fixed list of fields and no file contents. `shrug run` scrubs names before they get here.
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ def dumps(card: Card) -> str:
     d["workers"] = {
         w: [[b.file, list(b.tests), b.outcomes] for b in blocks] for w, blocks in card.workers.items()
     }
-    return json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(d, sort_keys=True, separators=(",", ":"))
 
 
 def run_id(card: Card) -> str:
