@@ -88,7 +88,7 @@
     },
     "recorded_run": "freezegun-80",
     "runs": 88,
-    "seconds": 76,
+    "seconds": 171,
     "shorten_runs": 7
    },
    "format": "shrug-case/1",
@@ -179,7 +179,7 @@
   }
  ],
  "replays": 88,
- "seconds": 76,
+ "seconds": 172,
  "log": [
   "60 runs, 22 different tests failed: suspect",
   "suspects: tests/test_utils.py",

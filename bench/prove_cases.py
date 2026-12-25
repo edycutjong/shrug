@@ -47,6 +47,16 @@ def shortened(name: str) -> list[Condition]:
     return [Condition("test", names) for names, _ in found.most_common(3) if len(names) <= 3]
 
 
+def rival(name: str) -> list[Condition]:
+    """What detect-test-pollution named most often. Added after the first proofs, so that a case the rival
+    solved and we did not is checked by the same experiment and counted for the rival."""
+    log = HERE / "logs" / f"dtp-{name}.log"
+    rows = [json.loads(x) for x in log.read_text("utf-8").splitlines()] if log.exists() else []
+    mark = "-> the polluting test is: "
+    found = Counter(r["last"].removeprefix(mark) for r in rows if str(r.get("last", "")).startswith(mark))
+    return [Condition("test", (t,)) for t, _ in found.most_common(1)]
+
+
 def one(name: str) -> None:
     project = CASES[name]
     os.environ.update(SHRUG_IMAGE=project.image, PYTEST_ADDOPTS=project.addopts)
@@ -84,6 +94,17 @@ def one(name: str) -> None:
                 continue
             spent += c.experiment.get("runs", 0)
             found.append(json.loads(c.dumps()) | {"nominated_by": "shortening script"})
+            say(f"{c.state}: {c.condition.text}")
+    if not any(c["state"] == "proven" for c in found):
+        for condition in rival(name):
+            say(f"nominated by detect-test-pollution (checked afterwards): {condition.text}")
+            try:
+                c = prove(repo, cards, pile, condition, on=project.commit, say=say)
+            except CantReplay as e:
+                say(f"No verdict for {condition.text}: {e}")
+                continue
+            spent += c.experiment.get("runs", 0)
+            found.append(json.loads(c.dumps()) | {"nominated_by": "detect-test-pollution"})
             say(f"{c.state}: {c.condition.text}")
     OUT.mkdir(parents=True, exist_ok=True)
     result = {

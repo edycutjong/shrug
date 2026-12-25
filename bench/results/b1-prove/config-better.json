@@ -18,11 +18,115 @@
  "pool_state": "late",
  "suspects": [],
  "second": [],
- "cases": [],
- "replays": 0,
- "seconds": 0,
+ "cases": [
+  {
+   "approved": {},
+   "because": "",
+   "command": [
+    "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+    "tests/test___init__.py::TestXDG::test_xdg_cache",
+    "tests/test___init__.py::TestXDG::test_xdg_config",
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_config"
+   ],
+   "commit": "c14638da3fe95a669a04db2602e1f6ea15591c36",
+   "condition": {
+    "kind": "test",
+    "names": [
+     "tests/test___init__.py::TestXDG::test_xdg_cache"
+    ],
+    "value": ""
+   },
+   "experiment": {
+    "cells": {
+     "other": 39,
+     "with_failed": 1,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 20,
+     "without_runs": 20
+    },
+    "commit": "c14638da3fe95a669a04db2602e1f6ea15591c36",
+    "order": 5,
+    "plugins": [],
+    "recorded_order": {
+     "other": 39,
+     "with_failed": 1,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 20,
+     "without_runs": 20
+    },
+    "recorded_run": "config-better-11",
+    "runs": 40,
+    "seconds": 38
+   },
+   "format": "shrug-case/1",
+   "key": "ddfbfa0896800cfb",
+   "looks_like": [
+    [
+     "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+     "AssertionError",
+     "'/tmp/tmpc#usa#ft/fakeapp' != '/tmp/tmpf#d#d#s#/Library/Preferences/fakeapp'"
+    ]
+   ],
+   "number": 0,
+   "pattern": {
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_config": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacForceUnix::test_noxdg_cache": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacForceUnix::test_noxdg_config": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacForceUnix::test_noxdg_data": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_config": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_data": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_cache": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config": [
+     "unclear"
+    ],
+    "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_data": [
+     "unclear"
+    ]
+   },
+   "pool": {},
+   "project": "config-better",
+   "shrugs": [],
+   "state": "not proven",
+   "title": "tests/test___init__.py::TestXDG::test_xdg_cache breaks tests that run after it: 12 seen so far.",
+   "version": 1,
+   "nominated_by": "detect-test-pollution"
+  }
+ ],
+ "replays": 40,
+ "seconds": 38,
  "log": [
   "60 runs, 12 different tests failed: late",
-  "suspects: none"
+  "suspects: none",
+  "nominated by the shortening script: nothing",
+  "nominated by detect-test-pollution (checked afterwards): tests/test___init__.py::TestXDG::test_xdg_cache",
+  "20 runs with tests/test___init__.py::TestXDG::test_xdg_cache, 20 without, in the recorded order of 5 tests ...",
+  "  fails 1 of 20 times with it, 0 of 20 without (20 more with another error)",
+  "not proven: tests/test___init__.py::TestXDG::test_xdg_cache"
  ]
 }

@@ -1,0 +1,8 @@
+{"test": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestMacForceUnix::test_noxdg_data", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestMacForceUnix::test_noxdg_cache", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestMacForceUnix::test_noxdg_config", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestMacNoXDG::test_noxdg_data", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache", "result": "not reproduced", "pytest_runs": 2}

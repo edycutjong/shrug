@@ -1,0 +1,8 @@
+{"test": "tests/interfaces/test_implements.py::test_implements_not_cls_convention", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.7, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_deleter", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.7, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_setter", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.9, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_static_method", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.8, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_getter", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.8, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_deleter", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.8, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_getter", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.9, "last": "-> expected failure -- but it passed?", "case": "accessify"}
+{"test": "tests/interfaces/test_implements.py::test_not_implements_private_access", "seed": "1", "rc": 1, "pytest_runs": 2, "seconds": 0.8, "last": "-> expected failure -- but it passed?", "case": "accessify"}

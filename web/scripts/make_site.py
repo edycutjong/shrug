@@ -67,7 +67,7 @@ def b1() -> dict | None:
     path = ROOT / "bench" / "results" / "b1-pool.json"
     if not path.exists():
         return None
-    from cases import CASES  # noqa: PLC0415  (bench/ is on the path only here)
+    from cases import CASES
 
     found = json.loads(path.read_text("utf-8"))
     cases = []
@@ -94,7 +94,7 @@ def b3() -> dict | None:
     path = ROOT / "bench" / "results" / "b3.jsonl"
     if not path.exists():
         return None
-    from b3.changes import CHANGES  # noqa: PLC0415
+    from b3.changes import CHANGES
 
     rows = lines(path)
     if len(rows) < len(CHANGES) * 3:
@@ -129,9 +129,9 @@ def b3() -> dict | None:
     for name, wanted, is_real in (("innocent", "not yours", False), ("broke", "yours", True)):
         hit = next((r for r in rows if r["real"] is is_real and r["word"] == wanted and r["cells"]), None)
         if hit:
-            examples[name] = {k: hit[k] for k in ("change", "seed", "test", "word", "why", "cells", "others")} | {
-                "breaks": breaks[hit["change"]].breaks
-            }
+            examples[name] = {
+                k: hit[k] for k in ("change", "seed", "test", "word", "why", "cells", "others")
+            } | {"breaks": breaks[hit["change"]].breaks}
     waved = sorted({r["change"] for r in real if r["word"] == "not yours"})
     return {
         "verdicts": len(rows),
@@ -165,9 +165,13 @@ def main() -> None:
     traces = lines(EVIDENCE / "decision-traces.jsonl")
     trace = next(t for t in traces if t["session"] == "t1a" and t["kind"] == "decision")
     decision = trace["trace"]["decision_trace"]
-    pool = next(x for x in (EVIDENCE / "why-case-1.log").read_text("utf-8").splitlines() if x.startswith("Pool: "))
+    pool = next(
+        x for x in (EVIDENCE / "why-case-1.log").read_text("utf-8").splitlines() if x.startswith("Pool: ")
+    )
     data = {
-        "pool": re.sub(r"score ([0-9.e-]+)", lambda m: f"score {float(m[1]):.0e}", pool.removeprefix("Pool: ")),
+        "pool": re.sub(
+            r"score ([0-9.e-]+)", lambda m: f"score {float(m[1]):.0e}", pool.removeprefix("Pool: ")
+        ),
         "case": {
             "number": case["number"],
             "because": case["because"],
@@ -195,7 +199,9 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
     missing = [k for k in ("b1", "b2", "b3") if data[k] is None]
-    print(f"written {OUT.relative_to(ROOT)}" + (f"; not measured yet: {', '.join(missing)}" if missing else ""))
+    print(
+        f"written {OUT.relative_to(ROOT)}" + (f"; not measured yet: {', '.join(missing)}" if missing else "")
+    )
 
 
 if __name__ == "__main__":

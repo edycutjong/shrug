@@ -1,0 +1,8 @@
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error5-500]", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r2-405-Specified method is invalid for this resource]", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[ValueError-500]", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error1-400]", "result": "not reproduced", "pytest_runs": 2}

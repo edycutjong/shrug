@@ -1,0 +1,8 @@
+{"test": "tests/interfaces/test_implements.py::test_implements_not_cls_convention", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_deleter", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_setter", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_static_method", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_getter", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_no_implementation_deleter", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_getter", "result": "not reproduced", "pytest_runs": 2}
+{"test": "tests/interfaces/test_implements.py::test_not_implements_private_access", "result": "not reproduced", "pytest_runs": 2}

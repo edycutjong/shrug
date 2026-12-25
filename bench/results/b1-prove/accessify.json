@@ -23,6 +23,7 @@
  "seconds": 0,
  "log": [
   "60 runs, 12 different tests failed: not enough",
-  "suspects: none"
+  "suspects: none",
+  "nominated by the shortening script: nothing"
  ]
 }

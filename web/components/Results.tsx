@@ -5,7 +5,7 @@ const percent = (n: number, of: number) => `${Math.round((100 * n) / of)}%`;
 
 function Verdict({ title, e }: { title: string; e: Example }) {
   const cell = (name: string) => {
-    const c = e.cells[name] as { failed?: number; runs?: number } | [number, number] | undefined;
+    const c = e.cells[name.toLowerCase()] as { failed?: number; runs?: number } | [number, number] | undefined;
     if (!c) return "not run";
     const [failed, runs] = Array.isArray(c) ? c : [c.failed ?? 0, c.runs ?? 0];
     return `${failed} of ${runs} failed`;

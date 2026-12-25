@@ -7,6 +7,8 @@ evidence/p1b/case-1.json. Nothing on the page is typed by hand: for every size o
 judges the first n runs, in the order in which they were made. No network.
 """
 
+# ruff: noqa: E501  (long table rows and prose, kept whole)
+
 from __future__ import annotations
 
 import json
@@ -82,7 +84,9 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", "utf-8")
     named = next((i + 1 for i, s in enumerate(sizes) if s["suspects"]), None)
-    print(f"{len(rows)} runs, {sizes[-1]['failures']} failures in {sizes[-1]['tests']} tests; first name at {named}")
+    print(
+        f"{len(rows)} runs, {sizes[-1]['failures']} failures in {sizes[-1]['tests']} tests; first name at {named}"
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,279 @@
+"""One command builds bench/RESULTS.md from the raw files. Losses stay in.
+
+    python bench/table.py        no network, no Docker
+
+A benchmark without its result file is named as not measured; nothing is filled in by hand.
+"""
+
+# ruff: noqa: E501, RUF001  (long table rows and prose, kept whole)
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from b3.changes import CHANGES
+from cases import CASES, HERE
+
+from shrug.names import covered
+
+OUT = HERE / "RESULTS.md"
+
+
+def lines(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    return [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.startswith("{")]
+
+
+def table(head: list[str], rows: list[list[Any]]) -> list[str]:
+    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    return out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
+
+
+def proof(case: str) -> dict[str, Any]:
+    path = HERE / "results" / "b1-prove" / f"{case}.json"
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
+
+
+def key(case: str) -> list[str]:
+    return sorted(
+        {n for c in proof(case).get("cases", []) if c["state"] == "proven" for n in c["condition"]["names"]}
+    )
+
+
+def short(names: list[str]) -> str:
+    return ", ".join(f"`{n.removeprefix('tests/')}`" for n in names) or "none"
+
+
+def causes() -> list[str]:
+    rows = []
+    for name, project in CASES.items():
+        d = proof(name)
+        if not d:
+            continue
+        by = [c.get("nominated_by", "the pool") for c in d["cases"] if c["state"] == "proven"]
+        rows.append(
+            [
+                name + (" (rule developed on it)" if project.development else ""),
+                len(d["failing_tests"]),
+                d["pool_state"],
+                short(key(name)),
+                ", ".join(sorted(set(by))) or "nobody",
+                d["replays"],
+            ]
+        )
+    head = [
+        "Case",
+        "Tests that failed in 60 runs",
+        "Pool of 60 says",
+        "Proven cause (the answer key)",
+        "Nominated by",
+        "Experiment runs",
+    ]
+    return ["## B1. What could be proven", "", *table(head, rows)]
+
+
+def pool() -> list[str]:
+    path = HERE / "results" / "b1-pool.json"
+    if not path.exists():
+        return ["## B1. Piles of runs", "", "Not measured yet.", ""]
+    found = json.loads(path.read_text("utf-8"))
+    total = found["draws"] * len(found["seeds"])
+    rows = []
+    for name, row in found["cases"].items():
+        for rule, label in (("cause", "**pool, by cause (Shrug)**"), ("name", "pool, by test name")):
+            by_size = row["rules"][rule]
+            cells = []
+            for n in ("3", "8", "12", "14", "16", "20", "30"):
+                got = {k: sum(s[k] for s in by_size[n].values()) for k in ("right", "wrong")}
+                cells.append(f"{100 * got['right'] / total:.0f} / {100 * got['wrong'] / total:.0f}")
+            rows.append([name, label, *cells])
+    head = ["Case", "Arm", "3 runs (one agent, Meko off)", "8", "12", "14", "16", "20", "30"]
+    return [
+        "## B1. Piles of runs: how often the right cause is named",
+        "",
+        f"Each cell is **right / wrong**, in percent, of {total} piles drawn without replacement from the case's 60 recorded runs "
+        "(seeds 1, 2, 3). The rest named nothing. One agent that pays for n runs itself has the same numbers as a pool of n.",
+        "",
+        *table(head, rows),
+        "In the suite's own order, without extra runs: "
+        + "; ".join(
+            f"{name} shows {row['own_order_failures']} failures" for name, row in found["cases"].items()
+        )
+        + ".",
+        "",
+    ]
+
+
+def rivals() -> list[str]:
+    rows = []
+    for name in CASES:
+        dtp, dd = lines(HERE / "logs" / f"dtp-{name}.log"), lines(HERE / "logs" / f"ddmin-{name}.log")
+        if not dtp and not dd:
+            continue
+        mark = "-> the polluting test is: "
+        named = Counter(r["last"].removeprefix(mark) for r in dtp if str(r.get("last", "")).startswith(mark))
+        kept = Counter(tuple(r["needed"]) for r in dd if r.get("needed"))
+        guilty = key(name)
+
+        def verdict(found: list[str], tries: int, total: int, guilty: list[str] = guilty) -> str:
+            if not found:
+                return f"nothing (0 of {total} tries)"
+            hit = [t for t in found if guilty and covered(t, guilty)]
+            word = (
+                "the proven cause"
+                if len(hit) == len(found)
+                else "the proven cause and what it needs"
+                if hit
+                else "**not proven**"
+            )
+            return f"{short(found)} in {tries} of {total} tries, {word}"
+
+        top = named.most_common(1)
+        needed = kept.most_common(1)
+        rows.append(
+            [
+                name,
+                verdict([top[0][0]] if top else [], sum(named.values()), len(dtp)),
+                sum(r.get("pytest_runs", 0) for r in dtp),
+                verdict(list(needed[0][0]) if needed else [], sum(kept.values()), len(dd)),
+                sum(r.get("pytest_runs", 0) for r in dd),
+            ]
+        )
+    head = [
+        "Case",
+        "`detect-test-pollution` names",
+        "Its runs, all tries",
+        "One failing order, shortened (script) keeps",
+        "Its runs, all tries",
+    ]
+    lone = lines(HERE.parent / "evidence" / "spike" / "lone-model.jsonl")
+    out = [
+        "## B1. The rivals that need somebody to decide to look",
+        "",
+        "Both get one order in which the test fails, one try per failing test (up to 8). They are cheap and good when the cause "
+        "is one test that always breaks another.",
+        "",
+        *table(head, rows),
+    ]
+    if lone:
+        by = Counter((r["project"], r["model"]) for r in lone)
+        out += [
+            "### A strong model alone, told to look",
+            "",
+            "One failing log, the whole repository, at most 16 test runs (recorded 25 Dec, "
+            "[`evidence/spike/lone-model.jsonl`](../evidence/spike/lone-model.jsonl)). **Every one of these names the cause.** "
+            "This is Shrug's clearest loss: finding this kind of cause is not where its value is.",
+            "",
+            *table(
+                ["Project", "Model", "Tries", "Test runs, each try", "Seconds, each try"],
+                [
+                    [p, m, n, ", ".join(str(r["runs"]) for r in lone if (r["project"], r["model"]) == (p, m)),
+                     ", ".join(str(round(r["seconds"])) for r in lone if (r["project"], r["model"]) == (p, m))]
+                    for (p, m), n in sorted(by.items())
+                ],
+            ),
+        ]  # fmt: skip
+    return out
+
+
+def next_agent() -> list[str]:
+    path = HERE / "results" / "b2.json"
+    if not path.exists():
+        return ["## B2. The next agent", "", "Not measured yet.", ""]
+    d = json.loads(path.read_text("utf-8"))
+    return ["## B2. The next agent", "", d["note"], "", *table(d["head"], d["rows"])]
+
+
+def keys(rows: list[dict[str, Any]]) -> list[str]:
+    """The answer keys checked afterwards (b3/check_keys.py): a "real break" that fails no test."""
+    path = HERE / "results" / "b3-keys.json"
+    checked = json.loads(path.read_text("utf-8")) if path.exists() else []
+    silent = [r for r in checked if "failed" not in r["without_the_cause"]]
+    waved = {r["change"] for r in rows if r["real"] and r["word"] == "not yours"}
+    out = []
+    for r in silent:
+        if r["change"] in waved:
+            left = [x for x in rows if x["real"] and x["change"] != r["change"]]
+            out += [
+                f"**A wrong answer key, found afterwards:** the whole suite passes on `{r['change']}` with the cause left "
+                f"out ({r['without_the_cause']}), so the list's claim that it breaks a later test is not true. The list "
+                f"was fixed before the run and is not edited. Without this change, Shrug waved through "
+                f"{sum(x['word'] == 'not yours' for x in left)} of {len(left)} real breaks.",
+                "",
+            ]
+    return out
+
+
+def excuse() -> list[str]:
+    rows = lines(HERE / "results" / "b3.jsonl")
+    if len(rows) < len(CHANGES) * 3:
+        return ["## B3. The excuse", "", f"Not finished: {len(rows)} of {len(CHANGES) * 3} verdicts.", ""]
+    real = [r for r in rows if r["real"]]
+    innocent = [r for r in rows if not r["real"]]
+    arms = [
+        [
+            label,
+            sum(r["rivals"][k] != "mine" for r in real),
+            sum(r["rivals"][k] == "mine" for r in innocent),
+            0,
+        ]
+        for k, label in (
+            ("rerun", "Re-run up to 3 times, green counts as fine"),
+            ("main", "“It fails on the main branch too”, one run each side"),
+            ("alone", "The failing test alone, once, on the changed tree"),
+        )
+    ]
+    arms.append(
+        [
+            "**Shrug: four cells**",
+            sum(r["word"] == "not yours" for r in real),
+            sum(r["word"] == "yours" for r in innocent),
+            sum(r["word"] not in ("yours", "not yours") for r in rows),
+        ]
+    )
+    head = [
+        "What decides",
+        f"**Real breaks waved through** (of {len(real)})",
+        f"Innocent changes blamed (of {len(innocent)})",
+        f"No answer (of {len(rows)})",
+    ]
+    each = [
+        [c.id, "real" if c.real else "innocent", *(next((r["word"] for r in rows if r["change"] == c.id and r["seed"] == s), "–")
+          for s in sorted({r["seed"] for r in rows}))]
+        for c in CHANGES
+    ]  # fmt: skip
+    seconds = sorted(r["seconds"] for r in rows if r.get("seconds"))
+    return [
+        "## B3. The excuse",
+        "",
+        "Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any "
+        "([`b3/changes.py`](b3/changes.py)). Every verdict: [`results/b3.jsonl`](results/b3.jsonl). The agent's own word was "
+        "not measured: no recorded session made a real break.",
+        "",
+        *table(head, arms),
+        *table(["Change", "Kind", *(f"order {i + 1}" for i in range(3))], each),
+        *keys(rows),
+        f"Time for one verdict, median: {seconds[len(seconds) // 2]:.0f} s. What the changes are, and the one blind spot we "
+        "expected to lose (`r6-blind`), are written in `b3/changes.py`.",
+        "",
+    ]
+
+
+def main() -> None:
+    head = [
+        "# Benchmarks",
+        "",
+        "Built by `python bench/table.py` from the files beside it. The method and its thresholds were fixed before the first "
+        "run: [`docs/method.md`](../docs/method.md), with every later change labelled there.",
+        "",
+    ]
+    OUT.write_text("\n".join(head + causes() + pool() + rivals() + next_agent() + excuse()), "utf-8")
+    print(f"written {OUT.relative_to(HERE.parent)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -13,8 +13,6 @@
   "tests/test_model.py::TestBaseResource::test_init_params",
   "tests/test_model.py::TestBaseResource::test_list_my_props",
   "tests/test_model.py::TestBaseResource::test_multiplicity",
-  "tests/test_model.py::TestBuildClass::test_build_class",
-  "tests/test_model.py::TestBuildClasses::test_build_classes",
   "tests/test_model.py::TestFactorySerialization::test_breadth",
   "tests/test_model.py::TestFactorySerialization::test_collapse_json",
   "tests/test_model.py::TestFactorySerialization::test_ordering",
@@ -22,13 +20,11 @@
   "tests/test_model.py::TestFactorySerialization::test_production_mode",
   "tests/test_model.py::TestFactorySerialization::test_recursion",
   "tests/test_model.py::TestFactorySerialization::test_string_list",
-  "tests/test_model.py::TestFactorySerialization::test_toFile",
   "tests/test_model.py::TestFactorySerialization::test_toJSON",
   "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
   "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
   "tests/test_model.py::TestFactorySerialization::test_toString",
   "tests/test_model.py::TestFactorySerialization::test_toString_fast",
-  "tests/test_model.py::TestFactorySetup::test_set_debug_stream",
   "tests/test_model.py::TestMagicMethods::test_not_multiple_instance",
   "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
   "tests/test_model.py::TestMagicMethods::test_validate_profile_off",
@@ -36,7 +32,6 @@
   "tests/test_model.py::TestPropertyCache::test_cache_hierarchy",
   "tests/test_reader.py::TestReader::test_read",
   "tests/test_reader.py::TestReader::test_vocab_collision",
-  "tests/test_vocab.py::TestClassBuilder::test_aa_check",
   "tests/test_vocab.py::TestClassBuilder::test_boundary_setter",
   "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts",
   "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary",
@@ -47,11 +42,422 @@
  "pool_state": "late",
  "suspects": [],
  "second": [],
- "cases": [],
- "replays": 0,
- "seconds": 0,
+ "cases": [
+  {
+   "approved": {},
+   "because": "",
+   "command": [
+    "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "tests/test_model.py::TestFactorySerialization::test_breadth"
+   ],
+   "commit": "755f726b25e048f7e990b1d099eece30bee7640d",
+   "condition": {
+    "kind": "test",
+    "names": [
+     "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"
+    ],
+    "value": ""
+   },
+   "experiment": {
+    "cells": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "commit": "755f726b25e048f7e990b1d099eece30bee7640d",
+    "failure": [
+     "ConfigurationError",
+     "Unknown auto-id type"
+    ],
+    "missing": [],
+    "order": 11,
+    "plugins": [],
+    "recorded_order": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "recorded_run": "crom-4500000",
+    "runs": 84,
+    "seconds": 122,
+    "shorten_runs": 4
+   },
+   "format": "shrug-case/1",
+   "key": "bb11fe1dee7f0d8d",
+   "looks_like": [
+    [
+     "tests/test_model.py::TestFactorySerialization::test_breadth",
+     "ConfigurationError",
+     "Unknown auto-id type"
+    ]
+   ],
+   "number": 0,
+   "pattern": {
+    "tests/test_add_classification.py::TestAddClassification::test_add_classification": [
+     "unclear"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_est": [
+     "unclear"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation": [
+     "tests/test_currency.py::TestCurrencyExtraction::test_extract_est"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_start": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestAutoIdentifiers::test_no_ident": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_allows_multiple": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_check_prop": [
+     "tests/test_model.py::TestFactorySerialization::test_production_mode"
+    ],
+    "tests/test_model.py::TestBaseResource::test_check_reference": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_init_params": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_list_my_props": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_multiplicity": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBuildClass::test_build_class": [
+     "always"
+    ],
+    "tests/test_model.py::TestBuildClasses::test_build_classes": [
+     "always"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_breadth": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_collapse_json": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_ordering": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_pipe_scoped": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_production_mode": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_recursion": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_string_list": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toFile": [
+     "always"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_fast": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_normal": [
+     "tests/test_model.py::TestFactorySerialization::test_toString"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toString": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toString_fast": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySetup::test_set_debug_stream": [
+     "always"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_not_multiple_instance": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validate_multiplicity": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validate_profile_off": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validation_wrong_type": [
+     "tests/test_model.py::TestFactorySerialization::test_production_mode"
+    ],
+    "tests/test_model.py::TestPropertyCache::test_cache_hierarchy": [
+     "unclear"
+    ],
+    "tests/test_reader.py::TestReader::test_read": [
+     "tests/test_model.py::TestBaseResource::test_check_prop",
+     "tests/test_model.py::TestFactorySerialization::test_collapse_json",
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type"
+    ],
+    "tests/test_reader.py::TestReader::test_vocab_collision": [
+     "tests/test_model.py::TestBaseResource::test_check_prop",
+     "tests/test_model.py::TestFactorySerialization::test_collapse_json",
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type",
+     "tests/test_reader.py::TestReader::test_read"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_aa_check": [
+     "always"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_boundary_setter": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_metatype": [
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_multitype": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary": [
+     "unclear"
+    ]
+   },
+   "pool": {},
+   "project": "crom",
+   "shrugs": [],
+   "state": "proven",
+   "title": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid breaks tests that run after it. It breaks tests/test_model.py::TestMagicMethods::test_validation_wrong_type, and that failure takes 3 more tests with it.",
+   "version": 1,
+   "nominated_by": "shortening script"
+  },
+  {
+   "approved": {},
+   "because": "",
+   "command": [
+    "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction",
+    "tests/test_model.py::TestFactorySerialization::test_toString"
+   ],
+   "commit": "755f726b25e048f7e990b1d099eece30bee7640d",
+   "condition": {
+    "kind": "test",
+    "names": [
+     "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"
+    ],
+    "value": ""
+   },
+   "experiment": {
+    "cells": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "commit": "755f726b25e048f7e990b1d099eece30bee7640d",
+    "failure": [
+     "AssertionError",
+     "'{\"@context\":\"\",\"id\":\"http://lod.example.org[# chars]ct\"}' != '{\"id\":\"http://lod.example.org/museum/Inform[# chars]ct\"}'"
+    ],
+    "missing": [],
+    "order": 15,
+    "plugins": [],
+    "recorded_order": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "recorded_run": "crom-4300000",
+    "runs": 84,
+    "seconds": 92,
+    "shorten_runs": 4
+   },
+   "format": "shrug-case/1",
+   "key": "07aca406603683fe",
+   "looks_like": [
+    [
+     "tests/test_model.py::TestFactorySerialization::test_toString",
+     "AssertionError",
+     "'{\"@context\":\"\",\"id\":\"http://lod.example.org[# chars]ct\"}' != '{\"id\":\"http://lod.example.org/museum/Inform[# chars]ct\"}'"
+    ]
+   ],
+   "number": 0,
+   "pattern": {
+    "tests/test_add_classification.py::TestAddClassification::test_add_classification": [
+     "unclear"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_est": [
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type",
+     "tests/test_vocab.py::TestClassBuilder::test_boundary_setter",
+     "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts",
+     "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary",
+     "tests/test_vocab.py::TestClassBuilder::test_metatype",
+     "tests/test_vocab.py::TestClassBuilder::test_multitype",
+     "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation": [
+     "tests/test_currency.py::TestCurrencyExtraction::test_extract_est",
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type",
+     "tests/test_vocab.py::TestClassBuilder::test_boundary_setter",
+     "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts",
+     "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary",
+     "tests/test_vocab.py::TestClassBuilder::test_metatype",
+     "tests/test_vocab.py::TestClassBuilder::test_multitype",
+     "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary"
+    ],
+    "tests/test_currency.py::TestCurrencyExtraction::test_extract_start": [
+     "tests/test_currency.py::TestCurrencyExtraction::test_extract_est",
+     "tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation",
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type",
+     "tests/test_vocab.py::TestClassBuilder::test_boundary_setter",
+     "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts",
+     "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary",
+     "tests/test_vocab.py::TestClassBuilder::test_metatype",
+     "tests/test_vocab.py::TestClassBuilder::test_multitype",
+     "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary"
+    ],
+    "tests/test_model.py::TestAutoIdentifiers::test_no_ident": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_allows_multiple": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_check_prop": [
+     "tests/test_model.py::TestFactorySerialization::test_production_mode"
+    ],
+    "tests/test_model.py::TestBaseResource::test_check_reference": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_init_params": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_list_my_props": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBaseResource::test_multiplicity": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestBuildClass::test_build_class": [
+     "always"
+    ],
+    "tests/test_model.py::TestBuildClasses::test_build_classes": [
+     "always"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_breadth": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_collapse_json": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_ordering": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_pipe_scoped": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_production_mode": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_recursion": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_string_list": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toFile": [
+     "always"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_fast": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_normal": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toString": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySerialization::test_toString_fast": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestFactorySetup::test_set_debug_stream": [
+     "always"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_not_multiple_instance": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validate_multiplicity": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validate_profile_off": [
+     "unclear"
+    ],
+    "tests/test_model.py::TestMagicMethods::test_validation_wrong_type": [
+     "tests/test_model.py::TestFactorySerialization::test_production_mode"
+    ],
+    "tests/test_model.py::TestPropertyCache::test_cache_hierarchy": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_aa_check": [
+     "always"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_boundary_setter": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_metatype": [
+     "tests/test_model.py::TestBaseResource::test_list_my_props",
+     "tests/test_model.py::TestMagicMethods::test_validation_wrong_type"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_multitype": [
+     "unclear"
+    ],
+    "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary": [
+     "unclear"
+    ]
+   },
+   "pool": {},
+   "project": "crom",
+   "shrugs": [],
+   "state": "proven",
+   "title": "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction breaks tests that run after it. It breaks tests/test_model.py::TestMagicMethods::test_validation_wrong_type, and that failure takes 4 more tests with it.",
+   "version": 1,
+   "nominated_by": "shortening script"
+  }
+ ],
+ "replays": 168,
+ "seconds": 215,
  "log": [
-  "60 runs, 41 different tests failed: late",
-  "suspects: none"
+  "60 runs, 36 different tests failed: late",
+  "suspects: none",
+  "nominated by the shortening script: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid; tests/test_multiple_instantiation.py::TestMIClasses::test_destruction",
+  "20 runs with tests/test_model.py::TestAutoIdentifiers::test_bad_autoid, 20 without, in the recorded order of 11 tests ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "shortening the list ...",
+  "20 and 20 again with the short command: 2 names ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "proven: tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+  "20 runs with tests/test_multiple_instantiation.py::TestMIClasses::test_destruction, 20 without, in the recorded order of 15 tests ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "shortening the list ...",
+  "20 and 20 again with the short command: 2 names ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "proven: tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"
  ]
 }
