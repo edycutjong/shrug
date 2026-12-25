@@ -1,0 +1,21 @@
+import data from "../data/site.json";
+
+export type Arm = { arm: string; waved: number; blamed: number; unsure: number; shrug?: boolean };
+export type Cells = Record<string, unknown>;
+export type Example = { change: string; seed: number; test: string; word: string; why: string; cells: Cells; others: unknown; breaks: string };
+export type B3 = {
+  verdicts: number; real: number; innocent: number; arms: Arm[];
+  examples: { innocent?: Example; broke?: Example };
+  waved: { change: string; what: string }[]; seconds: number;
+};
+export type Counted = { right: number; wrong: number; nothing: number };
+export type B1 = {
+  draws: number;
+  cases: { case: string; development: boolean; key: string[]; rules: Record<string, Record<string, Counted>>; ownOrderFailures: number | null }[];
+};
+
+export const site = {
+  ...data,
+  b1: data.b1 as unknown as B1 | null,
+  b3: data.b3 as unknown as B3 | null,
+};

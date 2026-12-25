@@ -1,0 +1,122 @@
+import { site, type B1, type Example } from "../lib/site";
+
+const REPO = "https://github.com/edycutjong/shrug/blob/main";
+const percent = (n: number, of: number) => `${Math.round((100 * n) / of)}%`;
+
+function Verdict({ title, e }: { title: string; e: Example }) {
+  const cell = (name: string) => {
+    const c = e.cells[name] as { failed?: number; runs?: number } | [number, number] | undefined;
+    if (!c) return "not run";
+    const [failed, runs] = Array.isArray(c) ? c : [c.failed ?? 0, c.runs ?? 0];
+    return `${failed} of ${runs} failed`;
+  };
+  return (
+    <article>
+      <h3>{title}</h3>
+      <p>{e.breaks || "A change that has nothing to do with the clock, while the known cause is active."}</p>
+      <table className="four">
+        <thead>
+          <tr><th></th><th>cause present</th><th>cause absent</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">with the change</th><td>{cell("A")}</td><td>{cell("B")}</td></tr>
+          <tr><th scope="row">without it</th><td>{cell("C")}</td><td>{cell("D")}</td></tr>
+        </tbody>
+      </table>
+      <p className="word">{e.word === "not yours" ? "This failure is not yours." : "Yours."}</p>
+      <p className="meta"><code>{e.test.replace("tests/", "")}</code>, one test. {e.why}</p>
+    </article>
+  );
+}
+
+export function Excuse() {
+  const b3 = site.b3;
+  if (!b3) return null;
+  return (
+    <section id="excuse">
+      <h2>&ldquo;Not my change&rdquo;: prove it</h2>
+      <p>
+        Before an agent may say it, <code>shrug excuse</code> replays the failing run with and without the change, with and
+        without the known cause, 20 runs each. Two real verdicts from the benchmark, {b3.seconds} seconds each at the median:
+      </p>
+      <div className="pair">
+        {b3.examples.innocent ? <Verdict title="An innocent change" e={b3.examples.innocent} /> : null}
+        {b3.examples.broke ? <Verdict title="A real break" e={b3.examples.broke} /> : null}
+      </div>
+      <h3 className="tight">Real breaks waved through, the number that matters</h3>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr><th>What decides</th><th>Real breaks waved through (of {b3.real})</th><th>Innocent changes blamed (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
+          </thead>
+          <tbody>
+            {b3.arms.map((a) => (
+              <tr key={a.arm} className={a.shrug ? "ours" : ""}>
+                <th scope="row">{a.arm}</th>
+                <td>{a.waved}</td>
+                <td>{a.blamed}</td>
+                <td>{a.unsure}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {b3.waved.length ? (
+        <p className="note">What Shrug waved through, in full: {b3.waved.map((w) => w.what).join(" ")}</p>
+      ) : null}
+      <p className="note">
+        12 changes to <code>freezegun</code>, 3 orders each, chosen and committed before <code>excuse</code> ran on any of
+        them. <a href={`${REPO}/bench/b3/changes.py`}>The changes</a> · <a href={`${REPO}/bench/results/b3.jsonl`}>every verdict</a>
+      </p>
+    </section>
+  );
+}
+
+function Find({ b1 }: { b1: B1 }) {
+  return (
+    <>
+      <h3>Find the cause: how often a pile of runs names it</h3>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>Sorted by</th><th>3 runs, one agent</th><th>14 runs</th><th>20 runs</th><th>Wrong name at 20</th></tr>
+          </thead>
+          <tbody>
+            {b1.cases.flatMap((c) =>
+              (["cause", "name"] as const).map((rule) => {
+                const at = (n: string) => c.rules[rule]?.[n];
+                const share = (n: string, key: "right" | "wrong") => (at(n) ? percent(at(n)![key], b1.draws) : "–");
+                return (
+                  <tr key={`${c.case}-${rule}`} className={rule === "cause" ? "ours" : ""}>
+                    <th scope="row">{c.case}{c.development ? " (rule developed on it)" : ""}</th>
+                    <td>{rule === "cause" ? "cause (Shrug)" : "test name"}</td>
+                    <td>{share("3", "right")}</td>
+                    <td>{share("14", "right")}</td>
+                    <td>{share("20", "right")}</td>
+                    <td>{share("20", "wrong")}</td>
+                  </tr>
+                );
+              }),
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        Right means every test it names is part of a cause the paired experiment proved. {b1.draws} piles drawn from 60
+        recorded runs for each line. One agent that pays for n runs itself gets the same numbers as a pool of n: the
+        arithmetic is the same. <a href={`${REPO}/bench/results/b1-pool.json`}>Raw counts</a> ·{" "}
+        <a href={`${REPO}/bench/RESULTS.md`}>every arm, losses included</a>
+      </p>
+    </>
+  );
+}
+
+export function Benchmarks() {
+  return (
+    <section id="proof">
+      <h2>What it is worth</h2>
+      {site.b1 ? <Find b1={site.b1} /> : null}
+      {!site.b1 ? <p>The benchmarks are running. Nothing is shown before it is measured.</p> : null}
+    </section>
+  );
+}

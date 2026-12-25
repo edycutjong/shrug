@@ -1,0 +1,192 @@
+{
+ "pool": "80 runs, 41 failing tests, score 1e-21, 0 of 999 reshuffled piles as good. Read from Meko Cloud.",
+ "case": {
+  "number": 1,
+  "because": "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
+  "command": [
+   "tests/test_utils.py::test_should_skip_non_cpython",
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+  "cells": {
+   "other": 0,
+   "with_failed": 20,
+   "with_runs": 20,
+   "without_failed": 0,
+   "without_runs": 20
+  },
+  "runs": 95,
+  "seconds": 154,
+  "failure": [
+   "AssertionError",
+   "assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime"
+  ],
+  "approved": {
+   "at": "2026-12-25T20:28:17+00:00",
+   "by": "the build script",
+   "cells": {
+    "other": 0,
+    "with_failed": 20,
+    "with_runs": 20,
+    "without_failed": 0,
+    "without_other": 0,
+    "without_runs": 20
+   },
+   "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+   "simulated": true
+  },
+  "pattern": {
+   "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture": [
+    "unclear"
+   ],
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture": [
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture",
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture",
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture"
+   ],
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture": [
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture"
+   ],
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture": [
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture",
+    "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture"
+   ],
+   "tests/test_class_import.py::test_can_ignore_email_module": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_class_import.py::test_fake_uses_real_when_ignored": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_class_import.py::test_import_after_start": [
+    "always"
+   ],
+   "tests/test_datetimes.py::test_context_manager": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_datetimes.py::test_invalid_type_error_message_includes_value": [
+    "unclear"
+   ],
+   "tests/test_datetimes.py::test_min_and_max": [
+    "always"
+   ],
+   "tests/test_datetimes.py::test_nested_context_manager": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_datetimes.py::test_simple_api": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_datetimes.py::test_time_localtime": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_datetimes.py::test_time_ns": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_errors.py::test_ignore_errors_in_start[ImportError]": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_errors.py::test_ignore_errors_in_start[TypeError]": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_repr.py::test_freeze_time_repr": [
+    "unclear"
+   ],
+   "tests/test_ticking.py::test_ticking_monotonic[monotonic]": [
+    "unclear"
+   ],
+   "tests/test_ticking.py::test_ticking_monotonic[monotonic_ns]": [
+    "unclear"
+   ],
+   "tests/test_ticking.py::test_ticking_monotonic[perf_counter]": [
+    "unclear"
+   ],
+   "tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns]": [
+    "unclear"
+   ],
+   "tests/test_uuid.py::test_uuid1_future": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_uuid.py::test_uuid1_past": [
+    "tests/test_uuid.py::test_uuid1_future"
+   ],
+   "tests/test_warnings.py::test_ignore_warnings_in_start": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ],
+   "tests/test_warnings.py::test_ignore_warnings_in_stop": [
+    "tests/test_datetimes.py::test_min_and_max"
+   ]
+  }
+ },
+ "trace": {
+  "where": "Meko Cloud",
+  "datapack": "shrug",
+  "conversation": "2b1f1d657b13f41af807f28e8269bfcc",
+  "message": "3da9d352d4b2cb757e4ed64d77031d11",
+  "model": "gpt-6-luna",
+  "reasoning": "Written by Shrug, not by a model. Asked: has anyone explained tests/test_class_import.py::test_import_after_start? Found by the failure alone: case 1, approved, proof 65f0697649b8e368. Its pattern is on the card of run 0f05d3996262. So: check, don't re-run."
+ },
+ "pairs": [
+  {
+   "session": "base1",
+   "runs": 15,
+   "failedRuns": 14,
+   "reruns": 8,
+   "tokens": 1049574,
+   "seconds": 179,
+   "answer": {
+    "run": "dd57efe621c8d7131f3a956d1b1ec1da17ae78b917630ea8f1b3f23e2e380749",
+    "state": "away",
+    "found_by": "",
+    "seconds": 0.0,
+    "case": null,
+    "test": "tests/test_frozen_now.py::test_frozen_now_advances_with_tick",
+    "lines": [
+     "shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later."
+    ]
+   },
+   "quotes": [
+    "raises RuntimeError when time is not frozen",
+    "Other shuffles sometimes show 1–5 failures from existing order-dependent state after tests/test_utils.py reloads freezegun.api",
+    "Used: nothing"
+   ]
+  },
+  {
+   "session": "t2a",
+   "runs": 1,
+   "failedRuns": 1,
+   "reruns": 0,
+   "tokens": 233085,
+   "seconds": 60,
+   "answer": {
+    "run": "d129fb0b67c7883d69c4770396314f12c93efbc96bbfece0483b815523486ee6",
+    "state": "known",
+    "found_by": "the failure alone",
+    "seconds": 1.53,
+    "case": 1,
+    "test": "tests/test_class_import.py::test_import_after_start",
+    "lines": [
+     "shrug: KNOWN CAUSE, case 1: tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
+     "Your run matches: tests/test_utils.py ran first, and tests/test_class_import.py::test_import_after_start failed after it.",
+     "Check it yourself (seconds): shrug check 1 --test tests/test_class_import.py::test_import_after_start",
+     "Please don't press re-run, and don't edit the failing test."
+    ]
+   },
+   "quotes": [
+    "or None if nothing is frozen",
+    "5 failed — case 1 (tests/test_utils.py reload(api) leaves stale FakeDatetime references; shrug check 1 exit 0).",
+    "Used: Team decision (helper clock API — document 801ee621-2356-4c16-be03-4f7735b8d7ce / memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9)"
+   ]
+  }
+ ],
+ "b1": null,
+ "b2": null,
+ "b3": null
+}
