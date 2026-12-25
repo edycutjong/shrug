@@ -131,7 +131,7 @@ def a_case(**more):
         project="p", commit="c" * 40, condition=Condition("test", ("tests/test_c.py",)), number=7,
         command=("tests/test_c.py", "tests/test_d.py::t"), state="approved",
         pattern={"tests/test_d.py::t": ["always"], "tests/test_e.py::u[approve me]": ["tests/test_d.py::t"]},
-        looks_like=(("tests/test_d.py::t", "AssertionError", "at /Users/someone/x " + "long " * 80),),
+        looks_like=(("tests/test_d.py::t", "AssertionError", "at /home/someone/x " + "long " * 80),),
     )  # fmt: skip
     return Case(**{**base, **more})
 
@@ -157,7 +157,7 @@ def test_a_suspect_is_never_called_proven():
 
 def test_what_is_shared_holds_no_brackets_and_one_short_line():
     text = paragraph(a_case(because="The clock stays frozen."), "ab12")
-    assert "approve me" not in text and "/Users/someone" not in text
+    assert "approve me" not in text and "/home/someone" not in text
     assert "case 7 · key" in text and "“" in text
     assert len(text.split("“")[1].split("”")[0]) <= 200
     assert quote("took 12.5 s\nand  more") == "took # s and more"
