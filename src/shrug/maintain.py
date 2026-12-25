@@ -108,9 +108,12 @@ def find(link: Link, conversation: str, agent: str, c: Case, wait: float) -> flo
     return until(there, wait)
 
 
-def share(link: Link, conversation: str, agent: str, memory: str, wait: float = 60) -> float | None:
+def share(
+    link: Link, conversation: str, agent: str, memory: str, approval: str, wait: float = 60
+) -> float | None:
     """Shares a team decision, and says how long until a search returned it.
 
+    `approval` says who approved, and is kept in the text.
     Refuses guesses and causes: a cause goes through `approve`.
     """
     got = link.call("memory_get_by_id", "read before sharing", memory_id=memory, conversation_id=conversation)
@@ -127,7 +130,7 @@ def share(link: Link, conversation: str, agent: str, memory: str, wait: float = 
         agent_id=agent,
     )
     # A document as well, for the same reason as in `approve`.
-    document = f"# Team decision\n\n{text}\n\nApproved by the maintainer. Meko memory {memory}.\n"
+    document = f"# Team decision\n\n{text}\n\n{approval} Meko memory {memory}.\n"
     link.upload(f"decision-{memory}.md", document.encode(), conversation)
 
     def there() -> bool:
@@ -144,24 +147,50 @@ def share(link: Link, conversation: str, agent: str, memory: str, wait: float = 
     return until(there, wait)
 
 
-def retire(link: Link, conversation: str, agent: str, c: Case, say: Say = lambda _: None) -> bool:
-    """Deletes the shared entry and its document, then asks again. True: it is gone."""
-    ids = [r["id"] for r in shared(link) if (h := HEAD.search(r["text"])) and h[2] == c.key]
-    for i in ids:
+def take_back(link: Link, conversation: str, entries: list[str], document: str, mark: str) -> None:
+    """Deletes shared entries, and the documents found by `document` whose name holds `mark`."""
+    for i in entries:
         link.rest(
             "DELETE", f"/promoted-memories/{i}?datapack_id={link.datapack}", "withdraw the shared entry"
         )
     docs = link.rest(
-        "GET", f"/datapacks/{link.datapack}/knowledge-bases/documents?q=case-{c.number}-", "find its document"
+        "GET", f"/datapacks/{link.datapack}/knowledge-bases/documents?q={document}", "find its document"
     )
     for d in docs["items"]:
-        if c.key in str(d.get("document_name") or d.get("filename") or d):
+        if mark in str(d.get("document_name") or d.get("filename") or d):
             link.call(
                 "knowledgebase_delete_document",
                 "withdraw the document",
                 document_id=d.get("document_id") or d["id"],
                 conversation_id=conversation,
             )
+
+
+def unshare(link: Link, conversation: str, agent: str, memory: str) -> bool | None:
+    """Withdraws a team decision, then asks again. None: it was not shared. True: it is gone."""
+    text = next((r["text"] for r in shared(link) if r["id"] == memory), None)
+    if text is None or HEAD.search(text):
+        return None
+    take_back(link, conversation, [memory], f"decision-{memory}", memory)
+
+    def gone() -> bool:
+        found = link.call(
+            "knowledgebase_search",
+            "is the decision gone",
+            query=text[:200],
+            conversation_id=conversation,
+            agent_id=agent,
+            limit=5,
+        )
+        return memory not in str(found)
+
+    return until(gone, 30) is not None
+
+
+def retire(link: Link, conversation: str, agent: str, c: Case, say: Say = lambda _: None) -> bool:
+    """Deletes the shared entry and its document, then asks again. True: it is gone."""
+    ids = [r["id"] for r in shared(link) if (h := HEAD.search(r["text"])) and h[2] == c.key]
+    take_back(link, conversation, ids, f"case-{c.number}-", c.key)
     put_case(link, conversation, agent, replace(c, state="retired", version=c.version + 1))
     say(f"Withdrawn: {len(ids)} shared entry.")
     for _ in range(10):

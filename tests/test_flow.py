@@ -292,9 +292,16 @@ def test_meko_slow_or_full_never_holds_up_the_tests(leak, fake, trouble, words):
 def test_share_refuses_guesses_and_causes(leak, fake):
     fake(memories={"m1": "[shrug guess] about run x: tests/test_b.py", "m2": "Helpers return None."})
     assert shrug(leak, "share", "m1", "--yes").returncode == 4
-    assert shrug(leak, "share", "m2", "--yes").returncode == 0
+    r = shrug(leak, "share", "m2", "--yes", "--by", "build script", "--simulated")
+    assert r.returncode == 0
     assert list(fake()["shared"]) == ["m2"]
-    assert any("Meko memory m2" in text for text in fake()["docs"].values()), "search returns documents"
+    [text] = [text for text in fake()["docs"].values() if "Meko memory m2" in text]
+    assert "Approved by build script, simulated by a script." in text, "search returns documents"
+
+    assert shrug(leak, "retire", "m1").returncode == 4, "it was never shared"
+    r = shrug(leak, "retire", "m2")
+    assert r.returncode == 0 and "no longer comes back" in r.stdout, r.stdout + r.stderr
+    assert not fake()["shared"] and not fake()["docs"]
 
 
 def test_the_key_is_in_no_file(approved, fake):

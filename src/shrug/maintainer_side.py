@@ -30,6 +30,8 @@ from .local import Kept, Local
 from .meko import Link, connect
 from .replay import CantReplay
 
+GONE_SLOWLY = "Withdrawn. Asked again: it still comes back."
+
 
 def the_pile(link: Link, project: str | None) -> tuple[memory.Harvest, list[Run]]:
     h = memory.harvest(link)
@@ -231,9 +233,19 @@ def do_recheck(number: int, on: str | None) -> int:
     return 0 if cells.proven else GONE
 
 
-def do_retire(number: int) -> int:
+def do_retire(what: str) -> int:
+    """`what` is a case number, or the memory id of a team decision."""
     local = Local(STORE)
-    c = case_here(local, number)
+    if not what.isdigit():
+        with connect() as link:
+            conversation = memory.conversation_of(link, local, as_maintainer())
+            away = maintain.unshare(link, conversation, as_maintainer(), what)
+        if away is None:
+            say("Refused. No such decision is shared. A cause is withdrawn by its case number.")
+            return REFUSED
+        say("Withdrawn. Asked again: it no longer comes back." if away else GONE_SLOWLY)
+        return 0
+    c = case_here(local, int(what))
     if c is None:
         say("Refused. No such case.")
         return REFUSED
@@ -244,7 +256,7 @@ def do_retire(number: int) -> int:
     return 0
 
 
-def do_share(memory_id: str, yes: bool) -> int:
+def do_share(memory_id: str, yes: bool, by: str | None = None, simulated: bool = False) -> int:
     local = Local(STORE)
     with connect() as link:
         conversation = memory.conversation_of(link, local, as_maintainer())
@@ -255,12 +267,14 @@ def do_share(memory_id: str, yes: bool) -> int:
         if not yes and input("Share this with the whole team? yes/no: ").strip().lower() != "yes":
             say("Not shared.")
             return REFUSED
+        who = by or "the maintainer"
+        approval = f"Approved by {who}{', simulated by a script' if simulated else ''}."
         try:
-            seconds = maintain.share(link, conversation, as_maintainer(), memory_id)
+            seconds = maintain.share(link, conversation, as_maintainer(), memory_id, approval)
         except PermissionError as e:
             say(f"Refused. {e}")
             return REFUSED
-        local.append("shared.jsonl", {"memory": memory_id})
+        local.append("shared.jsonl", {"memory": memory_id, "approval": approval})
         say(f"Shared: {memory_id}")
         if seconds is None:
             say("Not findable yet. Meko's search has not returned it.")
