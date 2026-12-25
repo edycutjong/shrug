@@ -187,15 +187,18 @@ def unshare(link: Link, conversation: str, agent: str, memory: str) -> bool | No
     return until(gone, 30) is not None
 
 
-def retire(link: Link, conversation: str, agent: str, c: Case, say: Say = lambda _: None) -> bool:
+def retire(
+    link: Link, conversation: str, agent: str, c: Case, say: Say = lambda _: None
+) -> tuple[Case, bool]:
     """Deletes the shared entry and its document, then asks again. True: it is gone."""
     ids = [r["id"] for r in shared(link) if (h := HEAD.search(r["text"])) and h[2] == c.key]
     take_back(link, conversation, ids, f"case-{c.number}-", c.key)
-    put_case(link, conversation, agent, replace(c, state="retired", version=c.version + 1))
+    c = replace(c, state="retired", version=c.version + 1)
+    put_case(link, conversation, agent, c)
     say(f"Withdrawn: {len(ids)} shared entry.")
     for _ in range(10):
         found = search(link, conversation, agent, c.title, "is it gone")
         if not any(h.key == c.key for h in found):
-            return True
+            return c, True
         time.sleep(3)
-    return False
+    return c, False

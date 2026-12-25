@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -10,9 +11,10 @@ from collections.abc import Sequence
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from . import lab, maintain, memory, table
+from . import gaps, lab, maintain, memory, table
 from .case import Case, Condition
 from .desk import (
+    FILES,
     GONE,
     NO_VERDICT,
     NOT_FINDABLE,
@@ -27,7 +29,7 @@ from .desk import (
 from .engine.pile import Run, run_of
 from .engine.pool import DEALS, Verdict, judge, twins
 from .local import Kept, Local
-from .meko import Link, connect
+from .meko import Link, MekoError, connect
 from .replay import CantReplay
 
 GONE_SLOWLY = "Withdrawn. Asked again: it still comes back."
@@ -190,7 +192,7 @@ def recorded(cards: Sequence[Kept], kind: str, value: str) -> Condition | None:
 def do_approve(args: argparse.Namespace) -> int:
     local = Local(STORE)
     c = case_here(local, args.case)
-    if c is None or c.state not in ("proven", "approved"):
+    if c is None or c.state not in ("proven", "approved", "retired"):
         say("Refused. There is no proven case with this number here.")
         return REFUSED
     with connect() as link:
@@ -215,6 +217,26 @@ def do_approve(args: argparse.Namespace) -> int:
             say("Shared, not findable yet. Meko's search has not returned it.")
             return NOT_FINDABLE
         say(f"Findable after {done.seconds} s.")
+        with contextlib.suppress(MekoError):  # an older Meko has no self-learning
+            for line in gaps.close(link, conversation, done.case):
+                say(f"Asked Meko again: {line}")
+    return 0
+
+
+def do_gaps() -> int:
+    """The detective's work list: failures the shared memory could not explain, from Meko's own search log."""
+    local = Local(STORE)
+    with connect() as link:
+        conversation = memory.conversation_of(link, local, as_maintainer())
+        explained = set()
+        for r in memory.shared(link):
+            head = memory.HEAD.search(r["text"])
+            if head and (c := memory.get_case(link, conversation, as_maintainer(), head[3], FILES)):
+                explained |= c.tests
+        found = [g for g in gaps.open_gaps(link, conversation) if g.test not in explained]
+        say(f"{len(found)} failures that {link.where} could not explain well:")
+        for g in found:
+            say(f"  {g.test} ({g.band}): {g.question.splitlines()[0][:120]}")
     return 0
 
 
@@ -251,7 +273,8 @@ def do_retire(what: str) -> int:
         return REFUSED
     with connect() as link:
         conversation = memory.conversation_of(link, local, as_maintainer())
-        gone = maintain.retire(link, conversation, as_maintainer(), c, say)
+        c, gone = maintain.retire(link, conversation, as_maintainer(), c, say)
+        keep_case(local, c)
     say("Asked again: it no longer comes back." if gone else "Asked again: it still comes back.")
     return 0
 

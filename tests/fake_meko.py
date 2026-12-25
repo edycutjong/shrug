@@ -28,7 +28,15 @@ S: dict[str, Any] = {}
 def reset() -> None:
     S.clear()
     S.update(
-        conversations={}, by_session={}, memories={}, shared={}, docs={}, files={}, artifacts={}, calls=[]
+        conversations={},
+        by_session={},
+        memories={},
+        shared={},
+        docs={},
+        files={},
+        artifacts={},
+        calls=[],
+        log=[],
     )
     S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False)
 
@@ -125,6 +133,39 @@ async def knowledgebase_search(
             )
     rows.sort(key=lambda r: -r["rerank_score"])
     return {"results": rows[:limit], "count": len(rows)}
+
+
+def band(query: str) -> str:
+    found = (len(words(query) & words(t)) for t in [*S["shared"].values(), *S["docs"].values()])
+    return "high" if max(found, default=0) > 2 else "low"
+
+
+@mcp.tool()
+async def context_search(
+    datapack_id: str, conversation_id: str, query: str, agent_id: str = "", limit: int = 5
+) -> dict[str, Any]:
+    """An open search: the only kind that Meko's self-learning counts."""
+    await seen("context_search", agent_id=agent_id, query=query)
+    S["log"].insert(0, {"log_id": f"log-{len(S['log'])}", "query": query, "band": band(query)})
+    return {"results": [{"id": k, "memory": v} for k, v in S["memories"].items()][:limit]}
+
+
+@mcp.tool()
+async def selflearning_query_log(
+    datapack_id: str, conversation_id: str, band: str = "low", page: int = 1
+) -> dict[str, Any]:
+    await seen("selflearning_query_log")
+    rows = S["log"][(page - 1) * 10 : page * 10]
+    return {"rows": rows, "page": page, "has_more": len(S["log"]) > page * 10}
+
+
+@mcp.tool()
+async def selflearning_verify(datapack_id: str, conversation_id: str, log_id: str) -> dict[str, Any]:
+    await seen("selflearning_verify", log_id=log_id)
+    [row] = [r for r in S["log"] if r["log_id"] == log_id]
+    now = band(row["query"])
+    said = "no_change" if now == row["band"] else "improved"
+    return {"before": {"band": row["band"]}, "after": {"band": now}, "outcome": said}
 
 
 @mcp.tool()

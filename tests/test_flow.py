@@ -168,6 +168,24 @@ def test_retire_and_ask_again(approved, fake):
     assert "KNOWN CAUSE" not in r.stderr and "New." in r.stderr
 
 
+def test_an_unexplained_failure_is_a_gap_until_its_cause_is_approved(approved, fake):
+    assert shrug(approved, "retire", "1").returncode == 0
+    other = clone(approved)
+    for _ in range(2):
+        shrug(other, "run", "--", "pytest", *order("cd"))
+        settle(other)
+    for _ in range(100):  # it is asked after everything else was sent
+        if asked := [a for tool, a in fake()["calls"] if tool == "context_search"]:
+            break
+        time.sleep(0.1)
+    assert len(asked) == 1, "one search for one unexplained test, however often it fails"
+    g = shrug(approved, "gaps")
+    assert "1 failures" in g.stdout and "tests/test_d.py::test_domino (low)" in g.stdout, g.stdout + g.stderr
+    a = shrug(approved, "approve", "1", "--because", "The clock stays frozen.")
+    assert a.returncode == 0 and "tests/test_d.py::test_domino: low before, high now (improved)" in a.stdout
+    assert "0 failures" in shrug(approved, "gaps").stdout, "explained now"
+
+
 def test_a_planted_guess_and_orders_never_reach_another_agent(approved, fake):
     """A false guess and a sentence full of orders are kept, and never handed on."""
     evil = clone(approved, "evil")

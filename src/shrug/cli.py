@@ -56,6 +56,7 @@ def parser() -> argparse.ArgumentParser:
     p = add("recheck", "does the cause still hold? 20 runs with it, 20 without")
     p.add_argument("case", type=int)
     p.add_argument("--on", help="the commit to replay on")
+    add("gaps", "maintainer: failures the shared memory could not explain")
     p = add("retire", "maintainer: withdraw a cause or a team decision, and ask again")
     p.add_argument("what", help="a case number, or the memory id of a decision")
     add("why", "the whole trail behind a case").add_argument("case", type=int)
@@ -82,6 +83,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "approve": lambda: maintainer_side.do_approve(args),
         "share": lambda: maintainer_side.do_share(args.memory, args.yes, args.by, args.simulated),
         "recheck": lambda: maintainer_side.do_recheck(args.case, args.on),
+        "gaps": maintainer_side.do_gaps,
         "retire": lambda: maintainer_side.do_retire(args.what),
         "why": lambda: maintainer_side.do_why(args.case),
     }

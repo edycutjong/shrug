@@ -13,7 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import collect as collecting
-from . import know, lab, memory
+from . import gaps, know, lab, memory
 from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, keep_case, say
 from .local import Kept, Local
 from .meko import Link, MekoAway, MekoError, connect, switched_off
@@ -133,6 +133,8 @@ def do_send() -> int:
         try:
             with connect() as link:
                 say(f"shrug: sent {memory.send(link, local, agent(), hold)} records to {link.where}")
+                with contextlib.suppress(MekoError):  # a list for the maintainer; the run is safe already
+                    gaps.report(link, local, agent())
         except MekoAway as e:
             say(f"shrug: not sent, kept here: {e}")
         except MekoError as e:

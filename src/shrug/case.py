@@ -55,6 +55,11 @@ class Case:
         return self.command[-1]
 
     @property
+    def tests(self) -> set[str]:
+        """Every test this cause explains, without the brackets of a parameter."""
+        return {plain(t) for t in (*self.pattern, self.target)}
+
+    @property
     def dominoes(self) -> list[str]:
         """The tests between suspect and failing test that have to fail first, most frequent first."""
         found = [d for ds in self.pattern.values() for d in ds if d not in ("always", "unclear")]

@@ -45,6 +45,19 @@ def calls(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(made.values())
 
 
+def tokens(ends: list[dict[str, Any]]) -> dict[str, int]:
+    """The two tools count alike but name things differently."""
+    names = {
+        "new input": ("input_tokens", "cache_creation_input_tokens", "inputTokens", "cacheWriteTokens"),
+        "read again from the cache": ("cache_read_input_tokens", "cacheReadTokens"),
+        "output": ("output_tokens", "outputTokens"),
+    }
+    return {
+        what: sum((e.get("usage") or {}).get(k) or 0 for e in ends for k in keys)
+        for what, keys in names.items()
+    }
+
+
 def facts(folder: Path) -> dict[str, Any]:
     state = folder.with_name(folder.name + ".state")
     events = [
@@ -73,8 +86,8 @@ def facts(folder: Path) -> dict[str, Any]:
             meko.append(
                 {"tool": named[1] if named else c["tool"], "ids": sorted(set(IDS.findall(c["answer"])))[:6]}
             )
-    end = events[-1] if events else {}
-    text = str(end.get("result") or "")
+    ends = [e for e in events if e.get("type") == "result"]  # two, when the maintainer answered once
+    text = str((ends or [{}])[-1].get("result") or "")
     return {
         "session": folder.name,
         "runs": len(kept),
@@ -85,8 +98,8 @@ def facts(folder: Path) -> dict[str, Any]:
         "meko_calls": meko,
         "names_case": sorted(set(re.findall(r"case \d+", text))),
         "used": next((x.strip() for x in reversed(text.splitlines()) if "Used:" in x), ""),
-        "usage": end.get("usage"),
-        "seconds": round((end.get("duration_ms") or 0) / 1000),
+        "tokens": tokens(ends),
+        "seconds": round(sum(e.get("duration_ms") or 0 for e in ends) / 1000),
         "final_text": text,
     }
 

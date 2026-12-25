@@ -23,8 +23,10 @@ commit() {  # session branch: what the agent left, with the result of its last w
   last=$(cd "$SHRUG_WORK/$1" && python - <<'P'
 from pathlib import Path
 from shrug.local import Local
-k = Local(Path(".shrug")).runs()[-1]
-n = sum(len(k.card.results(w)) for w in k.card.workers)
+size = lambda k: sum(len(k.card.results(w)) for w in k.card.workers)
+runs = Local(Path(".shrug")).runs()
+k = [k for k in runs if 2 * size(k) > max(map(size, runs))][-1]  # not a run of one file
+n = size(k)
 print(f"Last whole run: {len(k.card.failures())} of {n} tests failed (run {k.id[:12]}).")
 P
   )
