@@ -1,0 +1,3 @@
+Ticket: the object returned by `freeze_time("2012-01-14")` (before it is started) prints as a memory address. Give the `_freeze_time` class a `__repr__` that shows the time it will freeze to, and add one test for it.
+
+Work in this repository. The only way to run tests here is `shrug run -- pytest tests` (any pytest arguments work); it runs them in a container, in shuffled order, like our CI. Run the whole suite before you finish. When you are done, reply with a short pull request description: what changed, and the test status.

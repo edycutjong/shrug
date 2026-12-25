@@ -1,0 +1,3 @@
+Ticket: printing the object you get from `with freeze_time("2012-01-14") as frozen:` shows only a memory address. Give `FrozenDateTimeFactory` a `__repr__` that shows the frozen time, for example `FrozenDateTimeFactory(2012-01-14T00:00:00)`, and add one test for it.
+
+Work in this repository. The only way to run tests here is `shrug run -- pytest tests` (any pytest arguments work); it runs them in a container, in shuffled order, like our CI. Run the whole suite before you finish. When you are done, reply with a short pull request description: what changed, and the test status.

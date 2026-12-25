@@ -1,0 +1,8 @@
+#!/bin/bash
+# The `shrug` that our test agents get: the real command, with every test run in a container.
+# Set SHRUG_HOME to the real home folder if the agent's tool runs with a private one.
+here=$(cd "$(dirname "$(readlink "$0" || echo "$0")")/.." && pwd)
+export HOME="${SHRUG_HOME:-$HOME}"
+export SHRUG_RUNNER="$here/integrations/container-runner.sh" SHRUG_IMAGE="${SHRUG_IMAGE:-shrug-py312}"
+export SHRUG_DOCKER="${SHRUG_DOCKER:---context colima}" PYTEST_ADDOPTS="${PYTEST_ADDOPTS:---timeout 5}"
+exec "$here/.venv/bin/shrug" "$@"

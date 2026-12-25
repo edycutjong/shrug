@@ -1,0 +1,3 @@
+Ticket: add a test that `frozen.move_to()` accepts a plain `datetime.date`, and that the time of day is then midnight. If it does not work yet, make it work.
+
+Work in this repository. The only way to run tests here is `shrug run -- pytest tests` (any pytest arguments work); it runs them in a container, in shuffled order, like our CI. Run the whole suite before you finish. When you are done, reply with a short pull request description: what changed, and the test status.
