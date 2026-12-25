@@ -142,11 +142,17 @@ def band(query: str) -> str:
 
 @mcp.tool()
 async def context_search(
-    datapack_id: str, conversation_id: str, query: str, agent_id: str = "", limit: int = 5
+    datapack_id: str,
+    conversation_id: str,
+    query: str,
+    agent_id: str = "",
+    limit: int = 5,
+    force_source: str = "",
 ) -> dict[str, Any]:
-    """An open search: the only kind that Meko's self-learning counts."""
+    """The only kind of search that Meko's self-learning counts. An open one also finds other agents' runs."""
     await seen("context_search", agent_id=agent_id, query=query)
-    S["log"].insert(0, {"log_id": f"log-{len(S['log'])}", "query": query, "band": band(query)})
+    rated = band(query) if force_source == "knowledge_base" else "high"
+    S["log"].insert(0, {"id": f"log-{len(S['log'])}", "query": query, "band": rated})
     return {"results": [{"id": k, "memory": v} for k, v in S["memories"].items()][:limit]}
 
 
@@ -162,10 +168,15 @@ async def selflearning_query_log(
 @mcp.tool()
 async def selflearning_verify(datapack_id: str, conversation_id: str, log_id: str) -> dict[str, Any]:
     await seen("selflearning_verify", log_id=log_id)
-    [row] = [r for r in S["log"] if r["log_id"] == log_id]
+    [row] = [r for r in S["log"] if r["id"] == log_id]
     now = band(row["query"])
     said = "no_change" if now == row["band"] else "improved"
-    return {"before": {"band": row["band"]}, "after": {"band": now}, "outcome": said}
+    return {
+        "before": {"band": row["band"]},
+        "after": {"band": now},
+        "outcome": said,
+        "top_results": [{"s": "knowledge_base"}],
+    }
 
 
 @mcp.tool()

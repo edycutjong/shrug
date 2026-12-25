@@ -33,6 +33,12 @@ class Early:
             self.thread.start()
 
     def _hold(self) -> None:
+        try:
+            self._connected()
+        finally:
+            self.ready.set()  # also when there is no connection: then nobody has to wait
+
+    def _connected(self) -> None:
         with (
             contextlib.suppress(MekoError, Exception),
             connect(timeout=20) as link,
@@ -58,11 +64,13 @@ class Early:
 
         t0 = time.monotonic()
         if not self.ready.wait(wait):
-            return know.Answer("away", test=kept.card.failures()[0].test, seconds=wait)
+            return know.Answer("slow", test=kept.card.failures()[0].test, seconds=wait)
+        if self.link is None:
+            return know.Answer("away", test=kept.card.failures()[0].test, seconds=time.monotonic() - t0)
         t = threading.Thread(target=ask, daemon=True)
         t.start()
         t.join(max(0.1, wait - (time.monotonic() - t0)))
-        return got[0] if got else know.Answer("away", test=kept.card.failures()[0].test, seconds=wait)
+        return got[0] if got else know.Answer("slow", test=kept.card.failures()[0].test, seconds=wait)
 
 
 def do_run(command: list[str], shuffle: bool) -> int:

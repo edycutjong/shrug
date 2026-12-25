@@ -1,9 +1,9 @@
 """Failures nobody could explain, in Meko's own list of what its memory is missing (self-learning).
 
-Meko counts only open searches (`context_search`). So a new failure is asked once more that way, in the
-background, and nothing of the answer is shown to anyone: an open search may also return the guess of another
-agent. When a cause is approved, the same questions are asked again, and Meko says how good the answer was
-before and is now.
+Meko's list counts `context_search` only. So a new failure is asked once more that way, in the background, and
+only in what the team approved. An open search would not do: it finds the same failure in the runs of other
+agents and calls that a strong match, although "somebody met this too" explains nothing. When a cause is
+approved, the same questions are asked again, and Meko says how good the answer was before and is now.
 """
 
 from __future__ import annotations
@@ -48,6 +48,7 @@ def report(link: Link, local: Local, agent: str) -> int:
             conversation_id=conversation_of(link, local, agent),
             agent_id=agent,
             limit=5,
+            force_source="knowledge_base",
         )
         local.append("gaps.jsonl", {"test": a["test"], "run": a["run"], "question": text})
         n += 1
@@ -94,7 +95,7 @@ def close(link: Link, conversation: str, c: Case) -> list[str]:
         except MekoError as e:
             said.append(f"{g.test}: Meko could not ask again ({e})")
             continue
-        said.append(
-            f"{g.test}: {got['before']['band']} before, {got['after']['band']} now ({got['outcome']})"
-        )
+        best = next(iter(got.get("top_results") or []), {}).get("s") or "nothing"
+        before, after = got["before"]["band"], got["after"]["band"]
+        said.append(f"{g.test}: {before} before, {after} now ({got['outcome']}). Best answer from: {best}")
     return said

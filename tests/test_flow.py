@@ -295,11 +295,20 @@ def test_no_meko_no_help(approved, fake):
 
 @pytest.mark.parametrize(
     ("trouble", "words"),
-    [({"delay": 30}, "Meko isn't answering"), ({"quota": True}, "allowance for searches is used up")],
+    [
+        ({"delay": 30}, "Meko took longer than"),
+        ({"quota": True}, "allowance for searches is used up"),
+        (None, "Meko isn't answering"),
+    ],
 )
-def test_meko_slow_or_full_never_holds_up_the_tests(leak, fake, trouble, words):
-    fake(**trouble)
-    r = shrug(leak, "run", "--", "pytest", *order("cd"), SHRUG_WAIT="3")
+def test_meko_slow_full_or_away_never_holds_up_the_tests(leak, fake, trouble, words):
+    fake(**(trouble or {}))
+    cut = (
+        {}
+        if trouble
+        else {"MEKO_MCP_URL": "http://127.0.0.1:9/mcp", "MEKO_API_URL": "http://127.0.0.1:9/api/v1"}
+    )
+    r = shrug(leak, "run", "--", "pytest", *order("cd"), SHRUG_WAIT="3", **cut)
     assert r.returncode == 1 and words in r.stderr, r.stderr
     assert "New." not in r.stderr, "no answer is never the same as nothing known"
     fake(delay=0.0, quota=False)

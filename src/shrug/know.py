@@ -119,6 +119,11 @@ def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]
         ]
     if a.state == "full":
         return ["shrug: Meko's allowance for searches is used up, so you are on your own for this run."]
+    if a.state == "slow":
+        return [
+            f"shrug: Meko took longer than {a.seconds:g} seconds, so you are on your own for this run. "
+            "You can still search the team's memory yourself. Your shrug is kept here and sent later."
+        ]
     if a.state == "away":
         return [
             "shrug: Meko isn't answering, so you are on your own for this run. "

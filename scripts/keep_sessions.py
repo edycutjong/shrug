@@ -3,7 +3,7 @@
 
     keep_sessions.py <work folder> <target folder> <session> ...
 
-Per session one file: a first line with the counted facts, then one line per step. Long answers are cut, and say so.
+Per session one file: first the counted facts, then one line per step. Long answers are cut, and say so.
 The thinking of the model and the system text of its tool are left out.
 """
 
