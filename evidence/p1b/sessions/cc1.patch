@@ -1,0 +1,29 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..9099e38 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -984,7 +984,7 @@ def freeze_time(time_to_freeze: Optional[_Freezable]=None, tz_offset: Union[int,
+     if not isinstance(time_to_freeze, acceptable_times):
+         raise TypeError(('freeze_time() expected None, a string, date instance, datetime '
+                          'instance, MayaDT, timedelta instance, function or a generator, but got '
+-                         'type {}.').format(type(time_to_freeze)))
++                         'type {}. (value: {!r})').format(type(time_to_freeze), time_to_freeze))
+     if tick and not _is_cpython:
+         raise SystemError('Calling freeze_time with tick=True is only compatible with CPython')
+ 
+diff --git a/tests/test_datetimes.py b/tests/test_datetimes.py
+index d687925..b13b7f5 100644
+--- a/tests/test_datetimes.py
++++ b/tests/test_datetimes.py
+@@ -344,6 +344,11 @@ def test_invalid_type() -> None:
+         assert False, "Bad types should raise a TypeError"
+ 
+ 
++def test_invalid_type_error_includes_value() -> None:
++    with pytest.raises(TypeError, match=r"\(value: 3\)$"):
++        freeze_time(3)  # type: ignore
++
++
+ def test_datetime_object() -> None:
+     frozen_datetime = datetime.datetime(year=2012, month=11, day=10,
+                                         hour=4, minute=15, second=30)

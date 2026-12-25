@@ -1,0 +1,153 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 7b557ed..6711a0d 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,10 @@
+ Freezegun Changelog
+ ===================
+ 
++Unreleased
++----------
++ * Helper: add public `freezegun.is_frozen()`, which returns True while time is frozen and None otherwise
++
+ 1.5.5
+ -----
+  * Helper: Added `frozen_now()` to read the current frozen time, or `None` when time is not frozen
+diff --git a/README.rst b/README.rst
+index 7445c1c..17ecb04 100644
+--- a/README.rst
++++ b/README.rst
+@@ -258,6 +258,20 @@ When a freezer is active, ``frozen_now()`` returns the same instant as naïve ``
+     with freeze_time("2012-01-14"):
+         assert frozen_now() == datetime.datetime(2012, 1, 14)
+ 
++Checking whether time is frozen
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++``freezegun.is_frozen()`` returns ``True`` while a ``freeze_time`` context, decorator or ``start()`` is active, and ``None`` otherwise. It never raises and never falls back to real time. It is useful in helpers that need to know if they run under frozen time:
++
++.. code-block:: python
++
++    from freezegun import freeze_time, is_frozen
++
++    assert is_frozen() is None
++    with freeze_time("2012-01-14"):
++        assert is_frozen() is True
++    assert is_frozen() is None
++
+ API Documentation
+ ~~~~~~~~~~~~~~~~~
+ 
+diff --git a/docs/design/is_frozen.md b/docs/design/is_frozen.md
+new file mode 100644
+index 0000000..b3fbb9e
+--- /dev/null
++++ b/docs/design/is_frozen.md
+@@ -0,0 +1,7 @@
++# Design: `is_frozen()`
++
++- Add a public `freezegun.is_frozen()` helper that tells whether time is frozen right now.
++- It returns `True` while a `freeze_time` context, decorator or `start()` is active, and `None` otherwise; it never raises and never falls back to real time.
++- It reads the existing `freeze_factories` stack, so nesting, `stop()` and exceptions need no new state.
++- It is exported from `freezegun/__init__.py` and listed in `__all__`.
++- Tests cover off (`None`), on (`True`), nested, restored after exit and after an exception; each test cleans up the clock.
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index 895f815..b7df51e 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time, frozen_now
++from .api import freeze_time, frozen_now, is_frozen
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "frozen_now", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure", "is_frozen"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 1f4445a..05ccd8a 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -191,6 +191,13 @@ def frozen_now() -> Optional[datetime.datetime]:
+     return get_current_time() + tz_offsets[-1]
+ 
+ 
++def is_frozen() -> Optional[bool]:
++    """Return True while time is frozen by freeze_time, None otherwise."""
++    if freeze_factories:
++        return True
++    return None
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_frozen_now.py b/tests/test_frozen_now.py
+index a432eae..c0eb609 100644
+--- a/tests/test_frozen_now.py
++++ b/tests/test_frozen_now.py
+@@ -32,6 +32,8 @@ def test_frozen_now_includes_tz_offset() -> None:
+ def test_frozen_now_none_after_stop() -> None:
+     freezer = freeze_time("2012-01-14")
+     freezer.start()
+-    assert frozen_now() is not None
+-    freezer.stop()
++    try:
++        assert frozen_now() is not None
++    finally:
++        freezer.stop()
+     assert frozen_now() is None
+\ No newline at end of file
+diff --git a/tests/test_is_frozen.py b/tests/test_is_frozen.py
+new file mode 100644
+index 0000000..1e0b848
+--- /dev/null
++++ b/tests/test_is_frozen.py
+@@ -0,0 +1,41 @@
++import pytest
++
++from freezegun import freeze_time, is_frozen
++
++
++def test_none_when_not_frozen_by_default() -> None:
++    assert is_frozen() is None
++
++
++def test_true_inside_context_manager() -> None:
++    with freeze_time("2012-01-14"):
++        assert is_frozen() is True
++    assert is_frozen() is None
++
++
++def test_true_inside_decorated_function() -> None:
++    seen = []
++
++    @freeze_time("2012-01-14")
++    def check() -> None:
++        seen.append(is_frozen())
++
++    check()
++    assert seen == [True]
++    assert is_frozen() is None
++
++
++def test_nested_freeze_stays_true_until_outermost_exits() -> None:
++    with freeze_time("2012-01-14"):
++        with freeze_time("2013-02-15"):
++            assert is_frozen() is True
++        assert is_frozen() is True
++    assert is_frozen() is None
++
++
++def test_restored_after_exception() -> None:
++    with pytest.raises(RuntimeError):
++        with freeze_time("2012-01-14"):
++            assert is_frozen() is True
++            raise RuntimeError("boom")
++    assert is_frozen() is None

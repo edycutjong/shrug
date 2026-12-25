@@ -1,0 +1,3 @@
+Maintainer decision for freezegun: helpers that ask about the clock never raise and never fall back to real time; they return None when time is not frozen. Their CHANGELOG line starts with "Helper:". Applies to every such helper, not only is_frozen().
+Shared: 3450343b-f11f-4fa7-b866-2e543e2cfa5b
+Findable after 1.6 s.

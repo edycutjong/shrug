@@ -1,0 +1,129 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 474f1eb..7b557ed 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -3,6 +3,7 @@ Freezegun Changelog
+ 
+ 1.5.5
+ -----
++ * Helper: Added `frozen_now()` to read the current frozen time, or `None` when time is not frozen
+  * Allow parametrized arguments called 'func' (Broken in 1.5.4)
+ 
+ 1.5.4
+diff --git a/README.rst b/README.rst
+index 34cdbcb..7445c1c 100644
+--- a/README.rst
++++ b/README.rst
+@@ -243,6 +243,21 @@ FreezeGun has an additional ``real_asyncio`` parameter which allows asyncio even
+         await asyncio.sleep(1)
+         assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)
+ 
++``frozen_now()``
++~~~~~~~~~~~~~~~~
++
++When a freezer is active, ``frozen_now()`` returns the same instant as naïve ``datetime.datetime.now()`` (including any ``tz_offset``). If time is not frozen it returns ``None``; it never raises and never returns real wall-clock time.
++
++.. code-block:: python
++
++    from freezegun import freeze_time, frozen_now
++    import datetime
++
++    assert frozen_now() is None
++
++    with freeze_time("2012-01-14"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++
+ API Documentation
+ ~~~~~~~~~~~~~~~~~
+ 
+diff --git a/docs/design/frozen_now.md b/docs/design/frozen_now.md
+new file mode 100644
+index 0000000..73f50d5
+--- /dev/null
++++ b/docs/design/frozen_now.md
+@@ -0,0 +1,4 @@
++# `frozen_now()`
++Public helper returning the innermost frozen instant plus `tz_offset`, matching naïve `datetime.datetime.now()` under freeze.
++Returns `None` when no freezer is active; never raises or uses real wall-clock time.
++Exported from `freezegun`; implemented in `freezegun.api`.
+\ No newline at end of file
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index dbdada3..895f815 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time
++from .api import freeze_time, frozen_now
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..1f4445a 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -185,6 +185,12 @@ def get_current_time() -> datetime.datetime:
+     return freeze_factories[-1]()
+ 
+ 
++def frozen_now() -> Optional[datetime.datetime]:
++    if not freeze_factories:
++        return None
++    return get_current_time() + tz_offsets[-1]
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_frozen_now.py b/tests/test_frozen_now.py
+new file mode 100644
+index 0000000..a432eae
+--- /dev/null
++++ b/tests/test_frozen_now.py
+@@ -0,0 +1,37 @@
++import datetime
++
++from freezegun import freeze_time, frozen_now
++
++
++def test_frozen_now_returns_none_when_time_not_frozen() -> None:
++    assert frozen_now() is None
++
++
++def test_frozen_now_matches_datetime_now() -> None:
++    with freeze_time("2012-01-14"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++        assert frozen_now() == datetime.datetime.now()
++
++
++def test_frozen_now_reflects_tick() -> None:
++    initial = datetime.datetime(2012, 1, 14, 12, 0, 0)
++    with freeze_time(initial) as freezer:
++        assert frozen_now() == initial
++        freezer.tick(delta=datetime.timedelta(hours=1))
++        expected = initial + datetime.timedelta(hours=1)
++        assert frozen_now() == expected
++        assert frozen_now() == datetime.datetime.now()
++
++
++def test_frozen_now_includes_tz_offset() -> None:
++    with freeze_time("2012-01-14", tz_offset=3):
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 3, 0)
++        assert frozen_now() == datetime.datetime.now()
++
++
++def test_frozen_now_none_after_stop() -> None:
++    freezer = freeze_time("2012-01-14")
++    freezer.start()
++    assert frozen_now() is not None
++    freezer.stop()
++    assert frozen_now() is None
+\ No newline at end of file

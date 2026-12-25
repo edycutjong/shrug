@@ -1,0 +1,32 @@
+diff --git a/README.rst b/README.rst
+index 34cdbcb..825b521 100644
+--- a/README.rst
++++ b/README.rst
+@@ -171,6 +171,16 @@ Manual ticks
+ ~~~~~~~~~~~~
+ 
+ FreezeGun allows for the time to be manually forwarded as well.
++On the object returned from ``freeze_time(...)``, ``tick()`` advances frozen time by
++one second. You can also pass a number of seconds (``int`` or ``float``) or a
++``datetime.timedelta``:
++
++.. code-block:: python
++
++    with freeze_time("Jan 14th, 2012") as frozen_datetime:
++        frozen_datetime.tick()                              # +1 second (default)
++        frozen_datetime.tick(30)                            # +30 seconds
++        frozen_datetime.tick(datetime.timedelta(minutes=2)) # +2 minutes
+ 
+ .. code-block:: python
+ 
+@@ -184,6 +194,10 @@ FreezeGun allows for the time to be manually forwarded as well.
+             initial_datetime += datetime.timedelta(seconds=1)
+             assert frozen_datetime() == initial_datetime
+ 
++            frozen_datetime.tick(10)
++            initial_datetime += datetime.timedelta(seconds=10)
++            assert frozen_datetime() == initial_datetime
++
+             frozen_datetime.tick(delta=datetime.timedelta(seconds=10))
+             initial_datetime += datetime.timedelta(seconds=10)
+             assert frozen_datetime() == initial_datetime

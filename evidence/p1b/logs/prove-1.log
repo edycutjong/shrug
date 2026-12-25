@@ -1,0 +1,14 @@
+Read from Meko Cloud: 12 conversations, 135 turns, 82 cards, 0 duplicates, 0 rejected.
+Suspect: tests/test_utils.py::test_should_skip_non_cpython (from the pool)
+Dropping only tests/test_utils.py::test_should_skip_non_cpython changes nothing: it still fails 3 of 3 times.
+It never ran without its neighbours, so the suspect is now tests/test_utils.py.
+20 runs with tests/test_utils.py, 20 without, in the recorded order of 18 tests ...
+  fails 20 of 20 times with it, 0 of 20 without
+shortening the list ...
+20 and 20 again with the short command: 2 names ...
+  fails 20 of 20 times with it, 0 of 20 without
+Proven. Fails 20 of 20 times with it, 0 of 20 without.
+Command: pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+Case 1, version 1: .shrug/cases/case-1.json
+Stored in Meko Cloud as artifact 2930e940f471. Read back by its hash: the same.
+exit 0

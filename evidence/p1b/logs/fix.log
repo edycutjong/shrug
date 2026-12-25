@@ -1,0 +1,40 @@
+seed 101 nofix: 15 failed, 123 passed, 11 skipped, 3 warnings in 1326493358.85s (15352 days, 22:22:38)
+seed 101 fix: 143 passed, 6 skipped, 4 warnings in 1.69s
+seed 102 nofix: 13 failed, 125 passed, 11 skipped, 2 warnings in 1326493291.20s (15352 days, 22:21:31)
+seed 102 fix: 143 passed, 6 skipped, 4 warnings in 1.45s
+seed 103 nofix: 11 failed, 132 passed, 6 skipped, 3 warnings in 1326493225.80s (15352 days, 22:20:25)
+seed 103 fix: 143 passed, 6 skipped, 4 warnings in 1.77s
+seed 104 nofix: 12 failed, 126 passed, 11 skipped, 3 warnings in 1326493159.25s (15352 days, 22:19:19)
+seed 104 fix: 143 passed, 6 skipped, 4 warnings in 2.12s
+seed 105 nofix: 143 passed, 6 skipped, 4 warnings in 1.93s
+seed 105 fix: 143 passed, 6 skipped, 4 warnings in 1.20s
+seed 106 nofix: 143 passed, 6 skipped, 4 warnings in 1.30s
+seed 106 fix: 143 passed, 6 skipped, 4 warnings in 1.24s
+seed 107 nofix: 3 failed, 140 passed, 6 skipped, 4 warnings in 1326493141.18s (15352 days, 22:19:01)
+seed 107 fix: 143 passed, 6 skipped, 4 warnings in 1.95s
+seed 108 nofix: 13 failed, 125 passed, 11 skipped, 3 warnings in 1326493129.70s (15352 days, 22:18:49)
+seed 108 fix: 143 passed, 6 skipped, 4 warnings in 1.35s
+seed 109 nofix: 14 failed, 129 passed, 6 skipped, 3 warnings in 1326493122.76s (15352 days, 22:18:42)
+seed 109 fix: 143 passed, 6 skipped, 4 warnings in 1.61s
+seed 110 nofix: 7 failed, 131 passed, 11 skipped, 3 warnings in 1326493056.58s (15352 days, 22:17:36)
+seed 110 fix: 143 passed, 6 skipped, 4 warnings in 1.96s
+seed 111 nofix: 1 failed, 142 passed, 6 skipped, 4 warnings in 2.48s
+seed 111 fix: 143 passed, 6 skipped, 4 warnings in 1.91s
+seed 112 nofix: 1 failed, 142 passed, 6 skipped, 4 warnings in 1326493039.49s (15352 days, 22:17:19)
+seed 112 fix: 143 passed, 6 skipped, 4 warnings in 2.15s
+seed 113 nofix: 1 failed, 142 passed, 6 skipped, 4 warnings in 1.71s
+seed 113 fix: 143 passed, 6 skipped, 4 warnings in 2.08s
+seed 114 nofix: 12 failed, 131 passed, 6 skipped, 3 warnings in 1326493020.23s (15352 days, 22:17:00)
+seed 114 fix: 143 passed, 6 skipped, 4 warnings in 1.53s
+seed 115 nofix: 13 failed, 125 passed, 11 skipped, 4 warnings in 1326492954.36s (15352 days, 22:15:54)
+seed 115 fix: 143 passed, 6 skipped, 4 warnings in 1.80s
+seed 116 nofix: 9 failed, 134 passed, 6 skipped, 4 warnings in 1326492887.47s (15352 days, 22:14:47)
+seed 116 fix: 143 passed, 6 skipped, 4 warnings in 2.12s
+seed 117 nofix: 11 failed, 127 passed, 11 skipped, 3 warnings in 1326492879.03s (15352 days, 22:14:39)
+seed 117 fix: 143 passed, 6 skipped, 4 warnings in 1.35s
+seed 118 nofix: 12 failed, 126 passed, 11 skipped, 3 warnings in 1326492872.79s (15352 days, 22:14:32)
+seed 118 fix: 143 passed, 6 skipped, 4 warnings in 1.58s
+seed 119 nofix: 143 passed, 6 skipped, 4 warnings in 1.61s
+seed 119 fix: 143 passed, 6 skipped, 4 warnings in 1.51s
+seed 120 nofix: 7 failed, 136 passed, 6 skipped, 4 warnings in 1326492860.41s (15352 days, 22:14:20)
+seed 120 fix: 143 passed, 6 skipped, 4 warnings in 1.85s

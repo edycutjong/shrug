@@ -1,0 +1,22 @@
+diff --git a/tests/test_datetimes.py b/tests/test_datetimes.py
+index d687925..d8858e0 100644
+--- a/tests/test_datetimes.py
++++ b/tests/test_datetimes.py
+@@ -209,6 +209,17 @@ def test_move_to() -> None:
+         assert frozen_datetime() == initial_datetime
+ 
+ 
++def test_move_to_accepts_date() -> None:
++    initial_datetime = datetime.datetime(year=2012, month=1, day=14,
++                                        hour=12, minute=30, second=45)
++    target_date = datetime.date(year=2013, month=6, day=15)
++    expected = datetime.datetime.combine(target_date, datetime.time())
++    with freeze_time(initial_datetime) as frozen:
++        frozen.move_to(target_date)
++        assert frozen() == expected
++        assert frozen().time() == datetime.time()
++
++
+ def test_bad_time_argument() -> None:
+     try:
+         freeze_time("2012-13-14", tz_offset=-4)

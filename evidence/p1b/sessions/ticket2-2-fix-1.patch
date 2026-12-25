@@ -1,0 +1,152 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 113c821..66078a6 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -4,6 +4,7 @@ Freezegun Changelog
+ 1.5.6
+ -----
+  * Helper: Added ``frozen_now()`` to return the current frozen time, or ``None`` when time is not frozen.
++ * Helper: ``freezegun.is_frozen()`` returns True while time is frozen, otherwise None
+ 
+ 1.5.5
+ -----
+diff --git a/README.rst b/README.rst
+index 771e989..43eb1e7 100644
+--- a/README.rst
++++ b/README.rst
+@@ -256,6 +256,20 @@ FreezeGun has an additional ``real_asyncio`` parameter which allows asyncio even
+         await asyncio.sleep(1)
+         assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)
+ 
++Checking whether time is frozen
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++``freezegun.is_frozen()`` returns True while the innermost active ``freeze_time`` stops the clock. Otherwise it returns None: outside ``freeze_time``, and also with ``tick=True`` or ``auto_tick_seconds``, because time keeps moving then. It never raises and never falls back to real time.
++
++.. code-block:: python
++
++    from freezegun import freeze_time, is_frozen
++
++    with freeze_time("2012-01-14"):
++        assert is_frozen() is True
++
++    assert is_frozen() is None
++
+ API Documentation
+ ~~~~~~~~~~~~~~~~~
+ 
+diff --git a/docs/design/is_frozen.md b/docs/design/is_frozen.md
+new file mode 100644
+index 0000000..7e6fa6f
+--- /dev/null
++++ b/docs/design/is_frozen.md
+@@ -0,0 +1,6 @@
++`freezegun.is_frozen()` returns True while the innermost active `freeze_time` stops the clock, and None otherwise.
++House rule for helpers that ask about the clock: they never raise, never fall back to real time, and return None when time is not frozen.
++"Frozen" means time stands still, as in the README; `tick=True` and `auto_tick_seconds` give None, because time keeps moving.
++It reads the existing stack (`freeze_factories[-1]`), the one `get_current_time()` uses; no new state is added.
++The answer is global: `ignore=` lists are not consulted, so it describes the frozen clock, not one caller.
++With nested freezes the innermost one decides.
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index 895f815..b7df51e 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time, frozen_now
++from .api import freeze_time, frozen_now, is_frozen
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "frozen_now", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure", "is_frozen"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 451cb38..b3aaa0a 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -191,6 +191,18 @@ def frozen_now() -> Optional[datetime.datetime]:
+     return None
+ 
+ 
++def is_frozen() -> Optional[bool]:
++    """Return True if time is frozen right now, otherwise None.
++
++    Time is frozen when the innermost active freeze_time stops the clock.
++    With tick=True or auto_tick_seconds time keeps moving, so this is None.
++    Outside any freeze_time it is None. It never raises and never uses real time.
++    """
++    if freeze_factories and isinstance(freeze_factories[-1], FrozenDateTimeFactory):
++        return True
++    return None
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_is_frozen.py b/tests/test_is_frozen.py
+new file mode 100644
+index 0000000..88ab422
+--- /dev/null
++++ b/tests/test_is_frozen.py
+@@ -0,0 +1,55 @@
++from typing import Optional
++
++import freezegun
++from freezegun import freeze_time, is_frozen
++from tests import utils
++
++
++def test_is_frozen_is_exported() -> None:
++    assert "is_frozen" in freezegun.__all__
++    assert callable(freezegun.is_frozen)
++
++
++def test_is_frozen_none_outside_freeze_time() -> None:
++    result: Optional[bool] = is_frozen()
++    assert result is None
++
++
++def test_is_frozen_true_inside_freeze_time() -> None:
++    with freeze_time("2012-01-14"):
++        assert is_frozen() is True
++    assert is_frozen() is None
++
++
++@freeze_time("2012-01-14")
++def test_is_frozen_true_inside_decorated_test() -> None:
++    assert is_frozen() is True
++
++
+<email>
++def test_is_frozen_none_with_tick() -> None:
++    with freeze_time("2012-01-14", tick=True):
++        assert is_frozen() is None
++
++
++def test_is_frozen_none_with_auto_tick_seconds() -> None:
++    with freeze_time("2012-01-14", auto_tick_seconds=15):
++        assert is_frozen() is None
++
++
++def test_is_frozen_follows_innermost_freeze() -> None:
++    with freeze_time("2012-01-14"):
++        assert is_frozen() is True
++        with freeze_time("2012-01-15", auto_tick_seconds=1):
++            assert is_frozen() is None
++        assert is_frozen() is True
++
++
++def test_is_frozen_restored_after_exception() -> None:
++    try:
++        with freeze_time("2012-01-14"):
++            assert is_frozen() is True
++            raise RuntimeError("boom")
++    except RuntimeError:
++        pass
++    assert is_frozen() is None

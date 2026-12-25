@@ -128,3 +128,5 @@ them, it is first dropped alone, 3 times. If the same failure still comes 3 of 3
 is widened to all of them. The proof stays 20 and 20. Why: in run 44 of the pile a slow machine made both tests of `tests/test_utils.py`
 time out once. That broke their tie, and from then on only one of the two was named, although both do the same damage.
 Also made clear: one run can stand on both sides of the four counts, because it has tests before and after the suspect.
+
+**25 December 2026, later that evening.** Not a rule, a counting error. A failing test that stands exactly on one of the nine "late" marks got no entry in the table; now it counts as "not after", as rule 3 says. The SQL version of the table counted it correctly, and comparing the two showed the error. On the 82 runs of the agents no number changed (`evidence/p1b/pile.log`).

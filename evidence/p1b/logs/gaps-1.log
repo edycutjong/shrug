@@ -1,0 +1,5 @@
+2026-12-25T15:54:55Z
+2 failures that Meko Cloud could not explain well:
+  tests/test_class_import.py::test_import_after_start (mid): AssertionError: assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime
+  tests/test_ticking.py::test_ticking_monotonic (low): SystemError: Calling freeze_time with tick=True is only compatible with CPython
+exit 0

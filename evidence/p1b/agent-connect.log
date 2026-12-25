@@ -1,0 +1,63 @@
+
+$ claude --version
+2.1.358 (Claude Code)
+
+$ meko --version
+meko 1.20261215.0 (commit 073f3bb)
+  Go          go1.26.0 linux/arm64
+  SQLite      3.53.4
+  sqlite-vec  v0.1.9
+  Schema      16
+
+$ meko status
+  ✓ Context engine  ready
+  ! Service         none (meko install sets one up)
+
+  ● Meko 1.20261215.0 is running · pid 478, up 8s
+
+  Web UI  http://127.0.0.1:7777 · local, from this computer
+  Agents  http://127.0.0.1:7777/mcp · MCP
+          http://127.0.0.1:7777/api/v1 · REST API
+  Cloud   not linked
+
+More detail: meko status --verbose
+
+Next:
+  meko ui                             open the web UI
+  meko agent connect claude           use Meko in Claude Code (or codex, kiro, opencode, cursor)
+  meko memory-extractor use claude    learn memories from your conversations, through Claude Code
+  meko cloud-link                     share with your team through Meko Cloud
+  meko extension install kode         add Kode, which runs coding agents from task to merged PR
+
+$ meko agent list
+Agent         Meko
+Claude Code   not connected   meko agent connect claude
+Agents connect to http://127.0.0.1:7777/mcp (Meko on this computer)
+
+$ claude mcp list
+No MCP servers configured. Use `claude mcp add` to add a server.
+
+$ meko agent connect claude
+Connected Claude Code to Meko
+
+Next:
+  claude                              start a new Claude Code session, with Meko's tools (ones already running need a restart)
+  meko memory-extractor use claude    learn memories from your conversations, through Claude Code
+  meko cloud-link                     share with your team through Meko Cloud
+  meko extension install kode         add Kode, which runs coding agents from task to merged PR
+
+$ meko agent list
+Agent         Meko
+Claude Code   connected
+Agents connect to http://127.0.0.1:7777/mcp (Meko on this computer)
+
+$ claude mcp list
+Checking MCP server health…
+
+meko: http://127.0.0.1:7777/mcp (HTTP) - ✔ Connected
+
+$ meko agent disconnect claude
+Disconnected Claude Code from Meko
+
+$ claude mcp list
+No MCP servers configured. Use `claude mcp add` to add a server.

@@ -1,0 +1,5 @@
+Running the command again on a clean checkout: 20 with tests/test_utils.py, 20 without ...
+  fails 20 of 20 times with it, 0 of 20 without
+Approved: case 1, shared entry 1c07bd00-9c8e-4384-8920-349c7ff78efe.
+Findable after 1.6 s.
+exit 0

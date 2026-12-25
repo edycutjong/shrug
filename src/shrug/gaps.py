@@ -95,7 +95,8 @@ def close(link: Link, conversation: str, c: Case) -> list[str]:
         except MekoError as e:
             said.append(f"{g.test}: Meko could not ask again ({e})")
             continue
-        best = next(iter(got.get("top_results") or []), {}).get("s") or "nothing"
+        top: list[dict[str, Any]] = got.get("top_results") or [{}]
+        best = top[0].get("s") or "nothing"
         before, after = got["before"]["band"], got["after"]["band"]
         said.append(f"{g.test}: {before} before, {after} now ({got['outcome']}). Best answer from: {best}")
     return said

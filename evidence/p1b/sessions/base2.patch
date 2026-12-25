@@ -1,0 +1,135 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 474f1eb..cbb8bfc 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,10 @@
+ Freezegun Changelog
+ ===================
+ 
++1.5.6
++-----
++ * Added ``frozen_now()`` helper to read the current frozen time
++
+ 1.5.5
+ -----
+  * Allow parametrized arguments called 'func' (Broken in 1.5.4)
+diff --git a/README.rst b/README.rst
+index 34cdbcb..1266929 100644
+--- a/README.rst
++++ b/README.rst
+@@ -86,6 +86,18 @@ Raw use
+     assert datetime.datetime.now() == datetime.datetime(2012, 1, 14, 12, 0, 1)
+     freezer.stop()
+ 
++``frozen_now()``
++~~~~~~~~~~~~~~~~
++
++Use ``frozen_now()`` to read the active frozen clock without going through patched ``datetime``:
++
++.. code-block:: python
++
++    from freezegun import freeze_time, frozen_now
++
++    with freeze_time("2012-01-14"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++
+ Timezones
+ ~~~~~~~~~
+ 
+diff --git a/docs/design/frozen_now.md b/docs/design/frozen_now.md
+new file mode 100644
+index 0000000..cdc4732
+--- /dev/null
++++ b/docs/design/frozen_now.md
+@@ -0,0 +1,5 @@
++# `frozen_now()`
++Public `frozen_now()` returns the active frozen instant as a timezone-naive `datetime.datetime`.
++It matches `datetime.datetime.now()` under `freeze_time` (including `tz_offset` and manual ticks).
++If no freeze is active, raise `RuntimeError` explaining that time is not frozen.
++Implement in `freezegun.api` using `get_current_time()` and `tz_offsets[-1]`; export from `freezegun.__init__`.
+\ No newline at end of file
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index dbdada3..895f815 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time
++from .api import freeze_time, frozen_now
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..32e06bf 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -185,6 +185,17 @@ def get_current_time() -> datetime.datetime:
+     return freeze_factories[-1]()
+ 
+ 
++def frozen_now() -> datetime.datetime:
++    """Return the current frozen time (same as ``datetime.datetime.now()`` while frozen)."""
++    if not freeze_factories:
++        raise RuntimeError('frozen_now() called while time is not frozen')
++    now = get_current_time() + tz_offsets[-1]
++    return real_datetime(
++        now.year, now.month, now.day,
++        now.hour, now.minute, now.second, now.microsecond,
++    )
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_frozen_now.py b/tests/test_frozen_now.py
+new file mode 100644
+index 0000000..b721c14
+--- /dev/null
++++ b/tests/test_frozen_now.py
+@@ -0,0 +1,37 @@
++import datetime
++
++import pytest
++from freezegun import freeze_time, frozen_now
++
++
++def test_frozen_now_matches_datetime_now() -> None:
++    with freeze_time("2012-01-14 10:30:00"):
++        assert frozen_now() == datetime.datetime.now()
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 10, 30, 0)
++
++
++def test_frozen_now_applies_tz_offset() -> None:
++    with freeze_time("2012-01-14 03:21:34", tz_offset=-4):
++        assert frozen_now() == datetime.datetime.now()
++        assert frozen_now() == datetime.datetime(2012, 1, 13, 23, 21, 34)
++
++
++def test_frozen_now_follows_tick() -> None:
++    initial = datetime.datetime(2012, 1, 14, 0, 0, 0)
++    with freeze_time(initial) as frozen_datetime:
++        assert frozen_now() == initial
++        frozen_datetime.tick(5)
++        expected = initial + datetime.timedelta(seconds=5)
++        assert frozen_now() == expected
++        assert frozen_now() == datetime.datetime.now()
++
++
++def test_frozen_now_without_active_freeze_raises() -> None:
++    with pytest.raises(RuntimeError, match='time is not frozen'):
++        frozen_now()
++
++
++def test_frozen_now_importable_from_package() -> None:
++    import freezegun
++
++    assert freezegun.frozen_now is frozen_now
+\ No newline at end of file

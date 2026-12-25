@@ -1,0 +1,30 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..529c865 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -529,6 +529,9 @@ class FrozenDateTimeFactory:
+     def __init__(self, time_to_freeze: datetime.datetime):
+         self.time_to_freeze = time_to_freeze
+ 
++    def __repr__(self) -> str:
++        return f"{self.__class__.__name__}({self.time_to_freeze.isoformat()})"
++
+     def __call__(self) -> datetime.datetime:
+         return self.time_to_freeze
+ 
+diff --git a/tests/test_operations.py b/tests/test_operations.py
+index 89a52fd..829e42c 100644
+--- a/tests/test_operations.py
++++ b/tests/test_operations.py
+@@ -155,6 +155,11 @@ def test_as_arg()->None:
+     as_arg(arg=1)
+ 
+ 
++def test_frozen_factory_repr() -> None:
++    with freeze_time("2012-01-14") as frozen:
++        assert repr(frozen) == "FrozenDateTimeFactory(2012-01-14T00:00:00)"
++
++
+ def test_as_kwarg()->None:
+     @freeze_time("2012-01-14", as_kwarg="frozen")
+     def as_arg(arg: int, frozen: typing.Optional[TickingDateTimeFactory]=None) -> None:

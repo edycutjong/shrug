@@ -1,0 +1,27 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..b7873f7 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -533,6 +533,7 @@ class FrozenDateTimeFactory:
+         return self.time_to_freeze
+ 
+     def tick(self, delta: Union[datetime.timedelta, float]=datetime.timedelta(seconds=1)) -> datetime.datetime:
++        """Advance the frozen time by ``delta`` and return the new frozen time."""
+         if isinstance(delta, numbers.Integral):
+             self.move_to(self.time_to_freeze + datetime.timedelta(seconds=int(delta)))
+         elif isinstance(delta, numbers.Real):
+diff --git a/tests/test_operations.py b/tests/test_operations.py
+index 89a52fd..42d1f29 100644
+--- a/tests/test_operations.py
++++ b/tests/test_operations.py
+@@ -142,6 +142,10 @@ def test_auto_and_manual_tick(
+         expected_time += datetime.timedelta(seconds=expected_diff)
+         assert incremented_time == expected_time
+ 
++    with freeze_time(first_time) as frozen_time:
++        expected_time = first_time + datetime.timedelta(seconds=expected_diff)
++        assert frozen_time.tick(tick) == expected_time
++
+ 
+ def test_as_arg()->None:
+     @freeze_time("2012-01-14", as_arg=True)

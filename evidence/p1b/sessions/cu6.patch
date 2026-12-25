@@ -1,0 +1,41 @@
+diff --git a/README.rst b/README.rst
+index 34cdbcb..e844aeb 100644
+--- a/README.rst
++++ b/README.rst
+@@ -158,6 +158,9 @@ FreezeGun has an additional ``auto_tick_seconds`` argument which will autoincrem
+ value every time by the given amount from the start value. This is an alternative to the default
+ parameters which will keep time stopped. Note that given ``auto_tick_seconds`` the ``tick`` parameter will be ignored.
+ 
++Each call to ``datetime.datetime.now()`` returns the time moved forward by ``auto_tick_seconds``
++from the previous call. In the example below, two consecutive calls are 15 seconds apart.
++
+ .. code-block:: python
+ 
+     @freeze_time("Jan 14th, 2020", auto_tick_seconds=15)
+@@ -165,6 +168,7 @@ parameters which will keep time stopped. Note that given ``auto_tick_seconds`` t
+         first_time = datetime.datetime.now()
+         auto_incremented_time = datetime.datetime.now()
+         assert first_time + datetime.timedelta(seconds=15) == auto_incremented_time
++        assert (auto_incremented_time - first_time).total_seconds() == 15
+ 
+ 
+ Manual ticks
+diff --git a/tests/test_operations.py b/tests/test_operations.py
+index 89a52fd..52ef500 100644
+--- a/tests/test_operations.py
++++ b/tests/test_operations.py
+@@ -107,6 +107,14 @@ def test_auto_tick() -> None:
+     assert first_time + datetime.timedelta(seconds=15) == auto_incremented_time
+ 
+ 
++@freeze_time("Jan 14th, 2020", auto_tick_seconds=15)
++def test_auto_tick_two_calls_15_seconds_apart() -> None:
++    first_time = datetime.datetime.now()
++    auto_incremented_time = datetime.datetime.now()
++    assert first_time + datetime.timedelta(seconds=15) == auto_incremented_time
++    assert (auto_incremented_time - first_time).total_seconds() == 15
++
++
+ @pytest.mark.parametrize(
+     "tick,expected_diff",
+     (

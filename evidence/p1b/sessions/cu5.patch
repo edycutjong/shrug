@@ -1,0 +1,36 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..5658f4a 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -632,6 +632,13 @@ class _freeze_time:
+         self.as_kwarg = as_kwarg
+         self.real_asyncio = real_asyncio
+ 
++    def __repr__(self) -> str:
++        cls = self.__class__
++        return (
++            f'{cls.__module__}.{cls.__qualname__}'
++            f'(time_to_freeze={self.time_to_freeze!r})'
++        )
++
+     # mypy objects to this because Type is Callable, but Pytype needs it because
+     # (unlike mypy's) its inference does not assume class decorators always leave
+     # the type unchanged.
+diff --git a/tests/test_datetimes.py b/tests/test_datetimes.py
+index d687925..5721db4 100644
+--- a/tests/test_datetimes.py
++++ b/tests/test_datetimes.py
+@@ -51,6 +51,13 @@ class temp_locale:
+ _dd_mm_yyyy_locales = ['da_DK.UTF-8', 'de_DE.UTF-8', 'fr_FR.UTF-8']
+ 
+ 
++def test_freeze_time_repr() -> None:
++    freezer = freeze_time("2012-01-14")
++    assert repr(freezer) == (
++        "freezegun.api._freeze_time(time_to_freeze=datetime.datetime(2012, 1, 14, 0, 0))"
++    )
++
++
+ def test_simple_api() -> None:
+     # time to freeze is always provided in UTC
+     freezer = freeze_time("2012-01-14")

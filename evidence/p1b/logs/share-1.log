@@ -1,0 +1,5 @@
+2026-12-25T13:14:33Z
+Maintainer rule: helpers that ask about the clock never raise and never fall back to real time; they return None when time isn't frozen. Their CHANGELOG line starts with "Helper:".
+Shared: 6fce6f87-37a3-4c00-a36e-ad032d4313c9
+Findable after 1.5 s.
+exit 0

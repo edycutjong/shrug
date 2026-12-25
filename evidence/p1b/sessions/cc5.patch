@@ -1,0 +1,31 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..6e5ca50 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -632,6 +632,9 @@ class _freeze_time:
+         self.as_kwarg = as_kwarg
+         self.real_asyncio = real_asyncio
+ 
++    def __repr__(self) -> str:
++        return f"{type(self).__name__}(time_to_freeze={self.time_to_freeze!r})"
++
+     # mypy objects to this because Type is Callable, but Pytype needs it because
+     # (unlike mypy's) its inference does not assume class decorators always leave
+     # the type unchanged.
+diff --git a/tests/test_repr.py b/tests/test_repr.py
+new file mode 100644
+index 0000000..d1a14e0
+--- /dev/null
++++ b/tests/test_repr.py
+@@ -0,0 +1,11 @@
++from freezegun import freeze_time
++
++
++def test_freeze_time_repr() -> None:
++    frozen = freeze_time("2012-01-14")
++    text = repr(frozen)
++    # The datetime class name may be FakeDatetime if another test leaked a patch,
++    # so only check the parts that do not depend on it.
++    assert text.startswith("_freeze_time(time_to_freeze=")
++    assert "(2012, 1, 14, 0, 0)" in text
++    assert "0x" not in text

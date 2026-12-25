@@ -1,0 +1,9 @@
+2026-12-25T15:55:08Z
+Running the command again on a clean checkout: 20 with tests/test_utils.py, 20 without ...
+  fails 20 of 20 times with it, 0 of 20 without
+Approved: case 1, shared entry e02472b9-d944-4a1d-b67a-676be322a51c.
+Findable after 1.5 s.
+Asked Meko again: tests/test_class_import.py::test_import_after_start: mid before, high now (improved)
+Asked Meko again: tests/test_ticking.py::test_ticking_monotonic: low before, mid now (improved)
+exit 0
+0 failures that Meko Cloud could not explain well:
