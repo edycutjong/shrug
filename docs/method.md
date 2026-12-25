@@ -125,8 +125,12 @@ Same number of test runs in every arm. Losses are published. Raw logs are in thi
 **25 December 2026, after the pool of the agents' own runs, before any benchmark number.** The rules and lines above stay as they are.
 Added to the experiment: tests of one file that ran in exactly the same runs can't be told apart by the pile. If the named test is one of
 them, it is first dropped alone, 3 times. If the same failure still comes 3 of 3 times, and 0 of 3 times without all of them, the suspect
-is widened to all of them. The proof stays 20 and 20. Why: in run 44 of the pile a slow machine made both tests of `tests/test_utils.py`
+is widened to all of them. The proof stays 20 and 20. Why: in run 43 of the pile a slow machine made both tests of `tests/test_utils.py`
 time out once. That broke their tie, and from then on only one of the two was named, although both do the same damage.
 Also made clear: one run can stand on both sides of the four counts, because it has tests before and after the suspect.
 
 **25 December 2026, later that evening.** Not a rule, a counting error. A failing test that stands exactly on one of the nine "late" marks got no entry in the table; now it counts as "not after", as rule 3 says. The SQL version of the table counted it correctly, and comparing the two showed the error. On the 82 runs of the agents no number changed (`evidence/p1b/pile.log`).
+
+**26 December 2026, after a review, before any benchmark number.** One step was in the code but not in this file, and one rule got stricter.
+- *The step:* if the shortest command holds only a part of the suspect (one of two tests of a file), that part alone is dropped from the recorded order, 3 times. Only if the failure is gone 3 of 3 times does the part become the suspect. Otherwise the suspect stays as it was.
+- *The stricter rule:* a run without the suspect that fails with a **different** error now counts as a failed run without it. Before, it was only listed. A test that is broken either way must not count as proof. In the case proven so far there was no such run (`other: 0`), so nothing changes there.

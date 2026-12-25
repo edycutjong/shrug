@@ -101,6 +101,7 @@ def test_pool_prove_approve(leak, fake, tmp_path):
     assert len(held["shared"]) == 1 and len(held["docs"]) == 1, "approving twice leaves one entry"
 
     w = shrug(leak, "why", "1")
+    assert "Proven. Fails 20 of 20 times with it" in w.stdout and "Not enough" not in w.stdout
     assert "Approved by the maintainer" in w.stdout and "The clock stays frozen." in w.stdout
 
 

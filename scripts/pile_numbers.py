@@ -55,6 +55,17 @@ def count(source: Path, guilty: str, draws: int) -> None:
     steady = next((n for n in range(1, len(said) + 1) if set(said[n - 1 :]) == {"right"}), None)
     print(f"  right for the first time after {first} runs, right from run {steady} on; "
           f"wrong after {[n for n, s in enumerate(said, 1) if s == 'wrong'] or 'no run'}")  # fmt: skip
+    firsts = [r["agent"] for r in rows[: steady or 0]]
+    print(
+        f"  those {len(firsts)} runs are from: "
+        + ", ".join(f"{a} {firsts.count(a)}" for a in sorted(set(firsts)))
+    )
+    most = max({r["agent"] for r in rows}, key=lambda a: sum(r["agent"] == a for r in rows))
+    rest = [run for run, r in zip(runs, rows, strict=True) if r["agent"] != most]
+    said = [verdict(rest[:n], guilty) for n in range(1, len(rest) + 1)]
+    steady = next((n for n in range(1, len(said) + 1) if set(said[n - 1 :]) == {"right"}), None)
+    print(f"  without {most}, the agent with the most runs: {len(rest)} runs, right from run {steady} on; "
+          f"wrong after {[n for n, s in enumerate(said, 1) if s == 'wrong'] or 'no run'}")  # fmt: skip
     if draws:
         print(f"\nPiles of n runs drawn from these ({draws} draws, seed 1): the right file, a wrong name")
         rng = random.Random(1)

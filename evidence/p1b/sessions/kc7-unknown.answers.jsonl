@@ -1,0 +1,2 @@
+{"run": "2565ea425a31ea03c626e85e3ff8b5410d83804f3dda16fefc6f896eb428d550", "state": "new", "found_by": "", "seconds": 2.65, "case": null, "test": "tests/test_ticking.py::test_ticking_monotonic[monotonic]", "lines": ["shrug: New. Nobody on the team has explained this one."]}
+{"run": "fca509a099e50c831ce4e49da9e9be5bf123c8ce6fde1ab0e1d1b31ddb09e013", "state": "new", "found_by": "", "seconds": 4.1, "case": null, "test": "tests/test_ticking.py::test_ticking_monotonic[monotonic]", "lines": ["shrug: New. Nobody on the team has explained this one."]}

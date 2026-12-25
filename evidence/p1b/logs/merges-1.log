@@ -1,0 +1,13 @@
+$ git log --graph 92d61b3..main   # the team repository of round 1: main only takes what a review said yes to
+*   2b43d7d  build script  2026-12-25T22:35:19+07:00  Merge ticket-2 after review-1-ticket-2-2
+|\  
+| *   bbb72e7  agent  2026-12-25T22:34:10+07:00  Merge branch 'main' into t2a-fix-1 and fix freezer teardown in test
+| |\  
+| |/  
+|/|   
+* | 98b7c45  build script  2026-12-25T20:17:18+07:00  Merge ticket 1 after review r1a
+* | afeca69  coding agent  2026-12-25T20:16:09+07:00  ticket-1
+ /  
+* fa21e31  coding agent  2026-12-25T20:17:18+07:00  ticket-2
+
+branches: main 2b43d7d;nomeko-1 501e3d7;ticket-1 afeca69;ticket-2 bbb72e7;

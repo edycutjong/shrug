@@ -156,7 +156,7 @@ def do_prove(args: argparse.Namespace) -> int:
 def verdict_line(c: Case) -> str:
     n = c.cells
     counts = f"F{str(n)[1:]}."
-    if c.state == "proven":
+    if n.proven:  # an approved or withdrawn case was proven too
         return f"Proven. {counts}"
     return f"{'Not proven' if c.state == 'not proven' else 'Not enough yet'}. {counts}"
 

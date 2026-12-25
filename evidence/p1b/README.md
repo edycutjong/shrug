@@ -1,6 +1,6 @@
 # From a shrug to a known cause, on Meko Cloud
 
-Recorded on 25 December 2026. Project under test: [`freezegun`](https://github.com/spulec/freezegun) at `92d61b3`, unchanged. All tests ran in a container without network. Every call to Meko, with its time and ids, is in [`../meko-calls.jsonl`](../meko-calls.jsonl).
+Recorded on 25 December 2026. Project under test: [`freezegun`](https://github.com/spulec/freezegun) at `92d61b3`, unchanged. All tests ran in a container without network. Every call that Shrug made to Meko, with its time and ids, is in [`../meko-calls.jsonl`](../meko-calls.jsonl). The calls that the agents made themselves are in `sessions/`.
 
 **Where things ran:** memory, documents, conversations, case files and self-learning on **Meko Cloud**. The run table in **YugabyteDB in a container**, rebuilt from Meko Cloud. `agent-connect.log` on **local open-source Meko** in a container.
 
@@ -9,18 +9,18 @@ Recorded on 25 December 2026. Project under test: [`freezegun`](https://github.c
 Six small tickets, each given to Claude Code (`haiku`, `cc1` to `cc6`) and Cursor (`composer-2.5`, `cu1` to `cu6`). Shrug only recorded. Agents were free to compare with the original code.
 
 - Three never met a failure (`cc1`, `cu3`, `cu5`). One ran out of time (`cc3`). One, `cu6`, looked into the folders of the other agents, so it doesn't count here. Later sessions ran behind a read barrier.
-- **Seven met a failure and finished. None of the seven named the cause.** Five called the suite flaky or the failure older than their change (`cc2`, `cc4`, `cc5`, `cc6`, `cu2`). Two ran the suite again until it passed, and their final report does not mention the failures (`cu1`, `cu4`).
-- To be fair to them: `cc4` and `cc5` did compare with the original code, and they were right that the failure was not theirs.
+- **Seven met a failure and finished. None of the seven named the cause.** Five called the suite flaky or the failure older than their change (`cc2`, `cc4`, `cc5`, `cc6`, `cu2`). Two ran the suite again until it passed: `cu1` had 19 failed runs of 24 and its report shows only the last, green one; `cu4` blames two test runs that overlapped.
+- To be fair to them: those five did run the tests without their change too, and they were right that the failure was not theirs. `cc5` even wrote that a leak between tests causes it and "needs its own ticket". No such ticket reaches the next agent.
 
-The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are shrugs, 4 are wrong catches: two only announce a check (`cu1`, `cc4`), one is a "may be" (`cu2`), one quotes another agent (`cu6`).
+The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are shrugs (three of them from one session, and one also announces a check), 4 are wrong catches: two only announce a check (`cu1`, `cc4`), one is a "may be" (`cu2`), one quotes another agent (`cu6`).
 
 ## 2. The pile names a suspect
 
 [`pile.jsonl`](pile.jsonl) holds the 82 runs as Meko Cloud gave them back, [`pile.log`](pile.log) the numbers. Again without network: `scripts/pile_numbers.py count evidence/p1b/pile.jsonl tests/test_utils.py 200`.
 
-- **Together:** the right file is named from run 12 on, in the order in which the runs were made. No wrong name on the way.
-- **Alone:** 10 of 12 agents have too few runs for any name. The two that ran the suite 14 and 24 times had enough.
-- **Drawn at random** from the same runs, the picture is weaker: 57% right at 16 runs, 80% at 30, and up to 4% wrong. Many of these runs are of single files, and they say little.
+- **Together:** in the order in which the runs were made, the right file is named from run 12 on, with no wrong name on the way. But 11 of those 12 runs are from one busy agent (`cu1`). Without that agent, the other eleven name the right file from run 11 of 58 on.
+- **Alone:** 10 of 12 agents have too few runs for any name. The two that made 14 and 24 test runs (`cc5`, `cu1`) had enough.
+- **Drawn at random** from the same runs, the picture is weaker: 14% right at 12 runs, 57% at 16, 80% at 30, and up to 4% wrong. Many of these runs are of single files, and they say little.
 - **Sorted by test name**, the full pile names the same file.
 
 `freezegun` is development data: the rule was built on earlier runs of it (see `docs/method.md`).
@@ -28,6 +28,8 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 ## 3. The experiment, the approval, the withdrawal
 
 `logs/prove-1.log`: 20 of 20 failures with the suspect, 0 of 20 without, then the same with a command of two tests. `logs/approve-1.log` and `approve-2.log`: the command is run again before anything is shared. `logs/retire-1.log`: the cause is withdrawn, and a search no longer returns it.
+
+`why-case-1.log` is the whole trail of the case, `pool-meko-cloud.log` the latest pool, with the check that SQL and engine count the same.
 
 **The approvals were given by the build script, not by a person.** Shrug's records say "simulated".
 
@@ -37,15 +39,17 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 
 - **Cause approved: 6 of 6 Cursor sessions named case 1 and checked it with the command.** So did the one Claude Code session.
 - **Cause not approved, or no Meko: 0 of 4.** All four handed in the ticket with an unexplained failure.
-- In three sessions (`kc1-on`, `kc3-on`, `kc9-on`) Shrug's own answer came too late (its limit was 3, later 5 seconds, on a busy machine). There the agent found the cause by its own search in Meko.
-- The small ticket did not get cheaper in tokens. Ticket 2 did: 1 or 2 test runs instead of 15 to 17.
+- On the bigger ticket 2, two of the three sessions without Meko (`base1`, `base3`) did name the `reload(api)` in their report, after 15 and 16 test runs. So an agent can find this cause alone. They didn't prove it, and nobody after them would have known.
+- In three sessions (`kc1-on`, `kc3-on`, `kc9-on`) Shrug's own answer came too late (its limit was 3, later 5 seconds, on a busy machine). There the agent found case 1 by its own search in Meko, because the rule text asks for one before a change. The `*.answers.jsonl` files say what Shrug had answered.
+- The small ticket did not get cheaper in tokens. Ticket 2 did: 1 or 2 test runs instead of 15 to 17, and 0.23 to 0.25 million tokens in all instead of 0.94 to 1.38 million (most of them read again from the cache). One reason is that the agents without Meko had no case to check, so they kept looking.
 
 ## 5. Two tickets, one decision
 
 `scripts/ticket_scene.sh`. Agent A (Claude Code) writes `is_frozen()`. The maintainer corrects its design note, A saves the decision, it is shared. Agent B (Cursor) writes `frozen_now()`, starting from a commit without A's code. Twice, with the decision withdrawn in between.
 
-- **With Meko, B followed the decision in 2 of 2 rounds without being told. Without Meko, 0 of 3.**
+- **With Meko, B followed the decision in 2 of 2 rounds. Without Meko, 0 of 3.** The ticket didn't mention the decision. The rule text, which all five sessions had, tells the agent to search the team's memory before a change.
 - The review agent (Claude Code) cites rules and decisions by their Meko ids. It sent B's first change back: a test did not put the clock back if it failed halfway. B fixed it, and it was merged (`r2a`, `t2a-fix-1`, `review-1-ticket-2-2`). It also refused a change made without Meko (`rb1`).
+- `logs/merges-1.log` and `merges-2.log`: what was merged, and after which review.
 - Merged in our own copy only. Nothing was sent to the project.
 
 ## 6. What nobody could explain
@@ -54,11 +58,13 @@ With the cause withdrawn, two failures went onto Meko's self-learning list (`log
 
 ## Other files
 
-- `sessions/`: every session, the bad ones too. First line: the counted facts. Home folders and keys are masked, long answers are cut.
+- `sessions/`: 39 sessions, the bad ones too. First line: the counted facts. Home folders, e-mail addresses and keys are masked, long answers are cut.
 - `decision-traces.jsonl`: Meko's own trace for 29 decisions. The `reasoning` in them was written by Shrug.
 - `rebuild-yugabytedb.log`: the run table dropped and filled again from Meko. This run found a counting error of ours, which is fixed and has a test. No number changed.
-- `logs/fix.log`: the same 20 orders without and with a small fix for `freezegun`: failures in 17 of 20 runs, then in 0 of 20.
+- `logs/fix.log`: the same 20 orders without and with a small fix for `freezegun`: failures in 17 of 20 runs, then in 0 of 20. `logs/fix-plain-pytest.log`: the same without Shrug, with the two-test command.
 
 ## Limits
 
 Small numbers: one project, one cause, two tools, one or two orders. One more session got an empty ticket through a mistake in our script; it was thrown away and is not here.
+
+The agents under test ran as the same user as Meko's key file. Their tools were told not to read it, but nothing stopped a determined one. No session mentions the file.

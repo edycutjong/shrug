@@ -1,24 +1,24 @@
 # Shrug
 
-**When a test fails at random, your coding agent already knows why, because another agent met it before.**
+**When a test fails at random, your coding agent already knows why, because other agents met it before and the cause was proven.**
 
-Today it says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in any tool.
+Today it says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
 
 *Work in progress for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.* The command line works today. The web page, `shrug excuse` and the benchmark are not built yet.
 
 ## What happened when we tried it
 
-One project ([`freezegun`](https://github.com/spulec/freezegun)), two coding tools, small numbers. Everything is in [`evidence/p1b/`](evidence/p1b/README.md), the losses too.
+One project ([`freezegun`](https://github.com/spulec/freezegun)), one cause, two coding tools, small numbers. `freezegun` is our **development data**: the rule for naming a suspect was built on earlier runs of it. Everything is in [`evidence/p1b/`](evidence/p1b/README.md), the losses too.
 
-- **Without help:** 7 agents met a failure and finished their ticket. None named the cause. 2 ran the tests again until they passed, and did not mention it.
-- **Pooled:** the runs of 12 agents name the right test file from run 12 on. Alone, 10 of the 12 had too few runs to name anything.
+- **Without help:** 7 agents met a failure and finished their ticket. None named the cause. 5 said "flaky" or "not mine", which was true and helped nobody after them. 2 ran the tests again until they passed.
+- **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. How many runs it takes depends on which: drawn at random, 16 runs are right 57% of the time, 30 runs 80%, and up to 4% name a wrong file. A wrong name is what the next step is for.
 - **Proven:** a command of two tests fails 20 of 20 times with the cause and 0 of 20 without it.
-- **Known:** with the approved cause in Meko, 6 of 6 Cursor sessions named it and checked it. Without it, 0 of 4.
-- **Learned once:** a decision made with Claude Code was followed by Cursor on the next ticket in 2 of 2 rounds, unprompted. Without Meko, in 0 of 3.
+- **Known:** with the approved cause in Meko, 6 of 6 Cursor sessions on a small ticket named it and checked it, and so did the one Claude Code session. Without it, 0 of 4.
+- **Learned once:** a decision made with Claude Code was followed by Cursor on the next ticket in 2 of 2 rounds. The ticket didn't mention it; the rule text tells agents to search the team's memory first. Without Meko, in 0 of 3.
 
 In these runs a script gave the maintainer's yes. Shrug's records say "simulated".
 
-A strong model that is told to look finds this cause alone, for a few cents. The point is that nobody tells it to look, and that the next one doesn't have to.
+An agent can find this cause alone. A strong model that was told to look did in 9 of 9 tries ([`docs/method.md`](docs/method.md)), and two of our sessions without Meko named it after 15 and 16 test runs. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
 
 ## How it works
 
@@ -28,12 +28,12 @@ A strong model that is told to look finds this cause alone, for a few cents. The
 | Pool | `shrug pool` | asks of every condition: do tests fail more often after it? Arithmetic only | reads every agent's runs back |
 | Prove | `shrug prove` | 20 runs with the suspect, 20 without, then looks for the shortest command | the case file is a versioned artifact |
 | Approve | `shrug approve 1` | runs the command again, then shares the cause | promoted memory, and a document in the knowledge base |
-| Know | `shrug run`, `shrug check 1` | another agent, another failing test: it is told the cause and checks it in seconds | search by the failure, open the case file |
-| Withdraw | `shrug recheck 1`, `shrug retire 1` | a cause that no longer holds goes away, and Shrug asks again to be sure | delete, then search |
+| Know | `shrug run`, then `shrug check 1 --test <the failing test>` | another agent, another failing test: it is told the cause and checks it in seconds | search by the failure, open the case file |
+| Withdraw | `shrug recheck 1`, `shrug retire 1` | the first says whether the cause still holds, the second withdraws it and searches again to be sure it is gone | delete, then search |
 
 Also: `shrug share` for a team decision, `shrug gaps` for failures nobody could explain (from Meko's self-learning log), `shrug why 1` for the trail behind a case.
 
-**No model decides what is true.** Statistics name a suspect, the paired experiment proves it, a person approves it. The rules, with every threshold, were written down before the first benchmark: [`docs/method.md`](docs/method.md).
+**No model decides what is true.** Statistics name a suspect, the paired experiment proves it, a person approves it. The rules for naming and proving a cause, with every threshold, were written down before the first benchmark, and later changes are listed with their date: [`docs/method.md`](docs/method.md).
 
 Without Meko the tests run as always, and each agent is on its own. Nothing is lost: what could not be sent is sent later.
 
@@ -44,7 +44,7 @@ uv sync                                  # Python 3.10 or newer
 uv run shrug run -- pytest tests         # works without Meko: leaves a run card in .shrug/
 ```
 
-For the shared part you need a Meko key and a datapack: copy [`.env.example`](.env.example). For your agents: [`integrations/agent-rule.md`](integrations/agent-rule.md).
+For the shared part you need a Meko key and a datapack, as environment variables or in `~/.config/meko/meko.env`: [`.env.example`](.env.example) lists them. For your agents: [`integrations/`](integrations/README.md), with the rule text and the list of what they may call.
 
 Shrug must be installed in the environment your tests run in. If it isn't, the tests run as usual and Shrug says that there is no card.
 
@@ -52,7 +52,7 @@ Shrug must be installed in the environment your tests run in. If it isn't, the t
 
 A card holds which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a few conditions such as time zone and number of workers. It holds no file contents. A test that was interrupted, or never started, is not on it. With a plugin that retries failed tests, the first attempt counts.
 
-With Meko on, these go there too: your test command, the sentence in which the agent waves the failure away, the first line of an error message when Shrug asks about it, and the text of an approved cause. Before that, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
+With Meko on, these go there too: the names of the project, the tool and the agent, your test command, the sentence in which the agent waves the failure away, its private guess if it makes one, and its `Used:` line. When Shrug asks about a failure: the first line of the error message, or the start of the log you give to `shrug ask`. When you prove a cause, its case file (test names, commands, counts, error lines), already before you approve it; and after that the text you approve. Before anything is sent, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
 
 ## Tests
 

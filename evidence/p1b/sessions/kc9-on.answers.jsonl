@@ -1,0 +1,1 @@
+{"run": "5aabd385a64939c85b72195e3c0a14b74bc0178eba72b8ad8b34799dd64449d8", "state": "away", "found_by": "", "seconds": 5.0, "case": null, "test": "tests/test_ticking.py::test_ticking_monotonic[monotonic]", "lines": ["shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later."]}

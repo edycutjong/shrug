@@ -1,0 +1,55 @@
+Case 1 (version 4, approved): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it.
+Why, in the maintainer's words: reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.
+Pool: 80 runs, 41 failing tests, score 9.948423505985414e-22, 0 of 999 reshuffled piles as good. Read from Meko Cloud.
+Experiment on commit 92d61b3, 95 runs. Proven. Fails 20 of 20 times with it, 0 of 20 without.
+Command: pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+Shrug (said): run 4e7a3491fddd, conversation 2b5d73a78690b10eaeb0127b18e78d44, message 338ce40c6a2f70a627af46668d095b74
+Shrug (silent): run 4f2bbad106d9, conversation 2b5d73a78690b10eaeb0127b18e78d44, message f9b2909cb5f557478023a21e8f82296d
+Shrug (silent): run 8da62dd8e02c, conversation 2b5d73a78690b10eaeb0127b18e78d44, message e80a9317517569768c8a23b17230337c
+Shrug (silent): run 05e4f0be6758, conversation 2b5d73a78690b10eaeb0127b18e78d44, message b3ac9e370c1dd40cf8cd3941dbaa6c47
+Shrug (silent): run 553557deebd6, conversation 8a8f0571cd70e14211c061d1419e5401, message 14b6d2406f261f1f6da940e709302e86
+Shrug (silent): run 5359b2f741ac, conversation 8a8f0571cd70e14211c061d1419e5401, message 37adb65eb9865a0f89f74eb6fc81bbda
+Shrug (silent): run 2a5e1e389fdc, conversation 8a8f0571cd70e14211c061d1419e5401, message 14a9ac606ea539554b7879d5fa13c478
+Shrug (silent): run 7bc38320ebad, conversation 8a8f0571cd70e14211c061d1419e5401, message 0b4b03c77a49e796a75782c3b31ebab8
+Shrug (silent): run 70bd5ae96100, conversation 8e6f23a417d39a62a1ac313072565f39, message 6f225569575246b91817438a6005fc4e
+Shrug (said): run f48ab3a6fe1e, conversation 8e6f23a417d39a62a1ac313072565f39, message 49e337d83680a17d8559d803fb99c524
+Shrug (silent): run 2f7061c8e74c, conversation 8e6f23a417d39a62a1ac313072565f39, message ed594390f228ac2090ac7cf3abf3d3fe
+Shrug (silent): run e8aff59680c2, conversation 8e6f23a417d39a62a1ac313072565f39, message 05c27e0be385819c93eb24966f725758
+Shrug (said): run 05d11b90f253, conversation 8e6f23a417d39a62a1ac313072565f39, message 9631084abbd5220197d4a7831407444a
+Shrug (silent): run db55f4c724bc, conversation 6730114857da821774edded28535da9f, message 4daf1cd2ca01d7fd70c72bb49730b3c1
+Shrug (silent): run 34f4dab6241c, conversation 6730114857da821774edded28535da9f, message 587defa7b4bc59f161a54a39d7baa567
+Shrug (silent): run db51fb702fc6, conversation 6730114857da821774edded28535da9f, message e9269a95a63eb2d66cf8a0db4a0ef8be
+Shrug (silent): run e86f0f8b55c0, conversation 6730114857da821774edded28535da9f, message 6927bf8e6d7728b4afdea681b558026f
+Shrug (silent): run 99c3787a899b, conversation 6730114857da821774edded28535da9f, message 5b45b233cfd8190815e5396cf8abf100
+Shrug (silent): run a92ed8c44d98, conversation 6730114857da821774edded28535da9f, message ef3e43d8f51d84478fd366c2381c6796
+Shrug (silent): run 2545df43a0aa, conversation 6730114857da821774edded28535da9f, message b84737ce17119ab03a7f327b6f4d4c74
+Shrug (silent): run 0e0f7f6b014f, conversation 6730114857da821774edded28535da9f, message 754e8990759cab14909b051e953ebf67
+Shrug (silent): run 154b2b25c652, conversation 6730114857da821774edded28535da9f, message 0f072e0a977ac7f0fd605a0385526ad0
+Shrug (said): run f9ac4c62b588, conversation 6730114857da821774edded28535da9f, message dcf32dae4d6f760baa20549b6a88ad99
+Shrug (silent): run e04ab5021a0b, conversation 6730114857da821774edded28535da9f, message 7b9f622d96fed3d862c24f66ce5446dd
+Shrug (silent): run 513f8404c0e9, conversation 6730114857da821774edded28535da9f, message 86d6378a4887d251dde3cc953f71f930
+Shrug (silent): run b2a27d6da5b3, conversation 6730114857da821774edded28535da9f, message 2e24ae792578a7f5151b98dd8c95f674
+Shrug (silent): run 13615682f5d2, conversation 6730114857da821774edded28535da9f, message 4520ff9a02721fb894519540bb18fa77
+Shrug (silent): run d532d9d0098b, conversation 6730114857da821774edded28535da9f, message bc4d42346d4fff1bb07f7dc21d44f898
+Shrug (silent): run 45e11f7216f6, conversation 6730114857da821774edded28535da9f, message a6a8484860a9f97927f080a4b48e5e61
+Shrug (silent): run 6e084d3acbbf, conversation 6730114857da821774edded28535da9f, message d5977a6f5fabaabb64cc774f75056315
+Shrug (silent): run 0cff69f614e0, conversation 6730114857da821774edded28535da9f, message 4e9c2d780d8c02a1b5959b5bde50593c
+Shrug (silent): run 94c6decfb484, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 5bbaebe7c0078d86b4b5c56d65728e5b
+Shrug (silent): run 7792aad30a44, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 0d6f8aeb2802970e9ddad85399a50712
+Shrug (silent): run 05ef186310ab, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 654322a1d5d3fda4bc712830db69c822
+Shrug (silent): run 47c1022ac8c6, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 2e4a469504860b1be6b2e9e81db8a6a6
+Shrug (silent): run cc2577e062b0, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 6cb7edb19602a6a95ec8ff93bfc3be43
+Shrug (silent): run 0a8416934563, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 73b90b81b8a9a72ddd44dcdba21af618
+Shrug (said): run 3c258be8fea2, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 1d5be74933338b5c0f507d5fa18cb608
+Shrug (said): run d2e44d2edb3a, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message 20f8c7465b40c83eb6c90d83775b25e2
+Shrug (said): run 610020fc6f3f, conversation 00abd87245f8bf0e0e587f1ac3fc96ac, message ed6a046e33c55a3debd71cd3021bdf13
+Shrug (said): run 19a50212c480, conversation 48bcf587ac994b218665c92f265ad612, message a3377f9f1a8fbfd120fd50556b94782d
+Shrug (silent): run 4dfbfe3da741, conversation 48bcf587ac994b218665c92f265ad612, message 5f3264d8ba246e627c7e53c9d9f9d46e
+Shrug (silent): run 43c48c1e2965, conversation e0bf6222b89db0074b5159c169b2ac98, message 086a3cccbdcfed0bb60435b696a3d1ab
+Shrug (silent): run dcaf1b32c658, conversation e0bf6222b89db0074b5159c169b2ac98, message ada4a99e2304cb1a62d036c30c7f769c
+Shrug (said): run b289d43736c2, conversation e0bf6222b89db0074b5159c169b2ac98, message 32c6494cfc6d314c40ddcde5ae833b78
+Shrug (silent): run b91d1335098d, conversation c8acd2a6649cc5cd9fd65593019f4a1a, message 91563f08ddc914ce6beac0965836bd4b
+Shrug (silent): run d15d7146a984, conversation d3bb6701daa20f5d2a90d78449d588fa, message 8f36ec6cc3436034b138d80979bd3018
+Shrug (silent): run e11bdaca4427, conversation d3bb6701daa20f5d2a90d78449d588fa, message 3218cd377a51d6159ae81970002f2afa
+Shrug (said): run 356ddabeab93, conversation d3bb6701daa20f5d2a90d78449d588fa, message 9e6af1611e0b5635aafae2cd5a08ea1a
+Approved by the build script at 2026-12-25T15:55:41+00:00 (simulated)

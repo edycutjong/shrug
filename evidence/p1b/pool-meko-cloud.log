@@ -1,0 +1,12 @@
+Read from Meko Cloud: 35 conversations, 220 turns, 106 cards, 0 duplicates, 0 rejected.
+Run table rebuilt: 106 runs, 13177 results, 636 conditions, 59 shrugs.
+Read from Meko Cloud: 35 conversations, 220 turns, 106 cards, 0 duplicates, 0 rejected.
+SQL and engine agree on all 192 conditions.
+What fails after tests/test_utils.py, and because of which other failure: SQL and engine agree.
+The run table alone gives the same answer.
+102 runs in the pile, 47 different tests failed.
+Suspect: tests/test_utils.py::test_should_skip_non_cpython. Not proven.
+  Tests that ran after it: a failure in 69 of 80 runs.
+  Tests that ran before it, or without it: a failure in 2 of 92 runs.
+  score 3.2e-31; 0 of 999 reshuffled piles score as well.
+  It never ran without tests/test_utils.py::test_should_not_skip_cpython, so the pile can't tell them apart.

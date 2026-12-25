@@ -1,0 +1,1 @@
+{"run": "4919539f6dbcc51d4ae85ec53bf0e1c4dc8038f328de41b18642b77827b3f9f3", "state": "away", "found_by": "", "seconds": 0.0, "case": null, "test": "tests/test_class_import.py::test_import_after_start", "lines": ["shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later."]}

@@ -1,0 +1,7 @@
+# Plain pytest, without Shrug, in the container (Python 3.12, no network). 92d61b3 = unchanged, fix = with a change of tests/test_utils.py only.
+$ pytest -q tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+92d61b3: 1 failed, 1 passed in 1326493640.49s (15352 days, 22:27:20)
+fix:     2 passed in 0.27s
+$ pytest -q tests        # the project's own order
+92d61b3: 143 passed, 6 skipped, 4 warnings in 1.28s
+fix:     143 passed, 6 skipped, 4 warnings in 1.30s
