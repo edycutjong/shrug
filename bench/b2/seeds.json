@@ -1,0 +1,90 @@
+{
+ "freezegun-main": [
+  {
+   "seed": 7,
+   "first": "tests/test_datetimes.py::test_min_and_max",
+   "failures": 8
+  },
+  {
+   "seed": 9,
+   "first": "tests/test_datetimes.py::test_min_and_max",
+   "failures": 9
+  },
+  {
+   "seed": 11,
+   "first": "tests/test_datetimes.py::test_min_and_max",
+   "failures": 13
+  },
+  {
+   "seed": 12,
+   "first": "tests/test_datetimes.py::test_min_and_max",
+   "failures": 16
+  },
+  {
+   "seed": 13,
+   "first": "tests/test_ticking.py::test_ticking_monotonic",
+   "failures": 4
+  },
+  {
+   "seed": 17,
+   "first": "tests/test_ticking.py::test_ticking_monotonic",
+   "failures": 13
+  }
+ ],
+ "freezegun-split": [
+  {
+   "seed": 4,
+   "first": "tests/test_datetimes.py::test_min_and_max",
+   "failures": 13
+  },
+  {
+   "seed": 5,
+   "first": "tests/test_ticking.py::test_ticking_monotonic",
+   "failures": 14
+  }
+ ],
+ "crom-main": [
+  {
+   "seed": 7,
+   "first": "tests/test_model.py::TestFactorySerialization::test_string_list",
+   "failures": 4
+  },
+  {
+   "seed": 14,
+   "first": "tests/test_model.py::TestMagicMethods::test_not_multiple_instance",
+   "failures": 15
+  },
+  {
+   "seed": 15,
+   "first": "tests/test_model.py::TestFactorySerialization::test_recursion",
+   "failures": 5
+  },
+  {
+   "seed": 27,
+   "first": "tests/test_model.py::TestFactorySerialization::test_production_mode",
+   "failures": 21
+  },
+  {
+   "seed": 37,
+   "first": "tests/test_model.py::TestPropertyCache::test_cache_hierarchy",
+   "failures": 8
+  },
+  {
+   "seed": 40,
+   "first": "tests/test_model.py::TestAutoIdentifiers::test_no_ident",
+   "failures": 2
+  }
+ ],
+ "crom-split": [
+  {
+   "seed": 2,
+   "first": "tests/test_vocab.py::TestClassBuilder::test_aa_check",
+   "failures": 1
+  },
+  {
+   "seed": 9,
+   "first": "tests/test_identifiers.py::TestAutoIdentifiers::test_no_ident",
+   "failures": 3
+  }
+ ]
+}

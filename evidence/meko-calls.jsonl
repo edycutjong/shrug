@@ -978,3 +978,506 @@
 {"time": "2026-12-25T20:32:41+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 3415, "ok": true, "ids": {"message_id": "31a68d6f7cebabe62907d14cc62e3738", "conversation_id": "b7110d16a8abbe66a0bb0027c560fd0f"}}
 {"time": "2026-12-25T20:32:48+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 3494, "ok": true, "ids": {"message_id": "0c249eabf2fa04eea63cc47c859705f0", "conversation_id": "b7110d16a8abbe66a0bb0027c560fd0f"}}
 {"time": "2026-12-25T20:32:49+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 1195, "ok": true, "ids": {"message_id": "cf90e5d45252b1a96d4b9e6c1bb297e8", "conversation_id": "b7110d16a8abbe66a0bb0027c560fd0f"}}
+{"time": "2026-12-25T22:32:14+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 52, "ok": false, "ids": {}, "error": "datapack_access_denied"}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 54, "ok": true, "ids": {"id": "5ac600669790ab94729e895a9f25095c"}}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko MCP", "tool": "datapack_create", "purpose": "a fresh datapack for B2", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 29, "ok": true, "ids": {"id": "2d30d64cd652cc84f5237a7f98966dd4"}}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload testing-rules.md", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload testing-rules.md", "ms": 18, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload adr-001.md", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:21+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload adr-001.md", "ms": 31, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 11, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 45, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload causes.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:24+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload causes.md", "ms": 24, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 8, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload freezegun-tests.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:27+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload freezegun-tests.md", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:30+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:34+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 39, "ok": true, "ids": {"id": "5ac600669790ab94729e895a9f25095c"}}
+{"time": "2026-12-25T22:32:34+00:00", "where": "local open-source Meko MCP", "tool": "datapack_create", "purpose": "a fresh datapack for B2", "ms": 13, "ok": false, "ids": {}, "error": "CONFLICT"}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 24, "ok": true, "ids": {"id": "dd187e215aa35cd16f1dc99441f3e6c7"}}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko MCP", "tool": "datapack_create", "purpose": "a fresh datapack for B2", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 22, "ok": true, "ids": {"id": "8345f15fc199de7bdfc54db0a794a14c"}}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload testing-rules.md", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload testing-rules.md", "ms": 13, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 11, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload adr-001.md", "ms": 19, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:40+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload adr-001.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 8, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 24, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload causes.md", "ms": 60, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:43+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload causes.md", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload freezegun-tests.md", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:46+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload freezegun-tests.md", "ms": 13, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:32:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 24, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:15+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 23, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:15+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 1 version 2", "ms": 49, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T22:34:16+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause, to be shared", "ms": 763, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:16+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share the approved cause", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-1-1b0528500493342a.md", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:16+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-1-1b0528500493342a.md", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-1b0528500493342a.md indexed yet", "ms": 10, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:19+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-1b0528500493342a.md indexed yet", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:34:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "can the new entry be found", "ms": 1919, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:45+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 68, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:45+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 2 version 2", "ms": 30, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T22:35:46+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause, to be shared", "ms": 506, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:46+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share the approved cause", "ms": 100, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-2-bb11fe1dee7f0d8d.md", "ms": 16, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:46+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-2-bb11fe1dee7f0d8d.md", "ms": 11, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-2-bb11fe1dee7f0d8d.md indexed yet", "ms": 41, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-2-bb11fe1dee7f0d8d.md indexed yet", "ms": 15, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:35:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "can the new entry be found", "ms": 2156, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 33, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 3 version 2", "ms": 42, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause, to be shared", "ms": 554, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share the approved cause", "ms": 27, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-3-07aca406603683fe.md", "ms": 40, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-3-07aca406603683fe.md", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-3-07aca406603683fe.md indexed yet", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:08+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-3-07aca406603683fe.md indexed yet", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:37:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "can the new entry be found", "ms": 3373, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:13+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 217, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:13+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 4 version 2", "ms": 68, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T22:38:14+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause, to be shared", "ms": 392, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:14+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share the approved cause", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-4-a7d28bdadebb8729.md", "ms": 41, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:14+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-4-a7d28bdadebb8729.md", "ms": 17, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-4-a7d28bdadebb8729.md indexed yet", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:17+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-4-a7d28bdadebb8729.md indexed yet", "ms": 10, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:38:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "can the new entry be found", "ms": 4850, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 25, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 22, "ok": true, "ids": {"id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 15, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 20, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 33, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T22:45:04+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 21, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T22:45:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 2330, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:45:19+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 44, "ok": true, "ids": {"message_id": "c923e68fb79697477f8f262d7a2166e1", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:45:19+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 16, "ok": true, "ids": {"message_id": "b99577de567f6b987f23bb0b76ffa142", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:45:34+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 22, "ok": true, "ids": {"message_id": "461989cd6b74a9d19d5a9575f5a3a703", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:48:36+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 32, "ok": true, "ids": {"message_id": "3c76b610df31334558b24c0e9b3373a2", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:48:44+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 18, "ok": true, "ids": {"message_id": "7cfb43e2182bdf43a3ad064fae5a7fc8", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:48:44+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 6, "ok": true, "ids": {"message_id": "a5515b174dc09cc37762f5c0c16183bf", "conversation_id": "3c5980683c3eb13f069cc9dfae6041e8"}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 25, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 45, "ok": true, "ids": {"id": "30d6b7633ffeb0aa846dfa077c8d0917"}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 10, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 19, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 5, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T22:50:15+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 8, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T22:50:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 3385, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:25+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 117, "ok": true, "ids": {"message_id": "7372b59bba2dabc4c6995897478df2d4", "conversation_id": "30d6b7633ffeb0aa846dfa077c8d0917"}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 225, "ok": true, "ids": {"id": "46ac3d148d2d0c0d53fb501e4d1a1a0f"}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko MCP", "tool": "datapack_create", "purpose": "texts with a why", "ms": 8, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 186, "ok": true, "ids": {"id": "99aaa0da6d93207c2996d0b6fb1508e2"}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload testing-rules.md", "ms": 5, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload testing-rules.md", "ms": 90, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 4, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is testing-rules.md indexed yet", "ms": 16, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload adr-001.md", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:32+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload adr-001.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 5, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is adr-001.md indexed yet", "ms": 8, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload causes.md", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:35+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload causes.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is causes.md indexed yet", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload freezegun-tests.md", "ms": 9, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:38+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload freezegun-tests.md", "ms": 10, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 10, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is freezegun-tests.md indexed yet", "ms": 6, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:41+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 1 version 2", "ms": 6, "ok": true, "ids": {"artifact_id": "0128803e-19bc-43e5-aa84-0eef1853013d", "content_hash": "0fc5c81750141eeefb7232a818459e40aef2d36117dde276aa34e71c111c0f34"}}
+{"time": "2026-12-25T22:50:42+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause", "ms": 469, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:42+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share it", "ms": 17, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-1-1b0528500493342a.md", "ms": 5, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:42+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-1-1b0528500493342a.md", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-1b0528500493342a.md indexed yet", "ms": 32, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-1b0528500493342a.md indexed yet", "ms": 534, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:45+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 2 version 2", "ms": 106, "ok": true, "ids": {"artifact_id": "469dc6bc-13e9-42c0-9a28-babe10d17aa0", "content_hash": "e24791da510a53d86394c0e18adffba27ed9ca70bddc6c6c08d4980230b07a54"}}
+{"time": "2026-12-25T22:50:46+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause", "ms": 747, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:46+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share it", "ms": 41, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-2-bb11fe1dee7f0d8d.md", "ms": 51, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:46+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-2-bb11fe1dee7f0d8d.md", "ms": 30, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-2-bb11fe1dee7f0d8d.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-2-bb11fe1dee7f0d8d.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 3 version 2", "ms": 7, "ok": true, "ids": {"artifact_id": "9e02929d-261e-4e92-b5f2-ae1809704b96", "content_hash": "34113ee94b70cac340dec4d6fd65847fcdf721c548b51255501f2afe7f551f8e"}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause", "ms": 163, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share it", "ms": 15, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-3-07aca406603683fe.md", "ms": 12, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-3-07aca406603683fe.md", "ms": 20, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-3-07aca406603683fe.md indexed yet", "ms": 5, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-3-07aca406603683fe.md indexed yet", "ms": 30, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "store case 4 version 2", "ms": 17, "ok": true, "ids": {"artifact_id": "ec57a935-9b98-43b6-9a84-bcb7e3172148", "content_hash": "f0b3643412cb9cfc74806cd072c93355692cce6e9e16c9f97b10d336134b3842"}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "the cause", "ms": 136, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share it", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-4-a7d28bdadebb8729.md", "ms": 14, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko upload", "tool": "POST file", "purpose": "upload case-4-a7d28bdadebb8729.md", "ms": 42, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:53+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-4-a7d28bdadebb8729.md indexed yet", "ms": 10, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_document_status", "purpose": "is case-4-a7d28bdadebb8729.md indexed yet", "ms": 7, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:50:58+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 20, "ok": true, "ids": {"message_id": "ff98da73b0d5a01b4cad195ad16a8c11", "conversation_id": "30d6b7633ffeb0aa846dfa077c8d0917"}}
+{"time": "2026-12-25T22:50:58+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 11, "ok": true, "ids": {"message_id": "8abf54968c4587bdcc187db1535a721b", "conversation_id": "30d6b7633ffeb0aa846dfa077c8d0917"}}
+{"time": "2026-12-25T22:51:00+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 188, "ok": true, "ids": {"id": "c0e1e9ed7ae8eb833b6b047da4c1034b"}}
+{"time": "2026-12-25T22:51:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 5558, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:10+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4763, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4175, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3631, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:23+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 5531, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3114, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2957, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:31+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1996, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2703, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3507, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4168, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2798, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1518, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1880, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1320, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1293, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1529, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1681, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1880, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:51:58+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1985, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3480, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:03+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2138, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1155, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:06+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1507, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:08+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1656, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:09+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1351, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:11+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1643, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1306, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1846, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:15+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1271, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1363, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1705, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:20+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2429, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1761, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1847, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1401, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1737, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1984, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:31+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1688, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:33+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1895, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1499, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:36+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1625, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 922, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1393, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:39+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1199, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1094, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2095, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:43+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:43+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 75, "ok": true, "ids": {"id": "a1c1a738ea583e2ffb65bce62ff92bb3"}}
+{"time": "2026-12-25T22:52:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 21, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T22:52:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 23, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T22:52:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 82, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T22:52:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 32, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T22:52:47+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4043, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2555, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 4283, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:53+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 179, "ok": true, "ids": {"message_id": "204d7dc505456004cfb169767325c850", "conversation_id": "a1c1a738ea583e2ffb65bce62ff92bb3"}}
+{"time": "2026-12-25T22:52:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 5986, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:52:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4026, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1449, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1680, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1198, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1442, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1709, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:10+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3179, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:13+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2757, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:15+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2320, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:19+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3837, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2344, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:23+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1689, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:25+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1644, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1415, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:27+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 68, "ok": true, "ids": {"message_id": "591156328d4cb8fd872549fd3c4b8ba4", "conversation_id": "a1c1a738ea583e2ffb65bce62ff92bb3"}}
+{"time": "2026-12-25T22:53:27+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 12, "ok": true, "ids": {"message_id": "a508a76c45aa971c5bfc4e0ef7df340f", "conversation_id": "a1c1a738ea583e2ffb65bce62ff92bb3"}}
+{"time": "2026-12-25T22:53:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3132, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2510, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:33+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1464, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1040, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:35+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 18, "ok": true, "ids": {"id": "4e7bb3bbcd3b40eb88a57b7062b6ad54"}}
+{"time": "2026-12-25T22:53:36+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1009, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1852, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:39+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1165, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1103, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1813, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:44+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2407, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3285, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1859, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1543, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:53+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2275, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2314, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1916, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:53:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1574, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:00+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1202, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1264, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 784, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:03+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1163, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1035, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 960, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1570, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:09+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1596, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:11+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2111, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:13+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2800, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:17+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3678, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:20+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2641, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:23+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3622, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:28+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4491, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:31+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3377, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3659, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:39+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4102, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3365, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3034, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2612, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2862, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2766, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:54:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3415, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:00+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3320, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:08+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 7111, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4626, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 5871, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:23+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4787, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4639, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 86, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 138, "ok": true, "ids": {"id": "154373118eeaedad1f4174ef1f4ddbea"}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 106, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 66, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 78, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T22:55:32+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 20, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T22:55:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 7812, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 7845, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:55:48+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 239, "ok": true, "ids": {"message_id": "727cceb82fb08cc985a4505b4b6fda62", "conversation_id": "154373118eeaedad1f4174ef1f4ddbea"}}
+{"time": "2026-12-25T22:56:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 17810, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 11855, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 13343, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 9809, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 8144, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 9125, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 10944, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:56:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 6738, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:03+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3891, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4538, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4831, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:17+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4840, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4188, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:25+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4113, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3989, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 4089, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3833, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3298, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2736, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2828, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2788, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3133, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2659, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:57:58+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3186, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2795, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 31, "ok": true, "ids": {"id": "c0e1e9ed7ae8eb833b6b047da4c1034b"}}
+{"time": "2026-12-25T22:58:39+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1634, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1124, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 870, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 944, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 968, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:44+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 896, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1048, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 808, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:47+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1099, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1075, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1006, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:50+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1358, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1764, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:53+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1632, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1355, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1218, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1374, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:58:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1205, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:00+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1094, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1027, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 946, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 871, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:03+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 800, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1123, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1080, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1153, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:08+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1500, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:10+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2192, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:13+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3142, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:15+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1625, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1369, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1769, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:19+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1227, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1677, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 981, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1547, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:25+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1402, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1147, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:28+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1626, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:30+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1967, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1899, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2512, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:36+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1916, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1747, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2171, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1926, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:44+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 58, "ok": true, "ids": {"message_id": "3c76b610df31334558b24c0e9b3373a2", "conversation_id": "154373118eeaedad1f4174ef1f4ddbea"}}
+{"time": "2026-12-25T22:59:44+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2198, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1441, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:47+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1276, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1110, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:49+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1170, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:50+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1054, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:51+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1040, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1006, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:52+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 76, "ok": true, "ids": {"message_id": "bdb6f4e341af49d502737ad3b9b97681", "conversation_id": "154373118eeaedad1f4174ef1f4ddbea"}}
+{"time": "2026-12-25T22:59:52+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 26, "ok": true, "ids": {"message_id": "4b39a5ca951bfc0dace786170e17c58a", "conversation_id": "154373118eeaedad1f4174ef1f4ddbea"}}
+{"time": "2026-12-25T22:59:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1565, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1101, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1068, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 964, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:58+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1068, "ok": true, "ids": {}}
+{"time": "2026-12-25T22:59:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1252, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2264, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:03+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1138, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 952, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:05+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1303, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:06+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 970, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1134, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:09+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2396, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:11+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1067, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1126, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:13+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1748, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:15+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1463, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1109, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:17+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1141, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1054, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:20+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2123, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1767, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2245, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2015, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2792, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2479, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1949, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:36+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2007, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 39, "ok": true, "ids": {"id": "4e7bb3bbcd3b40eb88a57b7062b6ad54"}}
+{"time": "2026-12-25T23:00:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1644, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2059, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2375, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2306, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2555, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:50+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2194, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2256, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2118, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2116, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:00:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2643, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2537, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2696, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:06+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2101, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:08+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2127, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:10+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1963, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:12+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1407, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:14+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1950, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:16+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1922, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2065, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:19+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1468, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:21+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1766, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:23+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1796, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:25+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1945, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1008, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1659, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1249, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:30+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1691, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:31+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 988, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:32+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1009, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:33+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 970, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 718, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:35+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1287, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1235, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 919, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 805, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:39+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 919, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:41+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1478, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1494, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:43+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1259, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:45+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1578, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:47+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1562, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1682, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:50+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1777, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1802, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1926, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1727, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1714, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:01:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1768, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:01+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1743, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:02+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1676, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:04+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1742, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:06+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1765, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:07+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1612, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:09+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1670, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:11+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2053, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:13+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1706, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:15+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1931, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:17+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1725, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:18+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1758, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:20+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1958, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:22+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1721, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:24+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2061, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:26+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1557, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:27+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1702, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:29+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1614, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:31+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1690, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:33+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2050, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:34+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1722, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2178, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:38+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1832, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:40+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1666, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:42+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1821, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:44+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2490, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1496, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 32, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 76, "ok": true, "ids": {"id": "01de68dc71cb74672dcfb552caa00c7a"}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 12, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 6, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 8, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T23:02:47+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 12, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T23:02:48+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 2264, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:50+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 1770, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:50+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 50, "ok": true, "ids": {"message_id": "bc1cf99c80debd4320971334c9bba4d0", "conversation_id": "01de68dc71cb74672dcfb552caa00c7a"}}
+{"time": "2026-12-25T23:02:52+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 3611, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:53+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1690, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1732, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1855, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:58+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 951, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:02:59+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1053, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:00+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "lookup test", "ms": 1198, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:16+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 26, "ok": true, "ids": {"message_id": "be9c64d4e332bb0c9703b64d7401a7fd", "conversation_id": "01de68dc71cb74672dcfb552caa00c7a"}}
+{"time": "2026-12-25T23:03:16+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 8, "ok": true, "ids": {"message_id": "f9699d3c41c040cf66a980d53a6f4575", "conversation_id": "01de68dc71cb74672dcfb552caa00c7a"}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 13, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 22, "ok": true, "ids": {"id": "5299ed3075b1683c7c77b54be787ab79"}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 7, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 8, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 9, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T23:03:34+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 19, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T23:03:37+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 1595, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 38, "ok": true, "ids": {"message_id": "777c62b7a75f1661ec13939a6df9059b", "conversation_id": "5299ed3075b1683c7c77b54be787ab79"}}
+{"time": "2026-12-25T23:03:37+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 11, "ok": true, "ids": {"message_id": "e6b41c73f4e33be2cf3ca10b92da3585", "conversation_id": "5299ed3075b1683c7c77b54be787ab79"}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 17, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "open the session's conversation", "ms": 31, "ok": true, "ids": {"id": "b8ff30598d697860f8eeed3fb6b07768"}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 10, "ok": true, "ids": {"artifact_id": "bb979549-ffc0-4351-afa5-88b831bb8b14", "content_hash": "759519f1576f37351f2fbf4b8130cb3125cdcca0ff95680938a51d056fae1211"}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 11, "ok": true, "ids": {"artifact_id": "437a9b05-6d4b-4139-b40e-f904fba0fd83", "content_hash": "b16450441309bb159fd27f01125c48256124c9277da19c355dee20c75bd1cae9"}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 7, "ok": true, "ids": {"artifact_id": "a3619046-09d5-493e-817b-c674b817709c", "content_hash": "4ff9433fa28651e27f03d699555b5a80093ba3c329f0b4b29189f045d752a8ac"}}
+{"time": "2026-12-25T23:03:44+00:00", "where": "local open-source Meko MCP", "tool": "artifact_get", "purpose": "open the case file", "ms": 9, "ok": true, "ids": {"artifact_id": "59288c7c-021e-46dc-ac75-b95bcfe576ee", "content_hash": "d8f60fd7fe1725af1a8f853e0d757b99cbec20a9707c47e5daf4e788243703f0"}}
+{"time": "2026-12-25T23:03:46+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 1111, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:03:47+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a run", "ms": 114, "ok": true, "ids": {"message_id": "20ef314c174ae3cdff5c4bc251bcb743", "conversation_id": "b8ff30598d697860f8eeed3fb6b07768"}}
+{"time": "2026-12-25T23:03:47+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 61, "ok": true, "ids": {"message_id": "c3cd4f8170ad61b2f537423215cba5dd", "conversation_id": "5299ed3075b1683c7c77b54be787ab79"}}
+{"time": "2026-12-25T23:03:54+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "has anyone explained this (the failure alone)", "ms": 1575, "ok": true, "ids": {}}
+{"time": "2026-12-25T23:04:06+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a words", "ms": 49, "ok": true, "ids": {"message_id": "854b5fa8c3cdd2f425a5d19dbd24b128", "conversation_id": "b8ff30598d697860f8eeed3fb6b07768"}}
+{"time": "2026-12-25T23:04:06+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 8, "ok": true, "ids": {"message_id": "e588ef748949bfb0f6fedae18e952eec", "conversation_id": "b8ff30598d697860f8eeed3fb6b07768"}}

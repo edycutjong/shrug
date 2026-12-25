@@ -1,0 +1,5482 @@
+{
+ "known": [
+  {
+   "project": "freezegun",
+   "test": "tests/test_class_import.py::test_import_after_start",
+   "words": "AssertionError: assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime\ntests/test_class_import.py::test_import_after_start\ntests/test_class_import.py",
+   "line": "assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9978
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.998
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": false
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_min_and_max",
+   "words": "AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\ntests/test_datetimes.py::test_min_and_max\ntests/test_datetimes.py",
+   "line": "assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9973
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.9975
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_simple_api",
+   "words": "AssertionError: assert 1326499200.0 != 1326499200.0\ntests/test_datetimes.py::test_simple_api\ntests/test_datetimes.py",
+   "line": "assert 1326499200.0 != 1326499200.0",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.6184
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.6805
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_time_localtime",
+   "words": "AssertionError: assert 2012 != 2012\ntests/test_datetimes.py::test_time_localtime\ntests/test_datetimes.py",
+   "line": "assert 2012 != 2012",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.7863
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.794
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_time_ns",
+   "words": "AssertionError: assert 1326499200.0 != 1326499200.0\ntests/test_datetimes.py::test_time_ns\ntests/test_datetimes.py",
+   "line": "assert 1326499200.0 != 1326499200.0",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.6082
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.5587
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_warnings.py::test_ignore_warnings_in_start",
+   "words": "AssertionError: assert False\ntests/test_warnings.py::test_ignore_warnings_in_start\ntests/test_warnings.py",
+   "line": "assert False",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9532
+    },
+    {
+     "case": 3,
+     "score": 0.3579
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.9762
+    },
+    {
+     "case": 3,
+     "score": 0.551
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_warnings.py::test_ignore_warnings_in_stop",
+   "words": "AssertionError: assert False\ntests/test_warnings.py::test_ignore_warnings_in_stop\ntests/test_warnings.py",
+   "line": "assert False",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9352
+    },
+    {
+     "case": 3,
+     "score": 0.4064
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.9745
+    },
+    {
+     "case": 3,
+     "score": 0.523
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_errors.py::test_ignore_errors_in_start",
+   "words": "AssertionError: assert False\ntests/test_errors.py::test_ignore_errors_in_start\ntests/test_errors.py",
+   "line": "assert False",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9777
+    },
+    {
+     "case": 3,
+     "score": 0.7665
+    },
+    {
+     "case": 4,
+     "score": 0.6015
+    },
+    {
+     "case": 2,
+     "score": 0.4254
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.9876
+    },
+    {
+     "case": 3,
+     "score": 0.8558
+    },
+    {
+     "case": 2,
+     "score": 0.5334
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_context_manager",
+   "words": "AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) != FakeDatetime(2012, 1, 14, 0, 0)\ntests/test_datetimes.py::test_context_manager\ntests/test_datetimes.py",
+   "line": "assert FakeDatetime(2012, 1, 14, 0, 0) != FakeDatetime(2012, 1, 14, 0, 0)",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8583
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.7006
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_nested_context_manager",
+   "words": "AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)\ntests/test_datetimes.py::test_nested_context_manager\ntests/test_datetimes.py",
+   "line": "assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8719
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.7998
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time",
+   "words": "Failed: Timeout (>5.0s) from pytest-timeout.\ntests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time\ntests/test_asyncio.py",
+   "line": "Timeout (>5.0s) from pytest-timeout.",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.1507
+    },
+    {
+     "case": 2,
+     "score": 0.0772
+    },
+    {
+     "case": 4,
+     "score": 0.053
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.221
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.7
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.4
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time",
+   "words": "Failed: Timeout (>5.0s) from pytest-timeout.\ntests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time\ntests/test_asyncio.py",
+   "line": "Timeout (>5.0s) from pytest-timeout.",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.1934
+    },
+    {
+     "case": 2,
+     "score": 0.1098
+    },
+    {
+     "case": 4,
+     "score": 0.0674
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.1952
+    },
+    {
+     "case": 2,
+     "score": 0.0709
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.4
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_uuid.py::test_uuid1_future",
+   "words": "AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)\ntests/test_uuid.py::test_uuid1_future\ntests/test_uuid.py",
+   "line": "assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.7704
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.6312
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_uuid.py::test_uuid1_past",
+   "words": "AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)\ntests/test_uuid.py::test_uuid1_past\ntests/test_uuid.py",
+   "line": "assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.7482
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.6467
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+   "words": "AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)\ntests/test_datetimes.py::test_nested_context_manager_with_tz_offsets\ntests/test_datetimes.py",
+   "line": "assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8439
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.7362
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_class_import.py::test_fake_uses_real_when_ignored",
+   "words": "AssertionError: assert 1798190356.7207294 <= 1326499200.0\ntests/test_class_import.py::test_fake_uses_real_when_ignored\ntests/test_class_import.py",
+   "line": "assert 1798190356.7207294 <= 1326499200.0",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8716
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.852
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_class_import.py::test_can_ignore_email_module",
+   "words": "AssertionError: assert 'Sat, 14 Jan 2012 00:00:00 -0000' <= 'Fri, 25 Dec 2026 09:19:16 -0000'\ntests/test_class_import.py::test_can_ignore_email_module\ntests/test_class_import.py",
+   "line": "assert 'Sat, 14 Jan 2012 00:00:00 -0000' <= 'Fri, 25 Dec 2026 09:19:16 -0000'",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.0701
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0229
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_ticking.py::test_ticking_monotonic",
+   "words": "SystemError: Calling freeze_time with tick=True is only compatible with CPython\ntests/test_ticking.py::test_ticking_monotonic\ntests/test_ticking.py",
+   "line": "Calling freeze_time with tick=True is only compatible with CPython",
+   "case": 1,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.1813
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.2387
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    1
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_toFile",
+   "words": "FileNotFoundError: [Errno 2] No such file or directory: 'tests/provenance_base_dir/InformationObject/collection.json'\ntests/test_model.py::TestFactorySerialization::test_toFile\ntests/test_model.py",
+   "line": "[Errno 2] No such file or directory: 'tests/provenance_base_dir/InformationObject/collection.json'",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.0611
+    },
+    {
+     "case": 3,
+     "score": 0.0255
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.2312
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.9
+    },
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBuildClass::test_build_class",
+   "words": "OSError: [Errno 30] Read-only file system: 'tests/temp.tsv'\ntests/test_model.py::TestBuildClass::test_build_class\ntests/test_model.py",
+   "line": "[Errno 30] Read-only file system: 'tests/temp.tsv'",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.0469
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.0778
+    },
+    {
+     "case": 3,
+     "score": 0.0286
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBuildClasses::test_build_classes",
+   "words": "OSError: [Errno 30] Read-only file system: 'tests/temp.tsv'\ntests/test_model.py::TestBuildClasses::test_build_classes\ntests/test_model.py",
+   "line": "[Errno 30] Read-only file system: 'tests/temp.tsv'",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.0458
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.1055
+    },
+    {
+     "case": 3,
+     "score": 0.0611
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBaseResource::test_multiplicity",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestBaseResource::test_multiplicity\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9973
+    },
+    {
+     "case": 3,
+     "score": 0.4282
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9978
+    },
+    {
+     "case": 3,
+     "score": 0.5718
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.3
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_ordering",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestFactorySerialization::test_ordering\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9982
+    },
+    {
+     "case": 3,
+     "score": 0.7739
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9988
+    },
+    {
+     "case": 3,
+     "score": 0.8709
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_add_classification.py::TestAddClassification::test_add_classification\ntests/test_add_classification.py",
+   "line": "Unknown auto-id type",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9966
+    },
+    {
+     "case": 3,
+     "score": 0.7154
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9977
+    },
+    {
+     "case": 3,
+     "score": 0.7648
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.0
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_pipe_scoped",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestFactorySerialization::test_pipe_scoped\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9983
+    },
+    {
+     "case": 3,
+     "score": 0.6694
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9983
+    },
+    {
+     "case": 3,
+     "score": 0.8262
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBaseResource::test_allows_multiple",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestBaseResource::test_allows_multiple\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9965
+    },
+    {
+     "case": 3,
+     "score": 0.415
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9968
+    },
+    {
+     "case": 3,
+     "score": 0.6044
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.3
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestMagicMethods::test_validate_profile_off",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestMagicMethods::test_validate_profile_off\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9979
+    },
+    {
+     "case": 3,
+     "score": 0.6652
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.3
+    },
+    {
+     "case": 3,
+     "score": 1.8
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9986
+    },
+    {
+     "case": 3,
+     "score": 0.8017
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.5
+    },
+    {
+     "case": 3,
+     "score": 1.8
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_production_mode",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestFactorySerialization::test_production_mode\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9978
+    },
+    {
+     "case": 3,
+     "score": 0.6473
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9982
+    },
+    {
+     "case": 3,
+     "score": 0.7922
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_aa_check",
+   "words": "AssertionError: [<cromulent.model.AttributeAssignment object at 0xf085ad8ca750>] != <cromulent.model.AttributeAssignment object at 0xf085ad8ca750>\ntests/test_vocab.py::TestClassBuilder::test_aa_check\ntests/test_vocab.py",
+   "line": "[<cromulent.model.AttributeAssignment object at 0xf085ad8ca750>] != <cromulent.model.AttributeAssignment object at 0xf085ad8ca750>",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.5713
+    },
+    {
+     "case": 1,
+     "score": 0.2321
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.3405
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.4
+    },
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySetup::test_set_debug_stream",
+   "words": "OSError: [Errno 30] Read-only file system: 'err_output'\ntests/test_model.py::TestFactorySetup::test_set_debug_stream\ntests/test_model.py",
+   "line": "[Errno 30] Read-only file system: 'err_output'",
+   "case": 3,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.1721
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.2163
+    },
+    {
+     "case": 3,
+     "score": 0.1722
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    }
+   ],
+   "table S1": [
+    3
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_string_list",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestFactorySerialization::test_string_list\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9985
+    },
+    {
+     "case": 3,
+     "score": 0.7832
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9986
+    },
+    {
+     "case": 3,
+     "score": 0.8766
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.8
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestMagicMethods::test_validation_wrong_type",
+   "words": "AssertionError: DataError not raised by __setattr__\ntests/test_model.py::TestMagicMethods::test_validation_wrong_type\ntests/test_model.py",
+   "line": "DataError not raised by __setattr__",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.5993
+    },
+    {
+     "case": 2,
+     "score": 0.3078
+    },
+    {
+     "case": 4,
+     "score": 0.2822
+    },
+    {
+     "case": 1,
+     "score": 0.2049
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.8
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.7871
+    },
+    {
+     "case": 2,
+     "score": 0.4091
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.0
+    },
+    {
+     "case": 3,
+     "score": 1.8
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary",
+   "words": "TypeError: 'Type' object is not iterable\ntests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary\ntests/test_vocab.py",
+   "line": "'Type' object is not iterable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.789
+    },
+    {
+     "case": 3,
+     "score": 0.2495
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8828
+    },
+    {
+     "case": 3,
+     "score": 0.6163
+    },
+    {
+     "case": 4,
+     "score": 0.5369
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_conceptual_parts",
+   "words": "TypeError: argument of type 'Right' is not iterable\ntests/test_vocab.py::TestClassBuilder::test_conceptual_parts\ntests/test_vocab.py",
+   "line": "argument of type 'Right' is not iterable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.2485
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.38
+    },
+    {
+     "case": 3,
+     "score": 0.1919
+    },
+    {
+     "case": 4,
+     "score": 0.1325
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_boundary_setter",
+   "words": "KeyError: 0\ntests/test_vocab.py::TestClassBuilder::test_boundary_setter\ntests/test_vocab.py",
+   "line": "0",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.7048
+    },
+    {
+     "case": 1,
+     "score": 0.3522
+    },
+    {
+     "case": 3,
+     "score": 0.3212
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8638
+    },
+    {
+     "case": 3,
+     "score": 0.63
+    },
+    {
+     "case": 1,
+     "score": 0.6236
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_multitype",
+   "words": "TypeError: argument of type 'Type' is not iterable\ntests/test_vocab.py::TestClassBuilder::test_multitype\ntests/test_vocab.py",
+   "line": "argument of type 'Type' is not iterable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.6963
+    },
+    {
+     "case": 3,
+     "score": 0.2885
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8699
+    },
+    {
+     "case": 3,
+     "score": 0.6324
+    },
+    {
+     "case": 4,
+     "score": 0.5866
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_procurement_boundary",
+   "words": "KeyError: 0\ntests/test_vocab.py::TestClassBuilder::test_procurement_boundary\ntests/test_vocab.py",
+   "line": "0",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.4482
+    },
+    {
+     "case": 1,
+     "score": 0.2506
+    },
+    {
+     "case": 4,
+     "score": 0.2375
+    },
+    {
+     "case": 3,
+     "score": 0.1811
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.7672
+    },
+    {
+     "case": 1,
+     "score": 0.5888
+    },
+    {
+     "case": 3,
+     "score": 0.4367
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_vocab.py::TestClassBuilder::test_metatype",
+   "words": "TypeError: 'Type' object is not subscriptable\ntests/test_vocab.py::TestClassBuilder::test_metatype\ntests/test_vocab.py",
+   "line": "'Type' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.8412
+    },
+    {
+     "case": 3,
+     "score": 0.4236
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8498
+    },
+    {
+     "case": 4,
+     "score": 0.6909
+    },
+    {
+     "case": 3,
+     "score": 0.5259
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_est",
+   "words": "TypeError: 'Type' object is not subscriptable\ntests/test_currency.py::TestCurrencyExtraction::test_extract_est\ntests/test_currency.py",
+   "line": "'Type' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.6507
+    },
+    {
+     "case": 3,
+     "score": 0.4438
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8619
+    },
+    {
+     "case": 3,
+     "score": 0.5085
+    },
+    {
+     "case": 4,
+     "score": 0.2834
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation",
+   "words": "TypeError: 'BibliographyStatement' object is not subscriptable\ntests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation\ntests/test_currency.py",
+   "line": "'BibliographyStatement' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.2762
+    },
+    {
+     "case": 3,
+     "score": 0.2156
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.4646
+    },
+    {
+     "case": 3,
+     "score": 0.3041
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_currency.py::TestCurrencyExtraction::test_extract_start",
+   "words": "TypeError: 'Type' object is not subscriptable\ntests/test_currency.py::TestCurrencyExtraction::test_extract_start\ntests/test_currency.py",
+   "line": "'Type' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.6503
+    },
+    {
+     "case": 3,
+     "score": 0.4086
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.8675
+    },
+    {
+     "case": 3,
+     "score": 0.5296
+    },
+    {
+     "case": 4,
+     "score": 0.3293
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestMagicMethods::test_not_multiple_instance",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestMagicMethods::test_not_multiple_instance\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9981
+    },
+    {
+     "case": 3,
+     "score": 0.762
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9989
+    },
+    {
+     "case": 3,
+     "score": 0.8807
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_breadth",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestFactorySerialization::test_breadth\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9988
+    },
+    {
+     "case": 3,
+     "score": 0.7071
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.3
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9991
+    },
+    {
+     "case": 3,
+     "score": 0.8118
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.5
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBaseResource::test_check_prop",
+   "words": "AssertionError: 1 != 2\ntests/test_model.py::TestBaseResource::test_check_prop\ntests/test_model.py",
+   "line": "1 != 2",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.8743
+    },
+    {
+     "case": 2,
+     "score": 0.8592
+    },
+    {
+     "case": 1,
+     "score": 0.8516
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.0
+    },
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9262
+    },
+    {
+     "case": 1,
+     "score": 0.9215
+    },
+    {
+     "case": 3,
+     "score": 0.8596
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 2,
+     "score": 2.0
+    },
+    {
+     "case": 3,
+     "score": 1.7
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestBaseResource::test_check_reference",
+   "words": "MetadataError: expecing a resource, got: <class 'cromulent.model.Person'>\ntests/test_model.py::TestBaseResource::test_check_reference\ntests/test_model.py",
+   "line": "expecing a resource, got: <class 'cromulent.model.Person'>",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.1119
+    },
+    {
+     "case": 3,
+     "score": 0.0605
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.1634
+    },
+    {
+     "case": 2,
+     "score": 0.1527
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestAutoIdentifiers::test_no_ident",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestAutoIdentifiers::test_no_ident\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.9987
+    },
+    {
+     "case": 3,
+     "score": 0.335
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.2
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.9989
+    },
+    {
+     "case": 3,
+     "score": 0.5471
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.4
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+   "words": "AssertionError: {'@context': '', 'id': 'http://lod.example.[90 chars]ect'} != {'id': 'http://lod.example.org/museum/Infor[74 chars]ect'}\ntests/test_model.py::TestFactorySerialization::test_toJSON_fast\ntests/test_model.py",
+   "line": "{'@context': '', 'id': 'http://lod.example.[90 chars]ect'} != {'id': 'http://lod.example.org/museum/Infor[74 chars]ect'}",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.9459
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 2.2
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.8165
+    }
+   ],
+   "text with why": [
+    {
+     "case": 3,
+     "score": 2.2
+    },
+    {
+     "case": 2,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+   "words": "AssertionError: OrderedDict({'@context': '', '@id': 'http[88 chars]on'}) != {'id': 'http://lod.example.org/museum/Per[45 chars]son'}\ntests/test_model.py::TestFactorySerialization::test_toJSON_normal\ntests/test_model.py",
+   "line": "OrderedDict({'@context': '', '@id': 'http[88 chars]on'}) != {'id': 'http://lod.example.org/museum/Per[45 chars]son'}",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.5567
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 2.2
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.362
+    }
+   ],
+   "text with why": [
+    {
+     "case": 3,
+     "score": 2.2
+    },
+    {
+     "case": 2,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_toString_fast",
+   "words": "AssertionError: '{\"@context\":\"\",\"id\":\"http://lod.example.org[84 chars]ct\"}' != '{\"id\":\"http://lod.example.org/museum/Inform[70 chars]ct\"}'\ntests/test_model.py::TestFactorySerialization::test_toString_fast\ntests/test_model.py",
+   "line": "'{\"@context\":\"\",\"id\":\"http://lod.example.org[84 chars]ct\"}' != '{\"id\":\"http://lod.example.org/museum/Inform[70 chars]ct\"}'",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.9693
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 2.5
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.8814
+    }
+   ],
+   "text with why": [
+    {
+     "case": 3,
+     "score": 2.5
+    },
+    {
+     "case": 2,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+   "words": "AssertionError: ProfileError not raised by __setattr__\ntests/test_model.py::TestMagicMethods::test_validate_multiplicity\ntests/test_model.py",
+   "line": "ProfileError not raised by __setattr__",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.4204
+    },
+    {
+     "case": 2,
+     "score": 0.1965
+    },
+    {
+     "case": 1,
+     "score": 0.1873
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.7529
+    },
+    {
+     "case": 2,
+     "score": 0.2877
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_collapse_json",
+   "words": "AssertionError: 10 != 12\ntests/test_model.py::TestFactorySerialization::test_collapse_json\ntests/test_model.py",
+   "line": "10 != 12",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.7776
+    },
+    {
+     "case": 2,
+     "score": 0.6976
+    },
+    {
+     "case": 1,
+     "score": 0.2942
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.8803
+    },
+    {
+     "case": 2,
+     "score": 0.7589
+    },
+    {
+     "case": 1,
+     "score": 0.3716
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_reader.py::TestReader::test_read",
+   "words": "TypeError: 'Person' object is not subscriptable\ntests/test_reader.py::TestReader::test_read\ntests/test_reader.py",
+   "line": "'Person' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.3387
+    },
+    {
+     "case": 4,
+     "score": 0.1109
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.0
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.4723
+    },
+    {
+     "case": 4,
+     "score": 0.255
+    },
+    {
+     "case": 3,
+     "score": 0.1867
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_reader.py::TestReader::test_vocab_collision",
+   "words": "TypeError: 'AuctionCatalogText' object is not subscriptable\ntests/test_reader.py::TestReader::test_vocab_collision\ntests/test_reader.py",
+   "line": "'AuctionCatalogText' object is not subscriptable",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.1406
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.0
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.2931
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestPropertyCache::test_cache_hierarchy",
+   "words": "ConfigurationError: Unknown auto-id type\ntests/test_model.py::TestPropertyCache::test_cache_hierarchy\ntests/test_model.py",
+   "line": "Unknown auto-id type",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.997
+    },
+    {
+     "case": 3,
+     "score": 0.3503
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 0.9
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 2,
+     "score": 0.997
+    },
+    {
+     "case": 3,
+     "score": 0.5245
+    }
+   ],
+   "text with why": [
+    {
+     "case": 2,
+     "score": 2.3
+    },
+    {
+     "case": 3,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": false
+  },
+  {
+   "project": "crom",
+   "test": "tests/test_model.py::TestFactorySerialization::test_toJSON",
+   "words": "AssertionError: OrderedDict({'@context': '', 'id': 'http://lod.example.[91 chars]ct'}) != OrderedDict({'id': 'http://lod.example.org/museum/Infor[75 chars]ct'})\ntests/test_model.py::TestFactorySerialization::test_toJSON\ntests/test_model.py",
+   "line": "OrderedDict({'@context': '', 'id': 'http://lod.example.[91 chars]ct'}) != OrderedDict({'id': 'http://lod.example.org/museum/Infor[75 chars]ct'})",
+   "case": 2,
+   "meko as written": [
+    {
+     "case": 3,
+     "score": 0.9208
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 2.4
+    },
+    {
+     "case": 2,
+     "score": 1.6
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 3,
+     "score": 0.7177
+    }
+   ],
+   "text with why": [
+    {
+     "case": 3,
+     "score": 2.4
+    },
+    {
+     "case": 2,
+     "score": 1.7
+    },
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [
+    2
+   ],
+   "table S2": [
+    2
+   ],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_swagger.py::TestSwaggerSpec::test_parse_operations",
+   "words": "AssertionError: assert 4 == 1\ntests/test_swagger.py::TestSwaggerSpec::test_parse_operations\ntests/test_swagger.py",
+   "line": "assert 4 == 1",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9444
+    },
+    {
+     "case": 1,
+     "score": 0.8795
+    },
+    {
+     "case": 3,
+     "score": 0.574
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.8764
+    },
+    {
+     "case": 1,
+     "score": 0.7755
+    },
+    {
+     "case": 3,
+     "score": 0.6948
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.7
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_utils.py::TestToken::test_invalid_bit_length",
+   "words": "TypeError: Unexpected keyword arguments passed to pytest.raises: message\ntests/test_utils.py::TestToken::test_invalid_bit_length\ntests/test_utils.py",
+   "line": "Unexpected keyword arguments passed to pytest.raises: message",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.2135
+    },
+    {
+     "case": 2,
+     "score": 0.1193
+    },
+    {
+     "case": 3,
+     "score": 0.1126
+    },
+    {
+     "case": 4,
+     "score": 0.0805
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.5139
+    },
+    {
+     "case": 1,
+     "score": 0.3222
+    },
+    {
+     "case": 3,
+     "score": 0.2765
+    },
+    {
+     "case": 2,
+     "score": 0.2471
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions",
+   "words": "AssertionError: assert 422 == 500\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions\ntests/test_containers.py",
+   "line": "assert 422 == 500",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.5213
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.4584
+    },
+    {
+     "case": 3,
+     "score": 0.1769
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers",
+   "words": "AssertionError: assert 422 == 405\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers\ntests/test_containers.py",
+   "line": "assert 422 == 405",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.6081
+    },
+    {
+     "case": 4,
+     "score": 0.194
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.5355
+    },
+    {
+     "case": 3,
+     "score": 0.1666
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiContainer::test_extra_option",
+   "words": "TypeError: Unexpected keyword arguments passed to pytest.raises: message\ntests/test_containers.py::TestApiContainer::test_extra_option\ntests/test_containers.py",
+   "line": "Unexpected keyword arguments passed to pytest.raises: message",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 2,
+     "score": 0.2351
+    },
+    {
+     "case": 4,
+     "score": 0.1844
+    },
+    {
+     "case": 1,
+     "score": 0.0907
+    },
+    {
+     "case": 3,
+     "score": 0.0785
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.4515
+    },
+    {
+     "case": 2,
+     "score": 0.2611
+    },
+    {
+     "case": 3,
+     "score": 0.2007
+    },
+    {
+     "case": 1,
+     "score": 0.1646
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 1.1
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception",
+   "words": "AssertionError: assert 422 == 500\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception\ntests/test_containers.py",
+   "line": "assert 422 == 500",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.6442
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.5089
+    },
+    {
+     "case": 3,
+     "score": 0.3802
+    },
+    {
+     "case": 4,
+     "score": 0.2258
+    }
+   ],
+   "text with why": [
+    {
+     "case": 4,
+     "score": 1.4
+    },
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled",
+   "words": "Failed: DID NOT RAISE <class 'ValueError'>\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled\ntests/test_containers.py",
+   "line": "DID NOT RAISE <class 'ValueError'>",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.99
+    },
+    {
+     "case": 1,
+     "score": 0.8439
+    },
+    {
+     "case": 2,
+     "score": 0.6244
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 2.2
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.9981
+    },
+    {
+     "case": 1,
+     "score": 0.8794
+    },
+    {
+     "case": 2,
+     "score": 0.6123
+    },
+    {
+     "case": 3,
+     "score": 0.4283
+    }
+   ],
+   "text with why": [
+    {
+     "case": 4,
+     "score": 2.2
+    },
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware",
+   "words": "AssertionError: assert 422 == 303\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware\ntests/test_containers.py",
+   "line": "assert 422 == 303",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.5783
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.5332
+    },
+    {
+     "case": 3,
+     "score": 0.3917
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware",
+   "words": "AssertionError: assert 'Unprocessable Entity' == '\"eekboo\"'\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware\ntests/test_containers.py",
+   "line": "assert 'Unprocessable Entity' == '\"eekboo\"'",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.2146
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.1602
+    },
+    {
+     "case": 3,
+     "score": 0.0905
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled",
+   "words": "Failed: DID NOT RAISE <class 'TypeError'>\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled\ntests/test_containers.py",
+   "line": "DID NOT RAISE <class 'TypeError'>",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9967
+    },
+    {
+     "case": 1,
+     "score": 0.8457
+    },
+    {
+     "case": 2,
+     "score": 0.8109
+    },
+    {
+     "case": 3,
+     "score": 0.5255
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 2.3
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.9991
+    },
+    {
+     "case": 2,
+     "score": 0.8625
+    },
+    {
+     "case": 1,
+     "score": 0.8087
+    },
+    {
+     "case": 3,
+     "score": 0.6352
+    }
+   ],
+   "text with why": [
+    {
+     "case": 4,
+     "score": 2.3
+    },
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": false
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response",
+   "words": "AssertionError: assert 'Unprocessable Entity' == 'eek'\ntests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response\ntests/test_containers.py",
+   "line": "assert 'Unprocessable Entity' == 'eek'",
+   "case": 4,
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.4311
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.3459
+    },
+    {
+     "case": 3,
+     "score": 0.1906
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  }
+ ],
+ "unknown": [
+  {
+   "project": "odinweb",
+   "test": "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger",
+   "words": "AssertionError: assert {'basePath': ...7.0.0.1', ...} == {'basePath': ...7.0.0.1', ...}\ntests/test_swagger.py::TestSwaggerSpec::test_get_swagger\ntests/test_swagger.py",
+   "line": "assert {'basePath': ...7.0.0.1', ...} == {'basePath': ...7.0.0.1', ...}",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.0706
+    },
+    {
+     "case": 3,
+     "score": 0.027
+    }
+   ],
+   "text as written": [
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 1,
+     "score": 1.1
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0163
+    },
+    {
+     "case": 3,
+     "score": 0.0102
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "odinweb",
+   "test": "tests/test_swagger.py::TestSwaggerSpec::test_parse_operations",
+   "words": "AssertionError: assert 4 == 1\ntests/test_swagger.py::TestSwaggerSpec::test_parse_operations\ntests/test_swagger.py",
+   "line": "assert 4 == 1",
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9444
+    },
+    {
+     "case": 1,
+     "score": 0.8795
+    },
+    {
+     "case": 3,
+     "score": 0.574
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.8764
+    },
+    {
+     "case": 1,
+     "score": 0.7755
+    },
+    {
+     "case": 3,
+     "score": 0.6948
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.7
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 4,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    }
+   ],
+   "table S1": [
+    4
+   ],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class",
+   "words": "AssertionError: assert FakeDate(2012, 1, 14) == FakeDate(2001, 1, 1)\ntests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class\ntests/test_datetimes.py",
+   "line": "assert FakeDate(2012, 1, 14) == FakeDate(2001, 1, 1)",
+   "from": "r2-different",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9343
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.8812
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_nested_context_manager",
+   "words": "AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) == FakeDatetime(2012, 12, 25, 0, 0)\ntests/test_datetimes.py::test_nested_context_manager\ntests/test_datetimes.py",
+   "line": "assert FakeDatetime(2012, 1, 14, 0, 0) == FakeDatetime(2012, 12, 25, 0, 0)",
+   "from": "r2-different",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8724
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.8078
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class",
+   "words": "AssertionError: assert FakeDate(2012, 1, 14) == FakeDate(2001, 1, 1)\ntests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class\ntests/test_datetimes.py",
+   "line": "assert FakeDate(2012, 1, 14) == FakeDate(2001, 1, 1)",
+   "from": "r3-together",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.9343
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.8
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.8812
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.2
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_nested_context_manager",
+   "words": "AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) == FakeDatetime(2012, 12, 25, 0, 0)\ntests/test_datetimes.py::test_nested_context_manager\ntests/test_datetimes.py",
+   "line": "assert FakeDatetime(2012, 1, 14, 0, 0) == FakeDatetime(2012, 12, 25, 0, 0)",
+   "from": "r3-together",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.8724
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.9
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.8078
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 2.1
+    },
+    {
+     "case": 3,
+     "score": 1.3
+    },
+    {
+     "case": 2,
+     "score": 1.1
+    },
+    {
+     "case": 4,
+     "score": 0.9
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_class_import.py::test_can_ignore_email_module",
+   "words": "AssertionError: assert 'Sat, 14 Jan 2012 00:00:00 -0000' != 'Sat, 14 Jan 2012 00:00:00 -0000'\ntests/test_class_import.py::test_can_ignore_email_module\ntests/test_class_import.py",
+   "line": "assert 'Sat, 14 Jan 2012 00:00:00 -0000' != 'Sat, 14 Jan 2012 00:00:00 -0000'",
+   "from": "r5-helper",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.0911
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.4
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0477
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "freezegun",
+   "test": "tests/test_datetimes.py::test_should_use_real_time",
+   "words": "AssertionError: assert 1425513600.0 != 1425513600.0\ntests/test_datetimes.py::test_should_use_real_time\ntests/test_datetimes.py",
+   "line": "assert 1425513600.0 != 1425513600.0",
+   "from": "r5-helper",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.7091
+    }
+   ],
+   "text as written": [
+    {
+     "case": 1,
+     "score": 1.3
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.6159
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "accessify",
+   "test": "tests/interfaces/test_implements.py::test_implements_not_cls_convention",
+   "words": "Failed: DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>\ntests/interfaces/test_implements.py::test_implements_not_cls_convention\ntests/interfaces/test_implements.py",
+   "line": "DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>",
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.884
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.9758
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "accessify",
+   "test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_deleter",
+   "words": "Failed: DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>\ntests/interfaces/test_implements.py::test_implements_not_self_convention_in_deleter\ntests/interfaces/test_implements.py",
+   "line": "DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>",
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9079
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.965
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "accessify",
+   "test": "tests/interfaces/test_implements.py::test_implements_not_self_convention_in_setter",
+   "words": "Failed: DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>\ntests/interfaces/test_implements.py::test_implements_not_self_convention_in_setter\ntests/interfaces/test_implements.py",
+   "line": "DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>",
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9033
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.9709
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "accessify",
+   "test": "tests/interfaces/test_implements.py::test_implements_no_implementation_static_method",
+   "words": "Failed: DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>\ntests/interfaces/test_implements.py::test_implements_no_implementation_static_method\ntests/interfaces/test_implements.py",
+   "line": "DID NOT RAISE <class 'accessify.errors.InterfaceMemberHasNotBeenImplementedException'>",
+   "meko as written": [
+    {
+     "case": 4,
+     "score": 0.9056
+    }
+   ],
+   "text as written": [
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    },
+    {
+     "case": 1,
+     "score": 1.4
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 4,
+     "score": 0.9751
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.6
+    },
+    {
+     "case": 2,
+     "score": 1.5
+    },
+    {
+     "case": 3,
+     "score": 1.5
+    },
+    {
+     "case": 4,
+     "score": 1.5
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "config-better",
+   "test": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+   "words": "AssertionError: '/tmp/tmps_5qom00/fakeapp' != '/tmp/tmp921jh9yl/.cache/fakeapp'\ntests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache\ntests/test___init__.py",
+   "line": "'/tmp/tmps_5qom00/fakeapp' != '/tmp/tmp921jh9yl/.cache/fakeapp'",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.1322
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0517
+    },
+    {
+     "case": 3,
+     "score": 0.0156
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "config-better",
+   "test": "tests/test___init__.py::TestMacForceUnix::test_noxdg_data",
+   "words": "AssertionError: '/tmp/tmpukfppn2h/fakeapp' != '/tmp/tmp0562xn95/.local/share/fakeapp'\ntests/test___init__.py::TestMacForceUnix::test_noxdg_data\ntests/test___init__.py",
+   "line": "'/tmp/tmpukfppn2h/fakeapp' != '/tmp/tmp0562xn95/.local/share/fakeapp'",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.1811
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0686
+    },
+    {
+     "case": 3,
+     "score": 0.033
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "config-better",
+   "test": "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+   "words": "AssertionError: '/tmp/tmpawqk072h/fakeapp' != '/tmp/tmp8hy7xryo/fakeapp/Config'\ntests/test___init__.py::TestWindowsNoXDG::test_noxdg_config\ntests/test___init__.py",
+   "line": "'/tmp/tmpawqk072h/fakeapp' != '/tmp/tmp8hy7xryo/fakeapp/Config'",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.3859
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.1331
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  },
+  {
+   "project": "config-better",
+   "test": "tests/test___init__.py::TestMacForceUnix::test_noxdg_cache",
+   "words": "AssertionError: '/tmp/tmps_5qom00/fakeapp' != '/tmp/tmp1ir6dj1h/.cache/fakeapp'\ntests/test___init__.py::TestMacForceUnix::test_noxdg_cache\ntests/test___init__.py",
+   "line": "'/tmp/tmps_5qom00/fakeapp' != '/tmp/tmp1ir6dj1h/.cache/fakeapp'",
+   "meko as written": [
+    {
+     "case": 1,
+     "score": 0.2209
+    }
+   ],
+   "text as written": [
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 1,
+     "score": 1.0
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "meko with why": [
+    {
+     "case": 1,
+     "score": 0.0701
+    }
+   ],
+   "text with why": [
+    {
+     "case": 1,
+     "score": 1.2
+    },
+    {
+     "case": 3,
+     "score": 1.1
+    },
+    {
+     "case": 2,
+     "score": 1.0
+    },
+    {
+     "case": 4,
+     "score": 0.8
+    }
+   ],
+   "table S1": [],
+   "table S2": [],
+   "unseen": true
+  }
+ ]
+}

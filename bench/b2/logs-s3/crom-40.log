@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Using --random-order-bucket=module
+Using --random-order-seed=40
+
+...
+______________________ TestAutoIdentifiers.test_no_ident _______________________
+
+self = <tests.test_model.TestAutoIdentifiers testMethod=test_no_ident>
+
+    def test_no_ident(self):
+    
+    	model.factory.auto_assign_id = True
+    	p1 = model.Person()	# auto assigned
+    	p2 = model.Person(ident=None) # auto assigned
+    	p3 = model.Person(ident="") # bnode explicitly
+    
+>   	self.assertTrue(p1.id.startswith('http'))
+E    AssertionError: False is not true
+
+tests/test_model.py:343: AssertionError
+________________________ TestClassBuilder.test_aa_check ________________________
+
+self = <tests.test_vocab.TestClassBuilder testMethod=test_aa_check>
+
+    def test_aa_check(self):
+    
+    	# Make sure that some other test hasn't set it
+    	try:
+    		del model.AttributeAssignment.set_assigned_property
+    	except:
+    		pass
+    
+    	t = model.Type()
+    	aa = model.AttributeAssignment()
+    	# First check that aa accepts a type
+    	aa.assigned_property = t
+    	# And will not accept a string
+    	self.assertRaises(model.DataError, aa.__setattr__, "assigned_property", "classified_as")
+    
+    	# Check we can set anything to assigned / assigned_to
+    	aa.assigned_property = None
+    	aa.assigned = aa
+    	aa.assigned_to = aa
+>   	self.assertEqual(aa.assigned, aa)
+E    AssertionError: [<cromulent.model.AttributeAssignment object at 0xf7c01a1ec590>] != <cromulent.model.AttributeAssignment object at 0xf7c01a1ec590>
+...
+=========================== short test summary info ============================
+FAILED tests/test_model.py::TestAutoIdentifiers::test_no_ident - AssertionErr...
+FAILED tests/test_vocab.py::TestClassBuilder::test_aa_check - AssertionError:...
+=================== 2 failed, 83 passed, 4 warnings in 0.85s ===================

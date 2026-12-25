@@ -12,9 +12,20 @@ Built by `python bench/table.py` from the files beside it. The method and its th
 | odinweb | 14 | suspect | `test_swagger.py::TestSwaggerSpec::test_get_swagger` | the pool | 104 |
 | accessify | 12 | not enough | none | nobody | 0 |
 
-## B1. Piles of runs
+## B1. Piles of runs: how often the right cause is named
 
-Not measured yet.
+Each cell is **right / wrong**, in percent, of 900 piles drawn without replacement from the case's 60 recorded runs (seeds 1, 2, 3). The rest named nothing. One agent that pays for n runs itself has the same numbers as a pool of n.
+
+| Case | Arm | 3 runs (one agent, Meko off) | 8 | 12 | 14 | 16 | 20 | 30 |
+|---|---|---|---|---|---|---|---|---|
+| freezegun | **pool, by cause (Shrug)** | 0 / 0 | 5 / 1 | 58 / 2 | 81 / 1 | 95 / 0 | 100 / 0 | 100 / 0 |
+| freezegun | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 99 / 0 | 100 / 0 |
+| crom | **pool, by cause (Shrug)** | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| crom | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8 / 0 |
+| odinweb | **pool, by cause (Shrug)** | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 58 / 1 | 100 / 0 | 100 / 0 |
+| odinweb | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 57 / 0 | 100 / 0 |
+
+In the suite's own order, without extra runs: freezegun shows 0 failures; crom shows 6 failures; odinweb shows 4 failures.
 
 ## B1. The rivals that need somebody to decide to look
 
@@ -45,4 +56,4 @@ Not measured yet.
 
 ## B3. The excuse
 
-Not finished: 1 of 36 verdicts.
+Not finished: 11 of 36 verdicts.

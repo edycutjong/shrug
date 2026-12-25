@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Using --random-order-bucket=module
+Using --random-order-seed=37
+
+...
+____________________ TestPropertyCache.test_cache_hierarchy ____________________
+
+self = <tests.test_model.TestPropertyCache testMethod=test_cache_hierarchy>
+
+    def test_cache_hierarchy(self):
+>   	o = model.HumanMadeObject()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_model.py:445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cromulent/model.py:688: in __init__
+    super(BaseResource, self).__init__(ident)
+cromulent/model.py:665: in __init__
+    self.id = factory.generate_id(self)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cromulent.model.CromulentFactory object at 0xe4ba9442ec30>
+what = <cromulent.model.HumanMadeObject object at 0xe4ba942bd730>
+auto_type = 'broken'
+
+    def generate_id(self, what, auto_type=None):
+    	if auto_type == None:
+    		auto_type = self.auto_id_type
+    
+    	if auto_type == "int":
+    		# increment and return
+    		self._auto_id_int += 1
+    		slug = self._auto_id_int
+    	elif auto_type == "int-per-segment":
+    		curr = self._auto_id_segments.get(what._uri_segment, -1)
+    		curr += 1
+    		self._auto_id_segments[what._uri_segment] = curr
+    		slug = self._auto_id_segments[what._uri_segment]
+    	elif auto_type == "int-per-type":
+    		t = type(what).__name__
+    		curr = self._auto_id_types.get(t, -1)
+    		curr += 1
+    		self._auto_id_types[t] = curr
+    		slug = self._auto_id_types[t]
+...
+=========================== short test summary info ============================
+FAILED tests/test_model.py::TestPropertyCache::test_cache_hierarchy - cromule...
+FAILED tests/test_model.py::TestBaseResource::test_multiplicity - cromulent.m...
+FAILED tests/test_vocab.py::TestClassBuilder::test_procurement_boundary - cro...
+FAILED tests/test_vocab.py::TestClassBuilder::test_aa_check - cromulent.model...
+FAILED tests/test_vocab.py::TestClassBuilder::test_conceptual_parts - cromule...
+FAILED tests/test_vocab.py::TestClassBuilder::test_multitype - cromulent.mode...
+FAILED tests/test_vocab.py::TestClassBuilder::test_boundary_setter - cromulen...
+FAILED tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary
+=================== 8 failed, 77 passed, 4 warnings in 1.29s ===================

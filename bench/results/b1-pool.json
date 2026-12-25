@@ -1,0 +1,1067 @@
+{
+ "draws": 300,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "cases": {
+  "freezegun": {
+   "key": [
+    "tests/test_utils.py"
+   ],
+   "rules": {
+    "cause": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 17,
+       "wrong": 1,
+       "nothing": 282
+      },
+      "2": {
+       "right": 17,
+       "wrong": 4,
+       "nothing": 279
+      },
+      "3": {
+       "right": 13,
+       "wrong": 3,
+       "nothing": 284
+      }
+     },
+     "10": {
+      "1": {
+       "right": 86,
+       "wrong": 2,
+       "nothing": 212
+      },
+      "2": {
+       "right": 78,
+       "wrong": 4,
+       "nothing": 218
+      },
+      "3": {
+       "right": 81,
+       "wrong": 3,
+       "nothing": 216
+      }
+     },
+     "12": {
+      "1": {
+       "right": 170,
+       "wrong": 5,
+       "nothing": 125
+      },
+      "2": {
+       "right": 179,
+       "wrong": 3,
+       "nothing": 118
+      },
+      "3": {
+       "right": 173,
+       "wrong": 6,
+       "nothing": 121
+      }
+     },
+     "14": {
+      "1": {
+       "right": 245,
+       "wrong": 3,
+       "nothing": 52
+      },
+      "2": {
+       "right": 248,
+       "wrong": 2,
+       "nothing": 50
+      },
+      "3": {
+       "right": 235,
+       "wrong": 3,
+       "nothing": 62
+      }
+     },
+     "16": {
+      "1": {
+       "right": 285,
+       "wrong": 2,
+       "nothing": 13
+      },
+      "2": {
+       "right": 287,
+       "wrong": 0,
+       "nothing": 13
+      },
+      "3": {
+       "right": 282,
+       "wrong": 1,
+       "nothing": 17
+      }
+     },
+     "20": {
+      "1": {
+       "right": 298,
+       "wrong": 0,
+       "nothing": 2
+      },
+      "2": {
+       "right": 299,
+       "wrong": 0,
+       "nothing": 1
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     },
+     "25": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 299,
+       "wrong": 0,
+       "nothing": 1
+      },
+      "3": {
+       "right": 299,
+       "wrong": 0,
+       "nothing": 1
+      }
+     },
+     "30": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     }
+    },
+    "name": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "10": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "12": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "14": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "16": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "20": {
+      "1": {
+       "right": 294,
+       "wrong": 0,
+       "nothing": 6
+      },
+      "2": {
+       "right": 297,
+       "wrong": 0,
+       "nothing": 3
+      },
+      "3": {
+       "right": 299,
+       "wrong": 0,
+       "nothing": 1
+      }
+     },
+     "25": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     },
+     "30": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     }
+    }
+   },
+   "own_order_failures": 0
+  },
+  "crom": {
+   "key": [
+    "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"
+   ],
+   "rules": {
+    "cause": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 2,
+       "wrong": 0,
+       "nothing": 298
+      },
+      "2": {
+       "right": 0,
+       "wrong": 2,
+       "nothing": 298
+      },
+      "3": {
+       "right": 0,
+       "wrong": 2,
+       "nothing": 298
+      }
+     },
+     "10": {
+      "1": {
+       "right": 0,
+       "wrong": 4,
+       "nothing": 296
+      },
+      "2": {
+       "right": 2,
+       "wrong": 3,
+       "nothing": 295
+      },
+      "3": {
+       "right": 0,
+       "wrong": 2,
+       "nothing": 298
+      }
+     },
+     "12": {
+      "1": {
+       "right": 3,
+       "wrong": 1,
+       "nothing": 296
+      },
+      "2": {
+       "right": 0,
+       "wrong": 1,
+       "nothing": 299
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "14": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 1,
+       "wrong": 0,
+       "nothing": 299
+      },
+      "3": {
+       "right": 2,
+       "wrong": 0,
+       "nothing": 298
+      }
+     },
+     "16": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "20": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "25": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "30": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     }
+    },
+    "name": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "10": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "12": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "14": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "16": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "20": {
+      "1": {
+       "right": 0,
+       "wrong": 1,
+       "nothing": 299
+      },
+      "2": {
+       "right": 1,
+       "wrong": 0,
+       "nothing": 299
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "25": {
+      "1": {
+       "right": 4,
+       "wrong": 1,
+       "nothing": 295
+      },
+      "2": {
+       "right": 6,
+       "wrong": 1,
+       "nothing": 293
+      },
+      "3": {
+       "right": 5,
+       "wrong": 0,
+       "nothing": 295
+      }
+     },
+     "30": {
+      "1": {
+       "right": 21,
+       "wrong": 1,
+       "nothing": 278
+      },
+      "2": {
+       "right": 21,
+       "wrong": 1,
+       "nothing": 278
+      },
+      "3": {
+       "right": 30,
+       "wrong": 0,
+       "nothing": 270
+      }
+     }
+    }
+   },
+   "own_order_failures": 6
+  },
+  "odinweb": {
+   "key": [
+    "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+   ],
+   "rules": {
+    "cause": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "10": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "12": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "14": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "16": {
+      "1": {
+       "right": 168,
+       "wrong": 5,
+       "nothing": 127
+      },
+      "2": {
+       "right": 176,
+       "wrong": 2,
+       "nothing": 122
+      },
+      "3": {
+       "right": 177,
+       "wrong": 3,
+       "nothing": 120
+      }
+     },
+     "20": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     },
+     "25": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     },
+     "30": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     }
+    },
+    "name": {
+     "3": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "6": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "8": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "10": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "12": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "14": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "16": {
+      "1": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "2": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      },
+      "3": {
+       "right": 0,
+       "wrong": 0,
+       "nothing": 300
+      }
+     },
+     "20": {
+      "1": {
+       "right": 163,
+       "wrong": 0,
+       "nothing": 137
+      },
+      "2": {
+       "right": 175,
+       "wrong": 0,
+       "nothing": 125
+      },
+      "3": {
+       "right": 171,
+       "wrong": 0,
+       "nothing": 129
+      }
+     },
+     "25": {
+      "1": {
+       "right": 299,
+       "wrong": 0,
+       "nothing": 1
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     },
+     "30": {
+      "1": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "2": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      },
+      "3": {
+       "right": 300,
+       "wrong": 0,
+       "nothing": 0
+      }
+     }
+    }
+   },
+   "own_order_failures": 4
+  }
+ }
+}

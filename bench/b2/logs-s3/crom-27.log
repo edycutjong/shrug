@@ -1,0 +1,70 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Using --random-order-bucket=module
+Using --random-order-seed=27
+
+...
+________________ TestFactorySerialization.test_production_mode _________________
+
+self = <tests.test_model.TestFactorySerialization testMethod=test_production_mode>
+
+    def test_production_mode(self):
+    
+    	# model.factory.production_mode()
+    	# Can't unset the cached hierarchy
+    	# and it causes the test for the hierarchy to fail
+    	model.factory.validate_profile = False
+    	model.factory.validate_properties = False
+    	model.factory.validate_range = False
+    	model.factory.validate_multiplicity = False
+    
+>   	p = model.Person()
+         ^^^^^^^^^^^^^^
+
+tests/test_model.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cromulent/model.py:688: in __init__
+    super(BaseResource, self).__init__(ident)
+cromulent/model.py:665: in __init__
+    self.id = factory.generate_id(self)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cromulent.model.CromulentFactory object at 0xe61722b1ee10>
+what = <cromulent.model.Person object at 0xe617229bb920>, auto_type = 'broken'
+
+    def generate_id(self, what, auto_type=None):
+    	if auto_type == None:
+    		auto_type = self.auto_id_type
+    
+    	if auto_type == "int":
+    		# increment and return
+    		self._auto_id_int += 1
+    		slug = self._auto_id_int
+    	elif auto_type == "int-per-segment":
+    		curr = self._auto_id_segments.get(what._uri_segment, -1)
+    		curr += 1
+...
+=========================== short test summary info ============================
+FAILED tests/test_model.py::TestFactorySerialization::test_production_mode - ...
+FAILED tests/test_model.py::TestMagicMethods::test_validation_wrong_type - As...
+FAILED tests/test_model.py::TestMagicMethods::test_validate_multiplicity - As...
+FAILED tests/test_model.py::TestBaseResource::test_check_prop - AssertionErro...
+FAILED tests/test_model.py::TestFactorySerialization::test_collapse_json - As...
+FAILED tests/test_model.py::TestFactorySerialization::test_breadth - KeyError: 0
+FAILED tests/test_model.py::TestBaseResource::test_multiplicity - AssertionEr...
+FAILED tests/test_model.py::TestMagicMethods::test_not_multiple_instance - As...
+FAILED tests/test_model.py::TestFactorySerialization::test_toFile - Assertion...
+FAILED tests/test_reader.py::TestReader::test_read - TypeError: 'Person' obje...
+FAILED tests/test_reader.py::TestReader::test_vocab_collision - TypeError: 'A...
+FAILED tests/test_vocab.py::TestClassBuilder::test_procurement_boundary - Key...
+FAILED tests/test_vocab.py::TestClassBuilder::test_multitype - TypeError: arg...
+FAILED tests/test_vocab.py::TestClassBuilder::test_aa_check - AssertionError:...
+FAILED tests/test_vocab.py::TestClassBuilder::test_boundary_setter - KeyError: 0
+FAILED tests/test_vocab.py::TestClassBuilder::test_metatype - TypeError: 'Typ...
+FAILED tests/test_vocab.py::TestClassBuilder::test_conceptual_parts - TypeErr...
+FAILED tests/test_vocab.py::TestClassBuilder::test_linguistic_object_boundary
+FAILED tests/test_currency.py::TestCurrencyExtraction::test_extract_est - Typ...
+FAILED tests/test_currency.py::TestCurrencyExtraction::test_extract_price_with_citation
+FAILED tests/test_currency.py::TestCurrencyExtraction::test_extract_start - T...
+================== 21 failed, 64 passed, 4 warnings in 0.61s ===================

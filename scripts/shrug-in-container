@@ -5,4 +5,18 @@ here=$(cd "$(dirname "$(readlink "$0" || echo "$0")")/.." && pwd)
 export HOME="${SHRUG_HOME:-$HOME}"
 export SHRUG_RUNNER="$here/integrations/container-runner.sh" SHRUG_IMAGE="${SHRUG_IMAGE:-shrug-py312}"
 export SHRUG_DOCKER="${SHRUG_DOCKER:---context colima}" PYTEST_ADDOPTS="${PYTEST_ADDOPTS:---timeout 5}"
+# A benchmark may give a session a budget of test runs (B2). The first run keeps the fixed order, later
+# ones are shuffled again, as a re-run on a build server would be.
+if [ -n "${SHRUG_MAX_RUNS:-}" ]; then
+  case "${1:-}" in run | check | excuse)
+    mkdir -p .shrug
+    used=$(cat .shrug/runs_used 2>/dev/null || echo 0)
+    if [ "$used" -ge "$SHRUG_MAX_RUNS" ]; then
+      echo "shrug: no test runs left in this session ($used of $SHRUG_MAX_RUNS used)." >&2
+      exit 2
+    fi
+    echo $((used + 1)) > .shrug/runs_used
+    [ "$used" -gt 0 ] && unset SHRUG_SEED ;;
+  esac
+fi
 exec "$here/.venv/bin/shrug" "$@"

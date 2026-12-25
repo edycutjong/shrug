@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+Using --random-order-bucket=module
+Using --random-order-seed=17
+
+...
+______________________ test_ticking_monotonic[monotonic] _______________________
+
+func_name = 'monotonic'
+
+    @utils.cpython_only_mark
+    @pytest.mark.parametrize("func_name",
+        ("monotonic", "monotonic_ns", "perf_counter", "perf_counter_ns"),
+    )
+    def test_ticking_monotonic(func_name: str) -> None:
+        if sys.version_info[0:2] >= (3, 7):
+            # All of these functions should exist in Python 3.7+, so this test helps
+            # avoid inappropriate skipping when we've accidentally typo-ed the name
+            # of one of these functions 😅
+            assert hasattr(time, func_name)
+        else:
+            if not hasattr(time, func_name):
+                pytest.skip(
+                    "time.%s does not exist in the current Python version" % func_name)
+    
+        func = getattr(time, func_name)
+>       with freeze_time("Jan 14th, 2012, 23:59:59", tick=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ticking.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_freeze = 'Jan 14th, 2012, 23:59:59', tz_offset = 0, ignore = None
+tick = True, as_arg = False, as_kwarg = '', auto_tick_seconds = 0
+real_asyncio = False
+
+    def freeze_time(time_to_freeze: Optional[_Freezable]=None, tz_offset: Union[int, datetime.timedelta]=0, ignore: Optional[List[str]]=None, tick: bool=False, as_arg: bool=False, as_kwarg: str='',
+                    auto_tick_seconds: float=0, real_asyncio: bool=False) -> _freeze_time:
+        """
+        Freezes time for testing purposes.
+    
+        This function can be used as a decorator or a context manager to freeze time
+        during the execution of a block of code or a function. It provides various
+        options to customize the behavior of the frozen time.
+    
+        Args:
+...
+=========================== short test summary info ============================
+FAILED tests/test_ticking.py::test_ticking_monotonic[monotonic] - SystemError...
+FAILED tests/test_ticking.py::test_ticking_monotonic[perf_counter] - SystemEr...
+FAILED tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns] - Syste...
+FAILED tests/test_ticking.py::test_ticking_monotonic[monotonic_ns] - SystemEr...
+FAILED tests/test_class_import.py::test_import_after_start - AssertionError: ...
+FAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...
+FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
+FAILED tests/test_datetimes.py::test_simple_api - assert 1326499200.0 != 1326...
+FAILED tests/test_datetimes.py::test_time_localtime - assert 2012 != 2012
+FAILED tests/test_datetimes.py::test_nested_context_manager - AssertionError:...
+FAILED tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets
+FAILED tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time
+FAILED tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time - F...
+= 13 failed, 125 passed, 11 skipped, 3 warnings in 1326494585.80s (15352 days, 22:43:05) =
