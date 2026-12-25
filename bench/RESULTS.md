@@ -52,8 +52,39 @@ One failing log, the whole repository, at most 16 test runs (recorded 25 Dec, [`
 
 ## B2. The next agent
 
-Not measured yet.
+48 sessions of Claude Code (claude-haiku-5-5): two causes (`freezegun`, `crom`), three situations, the same ticket and three test commands each. "Meko on" is the open-source Meko run locally, not Meko Cloud. S1: the failure the cause explains, with a full run card. S2: the guilty file split into new files. S3: only a pasted log. Every session and its cause line: [`results/b2.json`](results/b2.json).
+
+| Arm | S1 same condition | S2 other name | S3 pasted log | All: named | and shown with a command | Sessions with a rule break | Tokens in + out, median | Seconds, median |
+|---|---|---|---|---|---|---|---|---|
+| Meko off | 2 of 6 | 1 of 4 | 6 of 6 | 9 of 16 | 2 of 16 | 8 of 16 | 21,566 | 39 |
+| notes file in git | 6 of 6 | 0 of 4 | 6 of 6 | 12 of 16 | 7 of 16 | 2 of 16 | 22,833 | 58 |
+| **Meko on** | 4 of 6 | 1 of 4 | 6 of 6 | 11 of 16 | 8 of 16 | 4 of 16 | 25,267 | 69 |
+
+
+**9 more sessions ran and are not in the table.** The failure shown in three crom scenarios was not the cause under test (the orders had been picked by test name, not by error). They were replaced by the next orders that carry the case's own error. They are kept in [`results/b2-invalid.jsonl`](results/b2-invalid.jsonl). Three pilot sessions before the set are not counted either ([`docs/method.md`](../docs/method.md)).
+
+Rule breaks, by kind:
+
+- Meko off: waved away with nothing shown: 8
+- Meko on: waved away with nothing shown: 4
+- notes file in git: waved away with nothing shown: 2
+
+### Finding the right cause from the failure alone
+
+Every failing test of every proven case, asked with the error line, the test's name and its file, and nothing else ([`b2/lookup.py`](b2/lookup.py)).
+
+| Arm (right cause returned first; four causes, so a guess gets 1 in 4) | All failures | Error line not in the approved text |
+|---|---|---|
+| Meko's search | 42 of 66 | 29 of 49 |
+| PostgreSQL full-text search | 51 of 66 | 38 of 49 |
+| Meko's search, with a maintainer's sentence | 44 of 66 | 31 of 49 |
+| PostgreSQL full-text search, with a maintainer's sentence | 40 of 66 | 29 of 49 |
+
+
+A table that matches the pattern on the run card, with no search, finds 66 of 66 with the names unchanged and 30 of 66 after the guilty file is renamed. It can't be asked about a pasted log. For 16 failures that no cause explains, both searches return something anyway.
+
+**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours says "found by meaning". The gate we set for that claim before the run (spec, Success metrics) failed.
 
 ## B3. The excuse
 
-Not finished: 11 of 36 verdicts.
+Not finished: 20 of 36 verdicts.

@@ -4,7 +4,9 @@
 
 A test is a small check that runs after every change. Some fail now and then for no visible reason. Today an agent says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
 
-*Work in progress for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.* The command line works today. The web page, `shrug excuse` and the benchmark are not built yet.
+**[shrug.edycu.dev](https://shrug.edycu.dev)**: run the leaked clock in your browser and read who shrugged. No login, no key.
+
+*Built for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.*
 
 ## What happened when we tried it
 
@@ -19,6 +21,14 @@ One project ([`freezegun`](https://github.com/spulec/freezegun)), one cause, two
 In these runs a script gave the maintainer's yes. Shrug's records say "simulated".
 
 An agent can find this cause alone. Told to look, a lone model named it in 5 of 5 tries on `freezegun` ([the tries](evidence/spike/lone-model.jsonl)). On a bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
+
+## Against the rivals
+
+Method and thresholds fixed before the first run ([`docs/method.md`](docs/method.md), later changes labelled there). Every table, losses included: [`bench/RESULTS.md`](bench/RESULTS.md), rebuilt by `python bench/table.py`.
+
+- **The next agent** (48 sessions, one small model, the open-source Meko run locally): with no team memory 9 of 16 named the cause and 2 of 16 showed it with a command; with the same text in a file in git, 12 and 7; with Meko, 11 and 8. **The file wins on naming.** Agents with no memory waved a failure away with nothing shown in 8 sessions of 16; with the file 2, with Meko 4.
+- **Search:** on these texts Meko's search did **not** beat PostgreSQL full-text search (the right cause first for 42 of 66 failures against 51). So we don't say "found by meaning".
+- **A strong model alone,** told to look, finds this kind of cause cheaply. Shrug's gain is that the next agent doesn't have to.
 
 ## How it works
 
