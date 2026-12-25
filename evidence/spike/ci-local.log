@@ -1,0 +1,71 @@
+10 files already formatted
+All checks passed!
+Success: no issues found in 6 source files
+............................                                             [100%]
+28 passed in 51.20s
+== python 3.10: pass
+10 files already formatted
+All checks passed!
+Success: no issues found in 6 source files
+............................                                             [100%]
+28 passed in 56.13s
+== python 3.12: pass
+10 files already formatted
+All checks passed!
+Success: no issues found in 6 source files
+............................                                             [100%]
+28 passed in 36.03s
+== python 3.14: pass
+
+> shrug-web@ lint /w/web
+> eslint .
+
+
+> shrug-web@ typecheck /w/web
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> shrug-web@ test /w/web
+> vitest run
+
+
+ RUN  v5.1.2 /w/web
+
+ ✓ test/runs.test.ts (2 tests) 47ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:31:53
+   Duration  532ms (transform 47%, tests 29%, import 15%, worker 9%)
+
+
+> shrug-web@ build /w/web
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 215ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.8s
+  Running TypeScript ...
+  Finished TypeScript in 14.3s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/3) ...
+✓ Generating static pages using 1 worker (3/3) in 444ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+== web: pass
