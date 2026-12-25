@@ -1,0 +1,193 @@
+{
+ "case": "freezegun",
+ "runs": 60,
+ "failing_tests": [
+  "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time",
+  "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time",
+  "tests/test_class_import.py::test_can_ignore_email_module",
+  "tests/test_class_import.py::test_fake_uses_real_when_ignored",
+  "tests/test_class_import.py::test_import_after_start",
+  "tests/test_datetimes.py::test_context_manager",
+  "tests/test_datetimes.py::test_min_and_max",
+  "tests/test_datetimes.py::test_nested_context_manager",
+  "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+  "tests/test_datetimes.py::test_simple_api",
+  "tests/test_datetimes.py::test_time_localtime",
+  "tests/test_datetimes.py::test_time_ns",
+  "tests/test_errors.py::test_ignore_errors_in_start[ImportError]",
+  "tests/test_errors.py::test_ignore_errors_in_start[TypeError]",
+  "tests/test_ticking.py::test_ticking_monotonic[monotonic]",
+  "tests/test_ticking.py::test_ticking_monotonic[monotonic_ns]",
+  "tests/test_ticking.py::test_ticking_monotonic[perf_counter]",
+  "tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns]",
+  "tests/test_uuid.py::test_uuid1_future",
+  "tests/test_uuid.py::test_uuid1_past",
+  "tests/test_warnings.py::test_ignore_warnings_in_start",
+  "tests/test_warnings.py::test_ignore_warnings_in_stop"
+ ],
+ "pool_state": "suspect",
+ "suspects": [
+  {
+   "name": "tests/test_utils.py",
+   "tests": [
+    "tests/test_utils.py::test_should_not_skip_cpython",
+    "tests/test_utils.py::test_should_skip_non_cpython"
+   ],
+   "counts": [
+    41,
+    8,
+    0,
+    52
+   ],
+   "score": 2.0243134167408314e-18,
+   "as_good": 0,
+   "second": false
+  }
+ ],
+ "second": [],
+ "cases": [
+  {
+   "approved": {},
+   "because": "",
+   "command": [
+    "tests/test_utils.py::test_should_not_skip_cpython",
+    "tests/test_class_import.py::test_import_after_start"
+   ],
+   "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+   "condition": {
+    "kind": "test",
+    "names": [
+     "tests/test_utils.py"
+    ],
+    "value": ""
+   },
+   "experiment": {
+    "cells": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+    "failure": [
+     "AssertionError",
+     "assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime"
+    ],
+    "missing": [],
+    "order": 16,
+    "plugins": [],
+    "recorded_order": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 0,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "recorded_run": "freezegun-80",
+    "runs": 88,
+    "seconds": 76,
+    "shorten_runs": 7
+   },
+   "format": "shrug-case/1",
+   "key": "1b0528500493342a",
+   "looks_like": [
+    [
+     "tests/test_class_import.py::test_import_after_start",
+     "AssertionError",
+     "assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime"
+    ]
+   ],
+   "number": 0,
+   "pattern": {
+    "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_class_import.py::test_can_ignore_email_module": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_class_import.py::test_fake_uses_real_when_ignored": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_class_import.py::test_import_after_start": [
+     "always"
+    ],
+    "tests/test_datetimes.py::test_context_manager": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_datetimes.py::test_min_and_max": [
+     "always"
+    ],
+    "tests/test_datetimes.py::test_nested_context_manager": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_datetimes.py::test_simple_api": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_datetimes.py::test_time_localtime": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_datetimes.py::test_time_ns": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_errors.py::test_ignore_errors_in_start[ImportError]": [
+     "tests/test_datetimes.py::test_min_and_max",
+     "tests/test_errors.py::test_ignore_errors_in_start[TypeError]"
+    ],
+    "tests/test_errors.py::test_ignore_errors_in_start[TypeError]": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_ticking.py::test_ticking_monotonic[monotonic]": [
+     "unclear"
+    ],
+    "tests/test_ticking.py::test_ticking_monotonic[monotonic_ns]": [
+     "unclear"
+    ],
+    "tests/test_ticking.py::test_ticking_monotonic[perf_counter]": [
+     "unclear"
+    ],
+    "tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns]": [
+     "unclear"
+    ],
+    "tests/test_uuid.py::test_uuid1_future": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_uuid.py::test_uuid1_past": [
+     "tests/test_uuid.py::test_uuid1_future"
+    ],
+    "tests/test_warnings.py::test_ignore_warnings_in_start": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ],
+    "tests/test_warnings.py::test_ignore_warnings_in_stop": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   },
+   "pool": {},
+   "project": "freezegun",
+   "shrugs": [],
+   "state": "proven",
+   "title": "tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it.",
+   "version": 1
+  }
+ ],
+ "replays": 88,
+ "seconds": 76,
+ "log": [
+  "60 runs, 22 different tests failed: suspect",
+  "suspects: tests/test_utils.py",
+  "20 runs with tests/test_utils.py, 20 without, in the recorded order of 16 tests ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "shortening the list ...",
+  "20 and 20 again with the short command: 2 names ...",
+  "  fails 20 of 20 times with it, 0 of 20 without",
+  "proven: tests/test_utils.py; command: pytest tests/test_utils.py::test_should_not_skip_cpython tests/test_class_import.py::test_import_after_start"
+ ]
+}

@@ -9,7 +9,7 @@ from collections import defaultdict
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
-from .pile import Run, file_of, prepare
+from .pile import Run, file_of, prepare, victims
 from .stats import fisher
 
 LINE = 0.05
@@ -194,12 +194,13 @@ def look(
 def judge(runs: Iterable[Run], *, deals: int = DEALS, estimate: bool = False) -> Verdict:
     """The whole rule: branch rules, table, score, reshuffle check, second look."""
     pile, barred = prepare(runs)
-    victims = sorted({t for r in pile for t in r.broke})
-    if not victims:
-        return Verdict("no failures", len(pile), ())
+    failing = victims(pile)
+    if not failing:
+        state = "not enough" if any(r.broke for r in pile) else "no failures"
+        return Verdict(state, len(pile), ())
     orders = {tuple(tuple(t for t, _ in rows) for rows in r.workers.values()) for r in pile}
     fixed = len(orders) == 1 and len(pile) >= FIXED_ORDER_FROM
-    table = Table(pile, victims, order=not fixed, no_candidates=barred)
+    table = Table(pile, failing, order=not fixed, no_candidates=barred)
     state, first, score, as_good = look(table, 1, False, deals)
     second: tuple[Suspect, ...] = ()
     if state == "suspect" and all(s.tests for s in first) and len({file_of(s.tests[0]) for s in first}) == 1:
@@ -207,7 +208,7 @@ def judge(runs: Iterable[Run], *, deals: int = DEALS, estimate: bool = False) ->
     return Verdict(
         state,
         len(pile),
-        tuple(victims),
+        tuple(failing),
         first,
         second,
         fixed,
@@ -238,11 +239,11 @@ def second_look(
 def by_name(runs: Iterable[Run], *, deals: int = DEALS) -> Verdict:
     """The rival: the same rule for one failing test at a time, score times the number of failing tests."""
     pile, barred = prepare(runs)
-    victims = sorted({t for r in pile for t in r.broke})
+    failing = victims(pile)
     answers = []
-    for v in victims:
+    for v in failing:
         state, found, score, as_good = look(
-            Table(pile, [v], no_candidates=barred), len(victims), False, deals
+            Table(pile, [v], no_candidates=barred), len(failing), False, deals
         )
         answers.append((score, v, Verdict(state, len(pile), (v,), found, score=score, as_good=as_good)))
     if not answers:
@@ -253,12 +254,12 @@ def by_name(runs: Iterable[Run], *, deals: int = DEALS) -> Verdict:
 def more_runs(pile: Sequence[Run], barred: Collection[str], draws: int = 60) -> int | None:
     """An estimate: how many more runs until piles drawn from this one name a suspect 8 times out of 10."""
     rng = random.Random(1)
-    victims = sorted({t for r in pile for t in r.broke})
+    failing = victims(pile)
     for size in range(len(pile) + 2, 3 * len(pile) + 12, 2):
         named = 0
         for _ in range(draws):
             table = Table(
-                [pile[i] for i in rng.choices(range(len(pile)), k=size)], victims, no_candidates=barred
+                [pile[i] for i in rng.choices(range(len(pile)), k=size)], failing, no_candidates=barred
             )
             named += table.best(1)[0] < LINE
         if named >= 0.8 * draws:

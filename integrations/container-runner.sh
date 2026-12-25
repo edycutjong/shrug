@@ -15,4 +15,4 @@ for name in PYTEST_ADDOPTS PYTHONHASHSEED TZ FAKETIME; do
   [ -n "${!name:-}" ] && args+=(-e "$name=${!name}")
 done
 exec docker ${SHRUG_DOCKER:-} run "${args[@]}" "$SHRUG_IMAGE" \
-  sh -c 'mkdir /p && cd /src && tar cf - --exclude=./.git --exclude=./.shrug . | tar xf - -C /p && cd /p && exec "$@"' sh "$@"
+  sh -c 'rm -rf /p && mkdir /p && cd /src && tar cf - --exclude=./.git --exclude=./.shrug . | tar xf - -C /p && cd /p && exec "$@"' sh "$@"

@@ -1,0 +1,243 @@
+{
+ "case": "odinweb",
+ "runs": 60,
+ "failing_tests": [
+  "tests/test_containers.py::TestApiContainer::test_extra_option",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[NotImplementedError-501]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[ValueError-500]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error0-HTTPStatus.NOT_MODIFIED]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error1-400]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error2-400]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error5-500]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r1-406-URI not available in preferred format]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r2-405-Specified method is invalid for this resource]",
+  "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware",
+  "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger",
+  "tests/test_swagger.py::TestSwaggerSpec::test_parse_operations",
+  "tests/test_utils.py::TestToken::test_invalid_bit_length"
+ ],
+ "pool_state": "suspect",
+ "suspects": [
+  {
+   "name": "tests/test_containers.py::TestApiContainer::test_extra_option",
+   "tests": [
+    "tests/test_containers.py::TestApiContainer::test_extra_option"
+   ],
+   "counts": [
+    60,
+    0,
+    40,
+    19
+   ],
+   "score": 0.00013061175648051678,
+   "as_good": 0,
+   "second": false
+  }
+ ],
+ "second": [],
+ "cases": [
+  {
+   "approved": {},
+   "because": "",
+   "command": [
+    "tests/test_content_type_resolvers.py::test_resolvers[accepts_header-args1-http_request1-None]",
+    "tests/test_content_type_resolvers.py::test_resolvers[specific_default-args4-http_request4-application/json]",
+    "tests/test_content_type_resolvers.py::test_resolvers[content_type_header-args2-http_request2-None]",
+    "tests/test_content_type_resolvers.py::test_resolvers[content_type_header-args3-http_request3-application/json]",
+    "tests/test_content_type_resolvers.py::test_resolvers[specific_default-args5-http_request5-application/json]",
+    "tests/test_content_type_resolvers.py::test_resolvers[accepts_header-args0-http_request0-application/json]",
+    "tests/test_content_type_resolvers.py::test_resolvers[specific_default-args6-http_request6-application/json]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[NotImplementedError-501]",
+    "tests/test_containers.py::TestResourceApiMeta::test_empty_api",
+    "tests/test_containers.py::TestResourceApi::test_api_name__custom",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware",
+    "tests/test_containers.py::TestApiContainer::test_options[options0-name-None]",
+    "tests/test_containers.py::TestApiContainer::test_op_paths__no_sub_path",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r2-405-Specified method is invalid for this resource]",
+    "tests/test_containers.py::TestApiContainer::test_options[options4-path_prefix-value4]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error5-500]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_op_paths__collate_methods",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r0-422-Unprocessable Entity]",
+    "tests/test_containers.py::TestResourceApi::test_op_paths",
+    "tests/test_containers.py::TestApiInterfaceBase::test_options[options3-api-True-path_prefix3]",
+    "tests/test_containers.py::TestApiContainer::test_op_paths",
+    "tests/test_containers.py::TestResourceApi::test_api_name__default",
+    "tests/test_containers.py::TestApiCollection::test_version_options[options2-3-version-3-path_prefix2]",
+    "tests/test_containers.py::TestApiCollection::test_version_options[options1-2-v2-path_prefix1]",
+    "tests/test_containers.py::TestResourceApiMeta::test_sub_classed_api",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch",
+    "tests/test_containers.py::TestApiInterfaceBase::test_options[options0-api-False-path_prefix0]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_options[options1-!api-False-path_prefix1]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r1-406-URI not available in preferred format]",
+    "tests/test_containers.py::TestApiContainer::test_options[options3-path_prefix-value3]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error0-HTTPStatus.NOT_MODIFIED]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_options[options2-api-False-path_prefix2]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error2-400]",
+    "tests/test_containers.py::TestApiContainer::test_options[options2-path_prefix-value2]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error1-400]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware_pre_request_response",
+    "tests/test_containers.py::TestApiInterfaceBase::test_op_paths",
+    "tests/test_containers.py::TestApiCollection::test_register_operation",
+    "tests/test_containers.py::TestApiContainer::test_extra_option",
+    "tests/test_containers.py::TestResourceApiMeta::test_normal_api",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled",
+    "tests/test_containers.py::TestApiInterfaceBase::test_init_non_absolute",
+    "tests/test_containers.py::TestApiContainer::test_options[options1-name-foo]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled",
+    "tests/test_containers.py::TestApiCollection::test_version_options[options0-1-v1-path_prefix0]",
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[ValueError-500]",
+    "tests/test_resources.py::test_any_field",
+    "tests/test_utils.py::test_to_bool[1-True0]",
+    "tests/test_utils.py::test_dict_filter[args1-kwargs1-expected1]",
+    "tests/test_utils.py::test_to_bool[False-False0]",
+    "tests/test_utils.py::test_to_bool[0-False0]",
+    "tests/test_utils.py::test_dict_filter_update[base1-updates1-expected1]",
+    "tests/test_utils.py::test_dict_filter_update[base0-updates0-expected0]",
+    "tests/test_utils.py::test_dict_filter[args0-kwargs0-expected0]",
+    "tests/test_utils.py::test_dict_filter[args3-kwargs3-expected3]",
+    "tests/test_utils.py::test_to_bool[No-False]",
+    "tests/test_utils.py::test_to_bool[-False]",
+    "tests/test_utils.py::TestToken::test_bit_length[256-52]",
+    "tests/test_utils.py::test_dict_filter_update[base4-updates4-expected4]",
+    "tests/test_utils.py::test_to_bool[False-False1]",
+    "tests/test_utils.py::TestToken::test_bit_length[128-26]",
+    "tests/test_utils.py::test_dict_filter_update[base3-updates3-expected3]",
+    "tests/test_utils.py::test_dict_filter_update[base5-updates5-expected5]",
+    "tests/test_utils.py::test_to_bool[OK-True]",
+    "tests/test_utils.py::test_dict_filter[args8-kwargs8-expected8]",
+    "tests/test_utils.py::test_dict_filter_update[base2-updates2-expected2]",
+    "tests/test_utils.py::test_to_bool[y-True]",
+    "tests/test_utils.py::test_dict_filter[args7-kwargs7-expected7]",
+    "tests/test_utils.py::test_dict_filter[args2-kwargs2-expected2]",
+    "tests/test_utils.py::TestToken::test_bit_length[64-13]",
+    "tests/test_utils.py::test_to_bool[Yes-True]",
+    "tests/test_utils.py::test_to_bool[1-True1]",
+    "tests/test_utils.py::test_dict_filter[args4-kwargs4-expected4]",
+    "tests/test_utils.py::TestToken::test_invalid_bit_length"
+   ],
+   "commit": "198424133584acc18cb41c8d18d91f803abc810f",
+   "condition": {
+    "kind": "test",
+    "names": [
+     "tests/test_containers.py::TestApiContainer::test_extra_option"
+    ],
+    "value": ""
+   },
+   "experiment": {
+    "cells": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 20,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "commit": "198424133584acc18cb41c8d18d91f803abc810f",
+    "order": 77,
+    "plugins": [],
+    "recorded_order": {
+     "other": 0,
+     "with_failed": 20,
+     "with_runs": 20,
+     "without_failed": 20,
+     "without_other": 0,
+     "without_runs": 20
+    },
+    "recorded_run": "odinweb-3600",
+    "runs": 45,
+    "seconds": 52
+   },
+   "format": "shrug-case/1",
+   "key": "a5da621d802e0033",
+   "looks_like": [
+    [
+     "tests/test_utils.py::TestToken::test_invalid_bit_length",
+     "TypeError",
+     "Unexpected keyword arguments passed to pytest.raises: message"
+    ],
+    [
+     "tests/test_containers.py::TestApiContainer::test_extra_option",
+     "TypeError",
+     "Unexpected keyword arguments passed to pytest.raises: message"
+    ]
+   ],
+   "number": 0,
+   "pattern": {
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[NotImplementedError-501]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[ValueError-500]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error0-HTTPStatus.NOT_MODIFIED]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error1-400]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error2-400]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error5-500]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r1-406-URI not available in preferred format]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r2-405-Specified method is invalid for this resource]": [
+     "unclear"
+    ],
+    "tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware": [
+     "unclear"
+    ],
+    "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger": [
+     "always"
+    ],
+    "tests/test_swagger.py::TestSwaggerSpec::test_parse_operations": [
+     "always"
+    ],
+    "tests/test_utils.py::TestToken::test_invalid_bit_length": [
+     "always"
+    ]
+   },
+   "pool": {},
+   "project": "odinweb",
+   "shrugs": [],
+   "state": "not proven",
+   "title": "tests/test_containers.py::TestApiContainer::test_extra_option breaks tests that run after it: 11 seen so far.",
+   "version": 1
+  }
+ ],
+ "replays": 45,
+ "seconds": 53,
+ "log": [
+  "60 runs, 18 different tests failed: suspect",
+  "suspects: tests/test_containers.py::TestApiContainer::test_extra_option",
+  "20 runs with tests/test_containers.py::TestApiContainer::test_extra_option, 20 without, in the recorded order of 77 tests ...",
+  "  fails 20 of 20 times with it, 20 of 20 without",
+  "not proven: tests/test_containers.py::TestApiContainer::test_extra_option; command: pytest tests/test_content_type_resolvers.py::test_resolvers[accepts_header-args1-http_request1-None] tests/test_content_type_resolvers.py::test_resolvers[specific_default-args4-http_request4-application/json] tests/test_content_type_resolvers.py::test_resolvers[content_type_header-args2-http_request2-None] tests/test_content_type_resolvers.py::test_resolvers[content_type_header-args3-http_request3-application/json] tests/test_content_type_resolvers.py::test_resolvers[specific_default-args5-http_request5-application/json] tests/test_content_type_resolvers.py::test_resolvers[accepts_header-args0-http_request0-application/json] tests/test_content_type_resolvers.py::test_resolvers[specific_default-args6-http_request6-application/json] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[NotImplementedError-501] tests/test_containers.py::TestResourceApiMeta::test_empty_api tests/test_containers.py::TestResourceApi::test_api_name__custom tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware tests/test_containers.py::TestApiContainer::test_options[options0-name-None] tests/test_containers.py::TestApiContainer::test_op_paths__no_sub_path tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_handled_by_middleware_raises_exception tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r2-405-Specified method is invalid for this resource] tests/test_containers.py::TestApiContainer::test_options[options4-path_prefix-value4] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error5-500] tests/test_containers.py::TestApiInterfaceBase::test_op_paths__collate_methods tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r0-422-Unprocessable Entity] tests/test_containers.py::TestResourceApi::test_op_paths tests/test_containers.py::TestApiInterfaceBase::test_options[options3-api-True-path_prefix3] tests/test_containers.py::TestApiContainer::test_op_paths tests/test_containers.py::TestResourceApi::test_api_name__default tests/test_containers.py::TestApiCollection::test_version_options[options2-3-version-3-path_prefix2] tests/test_containers.py::TestApiCollection::test_version_options[options1-2-v2-path_prefix1] tests/test_containers.py::TestResourceApiMeta::test_sub_classed_api tests/test_containers.py::TestApiInterfaceBase::test_dispatch tests/test_containers.py::TestApiInterfaceBase::test_options[options0-api-False-path_prefix0] tests/test_containers.py::TestApiInterfaceBase::test_options[options1-!api-False-path_prefix1] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__http_response tests/test_containers.py::TestApiInterfaceBase::test_dispatch__invalid_headers[r1-406-URI not available in preferred format] tests/test_containers.py::TestApiContainer::test_options[options3-path_prefix-value3] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error0-HTTPStatus.NOT_MODIFIED] tests/test_containers.py::TestApiInterfaceBase::test_options[options2-api-False-path_prefix2] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error2-400] tests/test_containers.py::TestApiContainer::test_options[options2-path_prefix-value2] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[error1-400] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__with_middleware_pre_request_response tests/test_containers.py::TestApiInterfaceBase::test_op_paths tests/test_containers.py::TestApiCollection::test_register_operation tests/test_containers.py::TestApiContainer::test_extra_option tests/test_containers.py::TestResourceApiMeta::test_normal_api tests/test_containers.py::TestApiInterfaceBase::test_dispatch__error_with_debug_enabled tests/test_containers.py::TestApiInterfaceBase::test_init_non_absolute tests/test_containers.py::TestApiContainer::test_options[options1-name-foo] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__encode_error_with_debug_enabled tests/test_containers.py::TestApiCollection::test_version_options[options0-1-v1-path_prefix0] tests/test_containers.py::TestApiInterfaceBase::test_dispatch__exceptions[ValueError-500] tests/test_resources.py::test_any_field tests/test_utils.py::test_to_bool[1-True0] tests/test_utils.py::test_dict_filter[args1-kwargs1-expected1] tests/test_utils.py::test_to_bool[False-False0] tests/test_utils.py::test_to_bool[0-False0] tests/test_utils.py::test_dict_filter_update[base1-updates1-expected1] tests/test_utils.py::test_dict_filter_update[base0-updates0-expected0] tests/test_utils.py::test_dict_filter[args0-kwargs0-expected0] tests/test_utils.py::test_dict_filter[args3-kwargs3-expected3] tests/test_utils.py::test_to_bool[No-False] tests/test_utils.py::test_to_bool[-False] tests/test_utils.py::TestToken::test_bit_length[256-52] tests/test_utils.py::test_dict_filter_update[base4-updates4-expected4] tests/test_utils.py::test_to_bool[False-False1] tests/test_utils.py::TestToken::test_bit_length[128-26] tests/test_utils.py::test_dict_filter_update[base3-updates3-expected3] tests/test_utils.py::test_dict_filter_update[base5-updates5-expected5] tests/test_utils.py::test_to_bool[OK-True] tests/test_utils.py::test_dict_filter[args8-kwargs8-expected8] tests/test_utils.py::test_dict_filter_update[base2-updates2-expected2] tests/test_utils.py::test_to_bool[y-True] tests/test_utils.py::test_dict_filter[args7-kwargs7-expected7] tests/test_utils.py::test_dict_filter[args2-kwargs2-expected2] tests/test_utils.py::TestToken::test_bit_length[64-13] tests/test_utils.py::test_to_bool[Yes-True] tests/test_utils.py::test_to_bool[1-True1] tests/test_utils.py::test_dict_filter[args4-kwargs4-expected4] tests/test_utils.py::TestToken::test_invalid_bit_length"
+ ]
+}

@@ -8,7 +8,7 @@ import pytest
 from made_up import FILES, SUITE, breaks, execute, f, pile, shuffled
 from shrug.card import Block, Card, Result, group
 from shrug.engine import pool
-from shrug.engine.pile import Run, grouped, prepare, run_of
+from shrug.engine.pile import Run, grouped, prepare, run_of, victims
 from shrug.engine.pool import Table, by_name, judge, twins
 from shrug.engine.stats import fisher
 
@@ -87,7 +87,9 @@ def test_a_guilty_test_that_fails_itself_is_still_found():
         return t == f("b") or (t in VICTIMS and f("b") in before)
 
     v = judge(pile(60, rule, seed=5))
-    assert names(v) == [f("b")]  # its own failures even tell it from its neighbours in the file
+    # It fails every time, so its failures are left out as something to explain. That leaves its file as
+    # the suspect; the experiment then drops one test at a time and finds which.
+    assert names(v) == ["tests/test_b.py"]
 
 
 def test_innocent_files_at_60_runs_are_explained_away():
@@ -278,3 +280,15 @@ def test_tests_that_always_ran_together_are_twins():
     assert twins((f("a"),), runs) == whole_file
     alone = Run("alone", "main", {"main": ((f("a"), False),)})
     assert twins((f("a"),), [*runs, alone]) == (f("a"),), "one run of its own is enough to tell them apart"
+
+
+def test_a_test_that_always_fails_explains_nothing_and_blames_nobody():
+    """Seen on `odinweb`: tests that fail in every run made the pool name an innocent test."""
+    runs = [
+        Run(str(i), "main", {"main": (("a.py::x", False), ("b.py::stuck", True), ("c.py::y", i % 2 == 0))})
+        for i in range(12)
+    ]
+    assert victims(runs) == ["c.py::y"]
+    assert victims(runs[:4]) == ["b.py::stuck", "c.py::y"], "4 runs may be bad luck"
+    only = [Run(str(i), "main", {"main": (("a.py::x", False), ("b.py::stuck", True))}) for i in range(8)]
+    assert judge(only).state == "not enough" and not judge(only).suspects

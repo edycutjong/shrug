@@ -11,7 +11,7 @@ from typing import Any
 from .case import Case, Condition
 from .engine.dominoes import ALWAYS, UNCLEAR, pattern
 from .engine.failure import Failure, read
-from .engine.pile import Run
+from .engine.pile import Run, victims
 from .engine.pool import name_of, twins
 from .engine.prove import EACH, MOST_RUNS, Cells, paired, shorten
 from .local import Kept
@@ -87,12 +87,17 @@ def before(kept: Kept, target: str, names: Collection[str]) -> list[str] | None:
     return None
 
 
-def pick(kept: Sequence[Kept], c: Condition, wanted: str | None) -> tuple[Kept, str, list[str]]:
-    """The failing test and the run to replay: most often seen first, then the shortest order."""
+def pick(
+    kept: Sequence[Kept], c: Condition, wanted: str | None, among: Collection[str] | None = None
+) -> tuple[Kept, str, list[str]]:
+    """The failing test and the run to replay: most often seen first, then the shortest order. `among` are
+    the tests the pile can explain: one that fails in every run would prove nothing."""
     seen: dict[str, list[tuple[int, str, Kept, list[str]]]] = {}
     for k in kept:
         for r in k.card.failures():
             if wanted not in (None, r.test, plain(r.test)) or covered(r.test, c.names):
+                continue
+            if wanted is None and among is not None and r.test not in among:
                 continue
             order = before(k, r.test, c.names)
             if order:
@@ -117,7 +122,7 @@ def prove(
     spent: int = 0,
 ) -> Case:
     """20 and 20 in the recorded order, then the list is shortened, then 20 and 20 with the short command."""
-    source, target, order = pick(kept, condition, test)
+    source, target, order = pick(kept, condition, test, set(victims(runs)))
     commit, t0 = target_commit(repo, on), time.monotonic()
     record: dict[str, Any] = {"recorded_run": source.id, "order": len(order), "commit": commit}
     record["plugins"] = sorted(SWITCHED_OFF & source.card.versions.keys())

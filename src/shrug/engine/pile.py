@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field
 
@@ -90,6 +90,20 @@ def prepare(runs: Iterable[Run]) -> tuple[list[Run], set[str]]:
     alone = {f for f, where in seen_on.items() if len(where) == 1 and whole - where}
     kept = [r.without(own) for r in pile]
     return vary(kept), {t for r in kept for t in r.ran if file_of(t) in alone}
+
+
+STUCK_FROM = 5  # a test seen fewer times than this may just have been unlucky every time
+
+
+def victims(pile: Iterable[Run]) -> list[str]:
+    """The failing tests a condition could explain. A test that failed in every run it ran in is left out: it
+    fails with and without whatever varied, so nothing that varied can be why."""
+    ran: Counter[str] = Counter()
+    broke: Counter[str] = Counter()
+    for r in pile:
+        ran.update(r.ran)
+        broke.update(r.broke)
+    return sorted(t for t, n in broke.items() if n < ran[t] or ran[t] < STUCK_FROM)
 
 
 def vary(runs: list[Run]) -> list[Run]:

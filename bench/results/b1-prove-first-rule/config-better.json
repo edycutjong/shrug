@@ -1,0 +1,28 @@
+{
+ "case": "config-better",
+ "runs": 60,
+ "failing_tests": [
+  "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+  "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_config",
+  "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+  "tests/test___init__.py::TestMacForceUnix::test_noxdg_cache",
+  "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+  "tests/test___init__.py::TestMacForceUnix::test_noxdg_data",
+  "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+  "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+  "tests/test___init__.py::TestMacNoXDG::test_noxdg_data",
+  "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_cache",
+  "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+  "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_data"
+ ],
+ "pool_state": "late",
+ "suspects": [],
+ "second": [],
+ "cases": [],
+ "replays": 0,
+ "seconds": 0,
+ "log": [
+  "60 runs, 12 different tests failed: late",
+  "suspects: none"
+ ]
+}

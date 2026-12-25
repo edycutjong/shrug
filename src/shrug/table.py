@@ -11,7 +11,7 @@ from collections.abc import Callable, Collection, Sequence
 from typing import Any, ParamSpec, TypeVar
 
 from .engine.dominoes import pattern
-from .engine.pile import Run, file_of, prepare
+from .engine.pile import Run, file_of, prepare, victims
 from .engine.pool import Counts, Table, Verdict, judge
 from .memory import Harvest
 
@@ -56,8 +56,11 @@ with ran as (                   -- order inside one process: two workers never s
          row_number() over (partition by run_id, worker order by position) - 1 as pos
   from pool_results
 ),
-victim as (                     -- tests that failed at least once in this pile
-  select * from ran where test_id in (select test_id from ran where bad)
+victim as (                     -- failing tests; not those that failed in all of 5 or more runs they ran in
+  select * from ran where test_id in (
+    select test_id from (select test_id, run_id, bool_or(bad) as bad from ran group by 1, 2) seen
+    group by test_id having count(*) filter (where bad) > 0
+      and (count(*) filter (where not bad) > 0 or count(*) < 5))
 ),
 part as (select run_id, worker, count(*) as n from ran group by run_id, worker),
 cand as (                       -- every test, with a null position where it did not run
@@ -239,8 +242,7 @@ def dominoes(url: str, runs: Sequence[Run], suspect: Collection[str]) -> dict[st
 def compare(url: str, runs: Sequence[Run]) -> list[str]:
     """Conditions for which SQL and the engine count differently. Must be empty."""
     pile, barred = prepare(runs)
-    victims = {t for r in pile for t in r.broke}
-    ours, theirs = Table(pile, victims, no_candidates=barred).as_dict(), counts(url, runs)
+    ours, theirs = Table(pile, victims(pile), no_candidates=barred).as_dict(), counts(url, runs)
     return sorted(x for x in ours.keys() | theirs.keys() if ours.get(x) != theirs.get(x))
 
 
