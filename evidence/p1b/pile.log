@@ -16,6 +16,8 @@ Each agent alone, with all its own runs:
 
 Together, in the order in which the runs were made:
   right for the first time after 12 runs, right from run 12 on; wrong after no run
+  those 12 runs are from: cc1 1, cu1 11
+  without cu1, the agent with the most runs: 58 runs, right from run 11 on; wrong after no run
 
 Piles of n runs drawn from these (200 draws, seed 1): the right file, a wrong name
   8: 0%, 0%

@@ -1,0 +1,8 @@
+$ shrug approve 1 --because "…" --by "the build script" --simulated
+Running the command again on a clean checkout: 20 with tests/test_utils.py, 20 without ...
+  fails 20 of 20 times with it, 0 of 20 without
+Approved: case 1, shared entry 428ee258-b379-447b-a38b-06f5934ed355. Findable after 1.5 s.
+Meko's other search, context_search: finds it too.
+Asked Meko again: tests/test_class_import.py::test_import_after_start: high before, high now (improved). Best answer from: knowledge_base
+Asked Meko again: tests/test_ticking.py::test_ticking_monotonic: mid before, mid now (improved). Best answer from: knowledge_base
+exit 0

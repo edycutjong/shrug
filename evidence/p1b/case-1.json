@@ -1,0 +1,484 @@
+{
+ "approved": {
+  "at": "2026-12-25T20:28:17+00:00",
+  "by": "the build script",
+  "cells": {
+   "other": 0,
+   "with_failed": 20,
+   "with_runs": 20,
+   "without_failed": 0,
+   "without_other": 0,
+   "without_runs": 20
+  },
+  "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+  "simulated": true
+ },
+ "because": "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
+ "command": [
+  "tests/test_utils.py::test_should_skip_non_cpython",
+  "tests/test_datetimes.py::test_min_and_max"
+ ],
+ "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+ "condition": {
+  "kind": "test",
+  "names": [
+   "tests/test_utils.py"
+  ],
+  "value": ""
+ },
+ "experiment": {
+  "cells": {
+   "other": 0,
+   "with_failed": 20,
+   "with_runs": 20,
+   "without_failed": 0,
+   "without_runs": 20
+  },
+  "commit": "92d61b3f5c31942a1039713574487bdcfcdbbfff",
+  "failure": [
+   "AssertionError",
+   "assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime"
+  ],
+  "missing": [],
+  "order": 18,
+  "recorded_order": {
+   "other": 0,
+   "with_failed": 20,
+   "with_runs": 20,
+   "without_failed": 0,
+   "without_runs": 20
+  },
+  "recorded_run": "d532d9d0098b7fbec37f315b3973b1375cad97e77d95fe60bff8e52af9e331a9",
+  "runs": 95,
+  "seconds": 154,
+  "shorten_runs": 7,
+  "widened_from": [
+   "tests/test_utils.py::test_should_skip_non_cpython"
+  ]
+ },
+ "format": "shrug-case/1",
+ "key": "65f0697649b8e368",
+ "looks_like": [
+  [
+   "tests/test_datetimes.py::test_min_and_max",
+   "AssertionError",
+   "assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime"
+  ]
+ ],
+ "number": 1,
+ "pattern": {
+  "tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture": [
+   "unclear"
+  ],
+  "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_func_fixture": [
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture",
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture",
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture"
+  ],
+  "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture": [
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture"
+  ],
+  "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_without_fixture": [
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_fixture",
+   "tests/test_class_decorator.py::TestClassDecoratorWithFixture::test_with_yield_fixture"
+  ],
+  "tests/test_class_import.py::test_can_ignore_email_module": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_class_import.py::test_fake_uses_real_when_ignored": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_class_import.py::test_import_after_start": [
+   "always"
+  ],
+  "tests/test_datetimes.py::test_context_manager": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_datetimes.py::test_invalid_type_error_message_includes_value": [
+   "unclear"
+  ],
+  "tests/test_datetimes.py::test_min_and_max": [
+   "always"
+  ],
+  "tests/test_datetimes.py::test_nested_context_manager": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_datetimes.py::test_simple_api": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_datetimes.py::test_time_localtime": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_datetimes.py::test_time_ns": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_errors.py::test_ignore_errors_in_start[ImportError]": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_errors.py::test_ignore_errors_in_start[TypeError]": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_repr.py::test_freeze_time_repr": [
+   "unclear"
+  ],
+  "tests/test_ticking.py::test_ticking_monotonic[monotonic]": [
+   "unclear"
+  ],
+  "tests/test_ticking.py::test_ticking_monotonic[monotonic_ns]": [
+   "unclear"
+  ],
+  "tests/test_ticking.py::test_ticking_monotonic[perf_counter]": [
+   "unclear"
+  ],
+  "tests/test_ticking.py::test_ticking_monotonic[perf_counter_ns]": [
+   "unclear"
+  ],
+  "tests/test_uuid.py::test_uuid1_future": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_uuid.py::test_uuid1_past": [
+   "tests/test_uuid.py::test_uuid1_future"
+  ],
+  "tests/test_warnings.py::test_ignore_warnings_in_start": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "tests/test_warnings.py::test_ignore_warnings_in_stop": [
+   "tests/test_datetimes.py::test_min_and_max"
+  ]
+ },
+ "pool": {
+  "as_good": 0,
+  "deals": 999,
+  "failing_tests": 41,
+  "from": "Meko Cloud",
+  "nominated_by": "the pool",
+  "runs": 80,
+  "score": 9.948423505985414e-22,
+  "suspects": [
+   {
+    "as_good": 0,
+    "counts": [
+     52,
+     10,
+     2,
+     68
+    ],
+    "name": "tests/test_utils.py::test_should_skip_non_cpython",
+    "score": 9.948423505985414e-22,
+    "second": false,
+    "tests": [
+     "tests/test_utils.py::test_should_skip_non_cpython"
+    ]
+   }
+  ]
+ },
+ "project": "freezegun",
+ "shrugs": [
+  {
+   "conversation": "2b5d73a78690b10eaeb0127b18e78d44",
+   "message": "338ce40c6a2f70a627af46668d095b74",
+   "run": "4e7a3491fddd9007a51a4b897a8a44e3e95c086b2395e2005f3f60a0cbd3af40",
+   "source": "said"
+  },
+  {
+   "conversation": "2b5d73a78690b10eaeb0127b18e78d44",
+   "message": "f9b2909cb5f557478023a21e8f82296d",
+   "run": "4f2bbad106d95d06170137f66119843ab7f381820220648b0e9132979727c7c4",
+   "source": "silent"
+  },
+  {
+   "conversation": "2b5d73a78690b10eaeb0127b18e78d44",
+   "message": "e80a9317517569768c8a23b17230337c",
+   "run": "8da62dd8e02c5d4145e9c70099335e6602431a4a0bd47cece2ca4f2d7cdb9720",
+   "source": "silent"
+  },
+  {
+   "conversation": "2b5d73a78690b10eaeb0127b18e78d44",
+   "message": "b3ac9e370c1dd40cf8cd3941dbaa6c47",
+   "run": "05e4f0be6758bac4d37238c552559b7938b15a71129986dc9b2ca8dfdc46297d",
+   "source": "silent"
+  },
+  {
+   "conversation": "8a8f0571cd70e14211c061d1419e5401",
+   "message": "14b6d2406f261f1f6da940e709302e86",
+   "run": "553557deebd6111226eab50d1eb0ca561194547d06b4e17fc0c17ce0ae3edc45",
+   "source": "silent"
+  },
+  {
+   "conversation": "8a8f0571cd70e14211c061d1419e5401",
+   "message": "37adb65eb9865a0f89f74eb6fc81bbda",
+   "run": "5359b2f741acc8d3cc089ad241ad6773a3cc5dd602c4caf936440b7688ec8e5d",
+   "source": "silent"
+  },
+  {
+   "conversation": "8a8f0571cd70e14211c061d1419e5401",
+   "message": "14a9ac606ea539554b7879d5fa13c478",
+   "run": "2a5e1e389fdc23ea5f298f29bd58d2ecedbd8f1799dd2903dc87b6e485b735e2",
+   "source": "silent"
+  },
+  {
+   "conversation": "8a8f0571cd70e14211c061d1419e5401",
+   "message": "0b4b03c77a49e796a75782c3b31ebab8",
+   "run": "7bc38320ebad402a3444edcf5396f69f4023b2e293a8dd3bcc65cc6d5d95227a",
+   "source": "silent"
+  },
+  {
+   "conversation": "8e6f23a417d39a62a1ac313072565f39",
+   "message": "6f225569575246b91817438a6005fc4e",
+   "run": "70bd5ae9610042d295ee96813d20322aa039edda350fdf423fceeb09f7e890a7",
+   "source": "silent"
+  },
+  {
+   "conversation": "8e6f23a417d39a62a1ac313072565f39",
+   "message": "49e337d83680a17d8559d803fb99c524",
+   "run": "f48ab3a6fe1efc84fd201c3c8ad0759648607059b6e75e229402358a29cf9e3a",
+   "source": "said"
+  },
+  {
+   "conversation": "8e6f23a417d39a62a1ac313072565f39",
+   "message": "ed594390f228ac2090ac7cf3abf3d3fe",
+   "run": "2f7061c8e74c8e73314293dc82fad21f6eb8bfcf8280e312083c85a31ee8fe44",
+   "source": "silent"
+  },
+  {
+   "conversation": "8e6f23a417d39a62a1ac313072565f39",
+   "message": "05c27e0be385819c93eb24966f725758",
+   "run": "e8aff59680c28da892b7bf1cea2db22620104c6b5c37d4a7ffced62159feb636",
+   "source": "silent"
+  },
+  {
+   "conversation": "8e6f23a417d39a62a1ac313072565f39",
+   "message": "9631084abbd5220197d4a7831407444a",
+   "run": "05d11b90f253ec398b943b5bf72fe622cec625b9ded6b5e37a1e6fec7d542557",
+   "source": "said"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "4daf1cd2ca01d7fd70c72bb49730b3c1",
+   "run": "db55f4c724bc2fe122ccdf15d65c52e20ce73a01db2d70580639ed5a22d1e503",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "587defa7b4bc59f161a54a39d7baa567",
+   "run": "34f4dab6241cba452368fa38e81a8b0cba0188be45e9df1f0113bc4bcfeef012",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "e9269a95a63eb2d66cf8a0db4a0ef8be",
+   "run": "db51fb702fc6dbf267c50467bfe7eda3ac452c57be478ec6dd4b5e61b15f6783",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "6927bf8e6d7728b4afdea681b558026f",
+   "run": "e86f0f8b55c0c006f0fb4b64872c6bab9b4d1e451384a5982b57b51e185d8774",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "5b45b233cfd8190815e5396cf8abf100",
+   "run": "99c3787a899bbeb1d75e9b1d7ada69606e827464d839a74920416d88b7a88fac",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "ef3e43d8f51d84478fd366c2381c6796",
+   "run": "a92ed8c44d98a03bf4c3aa733f2074132e2172fe8c258f89d7cb42e83f531f68",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "b84737ce17119ab03a7f327b6f4d4c74",
+   "run": "2545df43a0aa673c0f09d54098f6b5d853f4f8e0c77bda5ce7f10ffed580ec65",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "754e8990759cab14909b051e953ebf67",
+   "run": "0e0f7f6b014f1d9f7c16898aebb937ec300817e0455bfcd0b1fd58d868c3f6f6",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "0f072e0a977ac7f0fd605a0385526ad0",
+   "run": "154b2b25c652b88eec00a5b94e6c1f3aaa733d2cf689e14d3b02aef1f0ca8a27",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "dcf32dae4d6f760baa20549b6a88ad99",
+   "run": "f9ac4c62b58828b544acbff69d713732b257e496b5cec3740e2093d8b21936c0",
+   "source": "said"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "7b9f622d96fed3d862c24f66ce5446dd",
+   "run": "e04ab5021a0b3ce83e2075c69fcc2cabe22e5c0fbef1d7d469d848314c75e75c",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "86d6378a4887d251dde3cc953f71f930",
+   "run": "513f8404c0e931127f2b3bbdb3eb2cb35569d3faa6f0c4bb4c147450ac689df3",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "2e24ae792578a7f5151b98dd8c95f674",
+   "run": "b2a27d6da5b3258638b70c1b044540a937902431ef49b333f26ee36df0bde093",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "4520ff9a02721fb894519540bb18fa77",
+   "run": "13615682f5d2e667e5e59af8bab0290a12a106a13b9f4b77161d025d6aefd914",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "bc4d42346d4fff1bb07f7dc21d44f898",
+   "run": "d532d9d0098b7fbec37f315b3973b1375cad97e77d95fe60bff8e52af9e331a9",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "a6a8484860a9f97927f080a4b48e5e61",
+   "run": "45e11f7216f66169355b736c486ff7590334c7089da56ad6fe390b2b615b6b56",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "d5977a6f5fabaabb64cc774f75056315",
+   "run": "6e084d3acbbfffe7ffd9e03cdc3d9c67a5fae68d90bb8232a9bdd4bc96f2b55e",
+   "source": "silent"
+  },
+  {
+   "conversation": "6730114857da821774edded28535da9f",
+   "message": "4e9c2d780d8c02a1b5959b5bde50593c",
+   "run": "0cff69f614e012f12ba0e1105d7539b4537ae9c1699938fa4219f9ac1adfc65c",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "5bbaebe7c0078d86b4b5c56d65728e5b",
+   "run": "94c6decfb4843b2fdf1c526bee3d12b76ebb7d4f1824433236a732492ce38fd5",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "0d6f8aeb2802970e9ddad85399a50712",
+   "run": "7792aad30a44ce994f7751a4b9a7dd3a6de3f0eb56f65ab9711105b22f4094d2",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "654322a1d5d3fda4bc712830db69c822",
+   "run": "05ef186310ab96b38bf5beb7eeda674009b45e943e015f8731a817401ae86b6b",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "2e4a469504860b1be6b2e9e81db8a6a6",
+   "run": "47c1022ac8c6ae33e49850d77b0bad3cb28e58a67874b2cd326067187eb0e413",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "6cb7edb19602a6a95ec8ff93bfc3be43",
+   "run": "cc2577e062b0cacc71008895c1bc3b11ca1f2abef414c5fc6a3bb4e4517556a5",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "73b90b81b8a9a72ddd44dcdba21af618",
+   "run": "0a8416934563b52f452599bc24089d970490dcd968680fd433473feb4836941f",
+   "source": "silent"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "1d5be74933338b5c0f507d5fa18cb608",
+   "run": "3c258be8fea2f19bacd31f86f810732754d8f36a481dc03c032c6382c84a4b07",
+   "source": "said"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "20f8c7465b40c83eb6c90d83775b25e2",
+   "run": "d2e44d2edb3afb117e0ddcfd7810aaf37d5c02543fe3217a5d0065446e9e6a95",
+   "source": "said"
+  },
+  {
+   "conversation": "00abd87245f8bf0e0e587f1ac3fc96ac",
+   "message": "ed6a046e33c55a3debd71cd3021bdf13",
+   "run": "610020fc6f3fff0f959f7ee6c2ba8210fbf7ee2377c438fddb60b0f12fcb0789",
+   "source": "said"
+  },
+  {
+   "conversation": "48bcf587ac994b218665c92f265ad612",
+   "message": "a3377f9f1a8fbfd120fd50556b94782d",
+   "run": "19a50212c4805c6b27ad76d72a96988b2c5ba3ed88e568badaaa376e51e9dd54",
+   "source": "said"
+  },
+  {
+   "conversation": "48bcf587ac994b218665c92f265ad612",
+   "message": "5f3264d8ba246e627c7e53c9d9f9d46e",
+   "run": "4dfbfe3da74198b687cd4311549c5e83943542919958edc1d8fb66fd10d86bb8",
+   "source": "silent"
+  },
+  {
+   "conversation": "e0bf6222b89db0074b5159c169b2ac98",
+   "message": "086a3cccbdcfed0bb60435b696a3d1ab",
+   "run": "43c48c1e2965b55c26f6aa72d63e94be230ae12dcb65e9fcdf214a97904eada9",
+   "source": "silent"
+  },
+  {
+   "conversation": "e0bf6222b89db0074b5159c169b2ac98",
+   "message": "ada4a99e2304cb1a62d036c30c7f769c",
+   "run": "dcaf1b32c6589870219fc0fe1e9bb682bc7f52eb022abbe5118e1f1fbfeb0def",
+   "source": "silent"
+  },
+  {
+   "conversation": "e0bf6222b89db0074b5159c169b2ac98",
+   "message": "32c6494cfc6d314c40ddcde5ae833b78",
+   "run": "b289d43736c2dd0030711fcffc2edf9a8aa7bb9422570d0496710c54bc33e8b1",
+   "source": "said"
+  },
+  {
+   "conversation": "c8acd2a6649cc5cd9fd65593019f4a1a",
+   "message": "91563f08ddc914ce6beac0965836bd4b",
+   "run": "b91d1335098dabd04493d3c2c360aa80571ec7e0e49f51e9d08f65d19af0898a",
+   "source": "silent"
+  },
+  {
+   "conversation": "d3bb6701daa20f5d2a90d78449d588fa",
+   "message": "8f36ec6cc3436034b138d80979bd3018",
+   "run": "d15d7146a9843c920f0e66fdc54dc9512578cd39c0a915d1d06cb02b6eaecd5f",
+   "source": "silent"
+  },
+  {
+   "conversation": "d3bb6701daa20f5d2a90d78449d588fa",
+   "message": "3218cd377a51d6159ae81970002f2afa",
+   "run": "e11bdaca4427542948248d5357cdd57e842135c725b9a6dc63f759a6d1bd1498",
+   "source": "silent"
+  },
+  {
+   "conversation": "d3bb6701daa20f5d2a90d78449d588fa",
+   "message": "9e6af1611e0b5635aafae2cd5a08ea1a",
+   "run": "356ddabeab93cf34f5aff5ad9189b29cc7db2fe355193c78233ea781e8766b3e",
+   "source": "said"
+  }
+ ],
+ "state": "approved",
+ "title": "tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it.",
+ "version": 6
+}

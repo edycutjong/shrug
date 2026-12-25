@@ -13,7 +13,7 @@ This is not a blind study, so here is what we had seen.
 - 60 shuffled runs each of `crom`, `config-better`, `odinweb` and `accessify` existed, and we had counted their failures to see
   whether they are usable. The pooling rule had not been run on them.
 - Rival methods had been tried on `freezegun` and `crom`: `detect-test-pollution`, a step-by-step shortening script, and a single
-  strong model that was told to look. The model named the cause in 9 of 9 tries. So "an agent can't find this" is not a claim we make.
+  strong model that was told to look. The model named the cause in 9 of 9 tries: 5 on `freezegun` and 4 on `crom`, 6 with Sonnet and 3 with Haiku. So "an agent can't find this" is not a claim we make.
 
 ## Words
 
@@ -134,3 +134,4 @@ Also made clear: one run can stand on both sides of the four counts, because it 
 **26 December 2026, after a review, before any benchmark number.** One step was in the code but not in this file, and one rule got stricter.
 - *The step:* if the shortest command holds only a part of the suspect (one of two tests of a file), that part alone is dropped from the recorded order, 3 times. Only if the failure is gone 3 of 3 times does the part become the suspect. Otherwise the suspect stays as it was.
 - *The stricter rule:* a run without the suspect that fails with a **different** error now counts as a failed run without it. Before, it was only listed. A test that is broken either way must not count as proof. In the case proven so far there was no such run (`other: 0`), so nothing changes there.
+- *Two limits that were only in the code:* a range of fewer than 5,000 free ports counts as narrow, and the machine's load before a run counts as low under 30% of its CPU and as high over 70%.

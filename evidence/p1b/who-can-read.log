@@ -1,0 +1,12 @@
+# Meko Cloud, 26 December 2026. Two questions about who sees what. Ids of people are left out.
+
+1. Can one agent read another agent's private memory, with the same key?
+   memory_search(query="[shrug guess]", agent_id="somebody.else.1", limit=5) on our datapack, by an agent that never wrote anything.
+   It returned private memories of the agent cursor.author.cu1, among them 052cc3dd-8c0f-4502-a644-4efc031a60de
+   and 1bfd5a2f-6ded-458c-9777-e54f9af58d63 ("agent_id": "cursor.author.cu1").
+   So: private to a person (the owner of the key), not to an agent. We tried it with one account only.
+
+2. Which reads does Meko itself write down?
+   selflearning_query_log(band="all"): 4 rows. shrug.maintainer 2, cursor.author.kc7-unknown 1, cursor.author.kc8-unknown 1.
+   Only `context_search` calls are in it. The agents' `knowledgebase_search` calls are not, so for those the proof
+   is each session's own transcript in sessions/.
