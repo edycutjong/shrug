@@ -1,6 +1,6 @@
 {"time": "2026-12-25T09:20:05+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks", "purpose": "which datapacks exist", "ms": 1062, "ok": true, "ids": {}}
-{"time": "2026-12-25T09:20:19+00:00", "where": "Meko Cloud MCP", "tool": "datapack_create", "purpose": "create the shrug datapack", "ms": 3359, "ok": true, "ids": {}}
-{"time": "2026-12-25T09:20:20+00:00", "where": "Meko Cloud MCP", "tool": "datapack_list", "purpose": "did it appear", "ms": 995, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:19+00:00", "where": "Meko Cloud MCP", "tool": "datapack_create", "purpose": "create the shrug datapack", "ms": 3359, "ok": false, "ids": {}, "error": "conversation_id_required", "corrected": "first logged as ok, because Meko sends this error as a normal answer"}
+{"time": "2026-12-25T09:20:20+00:00", "where": "Meko Cloud MCP", "tool": "datapack_list", "purpose": "did it appear", "ms": 995, "ok": false, "ids": {}, "error": "conversation_id_required", "corrected": "first logged as ok, because Meko sends this error as a normal answer"}
 {"time": "2026-12-25T09:20:34+00:00", "where": "Meko Cloud MCP", "tool": "conversation_create", "purpose": "spike session", "ms": 3477, "ok": true, "ids": {}}
 {"time": "2026-12-25T09:20:35+00:00", "where": "Meko Cloud MCP", "tool": "conversation_create", "purpose": "same session id again: reconnects?", "ms": 1282, "ok": true, "ids": {}}
 {"time": "2026-12-25T09:20:36+00:00", "where": "Meko Cloud MCP", "tool": "datapack_create", "purpose": "create the shrug datapack", "ms": 1537, "ok": true, "ids": {}}
@@ -84,3 +84,14 @@
 {"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "case file", "ms": 14, "ok": true, "ids": {}}
 {"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "GET /datapacks/c9b311db-c465-4a87-9867-2d6833302cda/conversations/59e27c0f3729c1eb14c30886afad61cd/messages/e8bc163c82eee18733288c7d4ac636db/decision-trace", "purpose": "trace", "ms": 3, "ok": false, "ids": {}, "error": "404 {\"data\":null,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"conversation not found\"}}\n"}
 {"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "GET /datapacks/c9b311db-c465-4a87-9867-2d6833302cda/conversations", "purpose": "list over REST", "ms": 34, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:51:57+00:00", "where": "Meko Cloud MCP", "tool": "datapack_describe", "purpose": "is the shrug datapack ready", "ms": 3672, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:51:58+00:00", "where": "Meko Cloud MCP", "tool": "conversation_create", "purpose": "write test in shrug, deleted again", "ms": 1095, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:00+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "write test", "ms": 2047, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:06+00:00", "where": "Meko Cloud MCP", "tool": "conversation_get", "purpose": "read back", "ms": 1563, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:07+00:00", "where": "Meko Cloud MCP", "tool": "memory_add", "purpose": "write test", "ms": 1239, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:08+00:00", "where": "Meko Cloud MCP", "tool": "memory_promote", "purpose": "write test", "ms": 1093, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:09+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "write test", "ms": 1246, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:11+00:00", "where": "Meko Cloud REST", "tool": "DELETE /promoted-memories/8ae25faa-fc57-44c7-a4b7-081a6ae373a5", "purpose": "clean up", "ms": 1546, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:12+00:00", "where": "Meko Cloud MCP", "tool": "conversation_delete", "purpose": "clean up", "ms": 1306, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:16+00:00", "where": "Meko Cloud MCP", "tool": "memory_get_all", "purpose": "is the datapack empty again", "ms": 1004, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:52:18+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/24f696fa-3e7e-463d-a588-2571b7fde5a2/conversations/count", "purpose": "is it empty again", "ms": 1648, "ok": true, "ids": {}}
