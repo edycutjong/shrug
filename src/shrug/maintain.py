@@ -56,7 +56,7 @@ def approve(
         version=c.version + 1,
         because=" ".join(scrub(because).split())[:200],
         approved={
-            "by": by or "the maintainer",
+            "by": scrub(by) or "the maintainer",
             "at": now,
             "commit": commit,
             "simulated": simulated,
@@ -68,8 +68,8 @@ def approve(
         head = HEAD.search(old["text"])
         proof = head[3] if head else ""
         kept = get_case(link, conversation, agent, proof) or c  # what the team reads stays what it was
-        if not documents(link, f"case-{c.number}-", c.key):  # an earlier approval stopped halfway
-            link.upload(f"case-{c.number}-{c.key}.md", old["text"].encode(), conversation)
+        if not documents(link, c.key, c.key):  # an earlier approval stopped halfway
+            link.upload(f"case-{kept.number}-{c.key}.md", old["text"].encode(), conversation)
         return Shared(kept, old["id"], proof, find(link, conversation, agent, c, wait), False)
     proof = put_case(link, conversation, agent, c)
     text = paragraph(c, proof)
@@ -212,7 +212,8 @@ def retire(
 ) -> tuple[Case, bool]:
     """Deletes the shared entry and its document, then asks again. True: it is gone."""
     ids = [r["id"] for r in shared(link) if (h := HEAD.search(r["text"])) and h[2] == c.key]
-    take_back(link, conversation, ids, f"case-{c.number}-", c.key)
+    # By its key, not its number: a cause proven twice has two numbers and one entry.
+    take_back(link, conversation, ids, c.key, c.key)
     c = replace(c, state="retired", version=c.version + 1)
     put_case(link, conversation, agent, c)
     say(f"Withdrawn: {len(ids)} shared entry.")

@@ -18,7 +18,7 @@ from typing import Any
 
 from .card import Card, Result, group, run_id, seal
 from .local import Local
-from .memory import run_entry, words_entry
+from .memory import run_entries, words_entry
 from .plugin import RESULTS_ENV
 from .replay import runner
 from .scrub import scrub, scrub_from
@@ -68,6 +68,8 @@ def execute(command: list[str], env: dict[str, str]) -> int:
 def project_here() -> str:
     """The project's name as it stands on the cards made in this folder."""
     root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
+    shared = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir") or root / ".git")
+    root = shared.parent if shared.name == ".git" else root  # all worktrees of a project have one name
     return scrub(os.environ.get("SHRUG_PROJECT") or project_name(git("remote", "get-url", "origin"), root))
 
 
@@ -132,7 +134,8 @@ def run(command: list[str], store: Path, shuffle: bool = False) -> tuple[int, li
         for card, r in zip(cards, recorded, strict=True):
             messages = {scrub(t): scrub_from(m, Path.cwd()) for t, m in r.get("messages", {}).items()}
             local.append("cards.jsonl", {"card": seal(card), "messages": messages, "command": scrub(typed)})
-            local.queue(run_entry(card, typed))
+            for part in run_entries(card, typed):
+                local.queue(part)
             ids.append(run_id(card))
     except (OSError, ValueError) as e:
         print(f"shrug: this run was not recorded: {scrub(str(e))}", file=sys.stderr)

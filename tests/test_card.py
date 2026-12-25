@@ -2,6 +2,7 @@ import dataclasses
 
 import pytest
 
+from shrug import memory
 from shrug.card import BadCard, Block, Card, Result, group, run_id, seal, ungroup, unseal
 
 RUN = [
@@ -57,3 +58,28 @@ def test_failures_are_failed_and_error_only() -> None:
         "tests/test_a.py::test_two[x y]",
         "tests/test_a.py::test_four",
     ]
+
+
+def test_the_card_of_a_big_suite_travels_in_parts() -> None:
+    many = [Result(f"tests/test_{i // 50}.py::test_a_rather_long_name_{i}", "passed") for i in range(5000)]
+    big = card(workers={"main": group([*many, *RUN])})
+    entries = memory.run_entries(big, "pytest")
+    assert len(entries) > 1 and len({e["seed"] for e in entries}) == len(entries)
+    assert all(len(e["output"]) < 64_000 for e in entries)
+    h = memory.Harvest()
+    for i, e in enumerate(reversed(entries)):  # Meko may give them back in any order, or twice
+        for _ in range(2):
+            h.add("c", f"m{i}", e["input"], e["output"])
+    assert h.cards == {run_id(big): big} and not h.parts and not h.rejected
+
+    h = memory.Harvest()
+    for e in entries[1:]:
+        h.add("c", "m", e["input"], e["output"])
+    assert not h.cards and "1 cards with a part missing" in str(h)
+    h.add("c", "m", "", entries[0]["output"].replace("demo", "fake"))
+    assert not h.cards and h.rejected == 1, "a changed part spoils the card, it does not change it"
+
+
+def test_a_small_card_stays_one_record() -> None:
+    (one,) = memory.run_entries(card(), "pytest")
+    assert one["seed"] == run_id(card()) and memory.PART not in one["output"]

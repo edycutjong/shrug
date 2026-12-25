@@ -377,6 +377,33 @@ def test_a_missing_document_is_put_back(approved, fake):
     assert len(held["docs"]) == 1 and len(held["shared"]) == 1
 
 
+def test_a_cause_proven_twice_goes_away_as_one(approved, fake):
+    """Two case numbers, one cause: one shared entry, one document, and after `retire` neither."""
+    case = json.loads((approved / ".shrug/cases/case-1.json").read_text())
+    again = {**case, "number": 2, "state": "proven", "approved": {}}
+    write(approved, {".shrug/cases/case-2.json": json.dumps(again)})
+    a = shrug(approved, "approve", "2")
+    assert a.returncode == 0 and "Already shared: case 1" in a.stdout, a.stdout + a.stderr
+    assert len(fake()["shared"]) == 1 and len(fake()["docs"]) == 1
+    assert shrug(approved, "retire", "2").returncode == 0
+    assert not fake()["shared"] and not fake()["docs"]
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"))
+    assert "KNOWN CAUSE" not in r.stderr
+
+
+def test_nobody_says_approved_before_it_can_be_found(approved, fake):
+    assert shrug(approved, "retire", "1").returncode == 0
+    fake(lag=100)
+    a = shrug(approved, "approve", "1", SHRUG_FINDABLE="1")
+    assert a.returncode == 6 and "not findable yet" in a.stdout, a.stdout + a.stderr
+    assert "Approved" not in a.stdout
+
+
+def test_a_cause_of_another_project_is_not_named(approved, fake):
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"), SHRUG_PROJECT="namesake")
+    assert r.returncode == 1 and "KNOWN CAUSE" not in r.stderr and "New." in r.stderr, r.stderr
+
+
 def test_the_question_is_masked_before_it_leaves(leak, fake, tmp_path):
     log = tmp_path / "pasted.log"
     log.write_text("E   ConnectionError: https://bob:hunter22@db.example/x for bob@example.com\n")

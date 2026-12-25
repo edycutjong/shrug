@@ -81,6 +81,8 @@ def ask(
                 c = get_case(link, conversation, agent, hit.proof, keep)
                 if c is None or c.state != "approved" or not c.cells.proven or c.key != hit.key:
                     continue
+                if c.project != kept.card.project:  # two projects may have a test of the same name
+                    continue
                 match = fitting(c, kept)
                 if match:
                     spent = time.monotonic() - t0
@@ -134,7 +136,7 @@ def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]
     return [f"shrug: New. Nobody on the team has explained this one.{number}"]
 
 
-def looks_like(link: Link, conversation: str, agent: str, log: str) -> Answer:
+def looks_like(link: Link, conversation: str, agent: str, log: str, project: str) -> Answer:
     """`shrug ask --log`: a pasted log has no card, so the answer is "looks like" at most."""
     found = link.call(
         "knowledgebase_search",
@@ -146,6 +148,8 @@ def looks_like(link: Link, conversation: str, agent: str, log: str) -> Answer:
     )
     for hit in hits(found)[:MOST]:
         c = get_case(link, conversation, agent, hit.proof)
-        if c and c.state == "approved" and c.cells.proven and hit.score >= LOOKS_LIKE:
+        if not c or c.project != project:
+            continue
+        if c.state == "approved" and c.cells.proven and hit.score >= LOOKS_LIKE:
             return Answer("looks like", c, "<the failing test>")
     return Answer("new")

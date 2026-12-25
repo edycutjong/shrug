@@ -10,6 +10,7 @@ from shrug.case import Case, Condition, loads
 from shrug.engine.failure import Failure, read
 from shrug.engine.prove import Cells, paired, shorten
 from shrug.local import Local
+from shrug.maintainer_side import verdict_line
 from shrug.memory import Harvest, hits, opened, paragraph, quote, together, words_entry
 from shrug.names import arrange, matches, plain
 from shrug.scrub import scrub_from
@@ -145,6 +146,13 @@ def test_a_case_file_there_and_back():
     assert a_case(command=("x",)).key != c.key
     with pytest.raises(ValueError, match="known version"):
         loads('{"format": "shrug-case/9"}')
+
+
+def test_a_suspect_is_never_called_proven():
+    """The first 20 and 20 held, but the runs ran out before the short command was tried."""
+    held = {"cells": {"with_failed": 20, "with_runs": 20, "without_failed": 0, "without_runs": 20}}
+    assert verdict_line(a_case(state="suspect", experiment=held)).startswith("Not enough yet.")
+    assert verdict_line(a_case(state="retired", experiment=held)).startswith("Proven.")
 
 
 def test_what_is_shared_holds_no_brackets_and_one_short_line():

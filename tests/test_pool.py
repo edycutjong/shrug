@@ -9,7 +9,7 @@ from made_up import FILES, SUITE, breaks, execute, f, pile, shuffled
 from shrug.card import Block, Card, Result, group
 from shrug.engine import pool
 from shrug.engine.pile import Run, grouped, prepare, run_of
-from shrug.engine.pool import Table, by_name, judge
+from shrug.engine.pool import Table, by_name, judge, twins
 from shrug.engine.stats import fisher
 
 VICTIMS = [f("d"), f("e", 2), f("f", 3), f("g"), f("h", 2)]
@@ -270,3 +270,11 @@ def test_the_engine_knows_no_words():
     for path in Path(pool.__file__).parent.glob("*.py"):
         text = path.read_text("utf-8")
         assert "import requests" not in text and "urllib" not in text and "import time" not in text
+
+
+def test_tests_that_always_ran_together_are_twins():
+    runs = pile(20, breaks(f("a"), f("e")))
+    whole_file = (f("a", 1), f("a", 2), f("a", 3))
+    assert twins((f("a"),), runs) == whole_file
+    alone = Run("alone", "main", {"main": ((f("a"), False),)})
+    assert twins((f("a"),), [*runs, alone]) == (f("a"),), "one run of its own is enough to tell them apart"

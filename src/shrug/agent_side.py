@@ -18,7 +18,7 @@ from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, 
 from .local import Kept, Local
 from .meko import Link, MekoAway, MekoError, connect, switched_off
 from .replay import CantReplay
-from .run import run
+from .run import project_here, run
 
 
 class Early:
@@ -182,7 +182,7 @@ def do_collect(path: Path) -> int:
 def do_ask(path: Path) -> int:
     with connect() as link:
         c = memory.conversation_of(link, Local(STORE), agent())
-        say("\n".join(know.lines(know.looks_like(link, c, agent(), path.read_text("utf-8")))))
+        say("\n".join(know.lines(know.looks_like(link, c, agent(), path.read_text("utf-8"), project_here()))))
     return 0
 
 

@@ -33,6 +33,7 @@ from .local import Kept, Local
 from .meko import Link, MekoError, connect
 from .replay import CantReplay
 from .run import project_here
+from .scrub import scrub
 
 GONE_SLOWLY = "Withdrawn. Asked again: it still comes back."
 
@@ -156,7 +157,7 @@ def do_prove(args: argparse.Namespace) -> int:
 def verdict_line(c: Case) -> str:
     n = c.cells
     counts = f"F{str(n)[1:]}."
-    if n.proven:  # an approved or withdrawn case was proven too
+    if n.proven and c.state in ("proven", "approved", "retired"):  # a suspect's first 20 and 20 are not all
         return f"Proven. {counts}"
     return f"{'Not proven' if c.state == 'not proven' else 'Not enough yet'}. {counts}"
 
@@ -214,6 +215,7 @@ def do_approve(args: argparse.Namespace) -> int:
             done = maintain.approve(
                 link, conversation, as_maintainer(), c, Path.cwd(), {},
                 because=args.because or "", by=args.by or "", simulated=args.simulated, on=args.on, say=say,
+                wait=float(os.environ.get("SHRUG_FINDABLE", "60")),
             )  # fmt: skip
         except CantReplay as e:
             say(f"No verdict. {e}")
@@ -222,16 +224,19 @@ def do_approve(args: argparse.Namespace) -> int:
             say("Refused. The command did not hold just now, so nothing was shared.")
             return REFUSED
         keep_case(local, done.case)
-        say(f"{'Approved' if done.new else 'Already shared'}: case {c.number}, shared entry {done.memory}.")
         why = f"The command held in the same call: {json.dumps(done.case.approved['cells'])}."
         local.queue(memory.decision_entry(f"shrug approve {c.number}", f"shared as {done.memory}", why))
         memory.send(link, local, as_maintainer())
+        entry = f"case {done.case.number}, shared entry {done.memory}"
         if done.seconds is None:
-            say("Shared, not findable yet. Meko's search has not returned it.")
+            say(f"Shared, not findable yet: {entry}. Meko's search has not returned it.")
             return NOT_FINDABLE
-        say(f"Findable after {done.seconds} s.")
-        both = maintain.other_road(link, conversation, as_maintainer(), done.case)
-        say(f"Meko's other search, context_search: {'finds it too' if both else 'does not find it'}.")
+        say(f"{'Approved' if done.new else 'Already shared'}: {entry}. Findable after {done.seconds} s.")
+        try:
+            both = maintain.other_road(link, conversation, as_maintainer(), done.case)
+            say(f"Meko's other search, context_search: {'finds it too' if both else 'does not find it'}.")
+        except MekoError as e:  # the approval stands
+            say(f"Meko's other search, context_search, did not answer: {e}")
         with contextlib.suppress(MekoError):  # an older Meko has no self-learning
             for line in gaps.close(link, conversation, done.case):
                 say(f"Asked Meko again: {line}")
@@ -305,7 +310,7 @@ def do_share(memory_id: str, yes: bool, by: str | None = None, simulated: bool =
         if not yes and input("Share this with the whole team? yes/no: ").strip().lower() != "yes":
             say("Not shared.")
             return REFUSED
-        who = by or "the maintainer"
+        who = scrub(by or "") or "the maintainer"
         approval = f"Approved by {who}{', simulated by a script' if simulated else ''}."
         try:
             seconds = maintain.share(link, conversation, as_maintainer(), memory_id, approval)

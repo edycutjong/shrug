@@ -27,22 +27,33 @@ GUESS = "[shrug guess]"
 HEAD = re.compile(r"\[shrug cause/1\] case (\d+) · key (\w+) · proof (\w+)")
 SOURCES = ("said", "asked", "silent")
 PAGE = 100
+MOST_IN_ONE = 48_000  # characters. Meko Cloud gave a turn of 64 KB back unchanged; longer ones were not tried
+PART = "shrug-part/1"
+PART_HEAD = re.compile(rf"^{PART} (\w{{64}}) (\d+)/(\d+)\n", re.MULTILINE)
 
 
 # --- writing ---
 
 
-def run_entry(card: Card, command: str) -> dict[str, Any]:
+def run_entries(card: Card, command: str) -> list[dict[str, Any]]:
+    """The card of one run, for the outbox. One record, or numbered parts if a big suite makes it too long."""
     failed = len(card.failures())
     total = sum(len(card.results(w)) for w in card.workers)
     line = f"{failed} of {total} tests failed." if failed else f"All {total} tests passed or were skipped."
     text = seal(card)
-    return {
-        "kind": "run",
-        "input": scrub(f"shrug run -- {command}"),
-        "output": f"{line}\n{text}",
-        "seed": text.split()[1],
-    }
+    run, asked = text.split()[1], scrub(f"shrug run -- {command}")
+    if len(text) <= MOST_IN_ONE:
+        return [{"kind": "run", "input": asked, "output": f"{line}\n{text}", "seed": run}]
+    parts = [text[i : i + MOST_IN_ONE] for i in range(0, len(text), MOST_IN_ONE)]
+    return [
+        {
+            "kind": "run",
+            "input": asked,
+            "output": f"{line}\n{PART} {run} {n}/{len(parts)}\n{part}",
+            "seed": f"{run}-{n}",
+        }
+        for n, part in enumerate(parts, 1)
+    ]
 
 
 def words_entry(run: str, source: str, words: str) -> dict[str, Any]:
@@ -81,8 +92,8 @@ def open_conversation(link: Link, session: str, agent: str, title: str = "") -> 
         "conversation_create",
         "open the session's conversation",
         agent_id=agent,
-        session_id=session,
-        title=title or f"shrug: {agent}",
+        session_id=scrub(session),
+        title=scrub(title) or f"shrug: {agent}",
     )
     return str(made["id"])
 
@@ -186,6 +197,7 @@ class Harvest:
     turns: int = 0
     duplicates: int = 0
     rejected: int = 0
+    parts: dict[str, dict[int, str]] = field(default_factory=dict)  # of cards that are not whole yet
 
     def add(self, conversation: str, message: str, asked: str, answer: str) -> None:
         self.turns += 1
@@ -197,6 +209,16 @@ class Harvest:
                     self.words[run] = (source, words)
                     self.said_in[run] = (conversation, message)
             return
+        if head := PART_HEAD.search(answer):
+            run, n, of = head[1], int(head[2]), int(head[3])
+            if run in self.cards:
+                return
+            parts = self.parts.setdefault(run, {})
+            parts.setdefault(n, answer[head.end() :])
+            if len(parts) < of or not all(i in parts for i in range(1, of + 1)):
+                return
+            del self.parts[run]
+            answer = "".join(parts[i] for i in range(1, of + 1))
         if "shrug-card/" not in answer:
             return
         try:
@@ -223,6 +245,7 @@ class Harvest:
         return (
             f"{self.conversations} conversations, {self.turns} turns, {len(self.cards)} cards, "
             f"{self.duplicates} duplicates, {self.rejected} rejected"
+            + (f", {len(self.parts)} cards with a part missing" if self.parts else "")
         )
 
 

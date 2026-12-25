@@ -11,6 +11,7 @@ from . import memory
 from .case import Case, loads
 from .local import Local
 from .meko import MekoError, connect
+from .scrub import scrub
 
 NOT_PROVEN, REFUSED, GONE, NOT_FINDABLE, NO_VERDICT = 3, 4, 5, 6, 7
 STORE = Path(".shrug")
@@ -28,11 +29,11 @@ def aside(text: str) -> None:
 
 
 def agent() -> str:
-    return os.environ.get("SHRUG_AGENT", "unknown")
+    return scrub(os.environ.get("SHRUG_AGENT", "unknown"))
 
 
 def as_maintainer() -> str:
-    return os.environ.get("SHRUG_AGENT", "shrug.maintainer.1")
+    return scrub(os.environ.get("SHRUG_AGENT", "shrug.maintainer.1"))
 
 
 def keep_case(local: Local, c: Case) -> Path:
