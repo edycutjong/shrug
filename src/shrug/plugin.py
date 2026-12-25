@@ -79,7 +79,7 @@ class Recorder:
                 "workers": {w: [[t, self.outcome[w, t]] for t in tests] for w, tests in self.order.items()},
                 "whole": is_whole(config),
                 "messages": self.message,
-                **({"missing": replay.missing, "outside": replay.outside()} if replay else {}),
+                **(replay.report(config) if replay else {}),
             }
             with open(self.path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(line) + "\n")
@@ -94,6 +94,7 @@ class Replay:
         plan = json.loads(Path(path).read_text("utf-8"))
         self.order: list[str] = plan["order"]
         self.drop: list[str] = plan["drop"]
+        self.rest: bool = plan.get("rest", False)  # also run what the recorded list does not name, at the end
         self.missing: list[str] = []
         self.tree = Path.cwd().resolve()
         self.roots = [r for r in (self.tree / "src", self.tree) if r.is_dir()]
@@ -107,8 +108,28 @@ class Replay:
     def pytest_collection_modifyitems(self, items: list[pytest.Item]) -> Generator[None, None, None]:
         yield  # shufflers and other order plugins have had their turn
         by_id = {i.nodeid: i for i in items}
-        chosen, self.missing = arrange(list(by_id), self.order, self.drop)
+        chosen, self.missing = arrange(list(by_id), self.order, self.drop, self.rest)
         items[:] = [by_id[t] for t in chosen]
+
+    def report(self, config: pytest.Config) -> dict[str, object]:
+        """What a replay tells the caller, beyond the outcomes."""
+        return {
+            "missing": self.missing,
+            "outside": self.outside(),
+            "loaded": self.loaded(),
+            "testpaths": list(config.getini("testpaths")),
+        }
+
+    def loaded(self) -> list[str]:
+        """The files of this tree that were imported, relative to its root."""
+        found = set()
+        for module in list(sys.modules.values()):
+            file = getattr(module, "__file__", None)
+            if isinstance(file, str):
+                path = Path(os.path.abspath(file)).resolve()
+                if path.is_relative_to(self.tree):
+                    found.add(path.relative_to(self.tree).as_posix())
+        return sorted(found)
 
     def outside(self) -> list[str]:
         """The project's own modules that were loaded from somewhere else, for example an installed copy."""

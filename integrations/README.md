@@ -22,7 +22,7 @@ Meko keeps a memory private to a **person**, not to an agent: every agent that u
 {
   "permissions": {
     "allow": [
-      "Bash(shrug run -- pytest:*)", "Bash(shrug check:*)", "Bash(shrug ask:*)", "Bash(shrug wave:*)",
+      "Bash(shrug run -- pytest:*)", "Bash(shrug check:*)", "Bash(shrug excuse:*)", "Bash(shrug ask:*)", "Bash(shrug wave:*)",
       "mcp__meko__knowledgebase_search", "mcp__meko__artifact_get",
       "mcp__meko__memory_add", "mcp__meko__conversation_create"
     ],
@@ -41,7 +41,7 @@ Meko keeps a memory private to a **person**, not to an agent: every agent that u
 {
   "permissions": {
     "allow": [
-      "Shell(shrug:run -- pytest*)", "Shell(shrug:check*)", "Shell(shrug:ask*)", "Shell(shrug:wave*)",
+      "Shell(shrug:run -- pytest*)", "Shell(shrug:check*)", "Shell(shrug:excuse*)", "Shell(shrug:ask*)", "Shell(shrug:wave*)",
       "Mcp(meko:knowledgebase_search)", "Mcp(meko:artifact_get)",
       "Mcp(meko:memory_add)", "Mcp(meko:conversation_create)"
     ],

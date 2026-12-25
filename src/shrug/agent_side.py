@@ -13,10 +13,14 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import collect as collecting
+from . import excuse as excusing
 from . import gaps, know, lab, memory
+from .case import Case, loads
 from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, keep_case, say
+from .engine.excuse import NOT_YOURS, YOURS
 from .local import Kept, Local
 from .meko import Link, MekoAway, MekoError, connect, switched_off
+from .names import plain
 from .replay import CantReplay
 from .run import project_here, run
 
@@ -106,7 +110,7 @@ def tell(local: Local, early: Early, kept: Kept) -> None:
         keep_case(local, a.case)
     entry = {"run": kept.id, "state": a.state, "found_by": a.found_by, "seconds": round(a.seconds, 2)}
     entry |= {"case": a.case.number if a.case else None, "test": a.test}
-    text = know.lines(a)
+    text = know.lines(a, excuse=True)
     local.append("answers.jsonl", {**entry, "lines": text})
     print("\n".join(text), file=sys.stderr, flush=True)
     if a.state == "known" and a.case is not None:
@@ -214,6 +218,70 @@ def do_check(number: int, test: str, which: str | None) -> int:
         "checks.jsonl", {"case": number, "test": test, "run": kept.id, "code": code, **asdict(cells)}
     )
     local.queue(memory.decision_entry(f"shrug check {number} --test {test}", text, why))
+    if not switched_off():
+        send_later()
+    return code
+
+
+def cause_for(local: Local, kept: Kept, test: str) -> Case | None:
+    """The approved case whose pattern for this test is on the run's card: the one `shrug check` confirmed,
+    else the first that Meko returns, else a case file that is already here."""
+
+    def fits(c: Case | None) -> bool:
+        if c is None or c.state != "approved" or not c.cells.proven or c.project != kept.card.project:
+            return False
+        if c.condition.kind != "test":
+            return kept.card.conditions.get(c.condition.kind) == c.condition.value
+        return test in know.fitting(c, kept)
+
+    for e in reversed(list(local.lines("checks.jsonl"))):
+        if e.get("code") == 0 and e.get("test") in (test, plain(test)):
+            c = case_here(local, e["case"])
+            if fits(c):
+                return c
+    if not switched_off():
+        with contextlib.suppress(MekoError), connect() as link:
+            conversation = memory.conversation_of(link, local, agent())
+            a = know.ask(link, conversation, agent(), kept, keep=FILES, about=test)
+            if a.state == "known" and a.case is not None:
+                keep_case(local, a.case)
+                return a.case
+            if a.state in ("new", "looks like"):
+                return None
+    for path in sorted((local.folder / "cases").glob("case-*.json")):
+        c = loads(path.read_text("utf-8"))
+        if fits(c):
+            return c
+    return None
+
+
+def do_excuse(test: str, base: str | None, which: str | None) -> int:
+    local = Local(STORE)
+    kept = local.find(run=which) if which else last_of(local, test)
+    if kept is None:
+        say(f"Not enough yet. There is no failed run of {plain(test)} here: run it with `shrug run` first.")
+        return NOT_PROVEN
+    full = next((r.test for r in kept.card.failures() if test in (r.test, plain(r.test))), test)
+    c = cause_for(local, kept, full)
+    if c is None:
+        say(f"Not enough yet. No known cause for {plain(test)}, so nothing can be taken out of the way.")
+        return NOT_PROVEN
+    try:
+        e = excusing.excuse(Path.cwd(), c, kept, full, base, say)
+    except excusing.NothingToCompare as why:
+        say(f"Not enough yet. {why}")
+        return NOT_PROVEN
+    except CantReplay as why:
+        say(f"No verdict. {why}")
+        return NO_VERDICT
+    text = excusing.lines(e, c)
+    say("\n".join(text))
+    code = {NOT_YOURS: 0, YOURS: 1}.get(e.word, NOT_PROVEN)
+    record = {"case": c.number, "test": e.test, "run": kept.id, "base": e.base, "word": e.word, "why": e.why}
+    record |= {"code": code, "cells": e.counts, "others": e.others, "seconds": e.seconds}
+    local.append("excuses.jsonl", record)
+    why_text = f"Asked: is {e.test} this change's fault? Four cells: {e.counts}. {e.why}"
+    local.queue(memory.decision_entry(f"shrug excuse --test {plain(e.test)}", "\n".join(text), why_text))
     if not switched_off():
         send_later()
     return code

@@ -39,6 +39,9 @@ class Outcome:
     missing: tuple[str, ...] = ()
     outside: tuple[str, ...] = ()
     broke: Mapping[str, Failure] = field(default_factory=dict)  # every test that failed in this replay
+    message: str = ""  # the target's whole error message
+    loaded: tuple[str, ...] = ()  # files of the tree that were imported
+    testpaths: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -60,9 +63,15 @@ def python() -> str:
 
 
 def replay(
-    tree: Path, order: Sequence[str], arm: Arm, versions: Mapping[str, str], timeout: float = 600
+    tree: Path,
+    order: Sequence[str],
+    arm: Arm,
+    versions: Mapping[str, str],
+    timeout: float = 600,
+    everything: Sequence[str] = (),
 ) -> Outcome:
-    """`order` ends with the target test. Both arms collect the same files; only the execution differs."""
+    """`order` ends with the target test. Both arms collect the same files; only the execution differs.
+    `everything` names the paths of the whole suite: what `order` does not list then runs after it."""
     files = list(dict.fromkeys(file_of(t) for t in order))
     there = [f for f in files if (tree / f).exists()]
     gone = tuple(f for f in files if f not in there)
@@ -76,14 +85,16 @@ def replay(
     CACHE.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=CACHE, prefix="replay-") as tmp:
         out, plan = Path(tmp) / "results.jsonl", Path(tmp) / "replay.json"
-        plan.write_text(json.dumps({"order": list(order), "drop": list(arm.drop)}), "utf-8")
+        rest = bool(everything)
+        plan.write_text(json.dumps({"order": list(order), "drop": list(arm.drop), "rest": rest}), "utf-8")
         env = {k: v for k, v in os.environ.items() if k != "MEKO_API_KEY"}
         env |= {**arm.env, RESULTS_ENV: str(out), REPLAY_ENV: str(plan)}
-        command = [*runner(), python(), "-m", "pytest", *quiet, *arm.options, *there]
+        command = [*runner(), python(), "-m", "pytest", *quiet, *arm.options, *(everything or there)]
         try:
             p = subprocess.run(command, cwd=tree, env=env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
-            return Outcome(True, Failure("Timeout", f"no end after {timeout:.0f} s"))
+            text = f"Timeout: no end after {timeout:.0f} s"
+            return Outcome(True, read(text), message=text)
         if not out.exists():
             last = (p.stderr or p.stdout).strip().splitlines()[-3:]
             raise CantReplay("the replay left no result: " + " | ".join(last))
@@ -93,8 +104,17 @@ def replay(
     broke = {
         t: read(scrub_from(got["messages"].get(t, ""), tree)) for t, o in rows if o in ("failed", "error")
     }
-    failure = next((broke[t] for t, _ in target if t in broke), None)
-    return Outcome(bool(target), failure, tuple(got["missing"]) + gone, tuple(got["outside"]), broke)
+    hit = next((t for t, _ in target if t in broke), None)
+    return Outcome(
+        bool(target),
+        broke[hit] if hit else None,
+        tuple(got["missing"]) + gone,
+        tuple(got["outside"]),
+        broke,
+        scrub_from(got["messages"].get(hit, ""), tree) if hit else "",
+        tuple(got.get("loaded", ())),
+        tuple(got.get("testpaths", ())),
+    )
 
 
 def git(tree: Path, *args: str) -> str:

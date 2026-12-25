@@ -60,12 +60,19 @@ def fitting(c: Case, kept: Kept) -> list[str]:
 
 
 def ask(
-    link: Link, conversation: str, agent: str, kept: Kept, wait: float = 5.0, keep: Path | None = None
+    link: Link,
+    conversation: str,
+    agent: str,
+    kept: Kept,
+    wait: float = 5.0,
+    keep: Path | None = None,
+    about: str = "",
 ) -> Answer:
-    """Meaning proposes, the card filters. The command decides later, in `shrug check`."""
+    """Meaning proposes, the card filters. The command decides later, in `shrug check`.
+    `about` picks the failing test to ask for; without it, the first one of the run."""
     t0 = time.monotonic()
     failing = [r.test for r in kept.card.failures()]
-    test = failing[0]
+    test = about or failing[0]
     similar: Case | None = None
     try:
         for found_by in ("the failure alone", "the failure and the files before it"):
@@ -86,6 +93,8 @@ def ask(
                 if c.state != "approved" or not c.cells.proven or c.key != hit.key:
                     continue
                 match = fitting(c, kept)
+                if about:
+                    match = [about] if about in match else []
                 if match:
                     spent = time.monotonic() - t0
                     return Answer("known", c, match[0], len(match) - 1, found_by, spent)

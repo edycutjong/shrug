@@ -21,9 +21,10 @@ def plain(test: str) -> str:
 
 
 def arrange(
-    collected: Sequence[str], order: Iterable[str], drop: Collection[str]
+    collected: Sequence[str], order: Iterable[str], drop: Collection[str], rest: bool = False
 ) -> tuple[list[str], list[str]]:
-    """The collected tests in the wanted order, without the dropped ones. Second: wanted, but not there."""
+    """The collected tests in the wanted order, without the dropped ones. Second: wanted, but not there.
+    With `rest`, tests that the list does not name follow at the end, in the order they were collected."""
     left = dict.fromkeys(collected)
     chosen, missing = [], []
     for name in order:
@@ -34,4 +35,6 @@ def arrange(
             del left[t]
             if not covered(t, drop):
                 chosen.append(t)
+    if rest:
+        chosen += [t for t in left if not covered(t, drop)]
     return chosen, missing

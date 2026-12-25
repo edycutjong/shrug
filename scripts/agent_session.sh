@@ -40,7 +40,7 @@ began=$(date +%s)
 case $tool in
 claude)
   config=$(mktemp "$work/mcp.XXXXXX"); chmod 600 "$config"; printf '%s' "$servers" > "$config"; servers=
-  allow=("Bash(shrug run:*)" "Bash(shrug check:*)" "Bash(shrug wave:*)" "Bash(shrug ask:*)" "Bash(git:*)" "Bash(cd:*)"
+  allow=("Bash(shrug run:*)" "Bash(shrug check:*)" "Bash(shrug excuse:*)" "Bash(shrug wave:*)" "Bash(shrug ask:*)" "Bash(git:*)" "Bash(cd:*)"
     "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(echo:*)" "Bash(wc:*)" "Bash(diff:*)"
     "Bash(sort:*)" "Bash(true:*)" "Bash(pwd:*)" "Bash(for:*)" Edit Write Read Grep Glob
     mcp__meko__knowledgebase_search mcp__meko__artifact_get mcp__meko__memory_add mcp__meko__conversation_create)

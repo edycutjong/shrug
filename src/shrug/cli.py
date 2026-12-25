@@ -33,6 +33,10 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("case", type=int)
     p.add_argument("--test", required=True)
     p.add_argument("--run", help="another run than the last failed one")
+    p = add("excuse", "is this failure from my change? replays it with and without the change and the cause")
+    p.add_argument("--test", required=True)
+    p.add_argument("--base", help="the commit to compare with; default: where this branch left the target")
+    p.add_argument("--run", help="another run than the last failed one")
     p = add("pool", "read every run from Meko and name a suspect, or say what is missing")
     p.add_argument("--project", help="default: the project of this folder")
     p.add_argument("--json", action="store_true")
@@ -77,6 +81,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "ask": lambda: agent_side.do_ask(args.log),
         "send": agent_side.do_send,
         "check": lambda: agent_side.do_check(args.case, args.test, args.run),
+        "excuse": lambda: agent_side.do_excuse(args.test, args.base, args.run),
         "pool": lambda: maintainer_side.do_pool(args.project, args.json),
         "rebuild": maintainer_side.do_rebuild,
         "prove": lambda: maintainer_side.do_prove(args),
