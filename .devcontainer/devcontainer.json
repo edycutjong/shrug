@@ -1,0 +1,29 @@
+{
+  "name": "shrug",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1.1.3": {},
+    "ghcr.io/devcontainers/features/python:1.8.2": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/node:2.1.2": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "pip install uv && uv sync && corepack enable && cd web && pnpm install --frozen-lockfile",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-github-actions",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "dbaeumer.vscode-eslint"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}
