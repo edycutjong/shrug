@@ -1,0 +1,11 @@
+# A fresh browser context, not logged in anywhere, on https://shrug.edycu.dev · 2026-12-25T22:27Z
+1440px /: HTTP 200, page width 1440 in a window of 1440, no sideways scroll
+1440px /case/1: HTTP 200, page width 1440 in a window of 1440, no sideways scroll
+1440px live panel: Read from Meko Cloud at 2026-12-25 22:09 UTC. The server keeps an answer for six hours.
+1440px with /api/meko made to answer 503: Meko isn’t answering right now. What you see below was saved on 25 Dec 2026.
+1440px console errors (the forced 503 counts as one): 1 Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+375px /: HTTP 200, page width 375 in a window of 375, no sideways scroll
+375px /case/1: HTTP 200, page width 375 in a window of 375, no sideways scroll
+375px live panel: Read from Meko Cloud at 2026-12-25 22:09 UTC. The server keeps an answer for six hours.
+375px with /api/meko made to answer 503: Meko isn’t answering right now. What you see below was saved on 25 Dec 2026.
+375px console errors (the forced 503 counts as one): 1 Failed to load resource: the server responded with a status of 503 (Service Unavailable)
