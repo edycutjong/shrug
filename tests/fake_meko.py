@@ -38,7 +38,7 @@ def reset() -> None:
         calls=[],
         log=[],
     )
-    S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False)
+    S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False, refuse="")
 
 
 reset()
@@ -72,6 +72,8 @@ async def conversation_add_message(
     agent_id: str = "", seed: str = "", reasoning: str = "",
 ) -> dict[str, Any]:  # fmt: skip
     await seen("conversation_add_message", agent_id=agent_id, seed=seed)
+    if S["refuse"] and S["refuse"] in input:
+        return {"error": "this text is not accepted"}
     thread = S["conversations"][conversation_id]["thread"]
     mid = hashlib.md5(f"{conversation_id}{seed}".encode()).hexdigest()
     if S["forget_seed"] or all(m["message_id"] != mid for m in thread):

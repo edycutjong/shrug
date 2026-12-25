@@ -21,6 +21,7 @@ from .engine.failure import Failure, read
 from .engine.pile import file_of
 from .names import covered
 from .plugin import REPLAY_ENV, RESULTS_ENV
+from .scrub import scrub_from
 
 CACHE = Path(os.environ.get("SHRUG_CACHE", Path.home() / ".cache" / "shrug"))
 
@@ -89,7 +90,9 @@ def replay(
         got = json.loads(out.read_text("utf-8").splitlines()[-1])
     rows = [r for part in got["workers"].values() for r in part]
     target = [(t, o) for t, o in rows if covered(t, [order[-1]])]
-    broke = {t: read(got["messages"].get(t, "")) for t, o in rows if o in ("failed", "error")}
+    broke = {
+        t: read(scrub_from(got["messages"].get(t, ""), tree)) for t, o in rows if o in ("failed", "error")
+    }
     failure = next((broke[t] for t, _ in target if t in broke), None)
     return Outcome(bool(target), failure, tuple(got["missing"]) + gone, tuple(got["outside"]), broke)
 
@@ -113,6 +116,10 @@ def target_commit(repo: Path, on: str | None) -> str:
         except CantReplay:
             continue
     raise CantReplay("no commit found")
+
+
+# plugins that run tests side by side or again; a replay switches them off
+SWITCHED_OFF = {"pytest-xdist", "pytest-rerunfailures"}
 
 
 class Checkout:

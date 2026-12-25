@@ -346,3 +346,49 @@ def test_a_second_project_in_the_same_pool(leak, fake, tmp_path):
         h = harvest(link)
     assert len(h.runs("another")) == 1 and len(h.runs("shop-project")) == 3
     assert FILES
+
+
+def test_a_record_that_meko_refuses_blocks_nothing(leak, fake):
+    """Two runs wait, Meko takes only one. The other is tried three times, then set aside with the reason."""
+    fake(refuse="test_b.py")
+    for letters in ("ab", "ac"):
+        shrug(leak, "run", "--", "pytest", *order(letters), SHRUG_MEKO="off")
+    local = Local(leak / ".shrug")
+    assert len(local.waiting()) == 2
+    for _ in range(3):
+        shrug(leak, "run", "--", "pytest", *order("a"), SHRUG_ANSWER="0")
+        time.sleep(0.2)
+        shrug(leak, "send")
+    assert local.waiting() == []
+    assert [r["why"] for r in local.lines("refused.jsonl")] == ["this text is not accepted"] * 3
+    sent = [m["input"] for c in fake()["conversations"].values() for m in c["thread"]]
+    assert any("test_c.py" in x for x in sent) and not any("test_b.py" in x for x in sent)
+
+
+def test_a_missing_document_is_put_back(approved, fake):
+    """An approval that stopped between the entry and its document is finished by the next one."""
+    held = fake()
+    fake(reset=True, **{k: v for k, v in held.items() if k not in ("calls", "docs")})
+    assert not fake()["docs"]
+    a = shrug(approved, "approve", "1", "--because", "Again.")
+    assert a.returncode == 0 and "Already shared" in a.stdout, a.stdout + a.stderr
+    held = fake()
+    assert len(held["docs"]) == 1 and len(held["shared"]) == 1
+
+
+def test_the_question_is_masked_before_it_leaves(leak, fake, tmp_path):
+    log = tmp_path / "pasted.log"
+    log.write_text("E   ConnectionError: https://bob:hunter22@db.example/x for bob@example.com\n")
+    shrug(leak, "ask", "--log", str(log))
+    asked = " ".join(str(args.get("query")) for _, args in fake()["calls"])
+    assert "ConnectionError" in asked and "hunter22" not in asked and "bob@example.com" not in asked
+
+
+def test_pool_looks_at_this_project_unless_told(leak, fake, tmp_path):
+    fill(leak, ORDERS[:3])
+    second = make_project(tmp_path / "another", {"tests/test_x.py": "def test_x(): assert 0\n"})
+    shrug(second, "run", "--", "pytest", SHRUG_ANSWER="0")
+    settle(second)
+    here = json.loads(shrug(second, "pool", "--json").stdout)
+    there = json.loads(shrug(second, "pool", "--json", "--project", "shop-project").stdout)
+    assert (here["runs"], there["runs"]) == (1, 3), (here, there)

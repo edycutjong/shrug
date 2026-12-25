@@ -7,7 +7,7 @@ import contextlib
 import json
 import os
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -22,6 +22,7 @@ from .desk import (
     REFUSED,
     STORE,
     as_maintainer,
+    aside,
     case_here,
     keep_case,
     say,
@@ -31,14 +32,25 @@ from .engine.pool import DEALS, Verdict, judge, twins
 from .local import Kept, Local
 from .meko import Link, MekoError, connect
 from .replay import CantReplay
+from .run import project_here
 
 GONE_SLOWLY = "Withdrawn. Asked again: it still comes back."
 
 
-def the_pile(link: Link, project: str | None) -> tuple[memory.Harvest, list[Run]]:
+def the_pile(
+    link: Link, project: str | None, say: Callable[[str], None] = say
+) -> tuple[memory.Harvest, list[Run]]:
+    """Two projects can have tests of the same name, so a pile is always one project's."""
     h = memory.harvest(link)
     say(f"Read from {link.where}: {h}.")
-    return h, h.runs(project)
+    runs = h.runs(project)
+    if project and not runs and h.cards:
+        say(f"No runs of {project} there. --project takes one of: {', '.join(projects(h))}.")
+    return h, runs
+
+
+def projects(h: memory.Harvest) -> list[str]:
+    return sorted({c.project for c in h.cards.values()})
 
 
 def show(v: Verdict, runs: Sequence[Run] = ()) -> None:
@@ -67,10 +79,10 @@ def show(v: Verdict, runs: Sequence[Run] = ()) -> None:
 
 def do_pool(project: str | None, as_json: bool) -> int:
     with connect() as link:
-        _, runs = the_pile(link, project)
-    if os.environ.get("SHRUG_DB"):
-        runs = table.check(os.environ["SHRUG_DB"], runs, say)
+        _, runs = the_pile(link, project or project_here(), aside if as_json else say)
     v = judge(runs, estimate=True)
+    if url := os.environ.get("SHRUG_DB"):
+        table.check(url, runs, v, project or project_here(), aside if as_json else say)
     say(json.dumps(asdict(v), indent=1)) if as_json else show(v, runs)
     return 0
 
@@ -87,9 +99,10 @@ def do_prove(args: argparse.Namespace) -> int:
     local = Local(STORE)
     with connect() as link:
         conversation = memory.conversation_of(link, local, as_maintainer())
-        h, runs = the_pile(link, args.project)
+        project = args.project or project_here()
+        h, runs = the_pile(link, project)
         guesses = read_guesses(link, conversation) if not args.suspect else []
-        cards = [Kept(i, c, {}, "") for i, c in h.cards.items() if args.project in (None, c.project)]
+        cards = [Kept(i, c, {}, "") for i, c in h.cards.items() if c.project == project]
         v = judge(runs)
         numbers = {
             "runs": v.runs, "failing_tests": len(v.failing_tests), "score": v.score, "as_good": v.as_good,
@@ -217,6 +230,8 @@ def do_approve(args: argparse.Namespace) -> int:
             say("Shared, not findable yet. Meko's search has not returned it.")
             return NOT_FINDABLE
         say(f"Findable after {done.seconds} s.")
+        both = maintain.other_road(link, conversation, as_maintainer(), done.case)
+        say(f"Meko's other search, context_search: {'finds it too' if both else 'does not find it'}.")
         with contextlib.suppress(MekoError):  # an older Meko has no self-learning
             for line in gaps.close(link, conversation, done.case):
                 say(f"Asked Meko again: {line}")

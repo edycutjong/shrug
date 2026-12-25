@@ -7,7 +7,9 @@ import fcntl
 import hashlib
 import json
 import os
+import time
 import uuid
+from collections import Counter
 from collections.abc import Generator, Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,6 +85,8 @@ class Local:
 
     def waiting(self) -> list[dict[str, Any]]:
         sent = {e["seed"] for e in self.lines("sent.jsonl")}
+        refused = Counter(e["seed"] for e in self.lines("refused.jsonl"))
+        sent |= {seed for seed, times in refused.items() if times >= 3}
         left: dict[str, dict[str, Any]] = {}
         for e in self.lines("outbox.jsonl"):
             if e["seed"] not in sent:
@@ -90,13 +94,20 @@ class Local:
         return list(left.values())
 
     @contextlib.contextmanager
-    def sending(self) -> Generator[bool, None, None]:
-        """Only one process sends at a time. False: somebody else is at it and will take ours too."""
+    def sending(self, wait: float = 60) -> Generator[bool, None, None]:
+        """Only one process sends at a time, and the next one waits: its record may have come too late for the
+        first. False: the first took longer than `wait` seconds."""
         self.make()
+        end = time.monotonic() + wait
         with (self.folder / "lock").open("w") as f:
-            try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except OSError:
-                yield False
-                return
-            yield True
+            while True:
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    if time.monotonic() > end:
+                        yield False
+                        return
+                    time.sleep(0.2)
+                else:
+                    yield True
+                    return

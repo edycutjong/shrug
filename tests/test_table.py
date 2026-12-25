@@ -12,10 +12,11 @@ from pathlib import Path
 import pytest
 
 from shrug.card import Card, Result, group, seal, unseal
+from shrug.engine.dominoes import pattern
 from shrug.engine.pile import Run
 from shrug.engine.pool import judge
 from shrug.memory import Harvest
-from shrug.table import compare, counts, read, rebuild
+from shrug.table import check, compare, counts, dominoes, read, rebuild
 
 URL = os.environ.get("SHRUG_TEST_DB", "")
 pytestmark = pytest.mark.skipif(not URL, reason="no database: set SHRUG_TEST_DB")
@@ -94,3 +95,21 @@ def test_the_words_come_along():
     h.add("c0", "m9", f"shrug-words/1 {failed}", "said\nUnrelated.")
     assert rebuild(URL, h).endswith("1 shrugs")
     assert isinstance(read(URL)[0], Run)
+
+
+def test_sql_and_engine_see_the_same_dominoes():
+    runs = held(cards()).runs()
+    suspect = {t for r in runs for t in r.ran if t.startswith("tests/test_utils.py")}
+    found = dominoes(URL, runs, suspect)
+    assert found == pattern(runs, suspect) and any(found.values())
+
+
+def test_the_table_alone_gives_the_same_answer_on_two_branches():
+    """The branch rules need to know which runs were whole suites. The table keeps that too."""
+    some = [replace(c, branch="work" if n % 3 else "main", whole=n % 2 == 0) for n, c in enumerate(cards())]
+    h, said = held(some), []
+    rebuild(URL, h)
+    runs = h.runs("freezegun")
+    assert [r.whole for r in read(URL, "freezegun")] == [r.whole for r in runs]
+    assert check(URL, runs, judge(runs), "freezegun", said.append), said
+    assert "The run table alone gives the same answer." in said

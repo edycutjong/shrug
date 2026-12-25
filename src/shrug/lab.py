@@ -16,7 +16,8 @@ from .engine.pool import name_of, twins
 from .engine.prove import EACH, MOST_RUNS, Cells, paired, shorten
 from .local import Kept
 from .names import covered, plain
-from .replay import Arm, CantReplay, Checkout, Outcome, replay, target_commit, usable
+from .replay import SWITCHED_OFF, Arm, CantReplay, Checkout, Outcome, replay, target_commit, usable
+from .scrub import scrub
 
 Say = Callable[[str], None]
 MINUTES = 30
@@ -119,6 +120,7 @@ def prove(
     source, target, order = pick(kept, condition, test)
     commit, t0 = target_commit(repo, on), time.monotonic()
     record: dict[str, Any] = {"recorded_run": source.id, "order": len(order), "commit": commit}
+    record["plugins"] = sorted(SWITCHED_OFF & source.card.versions.keys())
     with Checkout(repo, commit) as tree:
         lab = Lab(tree, source.card.versions)
         lab.runs = spent
@@ -223,13 +225,14 @@ def short_hint(
 def looks_like(lab: Lab, target: str) -> tuple[tuple[str, str, str], ...]:
     """The error texts the replays showed, the target's first."""
     order = sorted(lab.seen, key=lambda t: (t != plain(target), t))
-    return tuple((t, lab.seen[t].type, lab.seen[t].masked[:200]) for t in order)
+    return tuple((scrub(t), lab.seen[t].type, lab.seen[t].masked[:200]) for t in order)
 
 
 def again(repo: Path, c: Case, versions: dict[str, str], on: str | None = None) -> tuple[Cells, str]:
     """The saved command, 20 with and 20 without, on a clean checkout. For approve and recheck."""
     commit = target_commit(repo, on)
     expected = Failure(*c.experiment["failure"]) if c.experiment.get("failure") else None
+    versions = {**dict.fromkeys(c.experiment.get("plugins", []), ""), **versions}
     with Checkout(repo, commit) as tree:
         cells, _ = Lab(tree, versions).experiment(c.command, c.condition, EACH, expected)
     return cells, commit

@@ -115,39 +115,60 @@ def together(todo: list[dict[str, Any]], hold: bool) -> list[tuple[dict[str, Any
 
 
 def send(link: Link, local: Local, agent: str, hold: bool = False) -> int:
-    """Sends the outbox, oldest first. Stops at the first error; the rest stays for the next time."""
+    """Sends the outbox, oldest first. Without a connection the rest stays for the next time.
+
+    A record that Meko refuses while it takes others blocks nothing. It is tried three times in all, then it
+    is set aside: `refused.jsonl` says why.
+    """
     todo = together(local.waiting(), hold)
     if not todo:
         return 0
     conversation = conversation_of(link, local, agent)
+    refused: list[tuple[list[str], MekoError]] = []
     for e, seeds in todo:
-        if e["kind"] == "guess":
-            link.call(
-                "memory_add",
-                "keep a private guess",
-                text=e["text"],
-                conversation_id=conversation,
-                agent_id=agent,
-            )
-            got = {}
-        else:
-            got = link.call(
-                "conversation_add_message",
-                f"store a {e['kind']}",
-                conversation_id=conversation,
-                input=e["input"],
-                output=e["output"],
-                agent_id=agent,
-                seed=e["seed"],
-                reasoning=e.get("reasoning"),
-            )
-        message = str((got or {}).get("message_id", ""))
+        try:
+            message = put(link, conversation, agent, e)
+        except MekoAway:
+            raise
+        except MekoError as why:
+            refused.append((seeds, why))
+            continue
         for seed in seeds:
             local.append(
                 "sent.jsonl",
                 {"seed": seed, "kind": e["kind"], "conversation": conversation, "message": message},
             )
-    return len(todo)
+    if len(refused) == len(todo):  # then it is not the record: the conversation may be gone
+        raise refused[0][1]
+    for seeds, reason in refused:
+        for seed in seeds:
+            local.append("refused.jsonl", {"seed": seed, "why": str(reason)})
+    return len(todo) - len(refused)
+
+
+def put(link: Link, conversation: str, agent: str, e: dict[str, Any]) -> str:
+    """One record of the outbox. Returns Meko's id for it, if there is one."""
+    if e["kind"] == "guess":
+        link.call(
+            "memory_add",
+            "keep a private guess",
+            text=e["text"],
+            conversation_id=conversation,
+            agent_id=agent,
+        )
+        got = {}
+    else:
+        got = link.call(
+            "conversation_add_message",
+            f"store a {e['kind']}",
+            conversation_id=conversation,
+            input=e["input"],
+            output=e["output"],
+            agent_id=agent,
+            seed=e["seed"],
+            reasoning=e.get("reasoning"),
+        )
+    return str((got or {}).get("message_id", ""))
 
 
 # --- reading everything back ---

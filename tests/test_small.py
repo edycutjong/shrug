@@ -9,8 +9,10 @@ from shrug import collect, know
 from shrug.case import Case, Condition, loads
 from shrug.engine.failure import Failure, read
 from shrug.engine.prove import Cells, paired, shorten
+from shrug.local import Local
 from shrug.memory import Harvest, hits, opened, paragraph, quote, together, words_entry
 from shrug.names import arrange, matches, plain
+from shrug.scrub import scrub_from
 
 
 @pytest.mark.parametrize(
@@ -58,8 +60,8 @@ def test_the_paired_experiment_alternates_and_compares():
 
     cells, seen = paired(once, 20)
     assert asked[:4] == [(True, 0), (False, 0), (True, 1), (False, 1)]
-    assert cells == Cells(20, 20, 0, 20, 1) and cells.proven and seen == boom
-    assert str(cells) == "fails 20 of 20 times with it, 0 of 20 without"
+    assert cells == Cells(20, 20, 0, 20, 1, 1) and cells.proven and seen == boom
+    assert str(cells) == "fails 20 of 20 times with it, 0 of 20 without (1 more with another error)"
 
 
 @pytest.mark.parametrize(
@@ -69,6 +71,7 @@ def test_the_paired_experiment_alternates_and_compares():
         (Cells(18, 20, 0, 20), False),
         (Cells(20, 20, 2, 20), False),
         (Cells(19, 19, 0, 19), False),
+        (Cells(20, 20, 1, 20, 1, 1), False),  # it also fails without the suspect, only differently
     ],
 )
 def test_the_line_for_proven(cells, proven):
@@ -202,3 +205,29 @@ def test_what_an_agent_says_it_followed():
         == "Used: rule 2 (`ab-1`)"
     )
     assert collect.used([said("I used: a hammer")]) == ""
+
+
+def test_a_different_failure_without_the_suspect_counts_against_it():
+    """The test is broken either way, so this suspect explains nothing that a fix would show."""
+    boom, other = Failure("E", "boom"), Failure("E", "bang")
+    cells, _ = paired(lambda present, i: boom if present else other, 20)
+    assert (cells.without_failed, cells.other, cells.without_other) == (0, 20, 20)
+    assert not cells.proven and "20 more with another error" in str(cells)
+
+
+def test_where_a_copy_lies_does_not_change_a_failure(tmp_path):
+    """The paths of a runner's scratch folders are random. The message must stay the same."""
+    said = [f"no file {tmp_path / name}/data/x.txt" for name in ("shrug-ab12", "shrug-zz98")]
+    one, two = (scrub_from(m, tmp_path / n) for m, n in zip(said, ("shrug-ab12", "shrug-zz98"), strict=True))
+    assert one == two == "no file <checkout>/data/x.txt"
+
+
+def test_the_next_sender_waits_for_the_first(tmp_path):
+    """A record queued just after the first sender looked must not stay behind."""
+    local = Local(tmp_path)
+    with local.sending() as first:
+        assert first
+        with local.sending(wait=0.3) as second:
+            assert not second, "it gives up after the wait"
+    with local.sending(wait=0.3) as third:
+        assert third

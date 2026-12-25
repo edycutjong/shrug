@@ -68,6 +68,8 @@ def approve(
         head = HEAD.search(old["text"])
         proof = head[3] if head else ""
         kept = get_case(link, conversation, agent, proof) or c  # what the team reads stays what it was
+        if not documents(link, f"case-{c.number}-", c.key):  # an earlier approval stopped halfway
+            link.upload(f"case-{c.number}-{c.key}.md", old["text"].encode(), conversation)
         return Shared(kept, old["id"], proof, find(link, conversation, agent, c, wait), False)
     proof = put_case(link, conversation, agent, c)
     text = paragraph(c, proof)
@@ -106,6 +108,20 @@ def find(link: Link, conversation: str, agent: str, c: Case, wait: float) -> flo
         return any(h.key == c.key for h in found)
 
     return until(there, wait)
+
+
+def other_road(link: Link, conversation: str, agent: str, c: Case) -> bool:
+    """Meko has two searches, and `context_search` once missed shared entries on Cloud (Meko issue 548)."""
+    found = link.call(
+        "context_search",
+        "does the other search find it too",
+        query=c.title,
+        conversation_id=conversation,
+        agent_id=agent,
+        limit=5,
+        force_source="knowledge_base",
+    )
+    return c.key in str(found)
 
 
 def share(
@@ -153,17 +169,21 @@ def take_back(link: Link, conversation: str, entries: list[str], document: str, 
         link.rest(
             "DELETE", f"/promoted-memories/{i}?datapack_id={link.datapack}", "withdraw the shared entry"
         )
-    docs = link.rest(
-        "GET", f"/datapacks/{link.datapack}/knowledge-bases/documents?q={document}", "find its document"
-    )
-    for d in docs["items"]:
-        if mark in str(d.get("document_name") or d.get("filename") or d):
-            link.call(
-                "knowledgebase_delete_document",
-                "withdraw the document",
-                document_id=d.get("document_id") or d["id"],
-                conversation_id=conversation,
-            )
+    for i in documents(link, document, mark):
+        link.call(
+            "knowledgebase_delete_document",
+            "withdraw the document",
+            document_id=i,
+            conversation_id=conversation,
+        )
+
+
+def documents(link: Link, start: str, mark: str) -> list[str]:
+    """The ids of the documents that Meko finds under `start` and whose name holds `mark`."""
+    path = f"/datapacks/{link.datapack}/knowledge-bases/documents?q={start}"
+    items = link.rest("GET", path, "find its document")["items"]
+    named = [d for d in items if mark in str(d.get("document_name") or d.get("filename") or d)]
+    return [str(d.get("document_id") or d["id"]) for d in named]
 
 
 def unshare(link: Link, conversation: str, agent: str, memory: str) -> bool | None:

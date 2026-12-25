@@ -14,6 +14,7 @@ from .local import Kept
 from .meko import Link, MekoAway, MekoError, MekoFull
 from .memory import get_case, hits, search
 from .names import plain
+from .scrub import scrub
 
 LOOKS_LIKE = 0.1  # Meko's rerank score below which a case that doesn't fit the card isn't worth a line
 MOST = 3  # case files opened for one search
@@ -138,7 +139,7 @@ def looks_like(link: Link, conversation: str, agent: str, log: str) -> Answer:
     found = link.call(
         "knowledgebase_search",
         "a pasted failure log",
-        query=log[:1500],
+        query=scrub(log)[:1500],
         conversation_id=conversation,
         agent_id=agent,
         limit=5,

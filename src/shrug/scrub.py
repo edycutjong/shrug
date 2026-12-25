@@ -27,6 +27,13 @@ RULES = [
 SECRET_NAME = re.compile(r"(?i)key|token|secret|pass|credential")
 
 
+def scrub_from(text: str, tree: Path) -> str:
+    """For text from a run in `tree`: where a copy lies must not make two failures differ."""
+    for place in sorted({str(tree), str(tree.resolve())}, key=len, reverse=True):
+        text = text.replace(place, "<checkout>")
+    return scrub(text)
+
+
 def scrub(text: str, env: Mapping[str, str] = os.environ) -> str:
     for name, value in env.items():
         if len(value) >= 6 and SECRET_NAME.search(name):

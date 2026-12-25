@@ -15,25 +15,28 @@ SHORTEN_RUNS = 30
 
 @dataclass(frozen=True)
 class Cells:
-    """How often the same failure came, with and without. `other` counts different failures."""
+    """How often the same failure came, with and without. `other` counts different failures in both arms,
+    `without_other` those without the suspect."""
 
     with_failed: int = 0
     with_runs: int = 0
     without_failed: int = 0
     without_runs: int = 0
     other: int = 0
+    without_other: int = 0
 
     def holds(self, each: int, needed: int, allowed: int) -> bool:
         return (
             self.with_runs == self.without_runs == each
             and self.with_failed >= needed
-            and self.without_failed <= allowed
+            and self.without_failed + self.without_other <= allowed
         )
 
     def __str__(self) -> str:
         return (
             f"fails {self.with_failed} of {self.with_runs} times with it, "
             f"{self.without_failed} of {self.without_runs} without"
+            + (f" ({self.without_other} more with another error)" if self.without_other else "")
         )
 
     @property
@@ -59,7 +62,7 @@ def paired(once: Once, each: int, expected: Failure | None = None) -> tuple[Cell
                 expected = got
             same = got is not None and got.same(expected)
             if got is not None and not same:
-                c = replace(c, other=c.other + 1)
+                c = replace(c, other=c.other + 1, without_other=c.without_other + (not present))
             if present:
                 c = replace(c, with_runs=c.with_runs + 1, with_failed=c.with_failed + same)
             else:

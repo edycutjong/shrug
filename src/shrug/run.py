@@ -21,7 +21,7 @@ from .local import Local
 from .memory import run_entry, words_entry
 from .plugin import RESULTS_ENV
 from .replay import runner
-from .scrub import scrub
+from .scrub import scrub, scrub_from
 
 
 def git(*args: str, env: dict[str, str] | None = None) -> str:
@@ -65,13 +65,16 @@ def execute(command: list[str], env: dict[str, str]) -> int:
             continue
 
 
+def project_here() -> str:
+    """The project's name as it stands on the cards made in this folder."""
+    root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
+    return scrub(os.environ.get("SHRUG_PROJECT") or project_name(git("remote", "get-url", "origin"), root))
+
+
 def make_card(recorded: dict[str, Any], tree: str, started: str, seconds: float) -> Card:
     workers = recorded["workers"]
-    root = Path(git("rev-parse", "--show-toplevel") or os.getcwd())
     return Card(
-        project=scrub(
-            os.environ.get("SHRUG_PROJECT") or project_name(git("remote", "get-url", "origin"), root)
-        ),
+        project=project_here(),
         commit=git("rev-parse", "HEAD"),
         tree=tree,
         branch=scrub(git("rev-parse", "--abbrev-ref", "HEAD")),
@@ -127,7 +130,7 @@ def run(command: list[str], store: Path, shuffle: bool = False) -> tuple[int, li
         if cards:
             note_silent(local, typed, tree)
         for card, r in zip(cards, recorded, strict=True):
-            messages = {scrub(t): scrub(m) for t, m in r.get("messages", {}).items()}
+            messages = {scrub(t): scrub_from(m, Path.cwd()) for t, m in r.get("messages", {}).items()}
             local.append("cards.jsonl", {"card": seal(card), "messages": messages, "command": scrub(typed)})
             local.queue(run_entry(card, typed))
             ids.append(run_id(card))

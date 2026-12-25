@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import os
+import sys
 from pathlib import Path
 
 from . import memory
@@ -19,6 +20,11 @@ WAIT = 5.0  # seconds. One search on Meko Cloud took 1.2 at the median and 2.9 a
 
 def say(text: str) -> None:
     print(text, flush=True)
+
+
+def aside(text: str) -> None:
+    """For what a program must not find between the lines it reads."""
+    print(text, file=sys.stderr, flush=True)
 
 
 def agent() -> str:
