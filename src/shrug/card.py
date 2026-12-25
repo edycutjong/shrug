@@ -60,6 +60,7 @@ class Card:
     order_seed: str | None = None
     conditions: dict[str, str] = field(default_factory=dict)
     versions: dict[str, str] = field(default_factory=dict)
+    whole: bool | None = None  # did the command run the whole suite? None: not known
 
     def results(self, worker: str = "main") -> list[Result]:
         return ungroup(self.workers.get(worker, ()))
