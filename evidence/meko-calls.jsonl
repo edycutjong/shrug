@@ -1,0 +1,86 @@
+{"time": "2026-12-25T09:20:05+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks", "purpose": "which datapacks exist", "ms": 1062, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:19+00:00", "where": "Meko Cloud MCP", "tool": "datapack_create", "purpose": "create the shrug datapack", "ms": 3359, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:20+00:00", "where": "Meko Cloud MCP", "tool": "datapack_list", "purpose": "did it appear", "ms": 995, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:34+00:00", "where": "Meko Cloud MCP", "tool": "conversation_create", "purpose": "spike session", "ms": 3477, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:35+00:00", "where": "Meko Cloud MCP", "tool": "conversation_create", "purpose": "same session id again: reconnects?", "ms": 1282, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:36+00:00", "where": "Meko Cloud MCP", "tool": "datapack_create", "purpose": "create the shrug datapack", "ms": 1537, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:37+00:00", "where": "Meko Cloud MCP", "tool": "datapack_list", "purpose": "did it appear", "ms": 986, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:20:59+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "turn of 4096 bytes", "ms": 4986, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:01+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "turn of 16384 bytes", "ms": 1510, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:03+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "turn of 65536 bytes", "ms": 1822, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:04+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "same turn sent twice", "ms": 1064, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:05+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "turn with reasoning", "ms": 1140, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:06+00:00", "where": "Meko Cloud MCP", "tool": "conversation_get", "purpose": "read turns back", "ms": 1341, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:08+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations", "purpose": "list conversations over REST", "ms": 2077, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:10+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e", "purpose": "one conversation over REST", "ms": 1795, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:29+00:00", "where": "Meko Cloud MCP", "tool": "conversation_get", "purpose": "read turns back, 2 minutes later", "ms": 4316, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:31+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/aa8f22edf2ddb190e318cd6af6ddadb0/decision-trace", "purpose": "decision-trace", "ms": 1749, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:32+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/aa8f22edf2ddb190e318cd6af6ddadb0/trace", "purpose": "trace", "ms": 1003, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:33+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/16639639f0d6a824cc181eb0ec8e55b4/decision-trace", "purpose": "decision-trace", "ms": 1964, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:35+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/16639639f0d6a824cc181eb0ec8e55b4/trace", "purpose": "trace", "ms": 1061, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:36+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/dc2f6acd87abefab2cf9fc23d798ba9c/decision-trace", "purpose": "decision-trace", "ms": 1478, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:37+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/dc2f6acd87abefab2cf9fc23d798ba9c/trace", "purpose": "trace", "ms": 981, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:38+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/112d6a338a235e39a11cb2416a1e9a89/decision-trace", "purpose": "decision-trace", "ms": 977, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:39+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/112d6a338a235e39a11cb2416a1e9a89/trace", "purpose": "trace", "ms": 1004, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:41+00:00", "where": "Meko Cloud MCP", "tool": "memory_add", "purpose": "store a cause text", "ms": 1274, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:43+00:00", "where": "Meko Cloud MCP", "tool": "memory_search", "purpose": "private find", "ms": 1509, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:44+00:00", "where": "Meko Cloud MCP", "tool": "memory_promote", "purpose": "share the cause", "ms": 1120, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:45+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "find the shared cause from a symptom", "ms": 1217, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:46+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, limited to shared knowledge", "ms": 1258, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:52+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, limited to shared knowledge", "ms": 1210, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:21:59+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, limited to shared knowledge", "ms": 1337, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:05+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, all sources (#548)", "ms": 1801, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:12+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, all sources (#548)", "ms": 1898, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:18+00:00", "where": "Meko Cloud REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 979, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:37+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "#548: is it a distance cut-off?", "ms": 3709, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:38+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "same query for comparison", "ms": 1229, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:40+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "#548: is it a distance cut-off?", "ms": 1194, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:41+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "same query for comparison", "ms": 1253, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:42+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "#548: is it a distance cut-off?", "ms": 1339, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:43+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "same query for comparison", "ms": 1219, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:45+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "unrelated query: does it still come back?", "ms": 1236, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:46+00:00", "where": "Meko Cloud MCP", "tool": "artifact_put", "purpose": "store a case file", "ms": 1028, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:47+00:00", "where": "Meko Cloud MCP", "tool": "artifact_get", "purpose": "read it back", "ms": 1001, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:48+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_status", "purpose": "what does Meko think is missing", "ms": 1568, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:49+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_query_log", "purpose": "are forced searches counted", "ms": 1049, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:50+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/112d6a338a235e39a11cb2416a1e9a89/decision-trace", "purpose": "trace with/without reasoning", "ms": 1022, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:51+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/conversations/ba847b93b59941717cfecf79783b132e/messages/aa8f22edf2ddb190e318cd6af6ddadb0/decision-trace", "purpose": "trace with/without reasoning", "ms": 981, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:52+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/metrics", "purpose": "usage counters", "ms": 1060, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:53+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/member-list", "purpose": "roles", "ms": 958, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:22:54+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/amp/clusters", "purpose": "is AMP there", "ms": 976, "ok": false, "ids": {}, "error": "404 {\"data\":null,\"error\":{\"code\":\"Not Found\",\"message\":\"Not Found\"}}\n"}
+{"time": "2026-12-25T09:22:55+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/cbdcbd73-54a8-470c-9155-d0359e1fde35/amp/core-budget", "purpose": "AMP budget", "ms": 937, "ok": false, "ids": {}, "error": "404 {\"data\":null,\"error\":{\"code\":\"Not Found\",\"message\":\"Not Found\"}}\n"}
+{"time": "2026-12-25T09:23:18+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_upload_document", "purpose": "cause as a document", "ms": 3446, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:20+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_document_status", "purpose": "indexed yet?", "ms": 1433, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:27+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_document_status", "purpose": "indexed yet?", "ms": 1343, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:29+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "does a document show up here?", "ms": 1300, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:31+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, all sources", "ms": 1908, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:32+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "same, kb tool", "ms": 1286, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:33+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "does a document show up here?", "ms": 1410, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:35+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "same, all sources", "ms": 1856, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:36+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "same, kb tool", "ms": 1216, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:39+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_verify", "purpose": "replay a weak search after the document", "ms": 2192, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:40+00:00", "where": "Meko Cloud REST", "tool": "DELETE /promoted-memories/39d4d1aa-80e0-485c-9e34-2dbf5d3da4fe", "purpose": "withdraw the shared entry", "ms": 1432, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:42+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_delete_document", "purpose": "withdraw the document", "ms": 1341, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:43+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "is it gone?", "ms": 1183, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:23:44+00:00", "where": "Meko Cloud REST", "tool": "GET /promoted-memories", "purpose": "list after withdrawal", "ms": 942, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:52+00:00", "where": "local open-source Meko MCP", "tool": "conversation_create", "purpose": "local session", "ms": 20, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:52+00:00", "where": "local open-source Meko MCP", "tool": "datapack_list", "purpose": "datapacks", "ms": 26, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:52+00:00", "where": "local open-source Meko MCP", "tool": "datapack_create", "purpose": "second datapack locally", "ms": 3, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:52+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "64 KB turn", "ms": 22, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:52+00:00", "where": "local open-source Meko MCP", "tool": "conversation_add_message", "purpose": "same seed", "ms": 20, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:53+00:00", "where": "local open-source Meko MCP", "tool": "conversation_get", "purpose": "read back", "ms": 48, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:54+00:00", "where": "local open-source Meko MCP", "tool": "memory_add", "purpose": "store", "ms": 1163, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:54+00:00", "where": "local open-source Meko MCP", "tool": "memory_search", "purpose": "find private", "ms": 408, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:54+00:00", "where": "local open-source Meko MCP", "tool": "memory_promote", "purpose": "share", "ms": 97, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:55+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "find shared", "ms": 831, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:55+00:00", "where": "local open-source Meko MCP", "tool": "context_search", "purpose": "find shared", "ms": 273, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "find shared", "ms": 135, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:56+00:00", "where": "local open-source Meko MCP", "tool": "context_search", "purpose": "find shared", "ms": 94, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:56+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "find shared", "ms": 309, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:56+00:00", "where": "local open-source Meko MCP", "tool": "context_search", "purpose": "find shared", "ms": 141, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "GET /promoted-memories", "purpose": "list shared", "ms": 21, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "DELETE /promoted-memories/7274fb7b-6cd6-47c5-954b-df4bc8c37483", "purpose": "withdraw", "ms": 102, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko MCP", "tool": "knowledgebase_search", "purpose": "is it gone", "ms": 27, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko MCP", "tool": "artifact_put", "purpose": "case file", "ms": 14, "ok": true, "ids": {}}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "GET /datapacks/c9b311db-c465-4a87-9867-2d6833302cda/conversations/59e27c0f3729c1eb14c30886afad61cd/messages/e8bc163c82eee18733288c7d4ac636db/decision-trace", "purpose": "trace", "ms": 3, "ok": false, "ids": {}, "error": "404 {\"data\":null,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"conversation not found\"}}\n"}
+{"time": "2026-12-25T09:35:57+00:00", "where": "local open-source Meko REST", "tool": "GET /datapacks/c9b311db-c465-4a87-9867-2d6833302cda/conversations", "purpose": "list over REST", "ms": 34, "ok": true, "ids": {}}
