@@ -10,6 +10,7 @@ import json
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import Any
 
 from . import case as cases
@@ -271,8 +272,23 @@ def put_case(link: Link, conversation: str, agent: str, c: Case) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def get_case(link: Link, conversation: str, agent: str, proof: str) -> Case | None:
-    """Opens a case file by its hash. None if it isn't there or isn't what the hash says."""
+def opened(content: bytes, proof: str) -> Case | None:
+    """The case in this file, if the file is what its hash says."""
+    if hashlib.sha256(content).hexdigest() != proof:
+        return None
+    with contextlib.suppress(ValueError, KeyError, TypeError):
+        return cases.loads(content.decode())
+    return None
+
+
+def get_case(link: Link, conversation: str, agent: str, proof: str, keep: Path | None = None) -> Case | None:
+    """Opens a case file by its hash. None if it isn't there or isn't what the hash says.
+
+    `keep` is a folder for copies. A file never changes under its hash, so a copy needs no second call.
+    """
+    copy = keep / proof if keep else None
+    if copy and copy.exists() and (c := opened(copy.read_bytes(), proof)):
+        return c
     try:
         got = link.call(
             "artifact_get",
@@ -285,12 +301,15 @@ def get_case(link: Link, conversation: str, agent: str, proof: str) -> Case | No
         raise
     except MekoError:
         return None
-    raw = got.get("content_base64") or got.get("content") or ""
-    with contextlib.suppress(ValueError, KeyError, TypeError):
-        content = base64.b64decode(raw)
-        if hashlib.sha256(content).hexdigest() == proof:
-            return cases.loads(content.decode())
-    return None
+    try:
+        content = base64.b64decode(got.get("content_base64") or got.get("content") or "")
+    except ValueError:
+        return None
+    c = opened(content, proof)
+    if copy and c:
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(content)
+    return c
 
 
 def next_number(link: Link) -> int:

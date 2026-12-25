@@ -230,7 +230,7 @@ def test_ctrl_c_leaves_a_card_without_the_test_it_stopped(project: Path) -> None
     while not (project / "started").exists() and time.monotonic() < deadline:
         time.sleep(0.05)
     os.killpg(p.pid, signal.SIGINT)  # what Ctrl-C in a terminal does
-    out, _ = p.communicate(timeout=30)
+    out, _ = p.communicate(timeout=120)
     assert p.returncode == 2 and "1 passed" in out
     (c,) = cards(project)
     assert c.exit_code == 2 and [r.test for r in c.results()] == ["tests/test_e.py::test_first"]

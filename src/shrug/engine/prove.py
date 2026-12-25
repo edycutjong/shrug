@@ -23,10 +23,6 @@ class Cells:
     without_runs: int = 0
     other: int = 0
 
-    @property
-    def runs(self) -> int:
-        return self.with_runs + self.without_runs
-
     def holds(self, each: int, needed: int, allowed: int) -> bool:
         return (
             self.with_runs == self.without_runs == each

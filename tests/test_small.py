@@ -1,5 +1,6 @@
 """The small rules: names, failures, cells, shortening, words, answers."""
 
+import hashlib
 import json
 
 import pytest
@@ -8,7 +9,7 @@ from shrug import collect, know
 from shrug.case import Case, Condition, loads
 from shrug.engine.failure import Failure, read
 from shrug.engine.prove import Cells, paired, shorten
-from shrug.memory import Harvest, hits, paragraph, quote, together, words_entry
+from shrug.memory import Harvest, hits, opened, paragraph, quote, together, words_entry
 from shrug.names import arrange, matches, plain
 
 
@@ -134,6 +135,9 @@ def a_case(**more):
 def test_a_case_file_there_and_back():
     c = a_case(because="Why.")
     assert loads(c.dumps()) == c
+    content = c.dumps().encode()
+    assert opened(content, hashlib.sha256(content).hexdigest()) == c
+    assert opened(content + b" ", hashlib.sha256(content).hexdigest()) is None, "an edited copy is not used"
     assert a_case(commit="d" * 40, pool={"runs": 9}).key == c.key, "counts and commits don't change the key"
     assert a_case(command=("x",)).key != c.key
     with pytest.raises(ValueError, match="known version"):

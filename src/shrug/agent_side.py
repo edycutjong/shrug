@@ -8,12 +8,13 @@ import subprocess
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
 from . import collect as collecting
 from . import know, lab, memory
-from .desk import NO_VERDICT, NOT_PROVEN, STORE, agent, case_here, keep_case, say
+from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, keep_case, say
 from .local import Kept, Local
 from .meko import Link, MekoAway, MekoError, connect, switched_off
 from .replay import CantReplay
@@ -32,11 +33,19 @@ class Early:
             self.thread.start()
 
     def _hold(self) -> None:
-        with contextlib.suppress(MekoError, Exception), connect(timeout=20) as link:
+        with (
+            contextlib.suppress(MekoError, Exception),
+            connect(timeout=20) as link,
+            ThreadPoolExecutor(1) as beside,
+        ):
             link.timeout = 10
+            causes = beside.submit(memory.shared, link)  # not after the next line: it takes seconds
             self.conversation = memory.conversation_of(link, self.local, agent())
             self.link = link
             self.ready.set()
+            for r in causes.result():  # so that a failure costs one search and nothing else
+                if (head := memory.HEAD.search(r["text"])) and not self.done.is_set():
+                    memory.get_case(link, self.conversation, agent(), head[3], FILES)
             self.done.wait()
 
     def answer(self, kept: Kept, wait: float) -> know.Answer:
@@ -45,7 +54,7 @@ class Early:
 
         def ask() -> None:
             if self.link is not None:
-                got.append(know.ask(self.link, self.conversation, agent(), kept, wait))
+                got.append(know.ask(self.link, self.conversation, agent(), kept, wait, FILES))
 
         t0 = time.monotonic()
         if not self.ready.wait(wait):
@@ -84,7 +93,7 @@ def tell(local: Local, early: Early, kept: Kept) -> None:
     if switched_off():
         a = know.Answer("away", test=kept.card.failures()[0].test)
     else:
-        a = early.answer(kept, float(os.environ.get("SHRUG_WAIT", "3")))
+        a = early.answer(kept, float(os.environ.get("SHRUG_WAIT", WAIT)))
     if a.case is not None:
         keep_case(local, a.case)
     entry = {"run": kept.id, "state": a.state, "found_by": a.found_by, "seconds": round(a.seconds, 2)}

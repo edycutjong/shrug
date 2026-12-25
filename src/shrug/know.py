@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 from .case import Case
 from .engine.dominoes import fits
@@ -57,7 +58,9 @@ def fitting(c: Case, kept: Kept) -> list[str]:
     return [r.test for r in kept.card.failures() if fits(c.pattern, suspect, run, r.test)]
 
 
-def ask(link: Link, conversation: str, agent: str, kept: Kept, wait: float = 3.0) -> Answer:
+def ask(
+    link: Link, conversation: str, agent: str, kept: Kept, wait: float = 5.0, keep: Path | None = None
+) -> Answer:
     """Meaning proposes, the card filters. The command decides later, in `shrug check`."""
     t0 = time.monotonic()
     failing = [r.test for r in kept.card.failures()]
@@ -74,7 +77,7 @@ def ask(link: Link, conversation: str, agent: str, kept: Kept, wait: float = 3.0
             for hit in search(link, conversation, agent, text, f"has anyone explained this ({found_by})")[
                 :MOST
             ]:
-                c = get_case(link, conversation, agent, hit.proof)
+                c = get_case(link, conversation, agent, hit.proof, keep)
                 if c is None or c.state != "approved" or not c.cells.proven or c.key != hit.key:
                     continue
                 match = fitting(c, kept)

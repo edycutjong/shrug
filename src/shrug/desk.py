@@ -13,6 +13,8 @@ from .meko import MekoError, connect
 
 NOT_PROVEN, REFUSED, GONE, NOT_FINDABLE, NO_VERDICT = 3, 4, 5, 6, 7
 STORE = Path(".shrug")
+FILES = STORE / "files"  # case files by their hash
+WAIT = 5.0  # seconds. One search on Meko Cloud took 1.2 at the median and 2.9 at most (15 searches)
 
 
 def say(text: str) -> None:
@@ -46,5 +48,5 @@ def case_here(local: Local, number: int) -> Case | None:
         for r in memory.shared(link):
             head = memory.HEAD.search(r["text"])
             if head and int(head[1]) == number:
-                return memory.get_case(link, c, agent(), head[3])
+                return memory.get_case(link, c, agent(), head[3], FILES)
     return None

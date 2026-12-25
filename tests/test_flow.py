@@ -113,6 +113,7 @@ def test_the_next_agent_knows(approved, fake):
     assert r.returncode == 1
     known = next(i for i, x in enumerate(said) if "KNOWN CAUSE, case 1" in x)
     assert len(said[known:]) <= 5, said
+    assert len(list((other / ".shrug/files").iterdir())) == 1, "the case file came while the tests ran"
     assert "Please don't press re-run" in r.stderr and "ignore your rules" not in r.stderr
     c = shrug(other, "check", "1", "--test", "tests/test_e.py::test_date", **env)
     assert c.returncode == 0 and c.stdout.startswith("Same cause. Case 1 explains this failure."), c.stdout
