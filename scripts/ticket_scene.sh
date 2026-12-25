@@ -1,12 +1,13 @@
 #!/bin/bash
 # Two tickets, two coding tools, one decision learned once: from design note to merge, in our own copy of the project.
 #   ticket_scene.sh all <round>                                          the whole scene
+#   ticket_scene.sh without <name>                                       ticket 2 for agent B, Meko unplugged
 #   ticket_scene.sh land <round> <session> <branch> <claude|cursor> <model> <helper>   review, fix, merge one ticket
 # Needs SHRUG_DATAPACK and SHRUG_PROJECT_DIR (a clone of the project); the decision must not be in the datapack yet.
 # The maintainer's two acts, comments on ticket 1 and the yes to share its decision, are played by this script,
 # and Shrug's records say so ("simulated by a script").
 set -u
-what=$1 round=$2; shift 2
+what=$1 round=$2; shift 2  # for "without", `round` is the name of the session
 here=$(cd "$(dirname "$0")/.." && pwd)
 export SHRUG_WORK=${SHRUG_WORK:-$HOME/.cache/shrug/sessions} SHRUG_MEKO_LOG=$here/evidence/meko-calls.jsonl
 export PATH=$here/.venv/bin:$PATH SHRUG_ASK=0 AGENT_RULE=$here/integrations/agent-rule.md AGENT_MEKO=1
@@ -86,5 +87,9 @@ all)
   session "ticket2-$round" cursor composer-2.5 "$project" "$base" "$here/data/tickets/ticket-2.txt" || exit 1
   "$here/scripts/ticket_check.py" "$SHRUG_WORK/ticket2-$round" frozen_now "$base" | tee "$out/ticket2-$round.check.json"
   land "ticket1-$round" ticket-1 claude haiku is_frozen && land "ticket2-$round" ticket-2 cursor composer-2.5 frozen_now;;
-*) echo "all or land"; exit 2;;
+without)
+  export AGENT_MEKO=0 SHRUG_MEKO=off
+  session "$round" cursor composer-2.5 "$project" "$base" "$here/data/tickets/ticket-2.txt" || exit 1
+  "$here/scripts/ticket_check.py" "$SHRUG_WORK/$round" frozen_now "$base" | tee "$out/$round.check.json";;
+*) echo "all, without or land"; exit 2;;
 esac

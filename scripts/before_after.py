@@ -33,7 +33,8 @@ def row(folder: Path, name: str) -> dict[str, Any]:
         "runs": d["runs"],
         "failed": d["failed_runs"],
         "re-runs": d["reruns_without_an_edit"],
-        "cause": "named and checked" if proved and d["names_case"] else "no",
+        "named": "yes" if d["names_case"] or "test_utils" in d["final_text"] else "no",
+        "proved": "yes" if proved else "no",
         "left open": bool(d["failed_runs"]) and not proved,
         "decision": {None: "-", True: "yes", False: "no"}[followed],
         "in": d["tokens"]["new input"],
@@ -42,8 +43,9 @@ def row(folder: Path, name: str) -> dict[str, Any]:
 
 
 HEAD = (
-    "Arm", "Session", "Test runs", "with a failure", "Re-runs of unchanged files", "Cause",
-    "A failure left unproven", "Decision followed", "New input tokens", "Output tokens",
+    "Arm", "Session", "Test runs", "with a failure", "Re-runs of unchanged files",
+    "Final report names the cause", "Checked it with a command", "A failure left unproven",
+    "Decision followed", "New input tokens", "Output tokens",
 )  # fmt: skip
 
 
@@ -53,7 +55,7 @@ def main(folder: Path) -> None:
         for arm, names in arms.items():
             for n in names:
                 r = row(folder, n)
-                cells = [arm, f"`{n}`", r["runs"], r["failed"], r["re-runs"], r["cause"]]
+                cells = [arm, f"`{n}`", r["runs"], r["failed"], r["re-runs"], r["named"], r["proved"]]
                 cells += ["yes" if r["left open"] else "no", r["decision"], f"{r['in']:,}", f"{r['out']:,}"]
                 print(f"| {' | '.join(map(str, cells))} |")
 

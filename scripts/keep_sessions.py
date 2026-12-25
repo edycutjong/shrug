@@ -47,13 +47,27 @@ def call(c: dict[str, Any]) -> dict[str, Any]:
     return {"used": c["tool"], "with": asked, "got": cut(c["answer"])}
 
 
+def clean(x: Any) -> Any:
+    """Masks each text by itself: a mask over finished JSON can break its line."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [clean(v) for v in x]
+    if not isinstance(x, str):
+        return x
+    return "\\n".join(scrub(part) for part in x.split("\\n"))  # an answer may hold JSON itself
+
+
 def keep(folder: Path, target: Path) -> dict[str, Any]:
     state = folder.with_name(folder.name + ".state")
     lines = (state / "session.jsonl").read_text("utf-8").splitlines()
     got = facts(folder)
     rows = [got, *steps([json.loads(x) for x in lines if x.startswith("{")])]
-    text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    (target / f"{folder.name}.jsonl").write_text(scrub(text), "utf-8")
+    text = "".join(json.dumps(clean(r), ensure_ascii=False) + "\n" for r in rows)
+    (target / f"{folder.name}.jsonl").write_text(text, "utf-8")
+    answers = folder / ".shrug" / "answers.jsonl"
+    if answers.exists():
+        (target / f"{folder.name}.answers.jsonl").write_text(scrub(answers.read_text("utf-8")), "utf-8")
     if (folder / ".git").exists() and (patch := state / "change.patch").exists() and patch.stat().st_size:
         (target / f"{folder.name}.patch").write_text(scrub(patch.read_text("utf-8")), "utf-8")
     return got
