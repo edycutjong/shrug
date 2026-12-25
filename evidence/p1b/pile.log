@@ -1,0 +1,29 @@
+82 runs of 12 agents, 53 with a failure, 41 different tests failed.
+
+Each agent alone, with all its own runs:
+  cc1: 1 runs, 0 failed: names nothing
+  cc2: 4 runs, 3 failed: names nothing
+  cc3: 5 runs, 2 failed: names nothing
+  cc4: 3 runs, 2 failed: names nothing
+  cc5: 14 runs, 10 failed: names right
+  cc6: 6 runs, 3 failed: names nothing
+  cu1: 24 runs, 19 failed: names right
+  cu2: 7 runs, 5 failed: names nothing
+  cu3: 2 runs, 0 failed: names nothing
+  cu4: 10 runs, 5 failed: names nothing
+  cu5: 1 runs, 0 failed: names nothing
+  cu6: 5 runs, 4 failed: names nothing
+
+Together, in the order in which the runs were made:
+  right for the first time after 12 runs, right from run 12 on; wrong after no run
+
+Piles of n runs drawn from these (200 draws, seed 1): the right file, a wrong name
+  8: 0%, 0%
+  12: 14%, 0%
+  16: 57%, 0%
+  20: 70%, 4%
+  30: 80%, 2%
+  40: 78%, 2%
+  60: 76%, 2%
+
+Sorted by test name, all runs: names ['tests/test_utils.py']

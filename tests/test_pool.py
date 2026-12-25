@@ -108,6 +108,12 @@ def test_failing_late_names_no_test():
     assert sum(v.state == "suspect" for v in states) <= 2
 
 
+def test_a_failure_exactly_on_a_late_mark_is_not_after_it():
+    """Three tests: the middle one stands exactly on the mark. The SQL twin found this."""
+    middle = Run("r", "main", {"main": (("a.py::t", False), ("b.py::t", True), ("c.py::t", False))})
+    assert Table([middle], ["b.py::t"]).as_dict()["late 50%"] == (0, 0, 1, 0)
+
+
 def test_two_unrelated_flaky_tests_in_a_fixed_order():
     def rule(t, before, failed, rng):
         return rng.random() < {f("a"): 0.1, f("l", 3): 0.5}.get(t, 0)

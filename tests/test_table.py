@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from shrug.card import Card, Result, group, seal
+from shrug.card import Card, Result, group, seal, unseal
 from shrug.engine.pile import Run
 from shrug.engine.pool import judge
 from shrug.memory import Harvest
@@ -59,6 +59,13 @@ def test_sql_and_engine_agree_on_every_condition(split):
     assert len(runs) == 60
     assert compare(URL, runs) == []
     assert len(counts(URL, runs)) > 100
+
+
+def test_they_agree_on_the_runs_of_the_agents():
+    """Runs of single files and of whole suites, twelve branches. This pile once showed a difference."""
+    kept = Path(__file__).parents[1] / "evidence" / "p1b" / "pile.jsonl"
+    some = [unseal(json.loads(x)["card"]) for x in kept.read_text("utf-8").splitlines()]
+    assert compare(URL, held(some).runs()) == []
 
 
 def test_they_agree_on_two_branches_with_partial_runs():

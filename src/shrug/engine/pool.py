@@ -77,7 +77,8 @@ class Table:
                 first = min((at[t] for t in explained_by if t in at), default=len(rows))
                 vs = [(at[v], v) for v in victims if v in at and at[v] < first]
                 places: list[float | None] = [at.get(t) for t in tests]
-                places += [len(rows) * k / 10 - 0.5 for k in range(1, 10)]
+                # a test exactly on a mark is not after it; the small step keeps it from being left out
+                places += [len(rows) * k / 10 - 0.5 + 1e-6 for k in range(1, 10)]
                 slots.append((places, sorted(vs)))
             self.slots.append(slots)
         self.ran = [frozenset(v for _, vs in slots for _, v in vs) for slots in self.slots]
