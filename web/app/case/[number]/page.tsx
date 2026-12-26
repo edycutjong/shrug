@@ -176,7 +176,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <h3 className="tight">Where to look it up</h3>
           <p>
             The case is a versioned file in Meko (first version <code>2930e940f471</code>, read back by its hash) and a shared entry
-            that Meko&rsquo;s search finds (<code>428ee258</code>).{" "}
+            that Meko&rsquo;s search finds (<code>377d09e3</code>).{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/case-1.json`}>The file</a> ·{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/logs/prove-1.log`}>the experiment&rsquo;s log</a>
           </p>

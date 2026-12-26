@@ -136,6 +136,7 @@ footer { max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top
 .case section { padding-top: 2.5rem; }
 blockquote + .meta { margin: -1.25rem 0 0; }
 .case h2.gap { margin-top: 2.25rem; }
+#next h3.gap { margin-top: 2.5rem; }
 blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0; border-left: 4px solid var(--ink); padding-left: 1rem; }
 .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-top: 0.75rem; }
 .marks .label { width: 5.5rem; }

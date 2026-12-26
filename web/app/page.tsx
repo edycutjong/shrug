@@ -11,8 +11,8 @@ const REPO = "https://github.com/edycutjong/shrug";
 const PARTS: [string, string, string, string][] = [
   ["Conversations", "The shrug, word for word", "conversation_add_message", "conversation 2b5d73a78690b10eaeb0127b18e78d44"],
   ["Private memory", "An agent's own guess, never shown as fact", "memory_add", "kept per person, never part of an answer"],
-  ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 428ee258-b379-447b-a38b-06f5934ed355"],
-  ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision 3450343b-f11f-4fa7-b866-2e543e2cfa5b"],
+  ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
+  ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
   ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "gap: mid before, high after"],
   ["Decision trace", "Why the next agent did not re-run", "REST …/decision-trace", `message ${site.trace.message}`],
@@ -37,14 +37,15 @@ export default function Page() {
       <main>
         <section className="first">
           <div className="pitch">
-            <h1>Your coding agents shrug at failing tests. Now the next one already knows why.</h1>
+            <h1>Your coding agents shrug at failing tests. Prove the cause once. The next one knows.</h1>
             <p className="hook">
               Same test. Run alone, it <b className="passes">passes</b>. Run after one other test, it{" "}
               <b className="fails">fails</b>.
             </p>
             <p className="lead">
-              Your AI agent calls that &ldquo;not my change&rdquo;, runs it again and moves on. Shrug keeps the shrug in Meko,
-              piles it up with every other agent&rsquo;s until the cause shows, proves it, and tells the next agent.
+              Your AI agent calls that &ldquo;not my change&rdquo;, runs it again and moves on. Shrug keeps every agent&rsquo;s runs
+              in one Meko memory until they point at a cause. An experiment proves it, a person approves it, and the next agent
+              that meets it is told.
             </p>
             <p className="cta">
               <a className="button primary" href="#run">Run it in your browser</a>
@@ -111,6 +112,28 @@ export default function Page() {
             agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
             after 2 test runs (they went on to 15 and 16). Neither proved it, and nobody after them would have known.
           </p>
+
+          <h3 className="gap">What a notes file in git can&rsquo;t do</h3>
+          <p>
+            A branch that was cut last week holds last week&rsquo;s notes. We gave agents such a branch, and the team changed its
+            decision in the meantime: a helper that used to return <code>None</code> must now raise <code>NotFrozenError</code>.
+          </p>
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr><th>Where the team&rsquo;s knowledge is</th><th>Names the known cause and shows it with a command</th><th>New code follows the changed decision</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A notes file in git</th><td>0 of 2 sessions</td><td>0 of 2: both coded the outdated rule</td></tr>
+                <tr><th scope="row">Meko</th><td>2 of 2 sessions</td><td>2 of 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="note">
+            Eight sessions of Claude Code with a small model, written down before the first one. They show that this happens, not how
+            often. Merging <code>main</code> would have helped the file; no agent looked there. The Meko sessions took longer.{" "}
+            <a href={`${REPO}/blob/main/bench/RESULTS.md#the-old-branch-what-a-file-in-git-cant-do`}>The scene and its transcripts</a>
+          </p>
         </section>
 
         <Excuse />
@@ -121,8 +144,8 @@ export default function Page() {
           <p>
             With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
             can also hand the next agent a cause, and in our benchmark above it did better at that overall. It needs
-            somebody to have found the cause first; Meko holds the runs and shrugs that get it found, and a withdrawn cause
-            stops reaching every agent without a pull. Ids are from our datapack on Meko Cloud.
+            somebody to have found the cause first; Meko holds the runs and shrugs that get it found. And it stops at the
+            branch: a changed decision or a withdrawn cause reaches every agent through Meko without a pull. Ids are from our datapack on Meko Cloud.
           </p>
           <div className="scroll">
             <table>
@@ -147,8 +170,8 @@ export default function Page() {
             on Cloud at the moment.
           </p>
           <LiveFromMeko
-            savedOn="25 Dec 2026"
-            saved={`shared entry 428ee258-b379-447b-a38b-06f5934ed355 (approval by script, "simulated")\n\n${site.case.because}`}
+            savedOn="26 Dec 2026"
+            saved={`shared entry 377d09e3-9579-4069-8d4d-e534fa28d9bd (approval by script, "simulated")\n\n${site.case.because}`}
           />
         </section>
 
