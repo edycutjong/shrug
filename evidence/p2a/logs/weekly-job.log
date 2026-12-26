@@ -1,0 +1,6 @@
+# the steps of .github/workflows/proofs.yml, run by hand in a container (ghcr.io/astral-sh/uv, Python 3.12); the job itself has not run on GitHub yet
+
+92d61b3f5c31942a1039713574487bdcfcdbbfff	HEAD
+Fails 20 of 20 times with it, 0 of 20 without, on commit 92d61b3.
+Still holds.
+exit 0

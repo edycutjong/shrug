@@ -1,0 +1,15 @@
+# the cause on the commit it was proven on, then on the same commit with our fix for tests/test_utils.py (a branch of our own, not merged by the project)
+
+$ shrug recheck 1
+Fails 20 of 20 times with it, 0 of 20 without, on commit 92d61b3.
+Still holds.
+exit 0
+
+$ shrug recheck 1 --on d2b82754984e2d2a9beb83e9cb2fecf3dead9e16
+Fails 0 of 20 times with it, 0 of 20 without, on commit d2b8275.
+It no longer holds.
+exit 5
+
+# the fix
+ tests/test_utils.py | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
