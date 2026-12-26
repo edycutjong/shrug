@@ -3,6 +3,7 @@
 | File | What it shows |
 |---|---|
 | `logs/approve-names-the-approver.log` | Case 1 withdrawn and approved again, so that the shared entry says who approved it: a script, marked "simulated". Before that, only the case file said so. |
+| `logs/try-without-a-key.log` | The README's steps without a key, in a clean container, with the case file fetched out of Meko through our page. Shrug now says which case the failure looks like, and `shrug check` confirms it. |
 | `case-versions.json` | The ten versions of case 1 in Meko's artifacts, with their hashes: proven once, approved five times, withdrawn four times. |
 | `meko-tools.json` | The tools Meko Cloud offers our key, from `tools/list`: 49, none for Postgres. |
 | `idoft.json` | [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list, names 15 tests of `freezegun` (at an earlier version) that another test can break. All 15 failed in our runs too, 14 of them belong to case 1. |
