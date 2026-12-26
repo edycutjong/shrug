@@ -1,0 +1,123 @@
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+...........................................................ssssssss      [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  /usr/local/lib/python3.10/contextlib.py:103: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+203 passed, 8 skipped, 6 warnings in 2053.16s (0:34:13)
+== python 3.10: pass
+86 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+...........................................................ssssssss      [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  /usr/local/lib/python3.12/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+203 passed, 8 skipped, 6 warnings in 534.34s (0:08:54)
+== python 3.12: pass
+87 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+...........................................................ssssssss      [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  /usr/local/lib/python3.14/contextlib.py:109: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+203 passed, 8 skipped, 6 warnings in 841.12s (0:14:01)
+== python 3.14: pass
+
+> shrug-web@ lint /w/web
+> eslint .
+
+
+> shrug-web@ typecheck /w/web
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> shrug-web@ test /w/web
+> vitest run
+
+
+ RUN  v5.1.2 /w/web
+
+ ✓ test/pile.test.ts (3 tests) 9ms
+ ✓ test/runs.test.ts (2 tests) 145ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  11:42:35
+   Duration  2.93s (transform 77%, tests 13%, import 9%, worker 1%, environment 1%)
+
+    Isolate  2 workers spawned · ~795ms startup each (spawn + environment, per file)
+             at least ~795ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> shrug-web@ build /w/web
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 808ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 46s
+  Running TypeScript ...
+  Finished TypeScript in 71s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/5) ...
+  Generating static pages using 1 worker (1/5)
+  Generating static pages using 1 worker (2/5)
+  Generating static pages using 1 worker (3/5)
+✓ Generating static pages using 1 worker (5/5) in 3.1s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/meko
+├   /case/[number]
+│ └ ● /case/1
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+== web: pass
+exit 0
