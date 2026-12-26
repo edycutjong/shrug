@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -143,7 +144,8 @@ def b3() -> dict | None:
         "waved": [{"change": c, "what": notes["waved"][c].replace("`", "")} for c in waved],
         "skipped": [v.replace("`", "") for v in notes["skipped"].values()],
         "changes": len(CHANGES) - len(notes["skipped"]),
-        "seconds": sorted(r["seconds"] for r in rows if r.get("seconds"))[len(rows) // 2],
+        "seconds": round(statistics.median(r["seconds"] for r in rows if r.get("seconds"))),
+        "replayed": sum(bool(r.get("seconds")) for r in rows),
     }
 
 

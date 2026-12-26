@@ -37,7 +37,8 @@ export function Excuse() {
       <h2>&ldquo;Not my change&rdquo;: prove it</h2>
       <p>
         Before an agent may say it, <code>shrug excuse</code> replays the failing run with and without the change, with and
-        without the known cause, 20 runs each. Two real verdicts from the benchmark, {b3.seconds} seconds each at the median:
+        without the known cause, 20 runs each (median time {b3.seconds} s over the {b3.replayed} verdicts that replayed). Two real
+        verdicts from the benchmark:
       </p>
       <div className="pair">
         {b3.examples.innocent ? <Verdict title="An innocent change" e={b3.examples.innocent} /> : null}

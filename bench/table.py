@@ -10,6 +10,7 @@ A benchmark without its result file is named as not measured; nothing is filled 
 from __future__ import annotations
 
 import json
+import statistics
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -302,7 +303,7 @@ def excuse() -> list[str]:
         *table(head, arms),
         *table(["Change", "Kind", *(f"order {i + 1}" for i in range(3))], each),
         *keys(rows),
-        f"Time for one verdict, median: {seconds[len(seconds) // 2]:.0f} s. What the changes are is written in `b3/changes.py`.",
+        f"Time for one verdict, median of the {len(seconds)} that replayed: {statistics.median(seconds):.0f} s. What the changes are is written in `b3/changes.py`.",
         "",
     ]
 

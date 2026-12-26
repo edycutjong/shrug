@@ -119,4 +119,4 @@ Six real breaks and six innocent changes to `freezegun`, three orders each, comm
 
 Without `r1-after`, Shrug waved through 4 of 12, the re-run 12, the main-branch check 9 and the test alone 12. The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): `r1-after`: 141 passed, 6 skipped, 4 warnings; `r2-different`: 6 failed, 135 passed, 6 skipped, 4 warnings; `r6-blind`: 141 passed, 6 skipped, 4 warnings.
 
-Time for one verdict, median: 164 s. What the changes are is written in `b3/changes.py`.
+Time for one verdict, median of the 30 that replayed: 161 s. What the changes are is written in `b3/changes.py`.

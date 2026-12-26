@@ -1434,6 +1434,7 @@
    "r5-helper has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse."
   ],
   "changes": 11,
-  "seconds": 169.4
+  "seconds": 161,
+  "replayed": 30
  }
 }
