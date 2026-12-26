@@ -209,7 +209,11 @@ def main() -> None:
         "pairs": pairs(),
         "sameTicket": [
             {"session": n, "meko": m, **{k: s[k] for k in ("runs", "reruns", "tokens", "named", "checked")}}
-            for n, m in (("base1", False), ("base2", False), ("base3", False), ("t2a", True), ("ticket2-2", True))
+            for n, m in zip(
+                ("base1", "base2", "base3", "t2a", "ticket2-2"),
+                (False, False, False, True, True),
+                strict=True,
+            )
             for s in [session(n)]
         ],
         "b1": b1(),
