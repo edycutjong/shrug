@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from . import collect as collecting
@@ -32,6 +32,7 @@ class Early:
         self.local, self.ready, self.done = local, threading.Event(), threading.Event()
         self.link: Link | None = None
         self.conversation = ""
+        self.cases: list[Case] = []
         self.thread = threading.Thread(target=self._hold, daemon=True)
         if not switched_off():
             self.thread.start()
@@ -55,7 +56,9 @@ class Early:
             self.ready.set()
             for r in causes.result():  # so that a failure costs one search and nothing else
                 if (head := memory.HEAD.search(r["text"])) and not self.done.is_set():
-                    memory.get_case(link, self.conversation, agent(), head[3], FILES)
+                    c = memory.get_case(link, self.conversation, agent(), head[3], FILES)
+                    if c and c.key == head[2]:
+                        self.cases.append(c)
             self.done.wait()
 
     def answer(self, kept: Kept, wait: float) -> know.Answer:
@@ -74,7 +77,10 @@ class Early:
         t = threading.Thread(target=ask, daemon=True)
         t.start()
         t.join(max(0.1, wait - (time.monotonic() - t0)))
-        return got[0] if got else know.Answer("slow", test=kept.card.failures()[0].test, seconds=wait)
+        a = got[0] if got else know.Answer("slow", test=kept.card.failures()[0].test, seconds=wait)
+        if a.state != "known" and (listed := know.among(self.cases, kept)):
+            return replace(listed, seconds=time.monotonic() - t0)
+        return a
 
 
 def do_run(command: list[str], shuffle: bool) -> int:
@@ -234,20 +240,30 @@ def cause_for(local: Local, kept: Kept, test: str) -> Case | None:
             return kept.card.conditions.get(c.condition.kind) == c.condition.value
         return test in know.fitting(c, kept)
 
-    for e in reversed(list(local.lines("checks.jsonl"))):
-        if e.get("code") == 0 and e.get("test") in (test, plain(test)):
-            c = case_here(local, e["case"])
-            if fits(c):
-                return c
+    checked = [
+        e["case"]
+        for e in reversed(list(local.lines("checks.jsonl")))
+        if e.get("code") == 0 and e.get("test") in (test, plain(test))
+    ]
     if not switched_off():
         with contextlib.suppress(MekoError), connect() as link:
             conversation = memory.conversation_of(link, local, agent())
+            # What the team shares now: a cause withdrawn on another machine must not excuse anything here.
+            now = list(memory.shared_cases(link, conversation, agent(), FILES))
+            for shared in (c for n in checked for c in now if c.number == n):
+                if fits(shared):
+                    return shared
             a = know.ask(link, conversation, agent(), kept, keep=FILES, about=test)
-            if a.state == "known" and a.case is not None:
-                keep_case(local, a.case)
-                return a.case
-            if a.state in ("new", "looks like"):
+            if a.state != "known" or a.case is None or a.case.key not in {c.key for c in now}:
+                a = know.among(now, kept, test) or know.Answer("new")
+            if a.case is None:
                 return None
+            keep_case(local, a.case)
+            return a.case
+    # Meko is off or away: the copies in this folder are all there is.
+    for c in (case_here(local, n) for n in checked):
+        if fits(c):
+            return c
     for path in sorted((local.folder / "cases").glob("case-*.json")):
         c = loads(path.read_text("utf-8"))
         if fits(c):
@@ -277,6 +293,8 @@ def do_excuse(test: str, base: str | None, which: str | None) -> int:
     text = excusing.lines(e, c)
     say("\n".join(text))
     code = {NOT_YOURS: 0, YOURS: 1}.get(e.word, NOT_PROVEN)
+    if code == 0 and e.others:
+        code = NOT_PROVEN  # not this test's fault, but the change fails others that nobody has looked at
     record = {"case": c.number, "test": e.test, "run": kept.id, "base": e.base, "word": e.word, "why": e.why}
     record |= {"code": code, "cells": e.counts, "others": e.others, "seconds": e.seconds}
     local.append("excuses.jsonl", record)

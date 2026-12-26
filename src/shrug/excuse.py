@@ -145,11 +145,18 @@ def _blank(
             _blank(node.body, (*path, node.name), keep, known, names)
 
 
+def test_root(target: str) -> str:
+    """The outermost folder above the test that is called test or tests, else the test's own folder."""
+    parts = PurePosixPath(target).parts[:-1]
+    named = next((i for i, p in enumerate(parts) if p in ("test", "tests")), None)
+    return str(PurePosixPath(target).parent) if named is None else "/".join(parts[: named + 1])
+
+
 def touched(changed: Sequence[str], test: str, sides: Sides, old: Path, new: Path, prefix: str) -> list[str]:
     """The changed files that are part of what the failing test is made of. `old` and `new` are the two
     trees, `prefix` is where pytest runs inside the repository ("" for its root)."""
     target = file_of(test)
-    folders = [f.strip("/") for f in sides.testpaths] or [str(PurePosixPath(target).parent)]
+    folders = [f.strip("/") for f in sides.testpaths] or [test_root(target)]
     keep = tuple(plain(test).split("::")[1:])
     found = []
     for path in changed:
@@ -199,10 +206,10 @@ def excuse(
     if not changed:
         raise NothingToCompare("Both sides are the same code: there is nothing to compare.")
     runs = 4 * EACH
-    minutes = max(1, round(runs * kept.card.seconds / 60))
+    minutes = min(MINUTES, max(1, round(runs * kept.card.seconds / 60)))
     say(
         f"Up to {runs} replays of {len(order)} tests, compared with commit {commit[:7]}. "
-        f"The recorded run took {kept.card.seconds:.1f} s, so at most about {minutes} min."
+        f"The recorded run took {kept.card.seconds:.1f} s, so about {minutes} min; it stops at {MINUTES}."
     )
     present = cause.names if cause.kind == "test" else ()
     deadline = t0 + MINUTES * 60

@@ -8,7 +8,7 @@ import hashlib
 import itertools
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -392,6 +392,14 @@ def shared_cause(link: Link, key: str) -> dict[str, str] | None:
         if head and head[2] == key:
             return r
     return None
+
+
+def shared_cases(link: Link, conversation: str, agent: str, keep: Path | None = None) -> Iterator[Case]:
+    """The case files behind the shared entries as they are now. A withdrawn cause has no entry."""
+    for r in shared(link):
+        head = HEAD.search(r["text"])
+        if head and (c := get_case(link, conversation, agent, head[3], keep)) and c.key == head[2]:
+            yield c
 
 
 def paragraph(c: Case, proof: str) -> str:

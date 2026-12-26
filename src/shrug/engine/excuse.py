@@ -87,7 +87,10 @@ def judge(a: Runs, b: Runs, c: Runs, d: Runs, blocked: str = "") -> Verdict:
     if blocked:
         return Verdict(NOT_ENOUGH, blocked)
     if min(len(a), len(b), len(c), len(d)) < EACH:
-        return Verdict(NOT_ENOUGH, "Not all runs were made, so nothing can be ruled out.")
+        return Verdict(
+            NOT_ENOUGH,
+            "Not all runs were made (shrug excuse stops after 15 minutes), so nothing is ruled out.",
+        )
     if failed(b) or failed(d):
         return Verdict(NOT_ENOUGH, without_cause + " The known cause is not the whole story.")
     in_c, in_a = alike(c, a)
