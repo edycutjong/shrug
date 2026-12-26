@@ -19,7 +19,7 @@ from typing import Any
 from .card import Card, Result, group, run_id, seal
 from .local import Local
 from .memory import run_entries, words_entry
-from .plugin import RESULTS_ENV
+from .plugin import ADDOPTS_WAS_ENV, RESULTS_ENV
 from .replay import runner
 from .scrub import scrub, scrub_from
 
@@ -112,6 +112,7 @@ def run(command: list[str], store: Path, shuffle: bool = False) -> tuple[int, li
     env = dict(os.environ)
     if shuffle:
         seed = os.environ.get("SHRUG_SEED") or str(int.from_bytes(os.urandom(4), "big"))
+        env[ADDOPTS_WAS_ENV] = env.get("PYTEST_ADDOPTS", "")  # the plugin hands it back before any test runs
         env["PYTEST_ADDOPTS"] = shuffle_options(seed)
     t0 = time.monotonic()
     where = store if runner() else None  # a container sees this folder, but not the system's temporary one

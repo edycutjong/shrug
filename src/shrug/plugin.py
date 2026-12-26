@@ -26,6 +26,7 @@ from .surroundings import conditions
 
 RESULTS_ENV = "SHRUG_RESULTS"
 REPLAY_ENV = "SHRUG_REPLAY"
+ADDOPTS_WAS_ENV = "SHRUG_ADDOPTS_WAS"  # PYTEST_ADDOPTS as the user had it, before `shrug run --shuffle`
 RANK = {"passed": 0, "skipped": 1, "failed": 2, "error": 3}
 SELECT = ("keyword", "markexpr", "lf", "deselect", "ignore", "ignore_glob", "maxfail", "stepwise")
 
@@ -85,6 +86,21 @@ class Recorder:
                 f.write(json.dumps(line) + "\n")
         except Exception as e:  # a lost card must never break a test run
             print(f"shrug: this run was not recorded: {type(e).__name__}", file=sys.stderr)
+
+
+class HandBack:
+    """Takes our shuffle options out of the environment again, so that a pytest a test starts is not shuffled.
+
+    Not at configure time: pytest-xdist starts its workers after that, and they have to be shuffled too.
+    """
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_runtestloop(self) -> None:
+        was = os.environ.pop(ADDOPTS_WAS_ENV, None)
+        if was:
+            os.environ["PYTEST_ADDOPTS"] = was
+        elif was is not None:
+            os.environ.pop("PYTEST_ADDOPTS", None)
 
 
 class Replay:
@@ -191,6 +207,8 @@ def shuffle_seed(config: pytest.Config) -> str | None:
 def pytest_configure(config: pytest.Config) -> None:
     path = os.environ.pop(RESULTS_ENV, None)
     plan = os.environ.pop(REPLAY_ENV, None)
+    if ADDOPTS_WAS_ENV in os.environ:
+        config.pluginmanager.register(HandBack(), "shrug-handback")
     if plan:
         config.pluginmanager.register(Replay(plan), "shrug-replay")
     if path and not hasattr(config, "workerinput"):  # with pytest-xdist only the controller writes

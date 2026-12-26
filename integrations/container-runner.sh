@@ -11,6 +11,8 @@ args=(--rm --label shrug --network none
   -e "SHRUG_RESULTS=/io/$(basename "$SHRUG_RESULTS")"
   -v "$PWD:/src:ro" -v "$io:/io" -v "$here/src:/shrug:ro")
 [ -n "${SHRUG_REPLAY:-}" ] && args+=(-e "SHRUG_REPLAY=/io/$(basename "$SHRUG_REPLAY")")
+# Set by `shrug run --shuffle`, and may be empty: what PYTEST_ADDOPTS was before, for the plugin to hand back.
+[ -n "${SHRUG_ADDOPTS_WAS+set}" ] && args+=(-e "SHRUG_ADDOPTS_WAS=$SHRUG_ADDOPTS_WAS")
 for name in PYTEST_ADDOPTS PYTHONHASHSEED TZ FAKETIME; do
   [ -n "${!name:-}" ] && args+=(-e "$name=${!name}")
 done

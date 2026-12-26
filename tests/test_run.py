@@ -339,3 +339,25 @@ def test_all_worktrees_of_a_project_have_one_name(leak, tmp_path, monkeypatch, b
     for folder in [tmp_path / "a-worktree", leak]:
         monkeypatch.chdir(folder)
         assert project_here() == "shop-project"
+
+
+@pytest.mark.parametrize("own", ["", "--tb=short"])
+@pytest.mark.parametrize("workers", [[], ["-n", "2"]])
+def test_shuffle_options_stay_out_of_a_pytest_that_a_test_starts(
+    project: Path, own: str, workers: list[str]
+) -> None:
+    """Found when Shrug ran its own suite: inner runs were shuffled, and failed for a reason we caused."""
+    (project / "tests/test_inner.py").write_text(
+        "import os\n\n\ndef test_inner():\n"
+        f"    assert os.environ.get('PYTEST_ADDOPTS', '') == {own!r}\n"
+        "    assert 'SHRUG_ADDOPTS_WAS' not in os.environ\n"
+    )
+    command = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *workers, "tests/test_inner.py"]
+    env = {**os.environ, "PYTEST_ADDOPTS": own, "SHRUG_SEED": "7"}
+    p = subprocess.run(
+        [sys.executable, "-m", "shrug.cli", "run", "--shuffle", "--", *command],
+        cwd=project, env=env, capture_output=True, text=True,
+    )  # fmt: skip
+    assert p.returncode == 0, p.stdout + p.stderr
+    (card,) = cards(project)
+    assert card.order_seed == "7", "the run itself is still shuffled, with xdist too"
