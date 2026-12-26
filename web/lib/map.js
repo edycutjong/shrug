@@ -25,8 +25,9 @@ export function figure(x,y,s,aim,o={}){
 // ---- the pump: a street pump with its handle, about 118 units tall, foot at 0,0
 export function pump(x,y,s,o={}){
   const c=o.color||'var(--after,#B8300F)', k=o.paper||'var(--bg,#E4EAE3)';
-  return `<g transform="translate(${f1(x)},${f1(y)}) scale(${s})"><g stroke="${k}" stroke-width="${o.halo??7}" stroke-linejoin="round" stroke-linecap="round" fill="${k}">${o.halo===0?'':shape(k,k)}</g>${shape(c,k)}</g>`;
-  function shape(c,k){return `<g fill="${c}" stroke="none">`+
+  return `<g transform="translate(${f1(x)},${f1(y)}) scale(${-s},${s})"><g stroke="${k}" stroke-width="${o.halo??7}" stroke-linejoin="round" stroke-linecap="round" fill="${k}">${o.halo===0?'':shape(k,k)}</g>${shape(c,k)}</g>`;
+  function shape(c,k){return `<g fill="${c}" stroke="${c}" stroke-width=".4" stroke-linejoin="miter">`+ // the thin stroke closes the hairlines between the parts
+    
     `<path d="M-23,0 L-23,-6 Q-23,-8 -21,-8 L21,-8 Q23,-8 23,-6 L23,0Z"/><path d="M-16,-8 L-13.5,-17 L13.5,-17 L16,-8Z"/>`+
     `<path d="M-9.5,-17 L-8.5,-62 L8.5,-62 L9.5,-17Z"/><rect x="-13" y="-68" width="26" height="6.5" rx="1.5"/>`+
     `<path d="M-11,-68 L-11,-88 L11,-88 L11,-68Z"/><path d="M-14.5,-88 L14.5,-88 L14.5,-92 L-14.5,-92Z"/>`+

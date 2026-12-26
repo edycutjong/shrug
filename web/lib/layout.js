@@ -19,7 +19,7 @@ const STREETS = {
   import_alias: { pts: [C, [622, 546], [752, 668], [884, 830]], width: 22, label: "ALIAS", at: 0.82 },
   class_decorator: { pts: [[752, 668], [860, 636], [990, 660]], width: 16, label: "DECORATOR", at: 0.55 },
   repr: { pts: [[800, 398], [872, 318], [990, 288]], width: 16, label: "REPR", at: 0.6 },
-  utils: { pts: [C, [350, 494], [222, 516]], width: 22, label: "UTILS", at: 0.82, flip: 1 },
+  utils: { pts: [C, [350, 494], [222, 516]], width: 22, label: "UTILS", at: 0.42, flip: 1 },
 };
 
 export const street = (test) => test.split("::")[0].split("/").pop().replace(/^test_/, "").replace(/\.py$/, "");

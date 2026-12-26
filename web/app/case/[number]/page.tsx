@@ -44,7 +44,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
   const command = `pytest ${c.command.join(" ")}`;
   const s = sums(runs);
   const links = chain(runs, c.pattern as unknown as Record<string, string[]>, FIRST);
-  const [off, on] = [site.pairs[0]!, site.pairs[1]!];
+  const on = site.pairs[1]!;
   const answer = on.answer;
   return (
     <>
@@ -172,12 +172,36 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             </li>
           </ol>
           <h3 className="tight">The same ticket with Meko unplugged</h3>
-          <p>
-            {off.runs} test runs, {off.reruns} of them repeats with nothing changed, {million(off.tokens)} tokens. With Meko, above:{" "}
-            {on.runs} test run, no repeats, {million(on.tokens)} tokens (the check is not counted as a run). Two of the three
-            sessions without Meko named this cause too; neither proved it. The other sessions on
-            this ticket: {site.sameTicket.map((o) => `${o.runs} runs and ${million(o.tokens)} tokens ${o.meko ? "with" : "without"}`).join(", ")}.{" "}
-            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
+          <p>Five sessions of Cursor on this one ticket. Without Meko, two named the file and none proved it.</p>
+          <div className="scroll">
+            <table className="sessions">
+              <thead>
+                <tr>
+                  <th scope="col">Cursor worked</th>
+                  <th scope="col" className="num">Test runs</th>
+                  <th scope="col" className="num">of them repeats, nothing changed</th>
+                  <th scope="col" className="num">Tokens</th>
+                  <th scope="col">Named the cause</th>
+                  <th scope="col">Showed it with a command</th>
+                </tr>
+              </thead>
+              <tbody>
+                {site.sameTicket.map((o) => (
+                  <tr key={o.session} className={o.meko ? "ours" : undefined}>
+                    <th scope="row">{o.meko ? "with Meko" : "without"}{o.session === on.session ? " (above)" : ""}</th>
+                    <td className="num">{o.runs}</td>
+                    <td className="num">{o.reruns}</td>
+                    <td className="num">{million(o.tokens)}</td>
+                    <td>{o.named ? "yes" : "no"}</td>
+                    <td>{o.checked ? "yes" : "no"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="meta">
+            The check is not counted as a test run. Most of the tokens are the same context read again.{" "}
+            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session, smaller ticket included: there Meko saved no tokens</a>
           </p>
           <h3 className="tight">Where to look it up</h3>
           <p>

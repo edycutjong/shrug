@@ -103,6 +103,10 @@ summary:hover { text-decoration: underline; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); }
 tr.ours { background: var(--card); }
+.sessions .num { text-align: right; padding-right: 1.5rem; font-variant-numeric: tabular-nums; }
+.sessions tbody th { white-space: nowrap; }
+.sessions tr.ours { font-weight: 700; }
+.sessions th { font-size: 0.85rem; }
 .scroll { overflow-x: auto; }
 .scroll table { min-width: 40rem; }
 

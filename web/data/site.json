@@ -139,6 +139,8 @@
    "runs": 15,
    "failedRuns": 14,
    "reruns": 8,
+   "named": true,
+   "checked": false,
    "tokens": 1049574,
    "seconds": 179,
    "answer": {
@@ -163,6 +165,8 @@
    "runs": 1,
    "failedRuns": 1,
    "reruns": 0,
+   "named": true,
+   "checked": true,
    "tokens": 233085,
    "seconds": 60,
    "answer": {
@@ -188,22 +192,49 @@
  ],
  "sameTicket": [
   {
+   "session": "base1",
+   "meko": false,
+   "runs": 15,
+   "reruns": 8,
+   "tokens": 1049574,
+   "named": true,
+   "checked": false
+  },
+  {
    "session": "base2",
    "meko": false,
    "runs": 17,
-   "tokens": 1380818
+   "reruns": 5,
+   "tokens": 1380818,
+   "named": false,
+   "checked": false
   },
   {
    "session": "base3",
    "meko": false,
    "runs": 16,
-   "tokens": 935384
+   "reruns": 4,
+   "tokens": 935384,
+   "named": true,
+   "checked": false
+  },
+  {
+   "session": "t2a",
+   "meko": true,
+   "runs": 1,
+   "reruns": 0,
+   "tokens": 233085,
+   "named": true,
+   "checked": true
   },
   {
    "session": "ticket2-2",
    "meko": true,
    "runs": 2,
-   "tokens": 252047
+   "reruns": 0,
+   "tokens": 252047,
+   "named": true,
+   "checked": true
   }
  ],
  "b1": {

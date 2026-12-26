@@ -34,6 +34,9 @@ def session(name: str) -> dict:
         "runs": facts["runs"],
         "failedRuns": facts["failed_runs"],
         "reruns": facts["reruns_without_an_edit"],
+        # the same two rules as scripts/before_after.py
+        "named": bool(facts["names_case"]) or "test_utils" in facts["final_text"],
+        "checked": any(c["same_cause"] for c in facts["checks"]),
         "tokens": sum(tokens.values()),
         "seconds": facts["seconds"],
         "report": facts["final_text"],
@@ -205,8 +208,8 @@ def main() -> None:
         },
         "pairs": pairs(),
         "sameTicket": [
-            {"session": n, "meko": m, "runs": s["runs"], "tokens": s["tokens"]}
-            for n, m in (("base2", False), ("base3", False), ("ticket2-2", True))
+            {"session": n, "meko": m, **{k: s[k] for k in ("runs", "reruns", "tokens", "named", "checked")}}
+            for n, m in (("base1", False), ("base2", False), ("base3", False), ("t2a", True), ("ticket2-2", True))
             for s in [session(n)]
         ],
         "b1": b1(),

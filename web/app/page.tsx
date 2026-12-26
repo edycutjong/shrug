@@ -114,7 +114,7 @@ export default function Page() {
           </p>
           <p className="note">
             A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run. One pair of the <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>five sessions on this ticket</a>; the other
-            three: {site.sameTicket.map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again. On a second, smaller ticket Meko saved no tokens.
+            three: {site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session).map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again. On a second, smaller ticket Meko saved no tokens.
           </p>
           <p className="note">
             An agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
