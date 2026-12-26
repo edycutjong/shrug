@@ -92,7 +92,7 @@ function Find({ b1 }: { b1: B1 }) {
                 const share = (n: string, key: "right" | "wrong") => (at(n) ? percent(at(n)![key], b1.draws) : "–");
                 return (
                   <tr key={`${c.case}-${rule}`} className={rule === "cause" ? "ours" : ""}>
-                    <th scope="row">{c.case}{c.development ? " (rule developed on it)" : ""}</th>
+                    <th scope="row">{c.case}{c.seen ? ` (rule ${c.seen} on it)` : ""}</th>
                     <td>{rule === "cause" ? "cause (Shrug)" : "test name"}</td>
                     <td>{share("3", "right")}</td>
                     <td>{share("14", "right")}</td>
@@ -105,6 +105,12 @@ function Find({ b1 }: { b1: B1 }) {
           </tbody>
         </table>
       </div>
+      <p>
+        <b>Read this before the numbers:</b> the pool has not yet named a proven cause on a project it had not seen. The rule was
+        developed on <code>freezegun</code>. On <code>odinweb</code> its first version named an innocent test: the failure came
+        20 of 20 times with it and 20 of 20 without. The experiment refused it, and we changed the rule. The numbers here are the
+        changed rule&rsquo;s. On the other three projects it named nothing, even with all 60 runs.
+      </p>
       <p>
         <b>Where the pool lost:</b> on <code>crom</code>, sorting by cause almost never names it (at best 3 of 900 drawn
         piles, and at one size 9 wrong names), while <code>detect-test-pollution</code> and a shortening script find a cause

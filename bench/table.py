@@ -34,8 +34,13 @@ def table(head: list[str], rows: list[list[Any]]) -> list[str]:
     return out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
 
 
-def proof(case: str) -> dict[str, Any]:
-    path = HERE / "results" / "b1-prove" / f"{case}.json"
+def label(name: str) -> str:
+    seen = CASES[name].seen
+    return name + (f" (rule {seen} on it)" if seen else "")
+
+
+def proof(case: str, folder: str = "b1-prove") -> dict[str, Any]:
+    path = HERE / "results" / folder / f"{case}.json"
     return json.loads(path.read_text("utf-8")) if path.exists() else {}
 
 
@@ -49,17 +54,34 @@ def short(names: list[str]) -> str:
     return ", ".join(f"`{n.removeprefix('tests/')}`" for n in names) or "none"
 
 
+def first_rule(case: str) -> str:
+    """What the rule as first written said, before it was changed on 26 December (docs/method.md)."""
+    d = proof(case, "b1-prove-first-rule")
+    if not d.get("cases"):
+        return d.get("pool_state", "not run")
+    said = []
+    for c in d["cases"]:
+        cells = c["experiment"]["cells"]
+        said.append(
+            f"{short(c['condition']['names'])}: {c['state']}"
+            f" ({cells['with_failed']} of {cells['with_runs']} with it,"
+            f" {cells['without_failed']} of {cells['without_runs']} without)"
+        )
+    return "; ".join(said)
+
+
 def causes() -> list[str]:
     rows = []
-    for name, project in CASES.items():
+    for name in CASES:
         d = proof(name)
         if not d:
             continue
         by = [c.get("nominated_by", "the pool") for c in d["cases"] if c["state"] == "proven"]
         rows.append(
             [
-                name + (" (rule developed on it)" if project.development else ""),
+                label(name),
                 len(d["failing_tests"]),
+                first_rule(name),
                 d["pool_state"],
                 short(key(name)),
                 ", ".join(sorted(set(by))) or "nobody",
@@ -69,12 +91,22 @@ def causes() -> list[str]:
     head = [
         "Case",
         "Tests that failed in 60 runs",
-        "Pool of 60 says",
+        "First rule, pool of 60",
+        "Rule as it is now, pool of 60",
         "Proven cause (the answer key)",
         "Nominated by",
         "Experiment runs",
     ]
-    return ["## B1. What could be proven", "", *table(head, rows)]
+    return [
+        "## B1. What could be proven",
+        "",
+        *table(head, rows),
+        "**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was "
+        "developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it "
+        "named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in "
+        "[`results/b1-prove-first-rule/`](results/b1-prove-first-rule).",
+        "",
+    ]
 
 
 def pool() -> list[str]:
@@ -85,13 +117,13 @@ def pool() -> list[str]:
     total = found["draws"] * len(found["seeds"])
     rows = []
     for name, row in found["cases"].items():
-        for rule, label in (("cause", "**pool, by cause (Shrug)**"), ("name", "pool, by test name")):
+        for rule, arm in (("cause", "**pool, by cause (Shrug)**"), ("name", "pool, by test name")):
             by_size = row["rules"][rule]
             cells = []
             for n in ("3", "8", "12", "14", "16", "20", "30"):
                 got = {k: sum(s[k] for s in by_size[n].values()) for k in ("right", "wrong")}
                 cells.append(f"{100 * got['right'] / total:.0f} / {100 * got['wrong'] / total:.0f}")
-            rows.append([name, label, *cells])
+            rows.append([label(name), arm, *cells])
     head = ["Case", "Arm", "3 runs (one agent, Meko off)", "8", "12", "14", "16", "20", "30"]
     return [
         "## B1. Piles of runs: how often the right cause is named",

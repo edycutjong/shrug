@@ -11,7 +11,7 @@ export type B3 = {
 export type Counted = { right: number; wrong: number; nothing: number };
 export type B1 = {
   draws: number;
-  cases: { case: string; development: boolean; key: string[]; rules: Record<string, Record<string, Counted>>; ownOrderFailures: number | null }[];
+  cases: { case: string; seen: string; key: string[]; rules: Record<string, Record<string, Counted>>; ownOrderFailures: number | null }[];
 };
 
 export type B2 = {

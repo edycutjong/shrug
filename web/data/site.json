@@ -191,7 +191,7 @@
   "cases": [
    {
     "case": "freezegun",
-    "development": true,
+    "seen": "developed",
     "key": [
      "tests/test_utils.py"
     ],
@@ -305,7 +305,7 @@
    },
    {
     "case": "crom",
-    "development": false,
+    "seen": "",
     "key": [
      "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
      "tests/test_multiple_instantiation.py::TestMIClasses::test_destruction"
@@ -420,7 +420,7 @@
    },
    {
     "case": "odinweb",
-    "development": false,
+    "seen": "changed",
     "key": [
      "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
     ],

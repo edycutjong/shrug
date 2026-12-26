@@ -82,7 +82,7 @@ def b1() -> dict | None:
         cases.append(
             {
                 "case": name,
-                "development": CASES[name].development,
+                "seen": CASES[name].seen,
                 "key": row["key"],
                 "rules": sizes,
                 "ownOrderFailures": row.get("own_order_failures"),

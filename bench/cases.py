@@ -29,7 +29,7 @@ class Project:
     image: str
     addopts: str = "--timeout 20"
     python: str = "3.9"
-    development: bool = False  # the pooling rule was developed on it
+    seen: str = ""  # "developed" or "changed": this project shaped the pooling rule, so it is no unseen test
 
 
 CASES = {
@@ -37,7 +37,7 @@ CASES = {
     for c in (
         Project(
             "freezegun", "https://github.com/spulec/freezegun",
-            "92d61b3f5c31942a1039713574487bdcfcdbbfff", "shrug-py312", "--timeout 5", "3.12", True,
+            "92d61b3f5c31942a1039713574487bdcfcdbbfff", "shrug-py312", "--timeout 5", "3.12", "developed",
         ),
         Project("crom", "https://github.com/thegetty/crom", "755f726", "shrug-py312", python="3.12"),
         Project(
@@ -47,6 +47,7 @@ CASES = {
         Project(
             "odinweb", "https://github.com/python-odin/odinweb",
             "198424133584acc18cb41c8d18d91f803abc810f", "shrug-idoft-odinweb",
+            seen="changed",
         ),
         Project(
             "accessify", "https://github.com/dmytrostriletskyi/accessify",

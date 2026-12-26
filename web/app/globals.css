@@ -134,12 +134,23 @@ footer { max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top
 .case h1 { max-width: 48rem; }
 .case h2 { font-size: 1.5rem; }
 .case section { padding-top: 2.5rem; }
+blockquote + .meta { margin: -1.25rem 0 2rem; }
 blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0; border-left: 4px solid var(--ink); padding-left: 1rem; }
 .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-top: 0.75rem; }
 .marks .label { width: 5.5rem; }
 .marks i { display: inline-block; width: 9px; height: 18px; margin-right: 2px; border: 1.5px solid var(--ink); }
 .marks i.full { background: var(--ink); }
 .stamp { display: inline-block; border: 2px solid var(--after); color: var(--after); padding: 0.4rem 0.8rem; font-weight: 700; transform: rotate(-1deg); }
+.case .lead { max-width: 48rem; }
+.strip { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border: 2px solid var(--ink); }
+.strip li { counter-increment: step; padding: 1.1rem 1.2rem 1.2rem; }
+.strip li + li { border-left: 1px solid var(--rule); }
+.strip li::before { content: counter(step); font: 800 2.4rem/1 var(--font-display); }
+.strip h2 { font-size: 1.2rem; margin: 0.4rem 0 0.5rem; }
+.strip p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+.sum { font: 500 1.15rem/1.6 var(--font-body); }
+.sum b { font: 800 1.6rem var(--font-display); }
+.case .steps p { max-width: 48rem; }
 .steps h3 { margin-top: 1rem; }
 .shrugs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
 .shrugs li { background: var(--card); border: 1px solid var(--rule); padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; overflow-wrap: anywhere; }
@@ -148,6 +159,10 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
   .first { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pitch" "map" "receipt"; grid-template-rows: none; }
   .first .receipt { margin-top: 1.5rem; }
   .case .two { grid-template-columns: minmax(0, 1fr); }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip li + li { border-left: 0; }
+  .strip li:nth-child(even) { border-left: 1px solid var(--rule); }
+  .strip li:nth-child(n + 3) { border-top: 1px solid var(--rule); }
 }
 @media (max-width: 699px) {
   body { font-size: 17px; }
@@ -161,6 +176,9 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
   .switch { width: 100%; flex-direction: column; }
   .switch label + label { border-left: 2px solid var(--ink); border-top: 0; }
   .snow { display: none; }
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .strip li:nth-child(even) { border-left: 0; }
+  .strip li + li { border-top: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

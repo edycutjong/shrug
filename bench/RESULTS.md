@@ -4,13 +4,15 @@ Built by `python bench/table.py` from the files beside it. The method and its th
 
 ## B1. What could be proven
 
-| Case | Tests that failed in 60 runs | Pool of 60 says | Proven cause (the answer key) | Nominated by | Experiment runs |
-|---|---|---|---|---|---|
-| freezegun (rule developed on it) | 22 | suspect | `test_utils.py` | the pool | 88 |
-| crom | 36 | late | `test_model.py::TestAutoIdentifiers::test_bad_autoid`, `test_multiple_instantiation.py::TestMIClasses::test_destruction` | shortening script | 168 |
-| config-better | 12 | late | none | nobody | 40 |
-| odinweb | 14 | suspect | `test_swagger.py::TestSwaggerSpec::test_get_swagger` | the pool | 104 |
-| accessify | 12 | not enough | none | nobody | 0 |
+| Case | Tests that failed in 60 runs | First rule, pool of 60 | Rule as it is now, pool of 60 | Proven cause (the answer key) | Nominated by | Experiment runs |
+|---|---|---|---|---|---|---|
+| freezegun (rule developed on it) | 22 | `test_utils.py`: proven (20 of 20 with it, 0 of 20 without) | suspect | `test_utils.py` | the pool | 88 |
+| crom | 36 | late | late | `test_model.py::TestAutoIdentifiers::test_bad_autoid`, `test_multiple_instantiation.py::TestMIClasses::test_destruction` | shortening script | 168 |
+| config-better | 12 | late | late | none | nobody | 40 |
+| odinweb (rule changed on it) | 14 | `test_containers.py::TestApiContainer::test_extra_option`: not proven (20 of 20 with it, 20 of 20 without) | suspect | `test_swagger.py::TestSwaggerSpec::test_get_swagger` | the pool | 104 |
+| accessify | 12 | not enough | not enough | none | nobody | 0 |
+
+**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in [`results/b1-prove-first-rule/`](results/b1-prove-first-rule).
 
 ## B1. Piles of runs: how often the right cause is named
 
@@ -18,12 +20,12 @@ Each cell is **right / wrong**, in percent, of 900 piles drawn without replaceme
 
 | Case | Arm | 3 runs (one agent, Meko off) | 8 | 12 | 14 | 16 | 20 | 30 |
 |---|---|---|---|---|---|---|---|---|
-| freezegun | **pool, by cause (Shrug)** | 0 / 0 | 5 / 1 | 58 / 2 | 81 / 1 | 95 / 0 | 100 / 0 | 100 / 0 |
-| freezegun | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 99 / 0 | 100 / 0 |
+| freezegun (rule developed on it) | **pool, by cause (Shrug)** | 0 / 0 | 5 / 1 | 58 / 2 | 81 / 1 | 95 / 0 | 100 / 0 | 100 / 0 |
+| freezegun (rule developed on it) | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 99 / 0 | 100 / 0 |
 | crom | **pool, by cause (Shrug)** | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | crom | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 8 / 0 |
-| odinweb | **pool, by cause (Shrug)** | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 58 / 1 | 100 / 0 | 100 / 0 |
-| odinweb | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 57 / 0 | 100 / 0 |
+| odinweb (rule changed on it) | **pool, by cause (Shrug)** | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 58 / 1 | 100 / 0 | 100 / 0 |
+| odinweb (rule changed on it) | pool, by test name | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 57 / 0 | 100 / 0 |
 
 In the suite's own order, without extra runs: freezegun shows 0 failures; crom shows 6 failures; odinweb shows 4 failures.
 
