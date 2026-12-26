@@ -13,10 +13,10 @@ const PARTS: [string, string, string, string][] = [
   ["Conversations", "The shrug, word for word", "conversation_add_message", "conversation 2b5d73a78690b10eaeb0127b18e78d44"],
   ["Private memory", "What an agent keeps before a person approves it: a decision, or its own guess", "memory_add · memory_search", "decision 3450343b-f11f-4fa7-b866-2e543e2cfa5b, saved by an agent, then shared, withdrawn since. No agent made a guess"],
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
-  ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
+  ["Knowledge base", "The approved cause once more, the team's testing rules, one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
   ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after the approval: Meko's own rating rose from mid to high for one, from low to mid for the other"],
-  ["Decision trace", "Why the next agent did not re-run", "REST …/decision-trace", `message ${site.trace.message}`],
+  ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
 
@@ -154,7 +154,7 @@ export default function Page() {
         <section id="meko">
           <h2>What Meko does here</h2>
           <p>
-            With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
+            With Meko unplugged, each agent is alone again: there is no pile, no new cause, no decision to follow. A file in git
             can pass a cause on too. In our benchmark above it did a little better at getting the cause named (12 of 16 against
             11), and Meko at getting it shown with a command (8 against 7). But somebody has to find the cause first, and the
             file stays on its branch. Meko collects the runs that get it found, and what it holds does not depend on the branch.
@@ -175,7 +175,7 @@ export default function Page() {
                   <tr key={part}>
                     <th scope="row">{part}</th>
                     <td>{job}</td>
-                    <td><code>{call}</code></td>
+                    <td><code>{call.split("_").map((w, i) => (i ? [<wbr key={i} />, `_${w}`] : w))}</code></td>
                     <td><code>{id}</code></td>
                   </tr>
                 ))}

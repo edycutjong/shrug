@@ -48,7 +48,7 @@ A timing test in Meko failed on `main` in November and passed on the same commit
 
 This is not the failure they saw: in their job one input went over the limit, in our runs it never did and others did. That their CI had a CPU limit is not shown, and we built the test without Go's race detector, which their runs use. The pool did not find this: Shrug records pytest only, and this is a Go test ([every run](bench/RESULTS.md#one-of-mekos-own-flaky-tests)).
 
-Wherever a cause or a decision was approved above, a script gave the maintainer's yes. Shrug's records say "simulated".
+Wherever a cause or a decision was approved above, a script gave the maintainer's yes. Shrug marks the approvals in force as "simulated".
 
 An agent can find this cause alone. Told to look, a lone model named it in 5 of 5 tries on `freezegun` ([the tries](evidence/spike/lone-model.jsonl)). On a bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
 

@@ -31,7 +31,7 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 
 [`case-1.json`](case-1.json) is the case file, `why-case-1.log` its whole trail, `pool-meko-cloud.log` the latest pool, with the check that SQL and engine count the same.
 
-**The approvals were given by the build script, not by a person.** Shrug's records say "simulated", except the first shared decision (`6fce6f87`, withdrawn since), which was stored as "Approved by the maintainer." before Shrug kept that word.
+**The approvals were given by the build script, not by a person.** Shrug marks those in force as "simulated". The first shared decision (`6fce6f87`, withdrawn since) was stored as "Approved by the maintainer.", before Shrug could mark a decision.
 
 ## 4. The next agent, with and without Meko
 
