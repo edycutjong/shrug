@@ -13,6 +13,9 @@ const NEXT = { x: 1316, y: 436 };
 const SHORT = (test: string) => test.replace(/^tests\//, "");
 const when = (started: string) => `${started.slice(8, 10)} Dec, ${started.slice(11, 16)} UTC`;
 
+/** The part of the map that a phone shows below the button. Only these figures turn there on opening: animating all of them holds a slow phone up for a second. */
+const onPhone = (f: { x: number; y: number }) => f.x > 640 && f.x < 1600 && f.y > 185 && f.y < 420;
+
 type FigureProps = { i: number; aim: Point | null; shown: boolean; hot: boolean };
 
 /** One failure. It is drawn pointing, from parts that CSS swings back into a shrug, so a turn moves it and never redraws it. */
@@ -32,7 +35,7 @@ const Figure = memo(
       <g className={`fig${hot ? " hot" : ""}${shown ? "" : " later"}`} data-i={i}>
         <g
           key={`${x},${y}`}
-          className={`turn${aim ? " points" : ""}${target === PUMP_AIM ? "" : " fresh"}`}
+          className={`turn${aim ? " points" : ""}${onPhone(f) ? "" : " unseen"}${target === PUMP_AIM ? "" : " fresh"}`}
           style={{ "--d": `${Math.round(far)}ms` } as React.CSSProperties}
           dangerouslySetInnerHTML={html}
         />

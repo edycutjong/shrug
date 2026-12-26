@@ -9,7 +9,7 @@
   --rule: #b3c0b6;
   --font-display: var(--display), "Rockwell", Georgia, serif;
   --font-body: var(--text), "Segoe UI", sans-serif;
-  --font-data: var(--code), ui-monospace, monospace;
+  --font-data: var(--code), var(--code-tsu), ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; scrollbar-color: var(--before) var(--block); }
@@ -281,6 +281,8 @@ blockquote + .meta { margin: -1.25rem 0 0; }
 #next h3.gap { margin-top: 2.5rem; }
 .case blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0; border-left: 4px solid var(--ink); padding-left: 1rem; }
 .case .lead { max-width: 48rem; }
+.lost { min-height: 74svh; display: flex; flex-direction: column; justify-content: center; }
+.lost .person { height: 9rem; align-self: flex-start; margin-bottom: 1rem; }
 .strip { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--card); border: 2px solid var(--ink); }
 .strip li { counter-increment: step; padding: 1.1rem 1.2rem 1.2rem; }
 .strip li + li { border-left: 1px solid var(--rule); }
@@ -305,6 +307,7 @@ blockquote + .meta { margin: -1.25rem 0 0; }
   .step[data-step="1"] { padding-top: calc(44svh + 1.5rem); }
   .opening { min-height: 0; padding: 1.25rem; background: var(--bg); justify-content: flex-start; }
   .title, .slip { width: 100%; max-width: 40rem; }
+  .intro .unseen.points, .intro .unseen.points .swing { animation: none; }
   .title h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
   .band { padding: 3.75rem 1.25rem; }
   .years { font-size: min(15.6vw, 6.6rem); }

@@ -95,3 +95,11 @@ test("when Meko does not answer, the page says so and dates what it shows instea
   await expect(page.getByText("Meko isn’t answering right now.")).toBeVisible();
   await expect(page.getByText(/What you see below was saved on \S+/)).toBeVisible();
 });
+
+test("an address that does not exist gets a page with a way back", async ({ page }) => {
+  const answer = await page.goto("/no-such-page");
+  expect(answer!.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "No such page." })).toBeVisible();
+  await page.getByRole("link", { name: "the front page" }).click();
+  await expect(page.getByRole("button", { name: "Run it alone" })).toBeVisible();
+});
