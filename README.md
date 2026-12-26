@@ -41,7 +41,7 @@ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py
 
 ## 📸 See it in Action
 
-<img src="docs/broll.gif" width="830" alt="An 18-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py. A pointer presses Run it alone: passed. It presses Run it after the other: failed, and the page says, two tests took 42 years. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; the next agent is told the cause.">
+<img src="docs/broll.gif" width="830" alt="A 20-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py, proven: 20 of 20 fail with it, 0 without it. A pointer presses Run it alone: passed. It presses Run it after the other: failed, and the page says, two tests took 42 years. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; an approval is stamped &quot;simulated&quot;; the next agent is told the cause.">
 
 The film shows the live page with two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
 
