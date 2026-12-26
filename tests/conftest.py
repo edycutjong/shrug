@@ -117,12 +117,13 @@ def shrug(cwd: Path, *args: str, **env: str) -> subprocess.CompletedProcess[str]
     )  # fmt: skip
 
 
-def settle(cwd: Path) -> None:
-    """Waits for the background sender, then sends what is left."""
+def settle(cwd: Path, **env: str) -> None:
+    """Waits for the background sender, then sends what is left, in the session the records are from:
+    under load the sender can lag, and another session would open a conversation of its own."""
     from shrug.local import Local
 
     for _ in range(100):
         if not Local(cwd / ".shrug").waiting():
             return
-        shrug(cwd, "send")
+        shrug(cwd, "send", **env)
         time.sleep(0.1)

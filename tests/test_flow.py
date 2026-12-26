@@ -38,7 +38,7 @@ def order(letters: str) -> list[str]:
 def fill(project: Path, orders=ORDERS, **env: str) -> None:
     for o in orders:
         shrug(project, "run", "--", "pytest", *order(o), SHRUG_ANSWER="0", **env)
-    settle(project)
+    settle(project, **env)
 
 
 @pytest.fixture(scope="session")
@@ -257,7 +257,7 @@ def test_the_pile_can_be_rebuilt_from_meko(leak, fake):
     shutil.copy(leak / ".shrug/outbox.jsonl", leak / "saved")
     (leak / ".shrug/sent.jsonl").unlink()  # as if no answer had ever arrived
     shrug(leak, "wave", "Unrelated to my change.", SHRUG_SESSION="one")
-    settle(leak)
+    settle(leak, SHRUG_SESSION="one")
     held = fake()
     (cid,) = held["conversations"]
     cut = dict(held["conversations"][cid]["thread"][0])
