@@ -49,7 +49,7 @@ The film shows four real test runs recorded on the live page; the clock that a f
 
 ### The Problem
 
-We gave 12 agents (Claude Code and Cursor) small tickets on `freezegun` and only recorded them. Nine met a failure, and seven of those finished their ticket on their own. **None of the seven named the cause.** Five said "flaky" or "not mine", which was true and helped nobody after them. Two ran the tests again until they passed ([the sessions](evidence/p1b/README.md)).
+We gave 12 agents (Claude Code and Cursor) small tickets on `freezegun`, ran their tests in shuffled order (in its own order the suite passes), and only recorded them. Nine met a failure, and seven of those finished their ticket on their own. **None of the seven named the cause.** Five said "flaky" or "not mine", which was true and helped nobody after them. Two ran the tests again until they passed ([the sessions](evidence/p1b/README.md)).
 
 ### The Solution
 
