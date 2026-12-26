@@ -1,24 +1,19 @@
 The two runs shown in docs/broll.gif, recorded in real time.
 page      https://shrug.edycu.dev
-code      repository at commit d80b7c2
+code      repository at commit a46e20f
 browser   Chrome 159.0.8154.113, headless, 1280x800
 errors on the page: none
 
-run 1   started 2026-12-26T20:36:17.831Z, result after 3.58 s, pytest exit code 0
+run 1   started 2026-12-26T23:31:40.062Z, result after 3.80 s, pytest exit code 0
         pytest tests/test_datetimes.py::test_min_and_max
 
 what the page said:
 
-Passed in your browser, 3.6 s with loading Python. Now the other button.
-
-$ pytest tests/test_datetimes.py::test_min_and_max
-
-test_datetimes.py::test_min_and_max PASSED
-1 passed in 0.44s
+1 passed in 0.47s
 
 ----
 
-run 2   started 2026-12-26T20:36:22.167Z, result after 2.81 s, pytest exit code 1
+run 2   started 2026-12-26T23:31:43.862Z, result after 2.73 s, pytest exit code 1
         pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
 
 what the page said:
@@ -26,12 +21,27 @@ what the page said:
 Two tests took
 42 years.
 
-Failed in your browser, 2.8 s with loading Python. The failed test left the clock frozen in 2012. pytest’s stopwatch reads that as seconds since 1970.
+Copy this result
+
+Alone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 6.5 s with loading Python.
+
+$ pytest tests/test_datetimes.py::test_min_and_max
+
+1 passed in 0.47s
 
 $ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
 
 test_utils.py::test_should_skip_non_cpython PASSED
 test_datetimes.py::test_min_and_max FAILED
-1 failed, 1 passed in 1326499197.82s (15352 days, 23:59:57)
+1 failed, 1 passed in 1326499197.88s (15352 days, 23:59:57)
 
-9 of our 12 agents saw tests fail in this library. Shrug pooled their runs in Meko, and the runs pointed at one file. Your run is on the map now
+Now you are the next agent. Somebody knows why:
+
+The first test loads the library a second time. The second test then fails before it can stop the frozen clock.
+
+shrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.
+Your run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.
+
+Read from Meko Cloud, 2026-12-26 23:31 UTC. Nothing about your run was sent.
+
+82 test runs by 12 agents pointed at that first test’s file. 20 runs with it and 20 without proved it. Your run is on the map now
