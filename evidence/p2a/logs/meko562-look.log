@@ -1,0 +1,4 @@
+# 26 Dec 2026, a look, not part of the experiment: TestFirstStartMovesAgentsBackOnce (Meko before pull request #562), 12 runs each in a 2-CPU VM that was also running our own test suite
+cpus 0.5: failed 0 of 12, 17s
+cpus 0.25: failed 0 of 12, 19s
+cpus 0.1: failed 0 of 12, 29s

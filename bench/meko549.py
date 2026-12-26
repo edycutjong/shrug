@@ -8,8 +8,9 @@
 Test: TestMarkdownHostileShapesLinear in Meko's internal/knowledge, a Go test. It times the heading finder on
 64 KiB and on 512 KiB and fails when the larger one takes more than 16 times as long (32 times since the pull
 request). Suspect: a limit on the CPU time of the machine the test runs in, `docker run --cpus`. Shrug's
-recorder reads pytest only, so this script starts the runs; the pairing, "the same failure" and the thresholds
-are Shrug's own. The plan was written into docs/method.md before the first run counted here.
+recorder reads pytest only, so this script starts the runs; the pairing and the thresholds are Shrug's own.
+"The same failure" is looser here: every complaint is about the ratio, whichever input it
+names. The plan was written into docs/method.md before the first run counted here.
 
 DOCKER="docker --context colima" picks another Docker, NET="--dns 1.1.1.1" adds options to the build.
 Everything runs in containers, Meko's code too.

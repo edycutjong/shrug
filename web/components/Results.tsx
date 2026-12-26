@@ -204,9 +204,9 @@ function Own() {
     <>
       <h3>We tried it on one of Meko&rsquo;s own flaky tests</h3>
       <p>
-        A timing test in Meko failed on <code>main</code> in November and passed on the same commit elsewhere. The maintainers fixed it and
+        A timing test in Meko failed on <code>main</code> in November and passed on the same commit in another try. The maintainers fixed it and
         wrote down why: its limit left room for only 2 times noise (<a href="https://github.com/yugabyte/meko/pull/549">pull request #549</a>).
-        We asked what makes such noise. One suspect, a limit on CPU time as containers often have, went through the same experiment.
+        We tried one guess of our own at what can make such noise: a limit on CPU time, as containers often have.
       </p>
       <div className="scroll">
         <table>
@@ -224,10 +224,11 @@ function Own() {
           </tbody>
         </table>
       </div>
-      <p>So their fix holds at half a CPU. At a quarter the test fails again, every time.</p>
+      <p>With their fix the test did not fail in 20 runs at half a CPU, and failed in all 20 at a quarter.</p>
       <p className="note">
-        We chose the suspect from the maintainers&rsquo; words; the pool did not find it, because Shrug records pytest only and this is a Go test. That
-        their CI had such a limit is not shown. <a href={`${REPO}/bench/RESULTS.md#one-of-mekos-own-flaky-tests`}>Every run, and how to repeat it</a>
+        This is not the failure they saw: in their job one input went over the limit, here it never did and others did. That their CI had
+        a CPU limit is not shown, and we built the test without Go&rsquo;s race detector, which their runs use. The pool did not find this:
+        Shrug records pytest only, and this is a Go test. <a href={`${REPO}/bench/RESULTS.md#one-of-mekos-own-flaky-tests`}>Every run, and how to repeat it</a>
       </p>
     </>
   );

@@ -141,13 +141,13 @@ Time for one verdict, median of the 30 that replayed: 161 s. What the changes ar
 
 ## One of Meko's own flaky tests
 
-`TestMarkdownHostileShapesLinear` failed in one job on Meko's main branch and passed on the same commit in others. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We asked what makes that noise, and put one suspect through the experiment used for every other cause: a limit on the CPU time the test may use, as containers often have. The short measurement fits into its share, the long one has to wait.
+`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or 25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.
 
-| The test | Suspect | Fails with it | Fails without it | Verdict |
-|---|---|---|---|---|
-| before the pull request (limit 16 times) | `--cpus 0.5` | 20 of 20 | 0 of 20 | **proven** |
-| after it (limit 32 times, best of 5) | `--cpus 0.5` | 0 of 20 | 0 of 20 | no failure either way |
-| after it (limit 32 times, best of 5) | `--cpus 0.25` | 20 of 20 | 0 of 20 | **proven** |
+| The test | Limit | Failed with it | Failed without it |
+|---|---|---|---|
+| before the pull request (limit 16 times) | `--cpus 0.5` | 20 of 20 | 0 of 20 |
+| after it (limit 32 times, best of 5) | `--cpus 0.5` | 0 of 20 | 0 of 20 |
+| after it (limit 32 times, best of 5) | `--cpus 0.25` | 20 of 20 | 0 of 20 |
 
 
-**What this does not say.** The pool did not find this: Shrug's recorder reads pytest only, and we chose the suspect by hand from the maintainers' own words. That CI hit this limit is not shown, only that such a limit is enough. The program is built without Go's race detector; the failures in the pull request came with it. Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: [`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`.
+**What this does not say.** This is not the failure the maintainers saw: in their job only `spaced quotes on one line` went over the limit, and in these 120 runs it never did; other shapes did. They did not name a CPU limit, and that their CI had one is not shown. The program is built without Go's race detector, which their runs use. We don't call it proven: here any shape over the limit counts as the same failure, as the plan says, and the rule for pytest asks for the same first line. (`one-line headings` failed in all 20 runs of both failing rows.) The limits were picked after a short first look. One virtual machine with 2 CPUs; 0 of 20 does not rule out a rare failure. The pool did not find this: Shrug's recorder reads pytest only. A second test of Meko's, `TestFirstStartMovesAgentsBackOnce` ([#562](https://github.com/yugabyte/meko/pull/562)), did not fail once in 36 runs under limits of 0.5, 0.25 and 0.1 CPU, on a machine that was also running our tests, so nothing is said about it ([the look](../evidence/p2a/logs/meko562-look.log)). Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: [`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`.

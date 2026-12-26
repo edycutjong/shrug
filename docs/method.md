@@ -112,6 +112,11 @@ other cause (20 runs with, 20 without, in turns, 19 and 1 as thresholds) on thre
 with half a CPU, the fixed test with a quarter. The test program is built without Go's race detector; Meko's own runs use it. A failure
 counts only if every line of it is about the ratio of the two times. Published whatever it says ([`bench/meko549.py`](../bench/meko549.py)).
 
+*After the runs, same day.* Three things in that paragraph need a correction. The maintainers' words are "That left room for only 2× noise";
+the quotation was ours. They name no CPU limit: that guess is our own. And the experiment is not quite the same as for the other causes:
+no recorded run is replayed, and any input over the limit counts as the same failure, where the rule above asks for the same first line.
+So the result is reported as counts and not called proven.
+
 ### B2. The next agent
 
 Two causes, three situations (same condition; the guilty file split under new names; only a pasted log), 3 seeds, at most 3 test runs

@@ -8,7 +8,7 @@
 
 A test is a small check that runs after every change. Some fail now and then for no visible reason, and an agent says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it (in our runs so far a script did, and the records say so), and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
 
-**Unplug Meko** and the tests still run, but there is no shared pile, no known cause and no team decision to follow: every agent starts from zero again.
+**Unplug Meko** and the tests still run, but nothing new is shared, and no agent is told about a known cause or a team decision. A case file that is already in the folder can still be checked; everyone else starts from zero.
 
 **[shrug.edycu.dev](https://shrug.edycu.dev)**: watch a test break in your browser because another test left the clock frozen, and read who shrugged. No login, no key.
 
@@ -38,7 +38,7 @@ The first zero follows from the setup: the branch is older than the notes file. 
 
 ### One of Meko's own flaky tests
 
-A timing test in Meko failed on `main` in November and passed on the same commit elsewhere. The maintainers fixed it and wrote down why: its limit left room for only 2 times noise ([#549](https://github.com/yugabyte/meko/pull/549)). We put one suspect for that noise, a limit on CPU time as containers often have, through the same experiment, 20 runs with it and 20 without:
+A timing test in Meko failed on `main` in November and passed on the same commit in another try. The maintainers fixed it and wrote down why: its limit left room for only 2 times noise ([#549](https://github.com/yugabyte/meko/pull/549)). We tried one guess of our own at what can make such noise, a limit on CPU time as containers often have: 20 runs with it and 20 without, on one 2-CPU machine.
 
 | Meko's test | With the limit | Without it |
 |---|---|---|
@@ -46,7 +46,7 @@ A timing test in Meko failed on `main` in November and passed on the same commit
 | after their fix, half a CPU | 0 of 20 | 0 of 20 |
 | after their fix, a quarter of a CPU | 20 of 20 failed | 0 of 20 |
 
-So the fix holds at half a CPU, and at a quarter the test fails again. We chose this suspect from the maintainers' words; the pool did not find it, because Shrug records pytest only and this is a Go test ([every run](bench/RESULTS.md#one-of-mekos-own-flaky-tests)).
+This is not the failure they saw: in their job one input went over the limit, in our runs it never did and others did. That their CI had a CPU limit is not shown, and we built the test without Go's race detector, which their runs use. The pool did not find this: Shrug records pytest only, and this is a Go test ([every run](bench/RESULTS.md#one-of-mekos-own-flaky-tests)).
 
 Wherever a cause or a decision was approved above, a script gave the maintainer's yes. Shrug's records say "simulated".
 
@@ -56,7 +56,7 @@ An agent can find this cause alone. Told to look, a lone model named it in 5 of 
 
 Method and thresholds fixed before the first run ([`docs/method.md`](docs/method.md), later changes labelled there). Every table, losses included: [`bench/RESULTS.md`](bench/RESULTS.md), rebuilt by `python bench/table.py`.
 
-In short: Meko won where a file in git was behind (the branch above, 8 sessions). It lost where the file was on the branch and up to date: there the file got the cause named more often, and PostgreSQL's text search found it more often than Meko's.
+In short: Meko won where a file in git was behind (the branch above, 8 sessions). Where the file was on the branch and up to date, the file got the cause named once more (12 against 11 of 16), and Meko got it shown with a command once more (8 against 7). And from the error text alone, PostgreSQL's text search found the right cause more often than Meko's search.
 
 - **Naming a cause from the pile:** the pool named a cause that was then proven on 2 of 5 projects, and neither was new to it: the rule was developed on one and changed after its first, wrong answer on the other. On the other three it named nothing.
 - **The next agent** (48 sessions, two projects, one small model, the open-source Meko run locally): with no team memory 9 of 16 named the cause and 2 of 16 showed it with a command; with the same text in a file in git, 12 and 7; with Meko, 11 and 8. **The file wins on naming.** Agents with no memory waved a failure away with nothing shown in 8 sessions of 16; with the file 2, with Meko 4.
@@ -108,11 +108,11 @@ grep '"because"' .shrug/cases/case-1.json                                       
 
 "Meko isn't answering" is normal here: without a key nothing is sent. ([The same steps in a clean container](evidence/p2a/logs/try-without-a-key.log), with this repository mounted instead of cloned.)
 
-**On your own project, with your team.** Install Shrug with its Meko part in the environment your tests run in: `pip install "./shrug[meko]"` from the folder you cloned it into. You need a [Meko](https://github.com/yugabyte/meko) key and a datapack (Meko's shared store for a team), as environment variables or in `~/.config/meko/meko.env` ([`.env.example`](.env.example) lists them):
+**On your own project, with your team.** Install Shrug with its Meko part in the environment your tests run in: `pip install "./shrug[meko]"` from the folder you cloned it into. You need a [Meko](https://github.com/yugabyte/meko) key and a datapack (a Meko workspace; a team shares one), as environment variables or in `~/.config/meko/meko.env` ([`.env.example`](.env.example) lists them):
 
 ```sh
 shrug run -- pytest tests         # every agent and every person, instead of plain pytest. Works without Meko too
-shrug pool                        # after some dozens of runs: what do the failing ones have in common? It names a suspect, or says "not enough"
+shrug pool                        # after some dozens of runs: what do the failing ones have in common? It names a suspect, says that they fail when they run late, or says "not enough"
 shrug prove                       # 20 runs with the suspect, 20 without, then the shortest command (95 runs on our case)
 shrug approve 1 --because "…"     # a person says yes. From then on an agent that meets it is told, if Meko answers in time
 shrug check 1 --test <the test>   # the next agent makes sure that it is the same cause
