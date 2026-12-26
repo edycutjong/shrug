@@ -198,6 +198,11 @@ def main() -> None:
             "reasoning": decision["reasoning"],
         },
         "pairs": pairs(),
+        "sameTicket": [
+            {"session": n, "meko": m, "runs": s["runs"], "tokens": s["tokens"]}
+            for n, m in (("base2", False), ("base3", False), ("ticket2-2", True))
+            for s in [session(n)]
+        ],
         "b1": b1(),
         "b2": b2(),
         "b3": b3(),

@@ -134,7 +134,8 @@ footer { max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top
 .case h1 { max-width: 48rem; }
 .case h2 { font-size: 1.5rem; }
 .case section { padding-top: 2.5rem; }
-blockquote + .meta { margin: -1.25rem 0 2rem; }
+blockquote + .meta { margin: -1.25rem 0 0; }
+.case h2.gap { margin-top: 2.25rem; }
 blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0; border-left: 4px solid var(--ink); padding-left: 1rem; }
 .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin-top: 0.75rem; }
 .marks .label { width: 5.5rem; }
@@ -176,6 +177,7 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
   .switch { width: 100%; flex-direction: column; }
   .switch label + label { border-left: 2px solid var(--ink); border-top: 0; }
   .snow { display: none; }
+  .case .command, .case .steps pre { overflow-wrap: normal; word-break: normal; overflow-x: auto; }
   .strip { grid-template-columns: minmax(0, 1fr); }
   .strip li:nth-child(even) { border-left: 0; }
   .strip li + li { border-top: 1px solid var(--rule); }

@@ -186,6 +186,26 @@
    ]
   }
  ],
+ "sameTicket": [
+  {
+   "session": "base2",
+   "meko": false,
+   "runs": 17,
+   "tokens": 1380818
+  },
+  {
+   "session": "base3",
+   "meko": false,
+   "runs": 16,
+   "tokens": 935384
+  },
+  {
+   "session": "ticket2-2",
+   "meko": true,
+   "runs": 2,
+   "tokens": 252047
+  }
+ ],
  "b1": {
   "draws": 900,
   "cases": [

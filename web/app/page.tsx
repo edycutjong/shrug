@@ -105,8 +105,8 @@ export default function Page() {
             ))}
           </div>
           <p className="note">
-            One pair from <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>all the pairs</a>, shown for its
-            size. Most of those tokens are the same context read again, and on the smaller ticket Meko made them no fewer.
+            One pair of the <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>five sessions on this ticket</a>; the other
+            three: {site.sameTicket.map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again, and on the smaller ticket Meko made them no fewer.
             A review agent found one testing-rule break in a session with Meko; it was sent back and fixed. Fairness: an
             agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
             after 2 test runs (they went on to 15 and 16). Neither proved it, and nobody after them would have known.

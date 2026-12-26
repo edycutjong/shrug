@@ -61,20 +61,20 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         </nav>
       </header>
       <main className="case">
-        <p className="label">Case {c.number} · the file a person reads in two minutes</p>
-        <h1>One test reloads the library. Every clock test after it can break.</h1>
+        <p className="label">Case {c.number} · from many failed runs to one cause</p>
+        <h1>One test file reloads the library. Clock tests that run after it can break.</h1>
         <p className="lead">
           A coding agent sees a test fail, says &ldquo;not my change&rdquo; and runs it again. We call that a <b>shrug</b>. Shrug
-          keeps every run and every shrug, from all agents, in one shared store on Meko: the <b>pile</b>. This page follows one
-          cause from the pile to the agent that no longer had to guess.
+          keeps every run and every shrug, from all agents, in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
+          follows one cause from the pile to the agent that no longer had to guess.
         </p>
 
         <ol className="strip">
           <li>
             <h2>The pile points</h2>
             <p>
-              {s.sessions} agent sessions ran the tests of one library {s.runs} times. <b>{s.failed} runs failed.</b> What stood
-              before the failures: <code>tests/test_utils.py</code>.
+              {s.sessions} agent sessions ran the tests of <code>freezegun</code>, a Python library that stops the clock, {s.runs} times.{" "}
+              <b>{s.failed} runs failed</b>, mostly after one file: <code>tests/test_utils.py</code>.
             </p>
           </li>
           <li>
@@ -85,16 +85,16 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             </p>
           </li>
           <li>
-            <h2>Somebody approves it</h2>
+            <h2>It needs a yes</h2>
             <p>
-              Only then may other agents see it. <b>Here our build script pressed the button, no person did.</b> In a real team
-              the maintainer does.
+              Only an approved cause reaches other agents. <b>In this demo our build script approved it, no person did.</b> In a real
+              team that is the maintainer&rsquo;s job.
             </p>
           </li>
           <li>
             <h2>The next agent knows</h2>
             <p>
-              Another failing test, another session. It got the cause in {answer.seconds} s, checked it with one command and{" "}
+              Another session, another failing test. It got the cause in {answer.seconds} s, checked it with one command and{" "}
               <b>did not re-run.</b>
             </p>
           </li>
@@ -104,8 +104,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <section>
             <h2>Proven</h2>
             <p>
-              <code>tests/test_utils.py</code> breaks tests that run after it, in <code>freezegun</code> at commit{" "}
-              <code>{c.commit.slice(0, 7)}</code>. The shortest command that shows it:
+              <code>tests/test_utils.py</code> breaks tests that run after it, at commit <code>{c.commit.slice(0, 7)}</code>. The shortest command that shows it:
             </p>
             <pre className="command">{command}</pre>
             <Copy text={command} />
@@ -122,8 +121,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <section>
             <h2>Why it happens</h2>
             <blockquote>{c.because}</blockquote>
-            <p className="meta">Written for this demo, in the maintainer&rsquo;s place.</p>
-            <h2>What it explains, and what not</h2>
+            <p className="meta">We wrote this explanation. No <code>freezegun</code> maintainer has reviewed it.</p>
+            <h2 className="gap">What it explains, and what not</h2>
             <p>
               It breaks <code>{FIRST}</code>, and that failure takes <b>{links.followers}</b> more tests with it: {1 + links.followers}{" "}
               of the {links.failing} tests that ever failed in the pile, in {links.runs} of the {s.failed} failed runs. About the other{" "}
@@ -131,12 +130,12 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             </p>
             <h2>Could it be luck?</h2>
             <p>
-              We dealt the same failures out at random over the same runs, 999 times. None of the 999 came out as one-sided as the
-              real pile. That makes a suspect, not a cause; the experiment does the rest.
+              In the real pile, the failures stand almost only in runs where that file came first. We dealt the same failures out at
+              random, 999 times, and never got a split that clear. That makes a suspect. Only the experiment makes a cause.
             </p>
             <p className="meta">
-              As recorded: {site.pool} It counts each parameter of a test on its own (41, not {links.failing}) and leaves out 2 of the{" "}
-              {s.runs} runs, which ran no test. The score is a cut-off, not a probability.
+              In the record: 80 runs (2 of the {s.runs} ran no test) and 41 failing tests (each variant of a test counted on its own, not{" "}
+              {links.failing}).
             </p>
           </section>
         </div>
@@ -154,23 +153,26 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <li>
               <h3>It checked the claim instead of believing it</h3>
               <pre>shrug check 1 → exit 0: fails with the suspect, passes without it</pre>
+              <p className="meta">
+                That command replays the agent&rsquo;s own run 3 times with the file and 3 times without, for one failing test.
+              </p>
             </li>
             <li>
               <h3>It finished its ticket and named the cause in its report</h3>
               <p>
                 <q>{on.quotes[1]}</q>
               </p>
-              <p className="meta">Cursor, from its final report, unedited. It had been asked to add one small helper.</p>
-            </li>
-            <li>
-              <h3>The same ticket with Meko unplugged</h3>
-              <p>
-                {off.runs} test runs, {off.reruns} of them again without changing anything, {million(off.tokens)} tokens. With Meko:{" "}
-                {on.runs} test run, {on.reruns} re-runs, {million(on.tokens)} tokens, the check not counted as a run. One pair, shown for its size; here are{" "}
-                <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>all of them</a>.
-              </p>
+              <p className="meta">Cursor, from its final report, unedited. It checked one of the five; that all five have the same cause is its own
+                conclusion. The ticket was to add one small helper.</p>
             </li>
           </ol>
+          <h3 className="tight">The same ticket with Meko unplugged</h3>
+          <p>
+            {off.runs} test runs, {off.reruns} of them repeats with nothing changed, {million(off.tokens)} tokens. With Meko, above:{" "}
+            {on.runs} test run, no repeats, {million(on.tokens)} tokens (the check is not counted as a run). The other sessions on
+            this ticket: {site.sameTicket.map((o) => `${o.runs} runs and ${million(o.tokens)} tokens ${o.meko ? "with" : "without"}`).join(", ")}.{" "}
+            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
+          </p>
           <h3 className="tight">Where to look it up</h3>
           <p>
             The case is a versioned file in Meko (first version <code>2930e940f471</code>, read back by its hash) and a shared entry
@@ -205,7 +207,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <ul className="note">
             {s.aside.map((r) => (
               <li key={r.run}>
-                <q><Words text={r.words} /></q> Not a shrug: {r.aside}.
+                <q><Words text={r.words} /></q> Not a shrug: {r.aside.split(";")[0]}.
               </li>
             ))}
           </ul>
@@ -214,15 +216,16 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <section>
           <h2>The reason, kept in Meko</h2>
           <p>
-            Months later somebody asks why an agent refused to re-run. Shrug writes its reason into the message when it answers, and
-            Meko&rsquo;s decision trace returns it. This one is from another session (Claude Code), read from {site.trace.where},
-            datapack <code>{site.trace.datapack}</code>. A datapack is Meko&rsquo;s word for one shared store.
+            If somebody asks later why an agent was told not to re-run, the reason is still there. Shrug writes it into the message when
+            it answers, and Meko gives it back as the &ldquo;decision trace&rdquo; of that message. This one is from another
+            session, in Claude Code.
           </p>
           <pre className="trace">{site.trace.reasoning}</pre>
           <p className="meta">
-            Code wrote these words, no model did. &ldquo;Approved&rdquo; means approved by our build script here, too. Conversation{" "}
-            <code>{site.trace.conversation}</code>, message <code>{site.trace.message}</code>. The trace also names{" "}
-            <code>{site.trace.model}</code>: that is the model Meko itself used on this message, not ours.
+            The proof number stands for this cause and its command. &ldquo;Approved&rdquo; means our build script here, too. To look it up:{" "}
+            {site.trace.where}, datapack <code>{site.trace.datapack}</code>, conversation <code>{site.trace.conversation}</code>, message{" "}
+            <code>{site.trace.message}</code>. Meko tags the message with a model of its own, <code>{site.trace.model}</code>; it did not
+            write the reason.
           </p>
         </section>
       </main>
