@@ -4,7 +4,7 @@ import { useState } from "react";
 
 /** The five steps for a phone, where the picture's words would be too small. */
 const STEPS: [name: string, parts: [string, string][], left: string][] = [
-  ["Shrug", [["Conversations", "every run, in the agent’s words"]], "Tests run. Shrugs are kept, and nobody hears of them."],
+  ["Shrug", [["Conversations", "every run, and the agent’s words"]], "Tests run. Shrugs are kept, and nobody hears of them."],
   ["Pool", [["Conversations", "read back, all agents together"], ["Self-learning", "failures nobody could explain yet"]], "No pile."],
   ["Prove", [["Artifacts", "the case file, versioned"], ["Private memory", "guesses, not shared yet"]], "No proof."],
   ["Approve", [["Shared memory", "the approved cause"], ["Knowledge base", "the cause again, the team’s rules"]], "Nothing to sign."],
@@ -38,7 +38,7 @@ export function Unplug({ children }: { children: React.ReactNode }) {
           loading="lazy"
           aria-hidden={on}
           className="over"
-          alt="The same street without Meko. The pipes are gone. Tests still run and shrugs are kept, but Pool, Prove, Approve and Know are struck out."
+          alt="The same street without Meko. The pipes are greyed out. Tests still run and shrugs are kept, but Pool, Prove, Approve and Know are struck out."
         />
         {/* eslint-enable @next/next/no-img-element */}
       </div>

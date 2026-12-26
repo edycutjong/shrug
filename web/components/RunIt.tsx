@@ -80,7 +80,7 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
   const done = shown && shown.state !== "running" && shown.state !== "broken";
   const long = shown?.state === "failed" ? years(shown.text) : null;
   return (
-    <div className="runit" id="run" data-ran={ran.after ? "after" : ran.alone ? "alone" : undefined}>
+    <div className="runit" id="run" data-ran={ran.after ? "after" : undefined}>
       <p className="ask">Same test. Alone, it passes. After one other test, it fails.</p>
       <div className="buttons">
         <button type="button" className={ran.alone ? "quiet" : "primary"} disabled={busy} onClick={() => run(ALONE)}>
@@ -96,7 +96,7 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
             {long ? <p className="years"><span>Two tests took</span> {long} years.</p> : null}
             <p className="where">
               <b>Failed</b> in your browser, {shown.seconds} s with loading Python.{" "}
-              {long ? "The failed test left the clock frozen in 2012, so pytest measures from there. " : null}Your run now stands on the map.
+              {long ? "The failed test left the clock frozen in 2012. pytest’s stopwatch reads that as seconds since 1970." : null}
             </p>
           </>
         ) : null}
@@ -108,7 +108,14 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
             <p className="cmd">$ {command(shown.args)}</p>
             <pre>{done ? told(shown.text).join("\n") : shown.text}</pre>
           </div>
-        ) : (
+        ) : null}
+        {done && shown.state === "failed" ? (
+          <p className="moral">
+            9 of our 12 agents saw tests fail in this library. Shrug pooled their runs in Meko, and the runs pointed at one file.{" "}
+            <a href="#map">Your run is on the map now</a>
+          </p>
+        ) : null}
+        {shown ? null : (
           <p className="fine">Real pytest and a real library, in your browser. About 10 MB the first time. Nothing you do is sent anywhere.</p>
         )}
       </div>

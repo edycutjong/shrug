@@ -5,11 +5,11 @@ import { memo, useMemo, useRef, useState } from "react";
 import map from "../data/map.json";
 import pile from "../data/pile.json";
 import { figure, pump, rnd, sign } from "../lib/map.js";
-import { aimFor, FILE, PUMP_AIM, type Point, type View } from "../lib/view";
+import { aimFor, ALL, alone, FILE, PUMP_AIM, type Point, type View } from "../lib/view";
 
-const doors = map.doors as Record<string, { x: number; y: number }>;
-const YOURS = doors["tests/test_datetimes.py::test_min_and_max"]!;
-const NEXT = doors["tests/test_class_import.py::test_import_after_start"]!;
+/** On the street of the test that failed, near enough to the pump for a phone. */
+const YOURS = { x: 950, y: 415 };
+const NEXT = { x: 1316, y: 436 };
 const SHORT = (test: string) => test.replace(/^tests\//, "");
 const when = (started: string) => `${started.slice(8, 10)} Dec, ${started.slice(11, 16)} UTC`;
 
@@ -24,9 +24,7 @@ const Figure = memo(
     const target = aim ?? PUMP_AIM;
     const [x, y] = target;
     const html = useMemo(() => {
-      let svg = figure(f.x, f.y, map.fig, never ? null : [x, y], { r: rnd(i + 11), filled: run.source === "said" && !run.aside, turn: true }) as string;
-      // an open head with a dash: the search found no excuse in what the agent wrote
-      if (run.source !== "said") svg += `<path d="M${f.x - 2.6},${f.y - 10.4 * map.fig}h5.2" stroke="var(--ink)" stroke-width="1.4"/>`;
+      const svg = figure(f.x, f.y, map.fig, never ? null : [x, y], { r: rnd(i + 11), filled: run.source === "said" && !run.aside, turn: true }) as string;
       return { __html: svg };
     }, [f, i, never, run, x, y]);
     const far = Math.min(700, Math.hypot(f.x - map.pump.x, f.y - map.pump.y) * 1.15);
@@ -61,6 +59,21 @@ function Guest({ at, label, side }: { at: { x: number; y: number }; label: strin
   );
 }
 
+/** What the map says while nothing is proven: ink, never red. */
+function Said({ text }: { text: string }) {
+  const w = text.length * 9.4 + 26;
+  return (
+    <g transform={`translate(${map.pump.x - w / 2},${map.pump.y + 54})`}>
+      <rect width={w} height="32" rx="3" fill="var(--ink)" />
+      <text x={w / 2} y="22" textAnchor="middle" className="guest-t">{text}</text>
+    </g>
+  );
+}
+
+const Sample = ({ aim }: { aim: Point | null }) => (
+  <svg viewBox="0 0 36 32" aria-hidden="true" dangerouslySetInnerHTML={{ __html: figure(18, 17, 0.95, aim, { r: rnd(5), filled: false, halo: "var(--bg)" }) as string }} />
+);
+
 type Card = { i: number; left: number; top: number };
 
 export function CaseMap({ view, you, label }: { view: View; you: string | null; label: string }) {
@@ -92,7 +105,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
   const classes = ["figures", view.focus === null ? "" : "focused", view.next ? "resting" : ""].join(" ").trim();
 
   return (
-    <div className="stage" ref={stage} onPointerLeave={() => setCard(null)}>
+    <div className="stage" id="map" ref={stage} onPointerLeave={() => setCard(null)}>
       <svg
         viewBox={`0 0 ${map.w} ${map.h}`}
         preserveAspectRatio="xMidYMid slice"
@@ -107,6 +120,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
           <g className="asked">
             <circle cx={map.pump.x} cy={map.pump.y - 6} r="50" fill="var(--bg)" stroke="var(--ink)" strokeWidth="3.5" strokeDasharray="10 8" />
             <text x={map.pump.x} y={map.pump.y + 8} textAnchor="middle" className="plate-q">?</text>
+            <Said text={view.mode === "alone" ? `${alone(view.n).named} of ${alone(view.n).agents} agents could name it` : `${pile.sizes[view.n - 1]!.after} failures came after one file`} />
           </g>
         ) : null}
         {view.pump === "proven" ? (
@@ -114,7 +128,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
             <circle className="ring" cx={map.pump.x} cy={map.pump.y - 44} r="52" />
             <g
               className="pumped"
-              dangerouslySetInnerHTML={{ __html: pump(map.pump.x, map.pump.y + 6, 1.12) + sign(map.pump.x, map.pump.y + 14, "the proven cause", FILE) }}
+              dangerouslySetInnerHTML={{ __html: pump(map.pump.x, map.pump.y + 6, 1.12) + sign(map.pump.x, map.pump.y + 14, `${ALL.after} of ${ALL.failures} failures came after`, FILE) }}
             />
           </g>
         ) : null}
@@ -123,14 +137,14 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
       </svg>
       <ul className="legend">
         <li className="unit">One figure: one failed test in one agent&rsquo;s run</li>
+        <li><Sample aim={null} /> shrugs: no cause named yet</li>
+        <li><Sample aim={[400, 40]} /> points: failed after that file</li>
         <li><i className="head said" /> waved away in words</li>
-        <li><i className="head silent" /> no excuse found</li>
-        <li><i className="head other" /> other comment</li>
         <li><i className="door" /> one test</li>
       </ul>
       {run && chosen && card ? (
         <div className="shrugcard" style={{ left: card.left, top: card.top }} role="status">
-          <p className="quote">{run.source === "said" ? `“${run.words}”` : "No sentence like “flaky” or “unrelated” found for this run."}</p>
+          <p className="quote">{run.source === "said" ? `“${run.words}”` : "No sentence like “flaky” or “unrelated” is on record for this run."}</p>
           <p className="meta">
             {run.aside ? `Not counted as a shrug: ${run.aside}. ` : ""}
             {run.tool === "cursor" ? "Cursor" : "Claude Code"}, agent {run.agent}, {when(run.started)}. <code>{SHORT(chosen.t)}</code>

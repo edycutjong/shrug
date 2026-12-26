@@ -44,11 +44,11 @@ export function Excuse() {
         {b3.examples.innocent ? <Verdict title="An innocent change" e={b3.examples.innocent} /> : null}
         {b3.examples.broke ? <Verdict title="A real break" e={b3.examples.broke} /> : null}
       </div>
-      <h3 className="tight">Real breaks waved through, the number that matters</h3>
+      <h3 className="tight">Breaks waved through, the number that matters</h3>
       <div className="scroll">
         <table>
           <thead>
-            <tr><th>What decides</th><th>Waved a real break through (of {b3.real} verdicts)</th><th>Blamed an innocent change (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
+            <tr><th>What decides</th><th>Waved a break through (of {b3.real} verdicts on changes written as breaks)</th><th>Blamed an innocent change (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
           </thead>
           <tbody>
             {b3.arms.map((a) => (
@@ -63,7 +63,7 @@ export function Excuse() {
         </table>
       </div>
       <p>
-        Of the {b3.real} verdicts on real breaks (5 breaks, 3 test orders each), Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
+        Of the {b3.real} verdicts on breaks (5 changes written as breaks, 3 test orders each; one turned out to break nothing), Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
         {b3.yours.waved}, and gave no answer for {b3.yours.unsure}.
       </p>
       {b3.waved.length ? (

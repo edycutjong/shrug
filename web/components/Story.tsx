@@ -5,10 +5,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import pile from "../data/pile.json";
 import { sums, type PileRun } from "../lib/pile";
-import { FILE, NAMED, RUNS, status, type Mode, type View } from "../lib/view";
+import { agents, FILE, NAMED, RUNS, status, type Mode, type View } from "../lib/view";
 import { CaseMap, PileTable } from "./CaseMap";
 import { Copy } from "./Copy";
 import { Marks } from "./Marks";
+import { Person } from "./Person";
 import { RunIt } from "./RunIt";
 
 export type Told = {
@@ -27,9 +28,10 @@ export type Told = {
 const counts = sums(pile.runs as PileRun[]);
 /** Three of the sentences, by the start of the run's id; the case page has all of them. */
 const QUOTED = counts.said.filter((r) => r.tool === "claude" && r.words.length < 170 && /rather than|swings/.test(r.words));
+const ALONE = agents(RUNS);
 const place = (r: PileRun) => (pile.runs as PileRun[]).findIndex((x) => x.run === r.run);
 const START: View = { mode: "cause", n: RUNS, pump: "proven", focus: null, next: false };
-const MODES: [Mode, string][] = [["cause", "Together"], ["name", "Test by test"], ["alone", "Without Meko"]];
+const MODES: [Mode, string][] = [["alone", "Without Meko"], ["cause", "Together in Meko"], ["name", "Test by test"]];
 
 function Slip({ step, title, meko, children, id }: { step: number; title: string; meko: [string, string]; children: React.ReactNode; id: string }) {
   return (
@@ -53,7 +55,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
 
   const view = useMemo<View>(() => {
     if (step === 1) return { ...START, mode: "apart", pump: "none", focus };
-    if (step === 2) return { ...START, ...pool, pump: pool.mode === "cause" && pool.n >= NAMED ? "suspect" : "none" };
+    if (step === 2) return { ...START, ...pool, pump: pool.mode === "alone" || (pool.mode === "cause" && pool.n >= NAMED) ? "suspect" : "none" };
     return { ...START, next: step === 5 };
   }, [step, focus, pool]);
 
@@ -69,7 +71,13 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       (entries) => entries.forEach((e) => e.isIntersecting && setStep(Number((e.target as HTMLElement).dataset.step))),
       { rootMargin: window.matchMedia("(max-width: 1099px)").matches ? "-70% 0px -30% 0px" : "-52% 0px -48% 0px" },
     );
-    steps.forEach((s) => seenBy.observe(s));
+    // on a phone the map stands above the slip: the slip itself has to arrive, not the room above it
+    const watch = window.matchMedia("(max-width: 1099px)").matches;
+    steps.forEach((s) => {
+      const slip = watch ? s.querySelector<HTMLElement>(".slip") : null;
+      if (slip) slip.dataset.step = s.dataset.step;
+      seenBy.observe(slip ?? s);
+    });
     return () => {
       seenBy.disconnect();
       stop();
@@ -110,7 +118,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
 
       <Slip step={1} id="shrug" title="Shrug" meko={["Conversations", "conversation_add_message"]}>
         <p className="lede">
-          Real agents, a real library: {counts.sessions} sessions, {counts.runs} test runs, {counts.failed} of them failed. We searched what
+          Real agents, a real library, tests in shuffled order: {counts.sessions} sessions, {counts.runs} test runs, {counts.failed} of them failed. We searched what
           the agents wrote for words such as &ldquo;flaky&rdquo; and read every hit. {counts.said.length} times an agent waved the failure away:
         </p>
         <ul className="sayings">
@@ -138,22 +146,35 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       </Slip>
 
       <Slip step={2} id="pool" title="Pool" meko={["Conversations, read back", "GET …/conversations"]}>
-        <p className="lede">Every failed run says what ran before it. One agent&rsquo;s few runs seldom say enough. Together, they point.</p>
+        <p className="claim">Alone, {ALONE.filter((a) => a.named).length} of {ALONE.length} agents could name the file. Together, their runs name it.</p>
+        <p>Every failed run says what ran before it. Counting does the rest, no model.</p>
         <fieldset className="switch">
           <legend className="vh">How the failures are compared</legend>
           {MODES.map(([value, text]) => (
             <label key={value} className={pool.mode === value ? "on" : ""}>
-              <input type="radio" name="mode" checked={pool.mode === value} onChange={() => set({ mode: value })} />
+              <input type="radio" name="mode" checked={pool.mode === value} onChange={() => set(value === "alone" ? { mode: value, n: RUNS } : { mode: value })} />
               {text}
             </label>
           ))}
         </fieldset>
-        <label className="slider">
-          <span>Runs in the pile: <b>{pool.n}</b> of {RUNS}</span>
-          <input type="range" min={1} max={RUNS} value={pool.n} onChange={(e) => set({ n: Number(e.target.value) })} />
-        </label>
         <p className="status" aria-live="polite">{says}</p>
+        {pool.mode === "alone" ? (
+          <ul className="twelve">
+            {ALONE.map((a) => (
+              <li key={a.agent} className={a.failed ? "" : "calm"}>
+                <Person knows={a.named} />
+                <span className="vh">{a.named ? "could name the file from" : a.failed ? "saw failures in" : "saw no failure in"}</span> {a.runs} {a.runs === 1 ? "run" : "runs"}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <label className="slider">
+            <span>Runs in the pile: <b>{pool.n}</b> of {RUNS}</span>
+            <input type="range" min={1} max={RUNS} value={pool.n} onChange={(e) => set({ n: Number(e.target.value) })} />
+          </label>
+        )}
         <button type="button" className="quiet" onClick={replay}>Replay the {RUNS} runs</button>
+        <p className="fine">In London in 1854, John Snow found a cholera pump this way: one mark for each death, at its own door.</p>
         <details className="astable">
           <summary>Read as a table</summary>
           <PileTable n={pool.n} />
@@ -164,7 +185,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
         <p className="lede">A suspect is only a guess. So Shrug runs the experiment, alternating: with the suspect, without it.</p>
         <Marks label="with it" failed={told.withFailed} runs={told.withRuns} />
         <Marks label="without" failed={told.withoutFailed} runs={told.withoutRuns} />
-        <p>What stays is the shortest command that shows it. It is what you ran at the top.</p>
+        <p>Then it cuts the experiment down to the shortest command that still fails. You ran it at the top.</p>
         <pre className="command">{told.command}</pre>
         <Copy text={told.command} />
       </Slip>
@@ -178,8 +199,12 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
 
       <Slip step={5} id="know" title="Know" meko={["Shared memory and knowledge base, one search", "knowledgebase_search"]}>
         <p className="lede">Another agent, another ticket, another failing test. Under the failure it reads, after {told.answerSeconds.toFixed(1)} seconds:</p>
-        <pre className="terminal">{told.answer.join("\n")}</pre>
-        <p className="lede">From its report, unedited: &ldquo;{told.report}&rdquo;</p>
+        <pre className="terminal">{`${told.answer[0]!.split(". ")[0]}. …\n${told.answer.at(-1)}`}</pre>
+        <details className="all">
+          <summary>Read all of it</summary>
+          <pre className="terminal">{told.answer.join("\n")}</pre>
+        </details>
+        <p className="lede">It checked the cause with one command and didn&rsquo;t run the tests again. From its report, unedited: &ldquo;{told.report}&rdquo;</p>
         <p className="fine"><Link href="/case/1">Follow the whole case</Link>, from {FILE} to this answer.</p>
       </Slip>
     </section>

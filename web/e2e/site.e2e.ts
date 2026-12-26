@@ -51,8 +51,9 @@ test("the test passes alone, fails after one other test, and the visitor's run l
   await expect(answer.locator(".where")).toContainText("Failed", { timeout: 90_000 });
   await expect(answer.locator("pre")).toContainText("test_datetimes.py::test_min_and_max FAILED");
   await expect(answer.locator("pre")).toContainText("1 failed, 1 passed");
-  await expect(answer.locator(".years")).toHaveText("42 years.");
+  await expect(answer.locator(".years")).toHaveText("Two tests took 42 years.");
   await expect(page.locator(".stage .guest-t")).toHaveText("your run: 42 years");
+  await expect(answer).toContainText("Your run is on the map now");
 });
 
 test("the map follows the slips: shrugs, a suspect, the proven pump, the next agent", async ({ page }) => {
@@ -65,9 +66,11 @@ test("the map follows the slips: shrugs, a suspect, the proven pump, the next ag
   await at("pool");
   await expect(points).toHaveCount(417);
   await expect(page.locator(".stage .asked")).toBeVisible();
-  await page.getByText("Without Meko", { exact: true }).first().click();
+  await expect(page.locator(".stage .asked")).toContainText("417 failures came after one file");
+  await page.locator("#pool .switch").getByText("Without Meko", { exact: true }).click();
   await expect(page.locator("#pool .status")).toContainText("2 of them could name the file");
-  await expect(page.locator(".stage .asked")).toHaveCount(0);
+  await expect(page.locator(".stage .asked")).toContainText("2 of 12 agents could name it");
+  await expect(page.locator("#pool .twelve li")).toHaveCount(12);
   await at("prove");
   await expect(page.locator(".stage .pumped")).toBeVisible();
   await at("know");

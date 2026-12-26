@@ -18,8 +18,8 @@ export function Branch() {
       <rect x="316" y="22" width="204" height="42" rx="3" fill="var(--card)" stroke="var(--ink)" strokeWidth="2.5" />
       <text x="418" y="50" textAnchor="middle" className="tag">notes file, updated</text>
       <circle cx="418" cy="100" r="9" fill="var(--ink)" />
-      <text x="22" y="164" className="tag dim">cut off</text>
-      <text x="22" y="187" className="tag dim">earlier</text>
+      <text x="6" y="172" className="tag dim">cut off</text>
+      <text x="6" y="195" className="tag dim">earlier</text>
       <g fill="none" stroke="var(--ink)">
         <path d="M-20,350 H580" strokeWidth="62" />
         <path d="M262,330 V132 M506,330 V258" strokeWidth="9" />

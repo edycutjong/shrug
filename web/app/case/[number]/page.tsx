@@ -46,28 +46,35 @@ export default async function Case({ params }: { params: Promise<{ number: strin
 
         <ol className="strip">
           <li>
-            <h2>The pile points</h2>
+            <h2>Shrug</h2>
+            <p>
+              A test fails, and the agent waves it away. In {s.failed} failed runs we found {s.said.length} sentences like &ldquo;flaky under
+              shuffling rather than caused by this change&rdquo;.
+            </p>
+          </li>
+          <li>
+            <h2>Pool</h2>
             <p>
               {s.sessions} agent sessions ran the tests of <code>freezegun</code>, a Python library that stops the clock, {s.runs} times.{" "}
               <b>{s.failed} runs failed</b>, mostly after one file: <code>tests/test_utils.py</code>.
             </p>
           </li>
           <li>
-            <h2>An experiment proves it</h2>
+            <h2>Prove</h2>
             <p>
               Same tests, with that file and without it, in turns. <b>{c.cells.with_failed} of {c.cells.with_runs} failed with it,{" "}
               {c.cells.without_failed} of {c.cells.without_runs} without.</b>
             </p>
           </li>
           <li>
-            <h2>It needs a yes</h2>
+            <h2>Approve</h2>
             <p>
               Only an approved cause reaches other agents. <b>In this demo our build script approved it, no person did.</b> In a real
               team that is the maintainer&rsquo;s job.
             </p>
           </li>
           <li>
-            <h2>The next agent knows</h2>
+            <h2>Know</h2>
             <p>
               Another session, another failing test. It got the cause in {answer.seconds} s, checked it with one command and{" "}
               <b>did not re-run.</b>
@@ -190,7 +197,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <section id="shrugged">
           <h2>Who shrugged</h2>
           <p className="sum">
-            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> where the search found none ={" "}
+            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> with no such sentence on record ={" "}
             <b>{s.failed}</b> failed runs
           </p>
           <p>

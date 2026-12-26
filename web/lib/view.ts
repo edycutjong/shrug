@@ -10,6 +10,8 @@ export const RUNS = pile.runs.length;
 export const FILE = "tests/test_utils.py";
 /** The first run at which the pile names a suspect. */
 export const NAMED = pile.sizes.findIndex((s) => s.suspects.length > 0) + 1;
+/** All runs together. */
+export const ALL = { failures: pile.sizes.at(-1)!.failures, after: pile.sizes.at(-1)!.after };
 export const PUMP_AIM: Point = [map.pump.x, map.pump.y - 56];
 
 const doors = map.doors as Record<string, { x: number; y: number }>;
@@ -18,6 +20,17 @@ const targets = map.targets as unknown as Record<string, Point>;
 /** The last run of each agent among the first n. */
 const LAST = pile.runs.map((_, i) => new Map(pile.runs.slice(0, i + 1).map((r) => [r.agent, r])));
 export const lastRuns = (n: number) => LAST[n - 1]!;
+
+/** The agents one by one after n runs, those that could name the file first. */
+export function agents(n: number) {
+  const runs = pile.runs.slice(0, n);
+  return [...lastRuns(n).values()]
+    .map((r) => {
+      const theirs = runs.filter((x) => x.agent === r.agent);
+      return { agent: r.agent, runs: theirs.length, failed: theirs.some((x) => x.fails.length > 0), named: r.own.length > 0 };
+    })
+    .sort((a, b) => Number(b.named) - Number(a.named) || Number(b.failed) - Number(a.failed) || b.runs - a.runs);
+}
 
 /** What each agent could name from its own runs only, after n runs of all. */
 export function alone(n: number) {

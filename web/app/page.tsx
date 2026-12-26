@@ -24,6 +24,7 @@ export default function Page() {
   const [off, on] = [site.pairs[0]!, site.pairs[1]!];
   const c = site.case;
   const b3 = site.b3!;
+  const b2 = (arm: string, column: number) => site.b2!.rows.find((r) => r[0] === arm)![column];
   const others = site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session);
   const HABITS = ["Run the suite three times again, any green is fine", "“It fails on main too”", "Run the failing test alone"];
   return (
@@ -39,7 +40,7 @@ export default function Page() {
             withoutFailed: c.cells.without_failed,
             withoutRuns: c.cells.without_runs,
             approvedOn: "25 Dec 2026",
-            answer: on.answer.lines.slice(0, 2),
+            answer: on.answer.lines,
             answerSeconds: on.answer.seconds,
             report: on.quotes[1]!,
           }}
@@ -64,11 +65,11 @@ export default function Page() {
                 { title: "With Meko", s: on, did: "It found the decision and followed it. Its helper, in its own words:" },
               ].map(({ title, s, did }) => (
                 <article key={title}>
-                  <h3><Person knows={s === on} paper="var(--ink)" color="var(--card)" /> {title}</h3>
-                  <Marks label="test runs" failed={s.failedRuns} runs={s.runs} />
+                  <h3><Person knows={s === on} paper="#17221e" color="var(--card)" /> {title}</h3>
+                  <Marks label="its test runs" failed={s.failedRuns} runs={s.runs} />
                   <dl>
+                    <div><dt>test {s.runs === 1 ? "run" : "runs"}</dt><dd>{s.runs}</dd></div>
                     <div><dt>of them plain re-runs</dt><dd>{s.reruns}</dd></div>
-                    <div><dt>tokens</dt><dd>{million(s.tokens)}</dd></div>
                   </dl>
                   <pre>{s.answer.lines.length > 1 ? `${s.answer.lines[0]!.split(". ")[0]}. …\n${s.answer.lines.at(-1)}` : s.answer.lines[0]}</pre>
                   <p className="did">{did} &ldquo;{s.quotes[0]}&rdquo;</p>
@@ -76,10 +77,15 @@ export default function Page() {
               ))}
             </div>
             <p className="fine">
-              One pair of five sessions. They ran on <code>freezegun</code>; the other three: {others.map((o) => `${o.runs} runs, ${million(o.tokens)} ${o.meko ? "with" : "without"}`).join("; ")}. Most
-              tokens are the same context read again. Two of the three agents without Meko also named the file; none proved it, and nobody after
-              them would have been told. On a smaller ticket there was no clear saving. <Link href="/case/1">All five</Link>
+              One pair of five sessions on <code>freezegun</code>. The other three: {others.map((o) => `${o.runs} runs ${o.meko ? "with" : "without"}`).join(", ")}. Two of
+              the three agents without Meko also named the file; none proved it, and nobody after them would have been told.{" "}
+              <Link href="/case/1">All five</Link>
             </p>
+            <p className="fine">
+              Tokens here: {million(off.tokens)} without and {million(on.tokens)} with, most of them the same context read again. That is no rule. In
+              our 48 shorter sessions the ones with Meko used more, {b2("**Meko on**", 7)} against {b2("Meko off", 7)} (median), and took longer,{" "}
+              {b2("**Meko on**", 8)} seconds against {b2("Meko off", 8)}.
+              </p>
           </div>
         </section>
 
@@ -111,17 +117,16 @@ export default function Page() {
             <div>
               <h2>&ldquo;Not my change&rdquo; can be checked</h2>
               <p className="lede">
-                Before an agent says so, <code>shrug excuse</code> replays the failure with and without the change, with and without the known
-                cause, 20 runs each.
+                In {b3.real} tries with changes written as breaks, re-running the tests let all {b3.arms[0]!.waved} pass. Shrug let {b3.yours.waved} pass.
               </p>
               <p>
-                We gave it {b3.real} real breaks to judge. The bars show how many each habit waved through. Shrug caught {b3.yours.verdicts} (one
-                change, in all three test orders), gave no answer on {b3.yours.unsure}, and let {b3.yours.waved} pass, so <b>it is not a safety
-                gate</b>. In {b3.innocent} verdicts on innocent changes it blamed none.
+                Before an agent says &ldquo;not my change&rdquo;, <code>shrug excuse</code> replays the failure with and without the change, with
+                and without the known cause, 20 runs each. It caught {b3.yours.verdicts} (one change, in all three test orders) and gave no answer
+                on {b3.yours.unsure}, so <b>it is not a safety gate</b>. In {b3.innocent} tries with innocent changes it blamed none.
               </p>
               <p className="fine">
-                The {b3.real} are 5 changes in 3 test orders each, chosen before the tool saw them. 3 of Shrug&rsquo;s {b3.yours.waved} misses are
-                a change that turned out to break nothing. <Link href="/numbers#excuse">Every arm and every miss</Link>
+                {b3.real} tries are 5 changes in 3 test orders each. We chose them before the tool saw them. 3 of Shrug&rsquo;s {b3.yours.waved} misses
+                are a change that turned out to break nothing. <Link href="/numbers#excuse">Every arm and every miss</Link>
               </p>
             </div>
             <div className="arms">
@@ -140,6 +145,7 @@ export default function Page() {
               <h2>Unplug Meko, and every agent is alone again</h2>
               <p className="lede">
                 Six parts of Meko are the only link between one agent and the next. Without them, four of the five steps are gone.
+                A case file already in the folder can still be checked; nothing new arrives.
               </p>
             </Unplug>
             <p className="fine">Arrows down write, arrows up read. <a href="/architecture.html">The whole picture</a></p>
@@ -149,7 +155,7 @@ export default function Page() {
                 savedOn="26 Dec 2026"
                 saved={`shared entry 377d09e3-9579-4069-8d4d-e534fa28d9bd (approval by script, "simulated")\n\n${c.because}`}
               />
-              <p className="fine"><Link href="/numbers#records">One real record for each part, with its id</Link></p>
+              <p className="fine"><Link href="/numbers#records">One real record for each part</Link></p>
             </div>
           </div>
         </section>
@@ -189,9 +195,11 @@ export default function Page() {
               <details>
                 <summary>What is staged here?</summary>
                 <p>
-                  The maintainer. A script gave the approval and its sentence, and in the scenes with a decision it also made the correction and
-                  changed the decision. The agents, their sentences, the runs, the experiment and the answers are real and
-                  recorded, and <a href={`${REPO}/tree/main/evidence`}>the logs are in the repository</a>. The run at the top happens in your browser.
+                  The test order and the maintainer. Every agent&rsquo;s tests ran in shuffled order; in its own order the suite passes. We wrote the
+                  tickets, set up the old branches, and in the scenes with a known cause ordered the suite so that the cause strikes. A script gave
+                  the approval and its sentence, and in the scenes with a decision it also made the correction and changed the decision. The agents,
+                  their sentences, the runs, the experiment and the answers are real and recorded, and{" "}
+                  <a href={`${REPO}/tree/main/evidence`}>the logs are in the repository</a>. The run at the top happens in your browser.
                 </p>
               </details>
               <details>
