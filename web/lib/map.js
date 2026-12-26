@@ -109,6 +109,6 @@ export function layout(cfg){
   return{underlay:o.join(''),figures,doors:Object.fromEntries(Object.entries(D).map(([t,d])=>[t,{x:+f1(d.x),y:+f1(d.y)}])),left};
 }
 // red name plate under the pump
-/** The pump's name plate: what it is, and below that which file. */
-export function sign(x,y,what,name){const w=Math.max(what.length*9.6,name.length*9.4)+26;return `<g transform="translate(${f1(x-w/2)},${f1(y)})"><rect width="${f1(w)}" height="54" rx="4" fill="var(--after)"/><text x="${f1(w/2)}" y="21" text-anchor="middle" font-size="17" style="font-family:var(--font-display);font-weight:800" fill="var(--card)">${what}</text><text x="${f1(w/2)}" y="43" text-anchor="middle" font-size="17" style="font-family:var(--font-data);font-weight:600" fill="var(--card)">${name}</text></g>`}
+/** The pump's name plate: what was found, and below that the file. */
+export function sign(x,y,what,name){const w=Math.max(what.length*10.1,name.length*10.6)+30;return `<g transform="translate(${f1(x-w/2)},${f1(y)})"><rect width="${f1(w)}" height="54" rx="4" fill="var(--after)"/><text x="${f1(w/2)}" y="21" text-anchor="middle" font-size="17" style="font-family:var(--font-display);font-weight:800" fill="var(--card)">${what}</text><text x="${f1(w/2)}" y="43" text-anchor="middle" font-size="19" style="font-family:var(--font-data);font-weight:600" fill="var(--card)">${name}</text></g>`}
 export function plate(x,y,t,z){const w=t.length*z*.5+z*1.5;return `<g transform="translate(${f1(x-w/2)},${f1(y)})"><rect width="${f1(w)}" height="${f1(z*1.9)}" rx="${f1(z*.2)}" fill="var(--after)"/><text x="${f1(w/2)}" y="${f1(z*1.3)}" text-anchor="middle" font-size="${z}" style="font-family:var(--font-data);font-weight:600" fill="var(--card)">${t}</text></g>`}
