@@ -126,7 +126,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .switch label + label { border-left: 0; }
 .switch label:hover { background: var(--block); }
 .switch label.on { background: var(--ink); color: var(--card); }
-.switch label.on:hover { background: var(--before); }
+@media (hover: hover) { .switch label.on:hover { background: var(--before); } }
 .band.sheet .quiet:hover:not(:disabled) { background: var(--card); }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .slip .status { font: 500 0.9rem/1.5 var(--font-data); min-height: 4.5em; margin: 0.4rem 0 0.6rem; }
@@ -166,6 +166,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .marks b span { font-weight: 400; }
 .command, .live pre, .install, .steps pre, .trace { background: var(--card); border: 1px solid var(--rule); padding: 0.75rem 1rem; margin: 0.75rem 0; }
 .slip .command { background: var(--bg); border: 0; }
+.slip .terminal { margin-bottom: 1rem; }
 .stamp { display: inline-block; border: 2.5px solid var(--after); color: var(--after); padding: 0.3rem 0.8rem; font-weight: 700; transform: rotate(-1.5deg); }
 .slip blockquote { margin: 0 0 1.1rem; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
 
