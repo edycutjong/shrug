@@ -11,7 +11,7 @@ const PARTS: [string, string, string, string][] = [
   ["Conversations", "The shrug, word for word", "conversation_add_message", "conversation 2b5d73a78690b10eaeb0127b18e78d44"],
   ["Private memory", "A decision as the agent noted it, before a person makes it the team's", "memory_add · memory_search", `decision ${site.relay.memory}, saved by Claude Code, shared after a yes, followed by Cursor, withdrawn since. An agent's own guess about a cause would go here too; none was saved`],
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", `entry ${entrySaved.causes[0]!.id}, the one that stands now`],
-  ["Knowledge base", "The approved cause once more, the team's testing rules, one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
+  ["Knowledge base", "The team's testing rules and a decision record; the approved cause too, so that Meko's other search finds it", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", `${site.versions.length} versions, below. The newest: ${site.versions.at(-1)!.hash.slice(0, 12)}`],
   ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After three later approvals neither rose, and after the last one the first fell back to mid"],
   ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
@@ -115,11 +115,20 @@ export default function Numbers() {
               </tbody>
             </table>
           </div>
+          <h3>The run table, in SQL</h3>
           <p>
-            The pile&rsquo;s verdict is computed in Python. With a database set, the same counts are recounted in SQL over a run
-            table rebuilt from Meko&rsquo;s records. In our runs that database was YugabyteDB, in a container. It is not Meko&rsquo;s own Postgres:
-            Meko Cloud offers our key {site.tools} tools, and none of them is for a database.{" "}
-            <a href={`${REPO}/blob/main/evidence/p4b/meko-tools.json`}>The list</a>
+            Every count behind a suspect exists twice: in Python, and in this query on YugabyteDB, over a run table that{" "}
+            <code>shrug rebuild</code> fills from Meko&rsquo;s records. The second count paid for itself: once the two
+            differed at one condition, and the error was in our Python. Now they agree on all 192.{" "}
+            <a href={`${REPO}/blob/main/evidence/p1b/rebuild-yugabytedb.log`}>The log of that evening</a>
+          </p>
+          <details className="sql">
+            <summary>The query</summary>
+            <pre className="trace">{site.sql}</pre>
+          </details>
+          <p className="note">
+            The table is optional and ran in our own container. It is not Meko&rsquo;s own Postgres: Meko Cloud offers our key {site.tools} tools,
+            and none of them is for a database. <a href={`${REPO}/blob/main/evidence/p4b/meko-tools.json`}>The list</a>
           </p>
           <h3>One case, {site.versions.length} versions</h3>
           <p>

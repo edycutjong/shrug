@@ -2,9 +2,9 @@
 
     uv run python bench/unseen.py            needs Docker; goes down the list until five projects are usable
 
-The list, the rule that made it and what counts were committed before the first run (docs/method.md, "27 December
-2026"). `src/shrug/engine` stays as it was in 05038f2. Every project tried is in results/unseen.jsonl, also those
-that can't be used and why; nothing is tried twice with other settings.
+The list, the rule that made it and what counts were committed before the first run (docs/method.md,
+"27 December 2026"). `src/shrug/engine` stays as it was in 05038f2. Every project tried is in
+results/unseen.jsonl, also those that can't be used and why; nothing is tried twice with other settings.
 """
 
 from __future__ import annotations
@@ -35,10 +35,11 @@ FILES = (
 )
 MORE = "test-requirements.txt requirements/test.txt"
 
-# From the IDoFT list of flaky Python tests (https://github.com/TestingResearchIllinois/idoft): repositories by the number
-# of tests listed as victims of another test (OD-Vic), most first, 7 or more. Left out: the projects this repository
-# had tried before (eppy, crom, pymq, flask-smorest, freezegun, pyradigm, odinweb, config-better, accessify, webssh),
-# two that no longer exist (tukio, twice) and qer, the same code as req-compile.
+# From the IDoFT list of flaky Python tests (https://github.com/TestingResearchIllinois/idoft): repositories
+# by the number of tests listed as victims of another test (OD-Vic), most first, 7 or more. Left out: the
+# projects this repository had tried before (eppy, crom, pymq, flask-smorest, freezegun, pyradigm, odinweb,
+# config-better, accessify, webssh), two that no longer exist (tukio, twice) and qer, the same code as
+# req-compile.
 LISTED = [
     ("cloudnetpy", "tukiains/cloudnetpy", "26f2607b8", 48),
     ("easypy", "weka-io/easypy", "9501c3ee0", 44),
@@ -94,13 +95,14 @@ def install(p: Project) -> str:
 
 
 def record(p: Project) -> str:
-    """One run in the suite's own order and 60 with shuffled files, no network. Returns what went wrong, or nothing."""
+    """One run in the suite's own order, 60 with shuffled files, no network. Returns what went wrong."""
     name, out = f"shrug-u-{p.name}", HERE / "recordings" / f"{p.name}.jsonl"
     out.unlink(missing_ok=True)
     one = "python -m pytest -q --timeout 20 -p no:cacheprovider -p recp"
     script = (
         f"export PYTHONPATH=/p:/s REC_OUT=/out/{out.name}; REC_LABEL=default {one} 2>&1 | tail -3; "
-        f"for i in $(seq 1 {RUNS}); do REC_LABEL=$i {one} --random-order-bucket=module --random-order-seed=$i >/dev/null 2>&1; done"
+        f"for i in $(seq 1 {RUNS}); do REC_LABEL=$i {one} --random-order-bucket=module "
+        "--random-order-seed=$i >/dev/null 2>&1; done"
     )
     spike = HERE.parent / "evidence" / "spike"
     _, said = docker(

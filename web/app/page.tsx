@@ -18,8 +18,9 @@ const SAVED = { id: entrySaved.causes[0]!.id, text: entrySaved.causes[0]!.text, 
 
 /** From the README's list of limits; the first one is shortened. */
 const LIMITS = [
-  "On three new projects the pool named no cause. On two it named one that was then proven, but both had shaped its rule.",
+  "On eight projects that had not shaped its rule, the pool named a cause on one. That one was then proven. On the other seven it named nothing.",
   "Without a maintainer's sentence, Meko's search lost to plain full-text search (42 of 66 against 51), so nothing here says “found by meaning”.",
+  "`shrug excuse`, the check of “not my change”, is not a safety gate. It cleared 7 of 15 real-break verdicts (3 of them on a change that was not a real break after all).",
   "One Meko account. A team with two people was not tried.",
   "Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as “simulated”.",
   "Small numbers: one library and one cause for the agent scenes, two causes for the benchmark, two tools.",
@@ -32,7 +33,6 @@ export default function Page() {
   const b3 = site.b3!;
   const b2 = (arm: string, column: number) => site.b2!.rows.find((r) => r[0] === arm)![column];
   const others = site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session);
-  const HABITS = ["Run the suite three times again, any green is fine", "“It fails on main too”", "Run the failing test alone"];
   return (
     <>
       <Top />
@@ -146,34 +146,6 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="band sheet" id="excuse">
-          <div className="wide split wideleft">
-            <div>
-              <h2>&ldquo;Not my change&rdquo; can be checked</h2>
-              <p className="lede">
-                In {b3.real} tries with changes written as breaks, re-running the tests let all {b3.arms[0]!.waved} pass. Shrug let {b3.yours.waved} pass.
-              </p>
-              <p>
-                Before it says so, an agent can run <code>shrug excuse</code>: the failure is replayed with and without the change, with and
-                without the known cause, 20 runs each. It caught {b3.yours.verdicts} (one change, in all three test orders) and gave no answer
-                on {b3.yours.unsure}, so <b>it is not a safety gate</b>. In {b3.innocent} tries with innocent changes it blamed none and gave no
-                answer on {b3.arms.find((a) => a.shrug)!.unsure - b3.yours.unsure}.
-              </p>
-              <p className="fine">
-                5 changes, 3 test orders each, chosen before the tool saw them. 3 of Shrug&rsquo;s {b3.yours.waved} misses are a change that
-                turned out to break no test. <Link href="/numbers#excuse">Every arm and every miss</Link>
-              </p>
-            </div>
-            <div className="arms">
-              {b3.arms.map((a, i) => (
-                <div key={a.arm} className={a.shrug ? "arm ours" : "arm"}>
-                  <Marks label={a.shrug ? "Shrug" : HABITS[i]!} failed={a.waved} runs={b3.real} words="waved through" open={a.shrug ? b3.yours.unsure : 0} openWords="without an answer" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="band paper" id="limits">
           <div className="wide">
             <div className="honest">
@@ -181,9 +153,9 @@ export default function Page() {
               <Person knows={false} />
             </div>
             <div className="limits">
-              {LIMITS.map((l) => <blockquote key={l}>{l}</blockquote>)}
+              {LIMITS.map((l) => <blockquote key={l}>{l.split("`").map((x, i) => (i % 2 ? <code key={x}>{x}</code> : x))}</blockquote>)}
             </div>
-            <p className="fine">From the <a href={`${REPO}#honest-limits-10`}>README, limits 1, 2, 5, 6 and 9 of 10</a>. The <Link href="/numbers">numbers page</Link> says where Shrug and Meko lost, table by table.</p>
+            <p className="fine">From the <a href={`${REPO}#honest-limits-10`}>README, limits 1, 2, 4, 5, 6 and 9 of 10</a>. The <Link href="/numbers">numbers page</Link> says where Shrug and Meko lost, table by table.</p>
           </div>
         </section>
 
@@ -197,6 +169,26 @@ export default function Page() {
                   For passing on a known cause, nearly. In 48 sessions the file got the cause named 12 times of 16, Meko 11; shown with a
                   command 7 against 8. But somebody has to find the cause first, and a file stays on its branch. Shrug collects
                   the runs that get it found, in Meko, where every branch reaches them.
+                </p>
+              </details>
+              <details>
+                <summary>Can an agent prove &ldquo;not my change&rdquo;?</summary>
+                <p>
+                  It can check it. <code>shrug excuse</code> replays the failure with and without the change, with and without the known
+                  cause, 20 runs each. In {b3.innocent} tries with innocent changes it blamed none and gave no answer on{" "}
+                  {b3.arms.find((a) => a.shrug)!.unsure - b3.yours.unsure}. In {b3.real} tries with changes written as breaks it let{" "}
+                  {b3.yours.waved} pass, where re-running let all {b3.arms[0]!.waved} pass. Better, and still no safety gate.{" "}
+                  <Link href="/numbers#excuse">Every arm and every miss</Link>
+                </p>
+              </details>
+              <details>
+                <summary>Does it work on a project it has never seen?</summary>
+                <p>
+                  Once, so far. We froze the rule, wrote down which projects to take, and only then ran them: five that nobody here had opened. On{" "}
+                  <code>flask-multi-redis</code> it named one test, and the experiment agreed: 20 of 20 fail with it, 0 of 20 without.{" "}
+                  <a href="https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20">That
+                  test pretends that Redis isn&rsquo;t installed</a>, and never puts it back. On the other four Shrug named nothing. It named no
+                  innocent test. <a href={`${REPO}/blob/main/bench/RESULTS.md#on-projects-the-rule-had-never-seen`}>All five, and the two we couldn&rsquo;t run</a>
                 </p>
               </details>
               <details>

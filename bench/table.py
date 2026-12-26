@@ -103,10 +103,75 @@ def causes() -> list[str]:
         "",
         *table(head, rows),
         (
-            "**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was "
+            "On these five the pool names a proven cause on 2, and neither was new to it: the rule was "
             "developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it "
-            "named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in "
+            "named nothing, even with all 60 runs. Projects it had never seen are in the next table. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in "
             "[`results/b1-prove-first-rule/`](results/b1-prove-first-rule)."
+        ),
+        "",
+    ]
+
+
+SAYS = {
+    "suspect": "a suspect",
+    "late": '"It fails when it runs late", no suspect',
+    "not enough": '"Not enough yet", no suspect',
+}
+
+
+def why_not(text: str) -> str:
+    if text.startswith("install"):
+        return "it does not install"
+    return "its tests do not run" if ": 0 of" in text else text.splitlines()[0][:80]
+
+
+def unseen() -> list[str]:
+    """The rule as it was frozen, on projects nobody here had opened (bench/unseen.py)."""
+    tried = lines(HERE / "results" / "unseen.jsonl")
+    usable = [r for r in tried if r["usable"]]
+    rows, proven = [], 0
+    for r in usable:
+        cells = [(p["command"], p["experiment"]["cells"]) for p in r["proofs"] if p.get("state") == "proven"]
+        proven += bool(cells)
+        found = "; ".join(
+            f"`{short(c[:1]).strip('`')}`: **{x['with_failed']} of {x['with_runs']} with it, "
+            f"{x['without_failed']} of {x['without_runs']} without**"
+            for c, x in cells
+        )
+        rows.append(
+            [
+                f"[{r['project']}]({r['url']}) at `{r['commit'][:7]}`",
+                r["tests"],
+                r["fail_now_and_then"],
+                f"{r['runs_with_such_a_failure']} of 60",
+                SAYS[r["pool"]],
+                found or ("refused by the experiment" if r["proofs"] else "-"),
+            ]
+        )
+    head = [
+        "Project",
+        "Tests",
+        "Fail now and then",
+        "Runs with such a failure",
+        "The pool says",
+        "The experiment says",
+    ]
+    out = "; ".join(f"`{r['project']}` ({why_not(r['why'])})" for r in tried if not r["usable"])
+    return [
+        "## On projects the rule had never seen",
+        "",
+        *table(head, rows),
+        (
+            f"**A proven cause on {proven} of {len(usable)}, and no innocent test named.** The rule, the list of projects and what counts were "
+            "written down and committed before the first run ([`docs/method.md`](../docs/method.md)), and the rule had been frozen before that. "
+            "60 shuffled runs each, made by a script and not by coding agents."
+            + (f" Tried and not usable: {out}." if out else "")
+        ),
+        "",
+        (
+            "The cause in `flask-multi-redis`: [one test pretends that Redis isn't installed]"
+            "(https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20) "
+            "and does not put it back, so tests that need Redis fail after it. The command names the pair; the reason is what we read in the code."
         ),
         "",
     ]
@@ -512,6 +577,7 @@ def main() -> None:
         "\n".join(
             head
             + causes()
+            + unseen()
             + pool()
             + rivals()
             + next_agent()

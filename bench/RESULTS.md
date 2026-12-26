@@ -12,7 +12,21 @@ Built by `python bench/table.py` from the files beside it. The method and its th
 | odinweb (rule changed on it) | 14 | `test_containers.py::TestApiContainer::test_extra_option`: not proven (20 of 20 with it, 20 of 20 without) | suspect | `test_swagger.py::TestSwaggerSpec::test_get_swagger` | the pool | 104 |
 | accessify | 12 | not enough | not enough | none | nobody | 0 |
 
-**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in [`results/b1-prove-first-rule/`](results/b1-prove-first-rule).
+On these five the pool names a proven cause on 2, and neither was new to it: the rule was developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it named nothing, even with all 60 runs. Projects it had never seen are in the next table. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in [`results/b1-prove-first-rule/`](results/b1-prove-first-rule).
+
+## On projects the rule had never seen
+
+| Project | Tests | Fail now and then | Runs with such a failure | The pool says | The experiment says |
+|---|---|---|---|---|---|
+| [cloudnetpy](https://github.com/tukiains/cloudnetpy) at `26f2607` | 439 | 29 | 60 of 60 | "Not enough yet", no suspect | - |
+| [easypy](https://github.com/weka-io/easypy) at `9501c3e` | 212 | 43 | 60 of 60 | "It fails when it runs late", no suspect | - |
+| [pykicad](https://github.com/dvc94ch/pykicad) at `cdebcae` | 48 | 28 | 51 of 60 | "It fails when it runs late", no suspect | - |
+| [flask-multi-redis](https://github.com/max-k/flask-multi-redis) at `fa781d3` | 33 | 26 | 20 of 60 | a suspect | `test/unit/test_flask_multi_redis.py::test_redis_import_error`: **20 of 20 with it, 0 of 20 without** |
+| [domain2idna](https://github.com/PyFunceble/domain2idna) at `39a1c4e` | 15 | 12 | 60 of 60 | "It fails when it runs late", no suspect | - |
+
+**A proven cause on 1 of 5, and no innocent test named.** The rule, the list of projects and what counts were written down and committed before the first run ([`docs/method.md`](../docs/method.md)), and the rule had been frozen before that. 60 shuffled runs each, made by a script and not by coding agents. Tried and not usable: `mythx-cli` (its tests do not run); `saga` (it does not install).
+
+The cause in `flask-multi-redis`: [one test pretends that Redis isn't installed](https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20) and does not put it back, so tests that need Redis fail after it. The command names the pair; the reason is what we read in the code.
 
 ## B1. Piles of runs: how often the right cause is named
 

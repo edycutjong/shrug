@@ -263,7 +263,7 @@ mark { background: var(--after); color: var(--card); font: 600 0.86em var(--font
 .limits { display: grid; grid-template-columns: 7fr 5fr; gap: 1.4rem 4rem; align-items: start; margin: 2rem 0 2.2rem; }
 .limits blockquote, .slip blockquote { border: 0; padding: 0; }
 .limits blockquote { margin: 0; font-size: 1.12rem; line-height: 1.5; }
-.limits blockquote:first-child { grid-row: span 4; font: 800 clamp(1.3rem, 2.1vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.01em; }
+.limits blockquote:first-child { grid-row: span 5; font: 800 clamp(1.3rem, 2.1vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.01em; }
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq details:first-child { border-top: 1px solid var(--rule); }
 .faq summary { font-size: 1.15rem; min-height: 60px; justify-content: space-between; gap: 1rem; }
@@ -284,6 +284,7 @@ footer p { max-width: 76rem; margin: 0 auto 0.6rem; }
 .four td, .four th { font-family: var(--font-data); font-size: 0.85rem; }
 .word { font: 800 1.4rem var(--font-display); margin: 1rem 0 0.25rem; }
 .numbers section > h3 { margin-top: 2.6rem; }
+.numbers .sql pre { font-size: 0.8rem; line-height: 1.5; padding: 1rem 1.2rem; white-space: pre; overflow-x: auto; }
 .versions { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
 .versions li { border: 2px solid var(--ink); padding: 0.7rem 0.9rem; background: var(--card); }
 .versions b, .versions span, .versions code { display: block; }

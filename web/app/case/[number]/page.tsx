@@ -113,7 +113,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <h2 className="gap">What it explains, and what not</h2>
             <p>
               It breaks <code>{FIRST}</code>, and once that test has failed, <b>{links.followers}</b> more fail if they run after it. That makes{" "}
-              {1 + links.followers} of the {links.failing} tests that ever failed here. At least one of them failed in {links.runs} of the{" "}
+              {1 + links.followers} of the {links.failing} tests that ever failed here (variants of one test counted once; with them it is {site.listed.failed_here_with_variants}). At least one of them failed in {links.runs} of the{" "}
               {s.failed} failed runs, in {links.runsAfter} of these after that file. The experiment above replayed the first test; the{" "}
               {links.followers} are what the recorded runs show.
             </p>

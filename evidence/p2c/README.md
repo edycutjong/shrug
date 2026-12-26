@@ -2,7 +2,7 @@
 
 The film shows the live page, https://shrug.edycu.dev. It is 19.6 seconds long and silent. What was added or changed in time is listed below.
 
-**The two runs are real.** They were made on that page, one after the other, on 27 December 2026 (Vietnam time): one test alone, then the same test after one other test. [`broll-run.log`](broll-run.log) has the start and the length of each, pytest's exit code and what the page said. The seconds, the terminal lines and "42 years" in the film come from that recording.
+**The two runs are real.** They were made on that page, one after the other, on 27 December 2026 (UTC+7): one test alone, then the same test after one other test. [`broll-run.log`](broll-run.log) has the start and the length of each, pytest's exit code and what the page said. The seconds, the terminal lines and "42 years" in the film come from that recording.
 
 **The two times.** pytest reports 1326499197.82 seconds, or 15352 days, which is 42 years (15352 / 365.25 = 42.03). `test_min_and_max` sets the clock to 14 January 2012 for its own checks. After the other test has reloaded the library it fails before it can put the clock back. The library gives a frozen clock back as seconds since 1970, pytest's stopwatch reads it at the end, and 2012 is 42 years after 1970. The page measured 2.8 seconds for the same run, with loading Python.
 
@@ -15,6 +15,7 @@ The film shows the live page, https://shrug.edycu.dev. It is 19.6 seconds long a
 - The page was filmed frame by frame on a stepped clock, not as a screen video. The messages of the page's Python worker, recorded during the two runs, were played back to it, so the page draws its own states.
 - The two waits (3.6 and 2.8 seconds) are sped up 6 times, and a label says so while they run.
 - Added: that label, the pointer with its ring, the camera (it only crops and scales), and a fade through plain paper back to the first picture at the end.
+- The black block "Now you are the next agent" is what the page read from Meko Cloud while it was filmed; the time of that read stands in it.
 - Scrolling is ours: the film stops at six places of the page and skips the rest.
 
 **Press it yourself:** the two buttons at the top of the page do the same in your browser. The seconds pytest reports differ a little from run to run.

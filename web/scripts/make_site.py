@@ -270,6 +270,9 @@ def main() -> None:
         "own": own(),
         "relay": relay(),
         "versions": json.loads((ROOT / "evidence" / "p4b" / "case-versions.json").read_text("utf-8")),
+        "sql": re.search(
+            r'^COUNTS = """\n(.*?)"""', (ROOT / "src/shrug/table.py").read_text("utf-8"), re.S | re.M
+        )[1],
         "tools": len(json.loads((ROOT / "evidence" / "p4b" / "meko-tools.json").read_text("utf-8"))["tools"]),
         "times": json.loads((ROOT / "evidence" / "p4b" / "answer-times.json").read_text("utf-8")),
         "listed": json.loads((ROOT / "evidence" / "p4b" / "idoft.json").read_text("utf-8")),

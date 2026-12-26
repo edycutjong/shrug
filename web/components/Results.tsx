@@ -110,10 +110,15 @@ function Find({ b1 }: { b1: B1 }) {
         </table>
       </div>
       <p>
-        <b>Read this before the numbers:</b> the pool has not yet named a proven cause on a project it had not seen. The rule was
-        developed on <code>freezegun</code>. On <code>odinweb</code> its first version named an innocent test: the failure came
+        <b>Read this before the numbers:</b> the rule was developed on <code>freezegun</code>. On <code>odinweb</code> its first version named an innocent test: the failure came
         20 of 20 times with it and 20 of 20 without. The experiment refused it, and we changed the rule. The numbers here are the
         changed rule&rsquo;s. On the other three projects it named nothing, even with all 60 runs.
+      </p>
+      <p>
+        <b>On projects it had never seen:</b> rule frozen, list written down first, then five projects from a public research list. It named a
+        cause on one, <code>flask-multi-redis</code>, and the experiment proved it: 20 of 20 with it, 0 of 20 without. On the other four it
+        named nothing.{" "}
+        <a href={`${REPO}/bench/RESULTS.md#on-projects-the-rule-had-never-seen`}>All five</a>
       </p>
       <p>
         <b>Where the pool lost:</b> on <code>crom</code>, sorting by cause almost never names it (at best 3 of 900 drawn
@@ -191,7 +196,7 @@ function Next({ b2 }: { b2: B2 }) {
       </p>
       <Grid head={look.head} rows={look.rows} />
       <p className="note">
-        The table that matches the pattern on the run card, with no search at all, finds {look["plain table S1"]} while the
+        Four known causes to choose from here; the sessions above had two. The table that matches the pattern on the run card, with no search at all, finds {look["plain table S1"]} while the
         names are unchanged and {look["plain table S2"]} after the guilty file is renamed. It can&rsquo;t be asked about a
         pasted log. For {look.unknown} failures that no cause explains, both searches still return something, which is why
         nothing is believed until <code>shrug check</code> has replayed it.{" "}
