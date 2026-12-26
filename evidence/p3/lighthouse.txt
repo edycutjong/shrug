@@ -1,0 +1,4 @@
+desktop- {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} https://shrug.edycu.dev/ 2026-12-26T12:17:53.629Z
+desktop-case1 {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} https://shrug.edycu.dev/case/1 2026-12-26T12:18:08.661Z
+mobile- {'performance': 96, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} https://shrug.edycu.dev/ 2026-12-26T12:17:28.144Z
+mobile-case1 {'performance': 99, 'accessibility': 100, 'best-practices': 100, 'seo': 100, 'agentic-browsing': 100} https://shrug.edycu.dev/case/1 2026-12-26T12:17:41.809Z

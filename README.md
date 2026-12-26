@@ -147,7 +147,8 @@ Calls made by the `shrug` command line and its scripts, with time and ids, are i
 
 | Measured | Result |
 |---|---|
-| Python tests | 211: 203 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
+| Python tests | 223: 215 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
+| Our own suite, shuffled, under Shrug | [50 of 50 runs pass](evidence/p3/shuffled.tsv); earlier rounds did not, and [two of the causes were defects in Shrug](evidence/p3/README.md#what-the-shuffled-runs-found) |
 | Proof of the cause | 20 of 20 failures with it, 0 of 20 without |
 | Benchmarks | [`bench/RESULTS.md`](bench/RESULTS.md), losses included, tables rebuilt by `python bench/table.py` |
 
@@ -184,13 +185,13 @@ We also tried one guess of our own on [one of Meko's flaky tests](bench/RESULTS.
 | A guess, or a note full of orders, is never part of Shrug's answer to another agent | shared memory is an injection path | [`test_flow.py:209`](tests/test_flow.py#L209) |
 | A command that no longer holds is refused at approval | a fixed cause must not be shared | [`test_flow.py:167`](tests/test_flow.py#L167) |
 | With Meko answering, a withdrawn cause no longer excuses a failure, also where the file is still in the folder | stale memory is worse than none | [`test_flow.py:158`](tests/test_flow.py#L158) |
-| Another project's cause is not named | one team pool, many projects | [`test_flow.py:421`](tests/test_flow.py#L421) |
+| Another project's cause is not named | one team pool, many projects | [`test_flow.py:464`](tests/test_flow.py#L464) |
 | A break that shows only with the cause, and changes how the test fails, is not excused | a known flake must not hide a real bug (one that fails with the same words still gets through: B3 `r6-blind`) | [`test_excuse.py:164`](tests/test_excuse.py#L164) |
 | An edit to the test, to a helper in its test folder, to `conftest.py` or to pytest's settings is never excused | the obvious way to cheat | [`test_excuse.py:183`](tests/test_excuse.py#L183), [`:198`](tests/test_excuse.py#L198) |
 | Files that only tend to run early are explained away | with many runs, innocent files look guilty | [`test_pool.py:95`](tests/test_pool.py#L95) |
 | Same standard output and exit code as plain pytest; Shrug's own lines go to stderr | the wrapper must not change a result | [`test_run.py:88`](tests/test_run.py#L88) |
-| With Meko slow, full or away the tests still run; in the cases tested the answer never says "New" | memory is an extra, not a gate | [`test_flow.py:324`](tests/test_flow.py#L324) |
-| Known key formats, secret-named variables and home paths are masked on a run card; Shrug writes the Meko key into no project file | cards are shared | [`test_run.py:148`](tests/test_run.py#L148), [`:302`](tests/test_run.py#L302), [`test_flow.py:354`](tests/test_flow.py#L354) |
+| With Meko slow, full or away the tests still run; in the cases tested the answer never says "New" | memory is an extra, not a gate | [`test_flow.py:326`](tests/test_flow.py#L326), [`:341`](tests/test_flow.py#L341), [`:356`](tests/test_flow.py#L356), [`:363`](tests/test_flow.py#L363) |
+| Known key formats, secret-named variables and home paths are masked on a run card; Shrug writes the Meko key into no project file | cards are shared | [`test_run.py:148`](tests/test_run.py#L148), [`:304`](tests/test_run.py#L304), [`test_flow.py:397`](tests/test_flow.py#L397) |
 
 </details>
 
@@ -205,7 +206,7 @@ We also tried one guess of our own on [one of Meko's flaky tests](bench/RESULTS.
 7. **Private memory is private to a person, not to an agent.** The [permission lists](integrations/README.md) that keep agents apart are a guard rail, and were not tried exactly as shipped.
 8. **The answer can be late or long:** 241 and 293 tokens against our target of 150, in three early sessions it came after the agent had searched itself, and in one old-branch session it took over 5 seconds and named no cause.
 9. **Small numbers:** one library and one cause for the agent scenes, two causes for the benchmark, two tools. Codex, Safari and Codespaces were not tried.
-10. **Automation not yet seen running on GitHub:** hosted jobs have not started, so the same steps run in containers (`scripts/ci_local.sh`), and the weekly proof job was run by hand.
+10. **Automation not yet seen running on GitHub:** every hosted job is skipped while the repository is private. Until then lint, types, tests and the web build run in containers (`scripts/ci_local.sh`), the database job, the audits and CodeQL were run by hand ([logs](evidence/p3/README.md)), and so was the weekly proof job.
 
 ## 🚀 Getting Started
 
@@ -266,18 +267,22 @@ A cause can go out of date. `recheck` replays it: on the commit it was proven on
 
 A card holds which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a few conditions such as time zone and number of workers. It holds no file contents. A test that was interrupted, or never started, is not on it. With a plugin that retries failed tests, the first attempt counts.
 
-With Meko on, these go there too: the names of the project, the tool and the agent, your test command, the sentence in which the agent waves the failure away, its private guess if it makes one, and the line in which it says which memory it used. When Shrug asks about a failure: the error type and first line, the test's name and file, and on a second try the files that ran before it; or the start of the log you give to `shrug ask`. Its answers and the verdicts of `check` and `excuse`, with test names, go there too. When you prove a cause, its case file (test names, commands, counts, error lines), already before you approve it; and after that the text you approve. Before anything is sent, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
+With Meko on, these go there too: the names of the project, the tool and the agent, a session id, your test command, the sentence in which the agent waves the failure away, its private guess if it makes one, and the line in which it says which memory it used. When Shrug asks about a failure: the error type and first line, the test's name and file, and on a second try the files that ran before it; or the start of the log you give to `shrug ask`. Its answers and the verdicts of `check` and `excuse`, with test names, go there too. When you prove a cause, its case file (test names, commands, counts, error lines), already before you approve it; and after that the text you approve. Before anything is sent, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
 
 ## 🧪 Testing & CI
 
 ```bash
 # the database tests are skipped without SHRUG_TEST_DB
 uv run pytest
-# the same steps as CI, in containers: Python 3.10, 3.12, 3.14 and the web page
+# the suite in shuffled file orders, under Shrug itself: seeds 1 to 5
+uv run scripts/shuffled_suite.sh 1 5
+# lint, types and tests on Python 3.10, 3.12, 3.14, and the web build, in containers
 bash scripts/ci_local.sh
+# the live page in a real browser (needs `pnpm exec playwright install chromium` once)
+cd web && pnpm install && pnpm build && pnpm e2e
 ```
 
-211 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p2/tests.log`](evidence/p2/tests.log).
+223 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p3/ci_local.log`](evidence/p3/ci_local.log), with the database tests in [`evidence/p3/yugabyte.log`](evidence/p3/yugabyte.log). Shuffling our own suite found real defects in Shrug, [listed with their fixes](evidence/p3/README.md#what-the-shuffled-runs-found).
 
 ## 📁 Project Structure
 

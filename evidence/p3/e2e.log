@@ -1,0 +1,25 @@
+> shrug-web@ e2e build/web
+> playwright test
+
+
+Running 17 tests using 5 workers
+
+  ✓   3 [chromium] › e2e/site.e2e.ts:26:5 › / does not scroll sideways at 1440 px (1.3s)
+  ✓   1 [chromium] › e2e/site.e2e.ts:26:5 › / does not scroll sideways at 375 px (1.4s)
+  ✓   4 [chromium] › e2e/site.e2e.ts:26:5 › / does not scroll sideways at 768 px (1.4s)
+  ✓   8 [chromium] › e2e/site.e2e.ts:26:5 › /case/1 does not scroll sideways at 768 px (825ms)
+  ✓   7 [chromium] › e2e/site.e2e.ts:26:5 › /case/1 does not scroll sideways at 375 px (882ms)
+  ✓   5 [chromium] › e2e/site.e2e.ts:16:3 › / opens with a heading and no errors (2.3s)
+  ✓   9 [chromium] › e2e/site.e2e.ts:26:5 › /case/1 does not scroll sideways at 1440 px (536ms)
+  ✓  11 [chromium] › e2e/site.e2e.ts:16:3 › /architecture.html opens with a heading and no errors (778ms)
+  ✓  12 [chromium] › e2e/site.e2e.ts:26:5 › /architecture.html does not scroll sideways at 375 px (327ms)
+  ✓   6 [chromium] › e2e/site.e2e.ts:16:3 › /case/1 opens with a heading and no errors (2.0s)
+  ✓  13 [chromium] › e2e/site.e2e.ts:26:5 › /architecture.html does not scroll sideways at 768 px (374ms)
+  ✓  14 [chromium] › e2e/site.e2e.ts:26:5 › /architecture.html does not scroll sideways at 1440 px (408ms)
+  ✓  10 [chromium] › e2e/site.e2e.ts:34:3 › /case/1 has no serious accessibility violation (1.4s)
+  ✓  17 [chromium] › e2e/site.e2e.ts:61:1 › when Meko does not answer, the page says so and dates what it shows instead (1.0s)
+  ✓  15 [chromium] › e2e/site.e2e.ts:34:3 › /architecture.html has no serious accessibility violation (1.8s)
+  ✓   2 [chromium] › e2e/site.e2e.ts:34:3 › / has no serious accessibility violation (5.7s)
+  ✓  16 [chromium] › e2e/site.e2e.ts:44:1 › the test passes alone and fails after one other test (11.7s)
+
+  17 passed (16.6s)
