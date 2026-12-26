@@ -1,0 +1,24 @@
+# Full run, 26 Dec 2026, on the code of c3955c9 (commits made while it ran, up to 11f2377, changed only text on the web page): scripts/ci_local.sh (the CI steps in Linux containers; hosted CI is not available), then the database tests on YugabyteDB.
+82 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+=============================== warnings summary ===============================
+200 passed, 8 skipped, 6 warnings in 799.89s (0:13:19)
+== python 3.10: pass
+82 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+=============================== warnings summary ===============================
+200 passed, 8 skipped, 6 warnings in 532.31s (0:08:52)
+== python 3.12: pass
+82 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+=============================== warnings summary ===============================
+200 passed, 8 skipped, 6 warnings in 545.44s (0:09:05)
+== python 3.14: pass
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+✓ Compiled successfully in 5.2s
+== web: pass
+database tests (tests/test_table.py, SHRUG_TEST_DB on YugabyteDB): 8 passed

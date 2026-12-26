@@ -1,20 +1,20 @@
-# The browser re-run on https://shrug.edycu.dev, a new browser context for every run (logged out, empty cache).
-# Times are from the button press to the result, loading Python included. 2026-12-25T22:15Z, from one Mac on a home connection.
+# The browser re-run on https://shrug.edycu.dev after the last deploy, a new browser context for every run (logged out, empty cache).
+# Times are from the button press to the result, loading Python included. 2026-12-26T00:55Z, from one Mac on a home connection.
 chromium 161.0.8219.4
- run 1 | alone: 3.4s 1 passed in 0.51s | after: 3.4s 1 failed, 1 passed in 1326499197.53s (15352 days, 23:59:57)
- run 2 | alone: 3.4s 1 passed in 0.51s | after: 3.3s 1 failed, 1 passed in 1326499197.56s (15352 days, 23:59:57)
- run 3 | alone: 3.4s 1 passed in 0.53s | after: 3.4s 1 failed, 1 passed in 1326499197.53s (15352 days, 23:59:57)
- run 4 | alone: 3.4s 1 passed in 0.50s | after: 3.3s 1 failed, 1 passed in 1326499197.54s (15352 days, 23:59:57)
- run 5 | alone: 5.7s 1 passed in 0.54s | after: 6.6s 1 failed, 1 passed in 1326499197.52s (15352 days, 23:59:57)
+ run 1 | alone: 4.5s 1 passed in 0.50s | after: 3.3s 1 failed, 1 passed in 1326499197.56s (15352 days, 23:59:57)
+ run 2 | alone: 3.4s 1 passed in 0.50s | after: 3.4s 1 failed, 1 passed in 1326499197.51s (15352 days, 23:59:57)
+ run 3 | alone: 3.4s 1 passed in 0.52s | after: 3.4s 1 failed, 1 passed in 1326499197.51s (15352 days, 23:59:57)
+ run 4 | alone: 3.4s 1 passed in 0.53s | after: 3.4s 1 failed, 1 passed in 1326499197.60s (15352 days, 23:59:57)
+ run 5 | alone: 3.4s 1 passed in 0.50s | after: 3.4s 1 failed, 1 passed in 1326499197.63s (15352 days, 23:59:57)
 firefox 162.0.1
- run 1 | alone: 11.2s 1 passed in 1.95s | after: 10.6s 1 failed, 1 passed in 1326499191.88s (15352 days, 23:59:51)
- run 2 | alone: 11.5s 1 passed in 2.44s | after: 11.7s 1 failed, 1 passed in 1326499191.31s (15352 days, 23:59:51)
- run 3 | alone: 11.9s 1 passed in 2.44s | after: 12.2s 1 failed, 1 passed in 1326499190.79s (15352 days, 23:59:50)
- run 4 | alone: 11.9s 1 passed in 2.34s | after: 11.7s 1 failed, 1 passed in 1326499191.33s (15352 days, 23:59:51)
- run 5 | alone: 12.0s 1 passed in 2.08s | after: 11.7s 1 failed, 1 passed in 1326499191.50s (15352 days, 23:59:51)
+ run 1 | alone: 5.3s 1 passed in 0.88s | after: 5.1s 1 failed, 1 passed in 1326499196.14s (15352 days, 23:59:56)
+ run 2 | alone: 5.0s 1 passed in 0.89s | after: 5.0s 1 failed, 1 passed in 1326499196.31s (15352 days, 23:59:56)
+ run 3 | alone: 4.5s 1 passed in 0.81s | after: 5.0s 1 failed, 1 passed in 1326499196.70s (15352 days, 23:59:56)
+ run 4 | alone: 5.1s 1 passed in 0.83s | after: 4.5s 1 failed, 1 passed in 1326499196.57s (15352 days, 23:59:56)
+ run 5 | alone: 5.5s 1 passed in 0.84s | after: 4.5s 1 failed, 1 passed in 1326499196.75s (15352 days, 23:59:56)
 webkit 27.2
- run 1 | alone: 3.5s 1 passed in 0.46s | after: 3.4s 1 failed, 1 passed in 1326499197.63s (15352 days, 23:59:57)
- run 2 | alone: 5.5s 1 passed in 0.42s | after: 3.3s 1 failed, 1 passed in 1326499197.65s (15352 days, 23:59:57)
- run 3 | alone: 3.4s 1 passed in 0.45s | after: 2.9s 1 failed, 1 passed in 1326499197.80s (15352 days, 23:59:57)
- run 4 | alone: 3.5s 1 passed in 0.46s | after: 3.4s 1 failed, 1 passed in 1326499197.57s (15352 days, 23:59:57)
- run 5 | alone: 3.0s 1 passed in 0.42s | after: 3.4s 1 failed, 1 passed in 1326499197.58s (15352 days, 23:59:57)
+ run 1 | alone: 3.5s 1 passed in 0.45s | after: 3.4s 1 failed, 1 passed in 1326499197.67s (15352 days, 23:59:57)
+ run 2 | alone: 3.5s 1 passed in 0.46s | after: 3.4s 1 failed, 1 passed in 1326499197.71s (15352 days, 23:59:57)
+ run 3 | alone: 3.5s 1 passed in 0.45s | after: 3.4s 1 failed, 1 passed in 1326499197.71s (15352 days, 23:59:57)
+ run 4 | alone: 2.9s 1 passed in 0.41s | after: 3.4s 1 failed, 1 passed in 1326499197.64s (15352 days, 23:59:57)
+ run 5 | alone: 3.4s 1 passed in 0.53s | after: 3.4s 1 failed, 1 passed in 1326499197.60s (15352 days, 23:59:57)

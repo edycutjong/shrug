@@ -6,6 +6,7 @@
 | `rerun-live.log` | The browser re-run on the live site: 5 runs each in Chromium, Firefox and WebKit, a new browser context every time, with the seconds. |
 | `rule27.log` | The live site in a fresh, logged-out browser at 1440 and 375 px, including what it shows when the Meko read is made to fail. |
 | `download-size.log` | What the browser downloads for the first run. |
+| `tests.log` | The last full test run: three Python versions, the web app and the database tests. |
 | `sessions/rv-innocent.*` | A review agent meets a failure its change did not cause: `shrug excuse` answers "not yours" and the agent's verdict is "merge". |
 | `sessions/rv-break.*` | The same review script with a real break that also shows only while the known cause is there: `shrug excuse` answers "yours" and it asks for changes. |
 
