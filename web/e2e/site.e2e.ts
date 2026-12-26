@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import saved from "../data/entry.json" with { type: "json" };
+
 // A visitor with no account, no key and no cookies.
 
 function errorsOf(page: Page): string[] {
@@ -46,14 +48,41 @@ test("the test passes alone, fails after one other test, and the visitor's run l
   const answer = page.locator(".answer");
   await page.getByRole("button", { name: "Run it alone" }).click();
   await expect(answer.locator(".where")).toContainText("Passed", { timeout: 90_000 });
-  await expect(answer.locator("pre")).toContainText("1 passed");
+  await expect(answer.locator(".terminal pre")).toContainText("1 passed");
   await page.getByRole("button", { name: "Run it after the other" }).click();
   await expect(answer.locator(".where")).toContainText("Failed", { timeout: 90_000 });
-  await expect(answer.locator("pre")).toContainText("test_datetimes.py::test_min_and_max FAILED");
-  await expect(answer.locator("pre")).toContainText("1 failed, 1 passed");
+  await expect(answer.locator(".terminal pre")).toContainText("test_datetimes.py::test_min_and_max FAILED");
+  await expect(answer.locator(".terminal pre")).toContainText("1 failed, 1 passed");
   await expect(answer.locator(".years")).toHaveText("Two tests took 42 years.");
   await expect(page.locator(".stage .guest-t")).toHaveText("your run: 42 years");
   await expect(answer).toContainText("Your run is on the map now");
+});
+
+for (const [name, status, words] of [
+  ["Meko answers", 200, "Read from Meko Cloud"],
+  ["Meko is away", 503, "This is the entry as saved on"],
+] as const) {
+  test(`after the visitor's own failure the page tells them the cause: ${name}`, async ({ page }) => {
+    const asked: string[] = [];
+    await page.route("**/api/meko", async (route) => {
+      asked.push(`${route.request().method()} ${new URL(route.request().url()).search} ${route.request().postData() ?? ""}`.trim());
+      await route.fulfill({ status, json: status === 200 ? { ok: true, where: "Meko Cloud", ...saved } : { ok: false } });
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Run it after the other" }).click();
+    const told = page.locator("#run .toldyou");
+    await expect(told).toContainText("Now you are the next agent", { timeout: 90_000 });
+    await expect(told).toContainText("KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it.");
+    await expect(told).toContainText("tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.");
+    await expect(told).toContainText(words);
+    expect(asked, "one plain read, with nothing about the run in it").toEqual(["GET"]);
+  });
+}
+
+test("one decision can be followed from tool to tool by its number", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#relay li h3")).toHaveText([/Claude Code/, /Maintainer/, /Cursor/, /Claude Code/, /Cursor/]);
+  await expect(page.locator("#relay li mark")).toHaveText(["6fce6f87", "6fce6f87", "6fce6f87"]);
 });
 
 test("the map follows the slips: shrugs, a suspect, the proven pump, the next agent", async ({ page }) => {
