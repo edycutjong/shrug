@@ -146,7 +146,9 @@ def rebuild(url: str, h: Harvest) -> str:
         fill: dict[str, list[tuple[Any, ...]]] = {"runs": [], "results": [], "conditions": [], "shrugs": []}
         for i, c in h.cards.items():
             head = (i, c.exit_code, *h.where[i], c.project, c.branch, c.commit, c.tree)
-            fill["runs"].append((*head, c.tool, c.agent, c.started, c.seconds, bool(c.whole)))
+            fill["runs"].append(
+                (*head, c.tool, c.agent, c.started, c.seconds, bool(c.whole) and c.exit_code in (0, 1))
+            )
             for w in c.workers:
                 fill["results"] += [(i, w, n, r.test, r.file, r.outcome) for n, r in enumerate(c.results(w))]
             fill["conditions"] += [(i, k, v) for k, v in c.conditions.items()]

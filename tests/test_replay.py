@@ -167,13 +167,17 @@ def test_a_fault_on_a_branch_only_is_not_reproduced(leak, monkeypatch):
     git(leak, "checkout", "-q", "work")
     shrug(leak, "run", "--", "pytest", "tests/test_c.py", "tests/test_d.py", SHRUG_MEKO="off")
     kept = Local(leak / ".shrug").runs()
-    with pytest.raises(CantReplay, match="not reproduced on commit"):
-        prove(leak, kept, [run_of(k.id, k.card) for k in kept], Condition("test", (C,)))
+    c = prove(leak, kept, [run_of(k.id, k.card) for k in kept], Condition("test", (C,)))
+    assert c.state == "not proven" and "not reproduced on commit" in c.experiment["why"]
+    assert c.experiment["runs"] >= 40, "the runs count against the limit"
 
 
 def test_switching_other_conditions():
-    assert arm(Condition("workers", (), "2"), True, 0).options == ("-n2",)
-    assert arm(Condition("workers", (), "2"), False, 0).options == ("-n0",)
+    with pytest.raises(CantReplay, match="can't switch workers"):
+        arm(Condition("workers", (), "2"), True, 0)
+    assert arm(Condition("tz", (), "+0700"), True, 0).env == {"TZ": "<+0700>-07:00"}
+    assert arm(Condition("tz", (), "-0330"), True, 0).env == {"TZ": "<-0330>+03:30"}
+    assert arm(Condition("tz", (), "+0000"), False, 0).env == {"TZ": "<+0700>-07:00"}
     seeds = {arm(Condition("hash_seed", (), "7"), False, i).env["PYTHONHASHSEED"] for i in range(20)}
     assert len(seeds) == 20 and "7" not in seeds
     assert arm(Condition("tz", (), "Asia/Jakarta"), False, 0).env == {"TZ": "UTC"}

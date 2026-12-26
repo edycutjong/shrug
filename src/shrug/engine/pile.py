@@ -61,7 +61,13 @@ def run_of(run_id: str, card: Card) -> Run:
         w: tuple((r.test, r.broke) for r in card.results(w) if r.outcome != "skipped") for w in card.workers
     }
     found = {k: grouped(k, v) for k, v in card.conditions.items()}
-    return Run(run_id, card.branch, rows, {k: v for k, v in found.items() if v}, bool(card.whole))
+    return Run(
+        run_id,
+        card.branch,
+        rows,
+        {k: v for k, v in found.items() if v},
+        bool(card.whole) and card.exit_code in (0, 1),
+    )
 
 
 def prepare(runs: Iterable[Run]) -> tuple[list[Run], set[str]]:

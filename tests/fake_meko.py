@@ -39,6 +39,7 @@ def reset() -> None:
         log=[],
     )
     S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False, refuse="")
+    S.update(missed=False, slow_search=0.0)
 
 
 reset()
@@ -121,8 +122,11 @@ async def knowledgebase_search(
 ) -> dict[str, Any]:
     """Shared words, most first. The real search works by meaning; the tests don't rely on that."""
     await seen("knowledgebase_search", agent_id=agent_id, query=query)
+    await asyncio.sleep(S["slow_search"])
     if S["quota"]:
         return {"error": "search quota exceeded for this account"}
+    if S["missed"]:
+        return {"results": [], "count": 0}
     if S["lag"] > 0:
         S["lag"] -= 1
         return {"results": [], "count": 0}

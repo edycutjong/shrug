@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,6 +31,7 @@ class Answer:
     also: int = 0
     found_by: str = ""
     seconds: float = 0.0
+    unexplained: int = 0  # failing tests of the run that the case does not cover
 
 
 def question(kept: Kept, test: str) -> str:
@@ -57,6 +59,25 @@ def fitting(c: Case, kept: Kept) -> list[str]:
         t for t in run.ran if any(t == n or file_of(t) == n or plain(t) == n for n in c.condition.names)
     ]
     return [r.test for r in kept.card.failures() if fits(c.pattern, suspect, run, r.test)]
+
+
+def known(c: Case, kept: Kept, about: str, found_by: str, seconds: float) -> Answer | None:
+    """The card decides: the case's whole pattern has to be on it, for this test if one is asked about."""
+    if c.project != kept.card.project or c.state != "approved" or not c.cells.proven:
+        return None
+    match = fitting(c, kept)
+    rest = sum(r.test not in match for r in kept.card.failures())
+    if about:
+        match = [about] if about in match else []
+    if not match:
+        return None
+    return Answer("known", c, match[0], len(match) - 1, found_by, seconds, rest)
+
+
+def among(cases: Iterable[Case], kept: Kept, about: str = "") -> Answer | None:
+    """The approved causes themselves, for when the search was slow or missed. Same test as for a hit."""
+    found = (known(c, kept, about, "the approved list", 0.0) for c in list(cases))
+    return next((a for a in found if a), None)
 
 
 def ask(
@@ -92,12 +113,8 @@ def ask(
                     break
                 if c.state != "approved" or not c.cells.proven or c.key != hit.key:
                     continue
-                match = fitting(c, kept)
-                if about:
-                    match = [about] if about in match else []
-                if match:
-                    spent = time.monotonic() - t0
-                    return Answer("known", c, match[0], len(match) - 1, found_by, spent)
+                if a := known(c, kept, about, found_by, time.monotonic() - t0):
+                    return a
                 if similar is None and hit.score >= LOOKS_LIKE:
                     similar = c
             if time.monotonic() - t0 > wait:
@@ -119,9 +136,12 @@ def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]
         c = a.case
         why = f" {c.because}" if c.because else ""
         also = f" (and {a.also} more here)" if a.also else ""
+        sim = " (approval simulated)" if c.approved and c.approved.get("simulated") else ""
+        many = "s are" if a.unexplained != 1 else " is"
+        rest = f" {a.unexplained} other failure{many} not explained by it." if a.unexplained else ""
         return [
-            f"shrug: KNOWN CAUSE, case {c.number}: {c.title}{why}",
-            f"Your run matches: {c.condition.text} ran first, and {t} failed after it{also}.",
+            f"shrug: KNOWN CAUSE, case {c.number}{sim}: {c.title}{why}",
+            f"Your run matches: {c.condition.text} ran first, and {t} failed after it{also}.{rest}",
             f"Check it yourself (seconds): shrug check {c.number} --test {t}",
             *([f'To say "not my change", prove it: shrug excuse --test {t}'] if excuse else []),
             "Please don't press re-run, and don't edit the failing test.",

@@ -44,7 +44,7 @@ def tree_hash() -> str:
         except OSError:
             return ""
         env = {**os.environ, "GIT_INDEX_FILE": str(copy)}
-        git("add", "-u", ":/", env=env)
+        git("add", "-A", ":/", ":(exclude,glob)**/__pycache__/**", env=env)
         return git("write-tree", env=env)
 
 

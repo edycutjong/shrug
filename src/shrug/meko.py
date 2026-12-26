@@ -10,6 +10,7 @@ import base64
 import contextlib
 import datetime
 import hashlib
+import http.client
 import json
 import os
 import time
@@ -148,7 +149,7 @@ class Meko:
             if e.code >= 500:
                 raise MekoAway(text[:300]) from e
             raise_for(text)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, http.client.HTTPException) as e:
             self._note("REST", name, purpose, t0, {}, repr(e))
             raise MekoAway(f"{name}: {type(e).__name__}") from e
         self._note("REST", name, purpose, t0, {})
@@ -198,7 +199,7 @@ class Meko:
             urllib.request.urlopen(
                 urllib.request.Request(url, data=body, headers=headers), timeout=60
             ).close()
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             self._note("upload", "POST file", f"upload {name}", t0, {}, repr(e))
             raise MekoAway(f"upload of {name}: {type(e).__name__}") from e
         self._note("upload", "POST file", f"upload {name}", t0, {})

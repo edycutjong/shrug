@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Collection, Sequence
 from dataclasses import asdict, replace
@@ -11,7 +12,7 @@ from typing import Any
 from .case import Case, Condition
 from .engine.dominoes import ALWAYS, UNCLEAR, pattern
 from .engine.failure import Failure, read
-from .engine.pile import Run, victims
+from .engine.pile import Run, file_of, victims
 from .engine.pool import name_of, twins
 from .engine.prove import EACH, MOST_RUNS, Cells, paired, shorten
 from .local import Kept
@@ -54,12 +55,22 @@ def arm(c: Condition, present: bool, i: int) -> Arm:
     if c.kind == "test":
         return Arm() if present else Arm(drop=c.names)
     if c.kind == "workers":
-        return Arm(options=(f"-n{c.value}",) if present else ("-n0",))
+        # The replay plan is read in the main process and does not reach pytest-xdist's workers.
+        raise CantReplay("this runner can't switch workers on and off yet")
     if c.kind == "hash_seed":
         return Arm(env={"PYTHONHASHSEED": c.value if present else str(1000 + i)})
     if c.kind == "tz":
-        return Arm(env={"TZ": c.value if present else "UTC"})
+        other = "+0700" if c.value == "+0000" else "UTC"
+        return Arm(env={"TZ": posix_zone(c.value if present else other)})
     raise CantReplay(f"this runner can't switch {c.kind} on and off")
+
+
+def posix_zone(offset: str) -> str:
+    """The card holds the offset, "+0700". TZ wants POSIX, where the sign is the other way round."""
+    if not re.fullmatch(r"[+-]\d{4}", offset):
+        return offset
+    sign = "-" if offset[0] == "+" else "+"
+    return f"<{offset}>{sign}{offset[1:3]}:{offset[3:]}"
 
 
 def conditions_of(name: str, cards: Sequence[Kept]) -> Condition | None:
@@ -148,7 +159,9 @@ def prove(
         record |= {"cells": asdict(cells), "runs": lab.runs, "seconds": round(time.monotonic() - t0)}
         c = replace(c, looks_like=looks_like(lab, target))
         if cells.with_failed == 0:
-            raise CantReplay(f"not reproduced on commit {commit[:7]}")
+            why = f"not reproduced on commit {commit[:7]}"
+            say(f"  {why}")
+            return replace(c, state="not proven", command=tuple(order), experiment={**record, "why": why})
         if not cells.proven or failure is None:
             return replace(c, state="not proven", command=tuple(order), experiment=record)
         short = plain_order(order)
@@ -160,6 +173,7 @@ def prove(
             record["shorten_runs"] = cost
             short = plain_order(found)
             condition = narrower(lab, order, condition, short)
+            c = replace(c, pattern=pattern(runs, suspects(runs, condition)) or c.pattern)
         if lab.runs + 2 * EACH > MOST_RUNS or time.monotonic() - t0 > MINUTES * 60:
             return replace(
                 c, state="suspect", command=tuple(short), experiment={**record, "why": "no runs left"}
@@ -187,7 +201,8 @@ def wider(lab: Lab, order: Sequence[str], c: Condition, runs: Sequence[Run], tar
         return None
     if any(lab.once(order, Arm(drop=together)).failure for _ in range(3)):
         return None
-    return Condition("test", (name_of(together, runs),))
+    whole = name_of(together, runs)  # the file, or the names joined for reading: never match on the join
+    return Condition("test", (whole,) if whole == file_of(together[0]) else together)
 
 
 def narrower(lab: Lab, order: Sequence[str], c: Condition, short: Sequence[str]) -> Condition:

@@ -145,6 +145,23 @@ def test_another_failure_is_not_blamed_on_the_known_cause(approved, fake):
     assert c.returncode == 3 and "not confirmed" in c.stdout
 
 
+@pytest.mark.parametrize("trouble", [{"missed": True}, {"slow_search": 30}, {"quota": True}])
+def test_the_approved_list_answers_when_the_search_does_not(approved, fake, trouble):
+    fake(**trouble)
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"), SHRUG_WAIT="6")
+    assert "KNOWN CAUSE, case 1" in r.stderr, r.stderr
+    fake(missed=False, slow_search=0.0, quota=False)
+
+
+def test_a_withdrawn_cause_is_gone_for_a_folder_that_still_has_the_file(approved, fake):
+    other = clone(approved)
+    shrug(other, "run", "--", "pytest", *order("cd"))
+    assert shrug(other, "check", "1", "--test", "tests/test_d.py::test_domino").returncode == 0
+    assert shrug(approved, "retire", "1").returncode == 0
+    r = shrug(other, "excuse", "--test", "tests/test_d.py::test_domino")
+    assert r.returncode == 3 and "No known cause" in r.stdout, r.stdout + r.stderr
+
+
 def test_a_command_that_does_not_hold_is_refused(leak, fake):
     fill(leak)
     assert shrug(leak, "prove").returncode == 0

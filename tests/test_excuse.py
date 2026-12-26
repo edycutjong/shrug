@@ -147,7 +147,8 @@ def test_an_innocent_change_is_not_yours(agent):
 def test_the_rest_of_the_suite_is_listed(agent):
     write(agent, {"tests/test_f.py": "def test_broken_by_the_change(): assert 0\n"})
     code, said, record = excuse(agent)
-    assert code == 0, said  # the new file is not part of the failing test
+    assert code == 3, said  # this test is not the change's fault, but the change as a whole is not cleared
+    assert "This failure is not yours" in said and record["word"] == "not yours"
     assert record["others"] == ["tests/test_f.py::test_broken_by_the_change"]
     assert "Not looked at yet. 1 other tests fail with your change" in said
 
