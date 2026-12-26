@@ -425,8 +425,15 @@ def shared_cases(link: Link, conversation: str, agent: str, keep: Path | None = 
             yield c
 
 
+def why_line(c: Case) -> str:
+    """The reason given at the approval. It is only "the maintainer's words" when a maintainer said it."""
+    if (c.approved or {}).get("simulated"):
+        return f"Why, as written at the approval: {c.because}"
+    return f"Why, in the maintainer's words: {c.because}"
+
+
 def paragraph(c: Case, proof: str) -> str:
-    """The shared text. Code writes it from the case file; only the *why* is the maintainer's."""
+    """The shared text. Code writes it from the case file; only the *why* comes from the approval."""
     files: dict[str, set[str]] = {}
     for t in c.pattern:
         files.setdefault(t.split("::")[0], set()).add(plain(t))
@@ -436,7 +443,7 @@ def paragraph(c: Case, proof: str) -> str:
         f"Known cause of failing tests in {c.project}: {c.title}",
     ]
     if c.because:
-        lines.append(f"Why, in the maintainer's words: {c.because}")
+        lines.append(why_line(c))
     lines.append("What it looks like: a test fails in a full run and passes when it runs alone.")
     if seen:
         lines.append(f"Failing tests seen so far, by file: {seen}.")

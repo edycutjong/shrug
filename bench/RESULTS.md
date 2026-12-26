@@ -24,7 +24,7 @@ On these five the pool names a proven cause on 2, and neither was new to it: the
 | [flask-multi-redis](https://github.com/max-k/flask-multi-redis) at `fa781d3` | 33 | 26 | 20 of 60 | a suspect | `test/unit/test_flask_multi_redis.py::test_redis_import_error`: **20 of 20 with it, 0 of 20 without** |
 | [domain2idna](https://github.com/PyFunceble/domain2idna) at `39a1c4e` | 15 | 12 | 60 of 60 | "It fails when it runs late", no suspect | - |
 
-**A proven cause on 1 of 5, and no innocent test named.** The rule, the list of projects and what counts were written down and committed before the first run ([`docs/method.md`](../docs/method.md)), and the rule had been frozen before that. 60 shuffled runs each, made by a script and not by coding agents. Tried and not usable: `mythx-cli` (its tests do not run); `saga` (it does not install).
+**A proven cause on 1 of 5, and no innocent test named.** The rule, the list of projects and what counts were written down and committed before the first run ([`docs/method.md`](../docs/method.md)), and the rule had been frozen before that. 60 shuffled runs each, made by a script and not by coding agents. Tried and not usable: `mythx-cli` (its tests did not run in our setup: the timeout plugin we add does not load there); `saga` (it does not install).
 
 The cause in `flask-multi-redis`: [one test pretends that Redis isn't installed](https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20) and does not put it back, so tests that need Redis fail after it. The command names the pair; the reason is what we read in the code.
 

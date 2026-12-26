@@ -1,5 +1,5 @@
 /** A shared entry as Shrug writes it into Meko (src/shrug/memory.py, `paragraph`), read back line by line. */
-export type Entry = { number: string; title: string; because: string; simulated: boolean; file: string };
+export type Entry = { number: string; title: string; because: string; simulated: boolean; approvedOn: string; file: string };
 
 const line = (text: string, start: string) => text.split("\n").find((l) => l.startsWith(start))?.slice(start.length).trim() ?? "";
 
@@ -12,7 +12,8 @@ export function entry(text: string): Entry | null {
     number,
     title,
     file,
-    because: line(text, "Why, in the maintainer's words:"),
+    because: line(text, "Why, as written at the approval:") || line(text, "Why, in the maintainer's words:"),
+    approvedOn: /^Approved by .* on (\d{4}-\d{2}-\d{2})/m.exec(text)?.[1] ?? "",
     simulated: /^Approved by .*, simulated/m.test(text),
   };
 }

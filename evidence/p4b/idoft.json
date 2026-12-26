@@ -2,9 +2,10 @@
  "listed": 15,
  "failed_in_our_runs": 15,
  "explained_by_case_1": 14,
- "not_explained_by_case_1": [
+ "broken_straight_by_the_same_file": [
   "tests/test_class_import.py::test_import_after_start"
  ],
+ "trace_back_to_the_same_file": 15,
  "failed_here_with_variants": 41,
  "failed_here_variants_counted_once": 37
 }

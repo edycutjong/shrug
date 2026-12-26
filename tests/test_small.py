@@ -184,6 +184,16 @@ def test_the_shared_entry_says_who_approved(simulated, words):
     assert "Approved" not in paragraph(a_case(), "ab12")
 
 
+@pytest.mark.parametrize(
+    ("simulated", "start"),
+    [(True, "Why, as written at the approval: "), (False, "Why, in the maintainer's words: ")],
+)
+def test_a_reason_a_script_gave_is_not_called_the_maintainers_words(simulated, start):
+    yes = {"by": "Kim", "at": "2026-12-25T20:28:17+00:00", "simulated": simulated}
+    text = paragraph(a_case(because="The clock stays frozen.", approved=yes), "ab12")
+    assert f"\n{start}The clock stays frozen.\n" in text
+
+
 def test_the_answer_is_at_most_five_lines():
     a = know.Answer("known", a_case(), "tests/test_e.py::u[approve me]", 2)
     said = know.lines(a, excuse=True)

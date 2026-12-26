@@ -24,7 +24,7 @@ for (const path of ["/", "/numbers", "/case/1", "/architecture.html", "/deck.htm
     expect(errors).toEqual([]);
   });
 
-  for (const width of [375, 768, 1440]) {
+  for (const width of [320, 375, 768, 1440]) {
     test(`${path} does not scroll sideways at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -43,17 +43,17 @@ for (const path of ["/", "/numbers", "/case/1", "/architecture.html", "/deck.htm
 }
 
 // The claim of the page, run for real: real pytest and freezegun in the browser, fetched from the Pyodide CDN.
-test("the test passes alone, fails after one other test, and the visitor's run lands on the map", async ({ page }) => {
+test("one press: the test passes alone, fails after one other test, and the visitor's run lands on the map", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   const answer = page.locator(".answer");
-  await page.getByRole("button", { name: "Run it alone" }).click();
-  await expect(answer.locator(".where")).toContainText("Passed", { timeout: 90_000 });
-  await expect(answer.locator(".terminal pre")).toContainText("1 passed");
-  await page.getByRole("button", { name: "Run it after the other" }).click();
-  await expect(answer.locator(".where")).toContainText("Failed", { timeout: 90_000 });
-  await expect(answer.locator(".terminal pre")).toContainText("test_datetimes.py::test_min_and_max FAILED");
-  await expect(answer.locator(".terminal pre")).toContainText("1 failed, 1 passed");
+  await page.getByRole("button", { name: "Make two tests take 42 years" }).click();
+  await expect(answer.locator(".where")).toContainText("Alone, the test passed. After one other test it failed", { timeout: 90_000 });
+  const reports = answer.locator(".terminal").first().locator("pre");
+  await expect(reports).toHaveText([/^1 passed/, /test_datetimes\.py::test_min_and_max FAILED\n1 failed, 1 passed/]);
   await expect(answer.locator(".years")).toHaveText("Two tests took 42 years.");
+  await page.getByRole("button", { name: "Copy this result" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Two tests took 42 years\.\n\n\$ pytest tests\/test_utils.*\n1 failed, 1 passed/);
   await expect(page.locator(".stage .guest-t")).toHaveText("your run: 42 years");
   await expect(answer).toContainText("Your run is on the map now");
 });
@@ -69,7 +69,7 @@ for (const [name, status, words] of [
       await route.fulfill({ status, json: status === 200 ? { ok: true, where: "Meko Cloud", ...saved } : { ok: false } });
     });
     await page.goto("/");
-    await page.getByRole("button", { name: "Run it after the other" }).click();
+    await page.getByRole("button", { name: "Make two tests take 42 years" }).click();
     const told = page.locator("#run .toldyou");
     await expect(told).toContainText("Now you are the next agent", { timeout: 90_000 });
     await expect(told).toContainText("KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it.");
@@ -130,5 +130,5 @@ test("an address that does not exist gets a page with a way back", async ({ page
   expect(answer!.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "No such page." })).toBeVisible();
   await page.getByRole("link", { name: "the front page" }).click();
-  await expect(page.getByRole("button", { name: "Run it alone" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Make two tests take 42 years" })).toBeVisible();
 });

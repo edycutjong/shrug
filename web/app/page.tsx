@@ -9,18 +9,21 @@ import { Story } from "../components/Story";
 import { Top } from "../components/Top";
 import { Unplug } from "../components/Unplug";
 import entrySaved from "../data/entry.json";
+import { entry } from "../lib/entry";
 import { REPO, site } from "../lib/site";
 
 const million = (n: number) => `${(n / 1e6).toFixed(2)}M`;
 
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
 /** The entry of case 1 as Meko Cloud gave it back, for the moment when Meko doesn't answer. */
-const SAVED = { id: entrySaved.causes[0]!.id, text: entrySaved.causes[0]!.text, on: "27 Dec 2026" };
+const SAVED = { id: entrySaved.causes[0]!.id, text: entrySaved.causes[0]!.text, on: day(entrySaved.readAt) };
 
 /** From the README's list of limits; the first one is shortened. */
 const LIMITS = [
-  "On eight projects that had not shaped its rule, the pool named a cause on one. That one was then proven. On the other seven it named nothing.",
+  "On eight projects we had not tuned it on, the pool named a cause on one. That one was then proven. On the other seven it named nothing.",
   "Without a maintainer's sentence, Meko's search lost to plain full-text search (42 of 66 against 51), so nothing here says “found by meaning”.",
-  "`shrug excuse`, the check of “not my change”, is not a safety gate. It cleared 7 of 15 real-break verdicts (3 of them on a change that was not a real break after all).",
+  "`shrug excuse`, the check of “not my change”, is not a safety gate. Of 15 verdicts on changes written as breaks, it cleared 7 (3 of them on a change that turned out to break nothing).",
   "One Meko account. A team with two people was not tried.",
   "Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as “simulated”.",
   "Small numbers: one library and one cause for the agent scenes, two causes for the benchmark, two tools.",
@@ -45,7 +48,7 @@ export default function Page() {
             withRuns: c.cells.with_runs,
             withoutFailed: c.cells.without_failed,
             withoutRuns: c.cells.without_runs,
-            approvedOn: "25 Dec 2026",
+            approvedOn: day(entry(SAVED.text)!.approvedOn),
             answer: on.answer.lines,
             answerSeconds: on.answer.seconds,
             report: on.quotes[1]!,
@@ -54,8 +57,8 @@ export default function Page() {
         >
           <h1>Your coding agents shrug at failing tests. <em>Prove the cause once.</em> The next one knows.</h1>
           <p className="lead">
-            Shrug keeps the test runs of all your team&rsquo;s agents in Meko, one shared memory, until the failures point at a cause. A
-            command proves it, a person approves it, and the next agent is told, in Claude Code or in Cursor.
+            Shrug puts the test runs of Claude Code and Cursor into one shared memory, Meko. When the failures point at a cause, a
+            command proves it, a person approves it, and the next agent is told, in either tool.
           </p>
         </Story>
 
@@ -64,9 +67,12 @@ export default function Page() {
         <section className="band ink" id="next">
           <div className="wide">
             <h2>The same ticket, with and without Meko</h2>
-            <p className="lede">
-              Cursor&rsquo;s ticket from above, given to it again in a copy without Meko.
-            </p>
+            <div className="tally">
+              <p><b>0 of 5</b> sessions named the cause without Meko, or with the cause withdrawn from it.</p>
+              <p><b>9 of 9</b> named it with Meko and the approved cause, and checked it with a command.</p>
+              <small>Fourteen sessions on one small ticket. <a href={`${REPO}/blob/main/evidence/p1b/README.md#4-the-next-agent-with-and-without-meko`}>Every session</a></small>
+            </div>
+            <p className="lede">Close up, on a bigger one: Cursor&rsquo;s ticket from above, given to it again in a copy without Meko.</p>
             <div className="pair">
               {[
                 { title: "Without Meko", s: off, did: "It never heard of the decision. Its helper, in its own words:" },
@@ -74,7 +80,7 @@ export default function Page() {
               ].map(({ title, s, did }) => (
                 <article key={title}>
                   <h3><Person knows={s === on} paper="#17221e" color="var(--card)" /> {title}</h3>
-                  <Marks label="its test runs" failed={s.failedRuns} runs={s.runs} />
+                  <Marks label="its test runs" failed={s.failedRuns} runs={s.runs} say={s === on ? "failed once, was told why, checked it" : undefined} />
                   <dl>
                     <div><dt>test {s.runs === 1 ? "run" : "runs"}</dt><dd>{s.runs}</dd></div>
                     <div><dt>of them plain re-runs</dt><dd>{s.reruns}</dd></div>
@@ -107,11 +113,11 @@ export default function Page() {
               </p>
             </Unplug>
             <p className="fine">
-              Arrows down write, arrows up read. <a href="/architecture.html">The whole picture</a>. A seventh part, the decision trace, keeps why an
+              <span className="wideonly">Arrows down write, arrows up read. </span><a href="/architecture.html">The whole picture</a>. A seventh part, the decision trace, keeps why an
               agent was told not to press re-run. <Link href="/case/1#why">Read one</Link>
             </p>
             <div className="asklive">
-              <p>Look into our datapack on Meko Cloud: the causes that are approved now. The page keeps an answer for up to six hours.</p>
+              <p>Look into our datapack on Meko Cloud: the causes that are approved now. The page asks again when its answer is older than six hours.</p>
               <LiveFromMeko
                 savedOn={SAVED.on}
                 saved={`shared entry ${SAVED.id}\n\n${SAVED.text}`}
@@ -166,8 +172,8 @@ export default function Page() {
               <details>
                 <summary>Would a file in git do the same?</summary>
                 <p>
-                  For passing on a known cause, nearly. In 48 sessions the file got the cause named 12 times of 16, Meko 11; shown with a
-                  command 7 against 8. But somebody has to find the cause first, and a file stays on its branch. Shrug collects
+                  For passing on a known cause, nearly. In 48 sessions the file got the cause named 12 times of 16, Meko 11. The agents then showed it with a
+                  command 7 times with the file, 8 with Meko. But somebody has to find the cause first, and a file stays on its branch. Shrug collects
                   the runs that get it found, in Meko, where every branch reaches them.
                 </p>
               </details>
@@ -184,8 +190,8 @@ export default function Page() {
               <details>
                 <summary>Does it work on a project it has never seen?</summary>
                 <p>
-                  Once, so far. We froze the rule, wrote down which projects to take, and only then ran them: five that nobody here had opened. On{" "}
-                  <code>flask-multi-redis</code> it named one test, and the experiment agreed: 20 of 20 fail with it, 0 of 20 without.{" "}
+                  Once, so far. We froze the rule, wrote down which projects to take, and only then ran them: five that nobody here had opened (they are among the eight in the first limit above). On{" "}
+                  <code>flask-multi-redis</code> it named one test file. The experiment agreed and narrowed it to one test: 20 of 20 fail with it, 0 of 20 without.{" "}
                   <a href="https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20">That
                   test pretends that Redis isn&rsquo;t installed</a>, and never puts it back. On the other four Shrug named nothing. It named no
                   innocent test. <a href={`${REPO}/blob/main/bench/RESULTS.md#on-projects-the-rule-had-never-seen`}>All five, and the two we couldn&rsquo;t run</a>
@@ -203,8 +209,8 @@ export default function Page() {
                 <summary>Did you make this failure up?</summary>
                 <p>
                   No. <a href="https://github.com/TestingResearchIllinois/idoft">A public research list of flaky tests</a> names {listed.listed} tests of this
-                  library, at an earlier version, that another test can break. All {listed.failed_in_our_runs} failed in our runs too, and{" "}
-                  {listed.explained_by_case_1} of them belong to the cause proven here. The list says which tests. It doesn&rsquo;t say why.
+                  library, at an earlier version, that another test can break. All {listed.failed_in_our_runs} failed in our runs too, and all{" "}
+                  {listed.trace_back_to_the_same_file} trace back to the one file on the map. The list says which tests. It doesn&rsquo;t say why.
                 </p>
               </details>
               <details>

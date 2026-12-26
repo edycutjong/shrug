@@ -1,4 +1,5 @@
 import { site, type B1, type B2, type Example } from "../lib/site";
+import { Rows } from "./Rows";
 
 const REPO = "https://github.com/edycutjong/shrug/blob/main";
 const percent = (n: number, of: number) => `${Math.round((100 * n) / of)}%`;
@@ -45,23 +46,10 @@ export function Excuse() {
         {b3.examples.broke ? <Verdict title="A real break" e={b3.examples.broke} /> : null}
       </div>
       <h3 className="tight">Breaks waved through, the number that matters</h3>
-      <div className="scroll">
-        <table>
-          <thead>
-            <tr><th>What decides</th><th>Waved a break through (of {b3.real} verdicts on changes written as breaks)</th><th>Blamed an innocent change (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
-          </thead>
-          <tbody>
-            {b3.arms.map((a) => (
-              <tr key={a.arm} className={a.shrug ? "ours" : ""}>
-                <th scope="row">{a.arm}</th>
-                <td>{a.waved}</td>
-                <td>{a.blamed}</td>
-                <td>{a.unsure}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Rows
+        head={["What decides", `Waved a break through (of ${b3.real} verdicts on changes written as breaks)`, `Blamed an innocent change (of ${b3.innocent})`, `No answer (of ${b3.verdicts})`]}
+        rows={b3.arms.map((a) => ({ key: a.arm, ours: a.shrug, cells: [a.arm, a.waved, a.blamed, a.unsure] }))}
+      />
       <p>
         Of the {b3.real} verdicts on breaks (5 changes written as breaks, 3 test orders each; one turned out to break nothing), Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
         {b3.yours.waved}, and gave no answer for {b3.yours.unsure}.
@@ -84,31 +72,25 @@ function Find({ b1 }: { b1: B1 }) {
   return (
     <>
       <h3>Find the cause: how often a pile of runs names it</h3>
-      <div className="scroll">
-        <table>
-          <thead>
-            <tr><th>Project</th><th>Sorted by</th><th>3 runs, one agent</th><th>14 runs</th><th>20 runs</th><th>Wrong name at 20</th></tr>
-          </thead>
-          <tbody>
-            {b1.cases.flatMap((c) =>
-              (["cause", "name"] as const).map((rule) => {
-                const at = (n: string) => c.rules[rule]?.[n];
-                const share = (n: string, key: "right" | "wrong") => (at(n) ? percent(at(n)![key], b1.draws) : "–");
-                return (
-                  <tr key={`${c.case}-${rule}`} className={rule === "cause" ? "ours" : ""}>
-                    <th scope="row">{c.case}{c.seen ? ` (rule ${c.seen} on it)` : ""}</th>
-                    <td>{rule === "cause" ? "cause (Shrug)" : "test name"}</td>
-                    <td>{share("3", "right")}</td>
-                    <td>{share("14", "right")}</td>
-                    <td>{share("20", "right")}</td>
-                    <td>{share("20", "wrong")}</td>
-                  </tr>
-                );
-              }),
-            )}
-          </tbody>
-        </table>
-      </div>
+      <Rows
+        head={["Project", "Sorted by", "3 runs, one agent", "14 runs", "20 runs", "Wrong name at 20"]}
+        rows={b1.cases.flatMap((c) =>
+          (["cause", "name"] as const).map((rule) => {
+            const share = (n: string, key: "right" | "wrong") => {
+              const at = c.rules[rule]?.[n];
+              return at ? percent(at[key], b1.draws) : "–";
+            };
+            return {
+              key: `${c.case}-${rule}`,
+              ours: rule === "cause",
+              cells: [
+                `${c.case}${c.seen ? ` (rule ${c.seen} on it)` : ""}`, rule === "cause" ? "cause (Shrug)" : "test name",
+                share("3", "right"), share("14", "right"), share("20", "right"), share("20", "wrong"),
+              ],
+            };
+          }),
+        )}
+      />
       <p>
         <b>Read this before the numbers:</b> the rule was developed on <code>freezegun</code>. On <code>odinweb</code> its first version named an innocent test: the failure came
         20 of 20 times with it and 20 of 20 without. The experiment refused it, and we changed the rule. The numbers here are the
@@ -149,25 +131,9 @@ const PLAIN: Record<string, string> = {
 };
 const bare = (text: string) => text.replace(/\*\*/g, "");
 
-function Grid({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
-  return (
-    <div className="scroll">
-      <table>
-        <thead>
-          <tr>{head.map((h) => <th key={h}>{h}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={String(r[0])} className={String(r[0]).includes("Meko on") ? "ours" : ""}>
-              <th scope="row">{bare(String(r[0]))}</th>
-              {r.slice(1).map((c, i) => <td key={head[i + 1]}>{c}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+const Grid = ({ head, rows }: { head: string[]; rows: (string | number)[][] }) => (
+  <Rows head={head} rows={rows.map((r) => ({ key: String(r[0]), ours: String(r[0]).includes("Meko on"), cells: [bare(String(r[0])), ...r.slice(1)] }))} />
+);
 
 function Next({ b2 }: { b2: B2 }) {
   const look = b2.lookup;
@@ -218,22 +184,13 @@ function Own() {
         wrote down why: its limit left room for only 2 times noise (<a href="https://github.com/yugabyte/meko/pull/549">pull request #549</a>).
         We tried one guess of our own at what can make such noise: a limit on CPU time, as containers often have.
       </p>
-      <div className="scroll">
-        <table>
-          <thead>
-            <tr><th>Meko&rsquo;s test</th><th>With the CPU limit</th><th>Without it</th></tr>
-          </thead>
-          <tbody>
-            {site.own.map((r) => (
-              <tr key={`${r.test}-${r.cpus}`}>
-                <th scope="row">{OWN[`${r.test} ${r.cpus}`]}</th>
-                <td>{r.with} of {r.runs} failed</td>
-                <td>{r.without} of {r.runs} failed</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Rows
+        head={["Meko’s test", "With the CPU limit", "Without it"]}
+        rows={site.own.map((r) => ({
+          key: `${r.test}-${r.cpus}`,
+          cells: [OWN[`${r.test} ${r.cpus}`], `${r.with} of ${r.runs} failed`, `${r.without} of ${r.runs} failed`],
+        }))}
+      />
       <p>With their fix the test did not fail in 20 runs at half a CPU, and failed in all 20 at a quarter.</p>
       <p className="note">
         This is not the failure they saw: in their job one input went over the limit, here it never did and others did. That their CI had

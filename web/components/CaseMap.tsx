@@ -140,10 +140,11 @@ export function CaseMap({ view, you, proof, label }: { view: View; you: string |
       </svg>
       <ul className="legend">
         <li className="unit">One figure: one failed test in one agent&rsquo;s run</li>
-        <li><Sample aim={null} /> shrugs: no cause named yet</li>
-        <li><Sample aim={[400, 40]} /> points: failed after that file</li>
-        <li><i className="head said" /> waved away</li>
-        <li><i className="door" /> a failed test</li>
+        <li><Sample aim={null} /> shrugs: no cause<span className="wide"> named</span> yet</li>
+        <li><Sample aim={[400, 40]} /> points: failed after <span className="wide">the pump’s</span><span className="narrow">that</span> file</li>
+        <li><svg viewBox="-46 -118 92 124" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pump(0, 0, 1) }} /> the pump: the file they came after</li>
+        <li className="wide"><i className="head said" /> waved away</li>
+        <li className="wide"><i className="door" /> a failed test</li>
       </ul>
       {run && chosen && card ? (
         <div className="shrugcard" style={{ left: card.left, top: card.top }} role="status">

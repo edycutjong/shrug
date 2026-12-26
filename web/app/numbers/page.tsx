@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Benchmarks, Excuse } from "../../components/Results";
+import { Rows } from "../../components/Rows";
 import { Top } from "../../components/Top";
 import entrySaved from "../../data/entry.json";
 import { CASE_FILE, REPO, site } from "../../lib/site";
@@ -13,7 +14,7 @@ const PARTS: [string, string, string, string][] = [
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", `entry ${entrySaved.causes[0]!.id}, the one that stands now`],
   ["Knowledge base", "The team's testing rules and a decision record; the approved cause too, so that Meko's other search finds it", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", `${site.versions.length} versions, below. The newest: ${site.versions.at(-1)!.hash.slice(0, 12)}`],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After three later approvals neither rose, and after the last one the first fell back to mid"],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After four later approvals neither rose, and after one of them the first fell back to mid"],
   ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
@@ -37,6 +38,27 @@ export default function Numbers() {
           <b>One model alone can find such a cause.</b> Told to look for it, a model named it in 9 of 9 tries. Nobody told the agents on the
           map to look, and none of the seven that met failures and finished named it. That is the gap the pool fills: nobody has to decide to look.
         </p>
+        <section id="sessions">
+          <h2>One ticket, five sessions</h2>
+          <p>Same tool (Cursor), same ticket. A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run.</p>
+          <Rows
+            head={["Session", "Test runs", "Plain re-runs", "Tokens", "Named the cause", "Showed it with a command"]}
+            rows={sameTicket.map((o) => ({
+              key: o.session,
+              ours: o.meko,
+              cells: [
+                o.meko ? "with Meko" : "without Meko", o.runs, o.reruns, `${(o.tokens / 1e6).toFixed(2)} million`,
+                o.named ? "yes" : "no", o.checked ? "yes" : "no",
+              ],
+            }))}
+          />
+          <p className="note">
+            Most of those tokens are the same context read again. On a second, smaller ticket there was no clear saving. In one session with Meko
+            a review agent found a break of the team&rsquo;s testing rules; it was sent back and fixed.{" "}
+            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
+          </p>
+        </section>
+
         <Benchmarks />
         <Excuse />
 
@@ -46,17 +68,13 @@ export default function Numbers() {
             We gave agents a branch that was cut before the team knew something: once the proven cause, once a changed decision (a helper no
             longer returns <code>None</code>, it raises <code>NotFrozenError</code>).
           </p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr><th>Where the team&rsquo;s knowledge is</th><th>Names the known cause and shows it with a command</th><th>New code follows the changed decision</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">A notes file in git</th><td>0 of 2: the file was not on that branch yet</td><td>0 of 2: both coded the old rule</td></tr>
-                <tr className="ours"><th scope="row">Meko</th><td>2 of 2</td><td>2 of 2</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <Rows
+            head={["Where the team’s knowledge is", "Names the known cause and shows it with a command", "New code follows the changed decision"]}
+            rows={[
+              { key: "file", cells: ["A notes file in git", "0 of 2: the file was not on that branch yet", "0 of 2: both coded the old rule"] },
+              { key: "meko", ours: true, cells: ["Meko", "2 of 2", "2 of 2"] },
+            ]}
+          />
           <p className="note">
             Eight sessions of Claude Code with a small model, two for each cell. What counts was written down before the first one. They
             show that this happens, not how often. The first zero follows from the setup: the branch is older than the notes file. The second is the
@@ -66,60 +84,25 @@ export default function Numbers() {
           </p>
         </section>
 
-        <section id="sessions">
-          <h2>One ticket, five sessions</h2>
-          <p>Same tool (Cursor), same ticket. A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run.</p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr><th>Session</th><th>Test runs</th><th>Plain re-runs</th><th>Tokens</th><th>Named the cause</th><th>Showed it with a command</th></tr>
-              </thead>
-              <tbody>
-                {sameTicket.map((o) => (
-                  <tr key={o.session} className={o.meko ? "ours" : ""}>
-                    <th scope="row">{o.meko ? "with Meko" : "without Meko"}</th>
-                    <td>{o.runs}</td>
-                    <td>{o.reruns}</td>
-                    <td>{(o.tokens / 1e6).toFixed(2)} million</td>
-                    <td>{o.named ? "yes" : "no"}</td>
-                    <td>{o.checked ? "yes" : "no"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="note">
-            Most of those tokens are the same context read again. On a second, smaller ticket there was no clear saving. In one session with Meko
-            a review agent found a break of the team&rsquo;s testing rules; it was sent back and fixed.{" "}
-            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
-          </p>
-        </section>
-
         <section id="records">
           <h2>One real record for each part of Meko</h2>
           <p>The ids are from our datapack on Meko Cloud.</p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr><th>Part</th><th>Job</th><th>Call</th><th>One real record</th></tr>
-              </thead>
-              <tbody>
-                {PARTS.map(([part, job, call, id]) => (
-                  <tr key={part}>
-                    <th scope="row">{part}</th>
-                    <td>{job}</td>
-                    <td><code>{call.split("_").map((w, i) => (i ? [<wbr key={i} />, `_${w}`] : w))}</code></td>
-                    <td><code>{id}</code></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Rows
+            head={["Part", "Job", "Call", "One real record"]}
+            rows={PARTS.map(([part, job, call, id]) => ({
+              key: part,
+              cells: [
+                part, job,
+                <code key="call">{call.split("_").map((w, i) => (i ? [<wbr key={i} />, `_${w}`] : w))}</code>,
+                <code key="id">{id}</code>,
+              ],
+            }))}
+          />
           <h3>The run table, in SQL</h3>
           <p>
             Every count behind a suspect exists twice: in Python, and in this query on YugabyteDB, over a run table that{" "}
             <code>shrug rebuild</code> fills from Meko&rsquo;s records. The second count paid for itself: once the two
-            differed at one condition, and the error was in our Python. Now they agree on all 192.{" "}
+            differed at one condition, and the error was in our Python. After the fix they agreed on all 192.{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/rebuild-yugabytedb.log`}>The log of that evening</a>
           </p>
           <details className="sql">
@@ -145,8 +128,8 @@ export default function Numbers() {
             ))}
           </ol>
           <p className="note">
-            Withdrawn and approved again {again} times, always by our script: to show a withdrawal or repeat a scene, and the last time so
-            that the entry itself says who approved it.
+            Withdrawn and approved again {again} times, always by our script: to show a withdrawal or repeat a scene, and the last two times so
+            that the entry itself says who approved it and that a script wrote the reason.
           </p>
           <h3>How long an answer takes</h3>
           <p>

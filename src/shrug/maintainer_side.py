@@ -338,7 +338,7 @@ def do_why(number: int) -> int:
     p, e = c.pool, c.experiment
     say(f"Case {c.number} (version {c.version}, {c.state}): {c.title}")
     if c.because:
-        say(f"Why, in the maintainer's words: {c.because}")
+        say(memory.why_line(c))
     say(f"Pool: {p.get('runs')} runs, {p.get('failing_tests')} failing tests, score {p.get('score')}, "
         f"{p.get('as_good')} of {p.get('deals')} reshuffled piles as good. "
         f"Read from {p.get('from')}.")  # fmt: skip

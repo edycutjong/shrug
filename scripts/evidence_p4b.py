@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import json
 import statistics
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "evidence" / "p4b"
 P1B = ROOT / "evidence" / "p1b"
+CHAINS = ROOT / "evidence" / "spike" / "chains-freezegun.log"
 
 # The rows of the IDoFT list (https://github.com/TestingResearchIllinois/idoft, py-data.csv) for
 # https://github.com/spulec/freezegun with the category OD-Vic: a test that another test can break.
@@ -45,17 +45,24 @@ def plain(test: str) -> str:
 
 
 def listed() -> dict:
-    """How many of the tests on the research list failed here too, and belong to the proven cause."""
+    """How many of the tests on the research list failed here too, and what made them fail."""
     pattern = json.loads((P1B / "case-1.json").read_text("utf-8"))["pattern"]
     first = "tests/test_datetimes.py::test_min_and_max"
     case = {plain(t) for t, needs in pattern.items() if needs == [first]} | {plain(first)}
     pile = json.loads((ROOT / "web" / "data" / "pile.json").read_text("utf-8"))["runs"]
     failed = {t for r in pile for t in r["fails"]}
+    # "test | with 5/5 | without 0/5 | what ran": the guilty file and this one test, nothing in between
+    chains = [x.split(" | ") for x in CHAINS.read_text("utf-8").splitlines() if " | with " in x]
+    straight = {
+        t for t, w, wo, ran in chains
+        if (w, wo) == ("with 5/5", "without 0/5") and ran.split() == ["tests/test_utils.py", t]
+    }  # fmt: skip
     return {
         "listed": len(IDOFT),
         "failed_in_our_runs": sum(t in failed for t in IDOFT),
         "explained_by_case_1": sum(plain(t) in case for t in IDOFT),
-        "not_explained_by_case_1": [t for t in IDOFT if plain(t) not in case],
+        "broken_straight_by_the_same_file": [t for t in IDOFT if plain(t) not in case and t in straight],
+        "trace_back_to_the_same_file": sum(plain(t) in case or t in straight for t in IDOFT),
         "failed_here_with_variants": len(failed),
         "failed_here_variants_counted_once": len({plain(t) for t in failed}),
     }
@@ -110,25 +117,11 @@ def versions() -> list[dict]:
     return found
 
 
-def rules() -> dict:
-    """Sessions in evidence/p1b/before-after.md with at least one team rule broken, counted by script."""
-    count: Counter[tuple[str, bool]] = Counter()
-    for row in (P1B / "before-after.md").read_text("utf-8").splitlines():
-        cells = [c.strip() for c in row.strip("|").split("|")]
-        if len(cells) == 12 and cells[0].startswith("with"):
-            told = cells[0] in ("with Meko", "with Meko, cause approved")
-            count["told" if told else "not told", cells[9] != "none"] += 1
-    return {
-        k: {"sessions": count[k, True] + count[k, False], "broke_a_rule": count[k, True]}
-        for k in ("told", "not told")
-    }
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for name, made in {
         "idoft": listed(), "answer-times": {"answers": answers(), "searches": searches()},
-        "case-versions": versions(), "rules": rules(),
+        "case-versions": versions(),
     }.items():  # fmt: skip
         (OUT / f"{name}.json").write_text(json.dumps(made, indent=1) + "\n", "utf-8")
         print(name, json.dumps(made)[:900])

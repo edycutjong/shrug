@@ -80,4 +80,3 @@ Run the check before you rely on it: shrug check 1 --test tests/test_datetimes.p
 Same cause. Case 1 explains this failure. Checked just now: fails 3 of 3 times with it, 0 of 3 without.
 + grep '"because"' .shrug/cases/case-1.json
  "because": "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
-docker --context colima run --rm --label shrug -v  -v   bash -c   0.01s user 0.01s system 0% cpu 6.774 total

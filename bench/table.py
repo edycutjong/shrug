@@ -122,6 +122,8 @@ SAYS = {
 def why_not(text: str) -> str:
     if text.startswith("install"):
         return "it does not install"
+    if "pytest_timeout" in text:
+        return "its tests did not run in our setup: the timeout plugin we add does not load there"
     return "its tests do not run" if ": 0 of" in text else text.splitlines()[0][:80]
 
 

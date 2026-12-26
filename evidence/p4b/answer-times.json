@@ -12,9 +12,9 @@
   ]
  },
  "searches": {
-  "calls": 60,
+  "calls": 62,
   "median_ms": 1487.5,
-  "p95_ms": 3713,
+  "p95_ms": 3321,
   "max_ms": 4318
  }
 }
