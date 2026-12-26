@@ -30,7 +30,7 @@ const read = unstable_cache(
       causes: causes.map((r) => ({ id: r.id, text: (r.data ?? "").slice(0, 1500) })),
     };
   },
-  ["meko-shared-causes-v1"],
+  ["meko-shared-causes", process.env.VERCEL_DEPLOYMENT_ID ?? "local"],
   { revalidate: SIX_HOURS },
 );
 
