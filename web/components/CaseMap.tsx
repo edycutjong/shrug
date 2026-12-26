@@ -160,7 +160,7 @@ export function CaseMap() {
             <g>
               <circle className="ring" cx={map.pump.x} cy={map.pump.y - 34} r="40" />
               <g className="pumped" dangerouslySetInnerHTML={{
-                __html: pump(map.pump.x, map.pump.y, 0.78) + plate(map.pump.x, map.pump.y + 6, "tests/test_utils.py", 14),
+                __html: pump(map.pump.x, map.pump.y + 4, 0.98) + plate(map.pump.x, map.pump.y + 10, "tests/test_utils.py", 17),
               }} />
             </g>
           ) : null}
