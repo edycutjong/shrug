@@ -28,6 +28,7 @@ Method and thresholds fixed before the first run ([`docs/method.md`](docs/method
 
 - **The next agent** (48 sessions, one small model, the open-source Meko run locally): with no team memory 9 of 16 named the cause and 2 of 16 showed it with a command; with the same text in a file in git, 12 and 7; with Meko, 11 and 8. **The file wins on naming.** Agents with no memory waved a failure away with nothing shown in 8 sessions of 16; with the file 2, with Meko 4.
 - **Search:** on these texts Meko's search did **not** beat PostgreSQL full-text search (the right cause first for 42 of 66 failures against 51). So we don't say "found by meaning".
+- **"Not my change":** on 33 verdicts from 11 changes (5 real breaks, 6 innocent), re-running waved through 15 of 15 real breaks and "it fails on main too" 12. `shrug excuse` waved through 7, blamed 0 of 18 innocent changes and gave no answer 11 times. Each wave-through is explained in the table's notes: 3 are a mistake in our own list, 3 a blind spot we wrote down beforehand.
 - **A strong model alone,** told to look, finds this kind of cause cheaply. Shrug's gain is that the next agent doesn't have to.
 
 ## How it works
