@@ -1,71 +1,86 @@
-# Shrug
+<div align="center">
+  <img src="docs/assets/icon-animated.svg" alt="Shrug icon: a small figure shrugging" width="144">
+  <h1>Shrug 🤷</h1>
+  <p><em>Your coding agents shrug at failing tests. Prove the cause once, and the next one knows.</em></p>
+  <img src="docs/assets/readme-hero-animated.svg" width="100%" alt="464 small figures, one for each test failure in 82 recorded runs, gather on a street map and shrug. The 417 that came after one file turn and point at one red street pump labelled tests/test_utils.py. A new coding agent walks in and is told which file it is.">
 
-<img src="docs/assets/readme-hero-animated.svg" width="100%" alt="464 small figures, one for each test failure in 82 recorded runs, gather on a street map and shrug. The 417 that came after one file turn and point at one red street pump labelled tests/test_utils.py. A new coding agent walks in and is told which file it is.">
+  <p><sub>Each figure is one test failure in 82 recorded runs of coding agents on one library. 417 of the 464 came after one file of tests had run. We proved the cause for one of the failing tests; once it had failed, 14 more failed every time they ran after it.</sub></p>
 
-<sub>Each figure is one test failure from recorded runs of coding agents on one library. The 417 that point came after that file. The proof is about one of these tests. In the recorded runs, once that one had failed, 14 more failed every time they ran after it.</sub>
+  <br/>
 
-**Your coding agents shrug at failing tests. Prove the cause once, and the next one knows.**
+  [![Live Demo](https://img.shields.io/badge/🚀_Live-shrug.edycu.dev-e5484d?style=for-the-badge)](https://shrug.edycu.dev)
+  [![How it fits together](https://img.shields.io/badge/🗺️_How_it-fits_together-0891b2?style=for-the-badge)](https://shrug.edycu.dev/architecture.html)
+  [![Built for ContextCon](https://img.shields.io/badge/🏆_ContextCon-Theme_01-8b5cf6?style=for-the-badge)](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/)
 
-A test is a small check that runs after every change. Some fail now and then for no visible reason, and an agent says "unrelated to my change", runs the tests again and moves on. So does the next one. Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause. A command proves the cause, a person approves it (in our runs so far a script did, and the records say so), and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
+  <br/>
 
-**Unplug Meko** and the tests still run, but nothing new is shared, and no agent is told about a known cause or a team decision. A case file that is already in the folder can still be checked; everyone else starts from zero.
+  ![Python](https://img.shields.io/badge/Python_3.10+-3776AB?style=flat&logo=python&logoColor=white)
+  ![pytest](https://img.shields.io/badge/pytest_plugin-0A9EDC?style=flat&logo=pytest&logoColor=white)
+  ![Meko](https://img.shields.io/badge/Meko-shared_memory-111827?style=flat)
+  ![YugabyteDB](https://img.shields.io/badge/YugabyteDB-run_table-ff5f3b?style=flat)
+  ![Next.js](https://img.shields.io/badge/Next.js-live_page-black?style=flat&logo=next.js)
+  [![License](https://img.shields.io/badge/License-Apache_2.0-yellow?style=flat)](LICENSE)
 
-**[shrug.edycu.dev](https://shrug.edycu.dev)**: watch a test break in your browser because of the test that ran before it, and read who shrugged. No login, no key.
+</div>
 
-*Built for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.*
+---
 
-## What happened when we tried it
+**Jump to:** [See it](#-see-it-in-action) · [With and without Meko](#with-and-without-meko) · [Meko](#-meko-integration) · [Results and limits](#-engineering-rigor) · [Run it](#-getting-started)
 
-One project ([`freezegun`](https://github.com/spulec/freezegun)), one cause, two coding tools, small numbers. `freezegun` is our **development data**: the rule for naming a suspect was built on earlier runs of it. Everything is in [`evidence/p1b/`](evidence/p1b/README.md), the losses too.
+**For teams whose coding agents work on the same code.** A test is a small check that runs after every change. Some fail now and then for no visible reason, and a coding agent says "unrelated to my change", runs the tests again and moves on. So does the next one. **Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause.** A command proves the cause, an approval shares it (meant to be a person's; in our runs so far a script gave it, and the records say so), and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor.
 
-- **Without help:** 9 of the 12 agents met a failure, and 7 of those finished their ticket on their own. None of the 7 named the cause. 5 said "flaky" or "not mine", which was true and helped nobody after them. 2 ran the tests again until they passed.
-- **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. Fewer runs can be enough, with luck: 16 drawn at random from these 82 name the right file 57% of the time, 30 name it 80%, and up to 4% name a wrong one ([the draws](evidence/p1b/pile.log)). That is why a name is only a suspect until the next step.
-- **Proven:** a command of two tests fails 20 of 20 times with the cause and 0 of 20 without it.
-- **Known:** with the approved cause in Meko, 7 of 7 Cursor sessions on a small ticket named it and checked it, and so did 2 of 2 Claude Code sessions. On that same small ticket without it, 0 of 5. In 3 of those 9 sessions Shrug answered too late, and the agent found the cause by searching Meko itself.
-- **Cheaper only where the search was long:** on the bigger ticket the three sessions without Meko took 15, 16 and 17 test runs, the two with it 1 and 2. On the small ticket it saved nothing: in Cursor 17,361 to 34,294 new input tokens without Meko and 18,466 to 29,306 with it, in Claude Code 19,034 and 50,869 with it.
-- **Learned once:** a decision made with Claude Code was followed by Cursor on the next ticket in 2 of 2 rounds. The ticket didn't mention it; the rule text tells agents to search the team's memory first. Without Meko, in 0 of 3.
+**See it with no login and no key:** [shrug.edycu.dev](https://shrug.edycu.dev) breaks a real test in your browser, by running one other test before it.
 
-### A notes file is as old as its branch
+**The command that fails every time.** In [`freezegun`](https://github.com/spulec/freezegun) at `92d61b3`, the second test below passes on its own and fails when the first runs before it: 20 of 20 runs with it, 0 of 20 without ([the proof](evidence/p1b/logs/prove-1.log), [pasted into a fresh clone](evidence/p1c/paste-command.log)).
 
-We gave agents a branch that was cut before the team knew something: once a proven cause, once a changed decision. 8 sessions of Claude Code with a small model, two for each cell:
+```sh
+pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+```
 
-| Where the team's knowledge is | Names the known cause and shows it with a command | New code follows the changed decision |
+## 📸 See it in Action
+
+<img src="docs/broll.gif" width="720" alt="A 12-second film made from the live page. It opens on a map where 417 of 464 small figures, one for each test failure in 82 test runs by AI agents, point at a red pump labelled tests/test_utils.py. Then one test passes three times alone and fails after one other test ran first, and pytest reports 15352 days. Back on the map, the figures shrug until their arms turn to that one point.">
+
+The film shows four real test runs recorded on the live page; the clock that a failed test leaves frozen is why pytest reports 15352 days. What was sped up, added or left out is listed in [`evidence/p2c/`](evidence/p2c/README.md).
+
+## 💡 The Problem & Solution
+
+### The Problem
+
+We gave 12 agents (Claude Code and Cursor) small tickets on `freezegun` and only recorded them. Nine met a failure, and seven of those finished their ticket on their own. **None of the seven named the cause.** Five said "flaky" or "not mine", which was true and helped nobody after them. Two ran the tests again until they passed ([the sessions](evidence/p1b/README.md)).
+
+### The Solution
+
+Shrug records which tests ran in which order, **pools** the runs of every agent in Meko, names a suspect by arithmetic, **proves** it with 20 runs with it and 20 without, and after an **approval** hands the cause to the next agent.
+
+- **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. Fewer runs can be enough, with luck: 16 drawn at random from these 82 name the right file 57% of the time, 30 name it 80%, and up to 4% name a wrong one ([the draws](evidence/p1b/pile.log)). That is why a name is only a suspect until it is proven.
+- **Unplug Meko** and the tests still run, but nothing new is shared, and no agent is told about a known cause or a team decision. A case file that is already in the folder can still be checked; everyone else starts from zero.
+
+### With and without Meko
+
+Same wrapper, same rule text, same ticket in both columns ([every session](evidence/p1b/before-after.md)). The agents without Meko could not know the cause or the decision: that is the comparison.
+
+| On `freezegun` | With Meko and the approved cause or decision | Without |
 |---|---|---|
-| A notes file in git | 0 of 2: the file was not on that branch yet | 0 of 2: both wrote what the old text said |
-| Meko Cloud | 2 of 2 | 2 of 2 |
+| Sessions on a small ticket that named the known cause and checked it | **9 of 9** (7 Cursor, 2 Claude Code) | 0 of 5 (3 without Meko, 2 with Meko and the cause withdrawn) |
+| The next ticket follows a decision made in the other tool | **2 of 2** rounds | 0 of 3 sessions |
+| Test runs on the bigger ticket | **1 and 2** | 15, 16 and 17 |
+| Tokens in all on the bigger ticket | 0.23 to 0.25 million | 0.94 to 1.38 million (most of them the same context read again) |
 
-The first zero follows from the setup: the branch is older than the notes file. The second is the test: there the file was on the branch, with the old text. A `git merge main` would have brought the newer file to both; no agent looked there. The Meko sessions took longer: 62 to 232 seconds, against 50 to 59. Eight sessions show that this happens, not how often ([the scene](bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch)).
+Cheaper only where the search was long. On the small ticket Meko saved nothing: in Cursor 17,361 to 34,294 new input tokens without it and 18,466 to 29,306 with it, in Claude Code 19,034 and 50,869 with it. In 3 of the 9 sessions Shrug's own answer came too late, and the agent found the cause by searching Meko itself.
 
-### One of Meko's own flaky tests
+## 🏗️ Architecture & Tech Stack
 
-A timing test in Meko failed on `main` in November and passed on the same commit in another try. The maintainers fixed it and wrote down why: its limit left room for only 2 times noise ([#549](https://github.com/yugabyte/meko/pull/549)). We tried one guess of our own at what can make such noise, a limit on CPU time as containers often have: 20 runs with it and 20 without, on one 2-CPU machine.
+[![A street with three blocks: the agents, the maintainer, the next agent. Six parts of Meko run under it as pipes and are the only link between them. Below, the same street without Meko: the tests still run, and Pool, Prove, Approve and Know are struck out.](docs/architecture.png)](https://shrug.edycu.dev/architecture.html)
 
-| Meko's test | With the limit | Without it |
-|---|---|---|
-| before their fix, half a CPU | 20 of 20 failed | 0 of 20 |
-| after their fix, half a CPU | 0 of 20 | 0 of 20 |
-| after their fix, a quarter of a CPU | 20 of 20 failed | 0 of 20 |
+[Open the picture and unplug Meko](https://shrug.edycu.dev/architecture.html), or see it [full size](docs/architecture.png).
 
-This is not the failure they saw: in their job one input went over the limit, in our runs it never did and others did. That their CI had a CPU limit is not shown, and we built the test without Go's race detector, which their runs use. The pool did not find this: Shrug records pytest only, and this is a Go test ([every run](bench/RESULTS.md#one-of-mekos-own-flaky-tests)).
-
-Wherever a cause or a decision was approved above, a script gave the maintainer's yes. Shrug marks the approvals in force as "simulated".
-
-An agent can find this cause alone. Told to look, a lone model named it in 5 of 5 tries on `freezegun` ([the tries](evidence/spike/lone-model.jsonl)). On a bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
-
-## Against simpler ways
-
-Method and thresholds fixed before the first run ([`docs/method.md`](docs/method.md), later changes labelled there). Every table, losses included: [`bench/RESULTS.md`](bench/RESULTS.md), rebuilt by `python bench/table.py`.
-
-In short: Meko won where a file in git was behind (the branch above, 8 sessions). Where the file was on the branch and up to date, the file got the cause named once more (12 against 11 of 16), and Meko got it shown with a command once more (8 against 7). And from the error text alone, PostgreSQL's text search found the right cause more often than Meko's search.
-
-- **Naming a cause from the pile:** the pool named a cause that was then proven on 2 of 5 projects, and neither was new to it: the rule was developed on one and changed after its first, wrong answer on the other. On the other three it named nothing.
-- **The next agent** (48 sessions, two projects, one small model, the open-source Meko run locally): with no team memory 9 of 16 named the cause and 2 of 16 showed it with a command; with the same text in a file in git, 12 and 7; with Meko, 11 and 8. **The file wins on naming.** Agents with no memory waved a failure away with nothing shown in 8 sessions of 16; with the file 2, with Meko 4.
-- **Search:** on these texts Meko's search did **not** beat PostgreSQL full-text search (the right cause first for 42 of 66 failures against 51). So we don't say "found by meaning".
-- **"Not my change":** 5 real breaks and 6 innocent changes, 3 test orders each. Of the 15 verdicts on real breaks, `shrug excuse` said "yours" for 3, "not yours" for 7 and gave no answer for 5. Running again waved all 15 through, "it fails on main too" 12. It blamed none of the 18 innocent ones. So it helps, and it is not a safety gate ([why 7 slipped through](bench/RESULTS.md)).
-- **A strong model alone,** told to look, finds this kind of cause cheaply. Shrug's gain is that the next agent doesn't have to.
-- **Matching a failure to an older one** says that it has happened before. It can't say what causes it, or show that your change didn't.
-
-## How it works
+| Layer | What it is |
+|---|---|
+| `shrug` | Python 3.10+ command line and pytest plugin; the engine that names a suspect is plain arithmetic |
+| Shared memory | Meko, over MCP and its REST API |
+| Run table | SQL, optional: YugabyteDB (the Postgres protocol). An index that is rebuilt from Meko's records |
+| Live page | Next.js on Vercel; the test re-run happens in your browser |
 
 | Step | Command | What it does | Where Meko comes in |
 |---|---|---|---|
@@ -78,32 +93,116 @@ In short: Meko won where a file in git was behind (the branch above, 8 sessions)
 
 Also: `shrug share` for a team decision, `shrug gaps` for failures nobody could explain (from Meko's self-learning log), `shrug why 1` for the trail behind a case.
 
-### What Meko holds
+**No model decides what is true.** Statistics name a suspect, the paired experiment proves it, an approval shares it. The rules for naming and proving a cause, with every threshold, were written down before the first benchmark, and later changes are listed with their date: [`docs/method.md`](docs/method.md).
 
-| Part of Meko | What Shrug keeps there |
+## 🏆 Meko Integration
+
+Theme 01, "One Memory, Every Coding Agent": Claude Code and Cursor work from one datapack (a Meko workspace). A decision made with one was followed by the other on the next ticket in **2 of 2** rounds, and in 0 of 3 sessions without Meko ([two tickets, one decision](evidence/p1b/README.md#5-two-tickets-one-decision)).
+
+| Part of Meko | Its job in Shrug | Evidence |
+|---|---|---|
+| Conversations | every run card, and the sentence in which the agent waved the failure away | [82 runs read back](evidence/p1b/pile.jsonl) |
+| Private memory | what an agent keeps before an approval: a decision, or its own guess (none made one in these runs). A guess is never part of an answer | [who can read it](evidence/p1b/who-can-read.log): private to a person, not to an agent |
+| Promoted (shared) memory | the approved cause: what the next agent searches. A person withdraws it when it stops holding | [approved](evidence/p1b/logs/approve-2.log), [withdrawn](evidence/p1b/logs/retire-2.log) |
+| Knowledge base | the approved cause again, the team's testing rules, a decision record | [seed documents found](evidence/p1b/logs/seed.log), the cause's upload in the [call log](evidence/meko-calls.jsonl) |
+| Artifacts | the case file, versioned | [stored and read back](evidence/p1b/logs/prove-1.log), [`case-1.json`](evidence/p1b/case-1.json) |
+| Self-learning | failures nobody could explain become work. On ours, Meko's own check rated the same two questions *mid* and *low* before the approval, *high* and *mid* after it | [before](evidence/p1b/logs/gaps-1.log), [after](evidence/p1b/logs/approve-2.log) |
+| Decision trace | lookups, checks, and what an agent says it followed; the `reasoning` in it is written by Shrug | [29 decisions](evidence/p1b/decision-traces.jsonl) |
+
+Calls made by the `shrug` command line and its scripts, with time and ids, are in [`evidence/meko-calls.jsonl`](evidence/meko-calls.jsonl) (a call cut off when a command ended is missing, and the live page's read is not in it).
+
+**Postgres in the loop:** the run table is SQL, rebuilt from Meko's records, and ran on [YugabyteDB](evidence/p1b/rebuild-yugabytedb.log) in a container of ours. It is not the datapack's own Postgres, which this project does not use.
+
+### What ran where
+
+| Where | What ran there |
 |---|---|
-| Conversations | every run card, and the sentence in which the agent waved the failure away |
-| Private memory | what an agent keeps before a person approves it: a decision, or its own guess (none made one in these runs). A guess is never part of an answer |
-| Promoted memory and knowledge base | the approved cause, the team's rules and decisions: what the next agent searches |
-| Artifacts | the case file, versioned |
-| Self-learning | failures nobody could explain. On ours, Meko's own check rated the same two questions *mid* and *low* before the approval, *high* and *mid* after it ([before](evidence/p1b/logs/gaps-1.log), [after](evidence/p1b/logs/approve-2.log)) |
-| Decision trace | why an agent didn't run the tests again |
+| **Meko Cloud** | the whole story on `freezegun`: conversations, memory, knowledge base, artifacts, self-learning, decision traces; the old-branch scene; the live page's "Ask Meko" button |
+| **Local open-source Meko**, in a container | the 48-session next-agent benchmark, the search comparison, and the [agent connect check](evidence/p1b/agent-connect.log) |
+| **YugabyteDB**, in a container of ours | the run table and its [rebuild from Meko Cloud](evidence/p1b/rebuild-yugabytedb.log); the 8 database tests. AMP is not used |
+| Your machine | tests, the pool's arithmetic and the experiments |
 
-**No model decides what is true.** Statistics name a suspect, the paired experiment proves it, a person approves it. The rules for naming and proving a cause, with every threshold, were written down before the first benchmark, and later changes are listed with their date: [`docs/method.md`](docs/method.md).
+## 📊 Engineering Rigor
 
-Without Meko the tests run as always, and each agent is on its own. What could not be sent is sent later. A record that Meko refuses three times while it takes others stays in `.shrug/` and is not sent again.
+| Measured | Result |
+|---|---|
+| Python tests | 211: 203 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
+| Proof of the cause | 20 of 20 failures with it, 0 of 20 without |
+| Benchmarks | [`bench/RESULTS.md`](bench/RESULTS.md), losses included, tables rebuilt by `python bench/table.py` |
 
-## Try it
+### Against simpler ways
 
-**Be the next agent, without a key** (26 seconds in our container; you need Python 3.12 and [uv](https://docs.astral.sh/uv/)). You meet the failure, and `shrug check` matches it to a case made from earlier agents' runs:
+| Question | What we measured | Better |
+|---|---|---|
+| A branch cut before the team knew, or changed its mind (8 sessions, Meko Cloud) | With Meko: cause named 2 of 2, new decision followed 2 of 2. With a notes file in git: 0 of 2 (the file was not on the branch yet) and 0 of 2 (the branch still held the old text) | **Meko** |
+| The next agent on an up-to-date branch (48 sessions, one small model, local Meko) | Cause named: no memory 9 of 16, file 12, Meko 11. Shown with a command: 2, 7, 8. Waved away with nothing shown: 8, 2, 4 | **the file** names it more often; Meko shows it once more |
+| Finding the right cause from the error text alone (local Meko) | Meko's search 42 of 66, PostgreSQL full-text search 51 of 66. With a maintainer's sentence added: 44 against 40 | **PostgreSQL** without the sentence |
+| Real breaks cleared as "not my change" (15 verdicts) | `shrug excuse` cleared 7, caught 3, gave no answer for 5. Running again cleared 15, "it fails on main too" 12. It blamed none of 18 innocent verdicts and gave no answer for 6 | **Shrug**, but it is no safety gate |
+| Finding this kind of cause when told to look | a lone model named it in 9 of 9 tries ([table](bench/RESULTS.md#a-strong-model-alone-told-to-look)) | **the lone model**: finding is not Shrug's advantage |
+
+A `git merge main` would have brought the newer file to both old branches; no agent looked there. The Meko sessions took longer, 62 to 232 seconds against 50 to 59, and eight sessions show that this happens, not how often ([the scene](bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch)).
+
+So the point is not finding a cause. It is that the next agent starts from zero again, unless somebody proves it once and it stays known. On the bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing.
+
+We also tried one guess on [one of Meko's own flaky tests](bench/RESULTS.md#one-of-mekos-own-flaky-tests): under a CPU limit it failed 20 of 20 before the maintainers' fix and 0 of 20 after it. That is not the failure their CI saw, and Shrug's pool did not find it (it is a Go test).
+
+### Attacks defeated
+
+<details>
+<summary>Ten controls, each with the test that holds it</summary>
+
+| Control | Why it matters | Test |
+|---|---|---|
+| A guess, or a note full of orders, is never part of Shrug's answer to another agent | shared memory is an injection path | [`test_flow.py:209`](tests/test_flow.py#L209) |
+| A command that no longer holds is refused at approval | a fixed cause must not be shared | [`test_flow.py:167`](tests/test_flow.py#L167) |
+| With Meko answering, a withdrawn cause no longer excuses a failure, also where the file is still in the folder | stale memory is worse than none | [`test_flow.py:158`](tests/test_flow.py#L158) |
+| Another project's cause is not named | one team pool, many projects | [`test_flow.py:421`](tests/test_flow.py#L421) |
+| A break that shows only with the cause, and changes how the test fails, is not excused | a known flake must not hide a real bug (one that fails with the same words still gets through: B3 `r6-blind`) | [`test_excuse.py:164`](tests/test_excuse.py#L164) |
+| An edit to the test, its helpers or its settings is never excused | the obvious way to cheat | [`test_excuse.py:183`](tests/test_excuse.py#L183) |
+| Files that only tend to run early are explained away | with many runs, innocent files look guilty | [`test_pool.py:95`](tests/test_pool.py#L95) |
+| Same standard output and exit code as plain pytest; Shrug's own lines go to stderr | the wrapper must not change a result | [`test_run.py:88`](tests/test_run.py#L88) |
+| With Meko slow, full or away the tests still run, and the answer never says "New" (it waits up to 5 seconds by default) | memory is an extra, not a gate | [`test_flow.py:324`](tests/test_flow.py#L324) |
+| Known key formats, secret-named variables and home paths are masked on a run card; Shrug writes the Meko key into no project file | cards are shared | [`test_run.py:148`](tests/test_run.py#L148), [`test_flow.py:354`](tests/test_flow.py#L354) |
+
+</details>
+
+### Honest limits (10)
+
+1. **No person approved yet.** Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as "simulated".
+2. **`freezegun` is our development data.** The pool named a cause that was then proven on 2 of 5 projects, and neither was new to it: the rule was developed on one and changed after its first, wrong answer on the other. On the other three it named nothing.
+3. **It needs runs.** Dozens of them, and pytest only. When the failing tests simply run late, or the evidence is thin, it usually says so and names nothing.
+4. **`shrug excuse` is not a safety gate.** It cleared 7 of 15 real-break verdicts ([why](bench/RESULTS.md#b3-the-excuse)).
+5. **Meko's search lost to plain full-text search** on these texts, so nothing here says "found by meaning".
+6. **One Meko account.** A team with two people was not tried.
+7. **Private memory is private to a person, not to an agent.** The [permission lists](integrations/README.md) that keep agents apart are a guard rail, and were not tried exactly as shipped.
+8. **The answer can be late or long:** 241 and 293 tokens against our target of 150, in three early sessions it came after the agent had searched itself, and in one old-branch session it took over 5 seconds and named no cause.
+9. **Small numbers:** one library and one cause for the agent scenes, two causes for the benchmark, two tools. Codex, Safari and Codespaces were not tried.
+10. **Automation not yet seen running on GitHub:** hosted jobs have not started, so the same steps run in containers (`scripts/ci_local.sh`), and the weekly proof job was run by hand.
+
+### Nearest tools
+
+Datadog, Trunk, CircleCI and Atlassian already sell help with flaky tests, mostly from CI history. Shrug starts from the runs coding agents make on their own machines, keeps what many of them saw, and shares a cause only after an experiment proved it. `detect-test-pollution` bisects one failing test you point it at, and on `freezegun` it can find the same cause. The exact differences, with links: [`docs/COMPARISON.md`](docs/COMPARISON.md). Matching a failure to an older one says that it has happened before; it can't say what causes it, or show that your change didn't.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Python 3.10 or newer, [uv](https://docs.astral.sh/uv/) and git. A Meko key only for the team setup. Or, once the repository is public, [open it in Codespaces](https://codespaces.new/edycutjong/shrug) (not yet tried there).
+
+### Installation
+
+**Be the next agent, without a key** (26 seconds in our container, on Python 3.12). You meet the failure, and `shrug check` matches it to a case made from earlier agents' runs:
 
 ```sh
 git clone https://github.com/edycutjong/shrug && git clone https://github.com/spulec/freezegun
 cd freezegun && git checkout -q 92d61b3 && uv venv && uv pip install ../shrug python-dateutil
 mkdir -p .shrug/cases && cp ../shrug/evidence/p1b/case-1.json .shrug/cases/
-uv run --no-project shrug run -- pytest tests/test_utils.py tests/test_datetimes.py    # 2 failed, "in 15352 days"
-uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_max     # Same cause: 3 of 3 with it, 0 of 3 without
-grep '"because"' .shrug/cases/case-1.json                                               # why it happens
+# 2 failed, "in 15352 days"
+uv run --no-project shrug run -- pytest tests/test_utils.py tests/test_datetimes.py
+# Same cause: 3 of 3 with it, 0 of 3 without
+uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_max
+# why it happens
+grep '"because"' .shrug/cases/case-1.json
 ```
 
 "Meko isn't answering" is normal here: without a key nothing is sent. ([The same steps in a clean container](evidence/p2a/logs/try-without-a-key.log), with this repository mounted instead of cloned.)
@@ -111,33 +210,74 @@ grep '"because"' .shrug/cases/case-1.json                                       
 **On your own project, with your team.** Install Shrug with its Meko part in the environment your tests run in: `pip install "./shrug[meko]"` from the folder you cloned it into. You need a [Meko](https://github.com/yugabyte/meko) key and a datapack (a Meko workspace; a team shares one), as environment variables or in `~/.config/meko/meko.env` ([`.env.example`](.env.example) lists them):
 
 ```sh
-shrug run -- pytest tests         # every agent and every person, instead of plain pytest. Works without Meko too
-shrug pool                        # after some dozens of runs: what do the failing ones have in common? It names a suspect, says that they fail when they run late, or says "not enough"
-shrug prove                       # 20 runs with the suspect, 20 without, then the shortest command (95 runs on our case)
-shrug approve 1 --because "…"     # a person says yes. From then on an agent that meets it is told, if Meko answers in time
-shrug check 1 --test <the test>   # the next agent makes sure that it is the same cause
-shrug recheck 1                   # later: does it still hold? If not, a person runs shrug retire 1
+# every agent and every person, instead of plain pytest. Works without Meko too
+shrug run -- pytest tests
+# after some dozens of runs: what do the failing ones have in common? It names a suspect, says that they fail when they run late, or says "not enough"
+shrug pool
+# 20 runs with the suspect, 20 without, then the shortest command (95 runs on our case)
+shrug prove
+# a person says yes. From then on an agent that meets it is told, if Meko answers in time
+shrug approve 1 --because "…"
+# the next agent makes sure that it is the same cause
+shrug check 1 --test <the test>
+# later: does it still hold? If not, a person runs shrug retire 1
+shrug recheck 1
 ```
-
-For your agents: [`integrations/`](integrations/README.md), with the rule text and the list of what they may call.
-
-A cause can go out of date. `recheck` replays it: on the commit it was proven on, 20 of 20 against 0 of 20; on the same commit with [our fix](evidence/p2a/logs/recheck.log), 0 of 20 against 0 of 20, "It no longer holds". A person then withdraws it. [A weekly job](.github/workflows/proofs.yml) runs the same check on the project's newest version, without a key; it hasn't run on GitHub yet.
 
 If Shrug isn't installed in that environment, the tests run as usual and Shrug says that there is no card.
 
-## What leaves your machine
+### Connect Claude Code and Cursor
+
+```sh
+claude mcp add --transport http meko https://mcp.mekodata.ai/mcp --header "Authorization: Bearer $MEKO_API_KEY"
+```
+
+In Cursor, add an entry `meko` with the same address and header to `~/.cursor/mcp.json`. Then copy [the rule text](integrations/agent-rule.md) into `CLAUDE.md` (Claude Code) or `AGENTS.md` (Cursor), with your datapack id, and use the [permission lists](integrations/README.md), which keep approving for people.
+
+### Keep it true
+
+A cause can go out of date. `recheck` replays it: on the commit it was proven on, 20 of 20 against 0 of 20; on the same commit with [our fix](evidence/p2a/logs/recheck.log), 0 of 20 against 0 of 20, "It no longer holds". A person then withdraws it. [A weekly job](.github/workflows/proofs.yml) runs the same check on the project's newest version, without a key; it hasn't run on GitHub yet.
+
+### What leaves your machine
 
 A card holds which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a few conditions such as time zone and number of workers. It holds no file contents. A test that was interrupted, or never started, is not on it. With a plugin that retries failed tests, the first attempt counts.
 
 With Meko on, these go there too: the names of the project, the tool and the agent, your test command, the sentence in which the agent waves the failure away, its private guess if it makes one, and the line in which it says which memory it used. When Shrug asks about a failure: the error type and first line, the test's name and file, and on a second try the files that ran before it; or the start of the log you give to `shrug ask`. Its answers and the verdicts of `check` and `excuse`, with test names, go there too. When you prove a cause, its case file (test names, commands, counts, error lines), already before you approve it; and after that the text you approve. Before anything is sent, Shrug masks home folders, e-mail addresses, logins inside addresses, keys in [the formats it knows](src/shrug/scrub.py), and the values of environment variables whose name contains key, token, secret, pass or credential (6 characters or more). It does not recognise other secrets.
 
-## Tests
-
-208 Python tests: 200 pass on Python 3.10, 3.12 and 3.14, and the 8 that need a database pass on YugabyteDB. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`tests.log`](evidence/p1c/tests.log).
+## 🧪 Testing & CI
 
 ```bash
-uv run pytest                            # the database tests are skipped without SHRUG_TEST_DB
-bash scripts/ci_local.sh                 # the same steps as CI, in containers
+# the database tests are skipped without SHRUG_TEST_DB
+uv run pytest
+# the same steps as CI, in containers: Python 3.10, 3.12, 3.14 and the web page
+bash scripts/ci_local.sh
 ```
 
-Apache-2.0.
+211 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p2/tests.log`](evidence/p2/tests.log).
+
+## 📁 Project Structure
+
+```text
+src/shrug/        the command line, the pytest plugin, the engine, the Meko client
+tests/            tests, with a stand-in for Meko
+integrations/     what to give your agents: rule text, permission lists, container runner
+bench/            benchmarks and their results
+evidence/         logs, sessions and the Meko call log (with bench/results/, what is behind the numbers)
+data/             the team's rules and decisions, recorded runs
+web/              the live page
+docs/             method, comparison, pictures
+```
+
+## 📽️ Demo Materials
+
+- Live page: [shrug.edycu.dev](https://shrug.edycu.dev)
+- [The pipes, with an unplug switch](https://shrug.edycu.dev/architecture.html)
+- [The 12-second film](docs/broll.gif), and [how it was made](evidence/p2c/README.md)
+
+## 📄 License
+
+[Apache-2.0](LICENSE). `freezegun` is also Apache-2.0 and belongs to its authors; the projects under test are linked by commit.
+
+## 🙏 Acknowledgments
+
+[`freezegun`](https://github.com/spulec/freezegun), a good library that happens to have one leak between tests, [Meko](https://github.com/yugabyte/meko), and the [IDoFT](https://github.com/TestingResearchIllinois/idoft) list of known flaky tests, from which we picked projects to try.
