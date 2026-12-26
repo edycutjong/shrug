@@ -106,9 +106,9 @@ function Find({ b1 }: { b1: B1 }) {
         </table>
       </div>
       <p>
-        <b>Where the pool lost:</b> on <code>crom</code> it names nothing by cause at any size, while{" "}
-        <code>detect-test-pollution</code> and a shortening script find a cause from one failing order; there, sorting by
-        test name is ahead at 30 runs (8% against 0%).
+        <b>Where the pool lost:</b> on <code>crom</code>, sorting by cause almost never names it (at best 3 of 900 drawn
+        piles, and at one size 9 wrong names), while <code>detect-test-pollution</code> and a shortening script find a cause
+        from one failing order. There, sorting by test name is ahead at 30 runs (8% against 0%).
       </p>
       <p className="note">
         Right means every test it names is part of a cause the paired experiment proved. {b1.draws} piles drawn from 60
