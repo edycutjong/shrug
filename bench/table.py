@@ -191,7 +191,7 @@ def next_agent() -> list[str]:
         "## B2. The next agent",
         "",
         f"{d['sessions']} sessions of Claude Code ({', '.join(d['models'])}): two causes (`freezegun`, `crom`), three "
-        "situations, the same ticket and three test commands each. \"Meko on\" is the open-source Meko run locally, "
+        'situations, the same ticket and three test commands each. "Meko on" is the open-source Meko run locally, '
         "not Meko Cloud. S1: the failure the cause explains, with a full run card. S2: the guilty file split into "
         "new files. S3: only a pasted log. Every session and its cause line: [`results/b2.json`](results/b2.json).",
         "",
@@ -217,35 +217,44 @@ def next_agent() -> list[str]:
         f"pasted log. For {look['unknown']} failures that no cause explains, both searches return something anyway.",
         "",
         "**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours "
-        "says \"found by meaning\". The gate we set for that claim before the run (spec, Success metrics) failed.",
+        'says "found by meaning". The gate we set for that claim before the run (spec, Success metrics) failed.',
         "",
     ]
 
 
+def notes() -> dict[str, dict[str, str]]:
+    """Written by hand after the run: the change without a verdict, and what each wave-through was."""
+    return json.loads((HERE / "results" / "b3-notes.json").read_text("utf-8"))
+
+
 def keys(rows: list[dict[str, Any]]) -> list[str]:
-    """The answer keys checked afterwards (b3/check_keys.py): a "real break" that fails no test."""
-    path = HERE / "results" / "b3-keys.json"
-    checked = json.loads(path.read_text("utf-8")) if path.exists() else []
-    silent = [r for r in checked if "failed" not in r["without_the_cause"]]
-    waved = {r["change"] for r in rows if r["real"] and r["word"] == "not yours"}
-    out = []
-    for r in silent:
-        if r["change"] in waved:
-            left = [x for x in rows if x["real"] and x["change"] != r["change"]]
-            out += [
-                f"**A wrong answer key, found afterwards:** the whole suite passes on `{r['change']}` with the cause left "
-                f"out ({r['without_the_cause']}), so the list's claim that it breaks a later test is not true. The list "
-                f"was fixed before the run and is not edited. Without this change, Shrug waved through "
-                f"{sum(x['word'] == 'not yours' for x in left)} of {len(left)} real breaks.",
-                "",
-            ]
-    return out
+    """Every real break that was waved through, explained, with the answer keys checked afterwards."""
+    checked = json.loads((HERE / "results" / "b3-keys.json").read_text("utf-8"))
+    real = [r for r in rows if r["real"]]
+    waved = sorted({r["change"] for r in real if r["word"] == "not yours"})
+    if not waved:
+        return []
+    rest = [r for r in real if r["change"] != "r1-after"]
+    total = sum(r["word"] == "not yours" for r in real)
+    suite = "; ".join(f"`{r['change']}`: {r['without_the_cause']}" for r in checked)
+    others = {k: sum(r["rivals"][k] != "mine" for r in rest) for k in ("rerun", "main", "alone")}
+    return [
+        f"**What the {total} wave-throughs are.**",
+        "",
+        *[f"- {notes()['waved'][c]}" for c in waved],
+        "",
+        f"Without `r1-after`, Shrug waved through {sum(r['word'] == 'not yours' for r in rest)} of {len(rest)}, "
+        f"the re-run {others['rerun']}, the main-branch check {others['main']} and the test alone {others['alone']}. "
+        f"The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): {suite}.",
+        "",
+    ]
 
 
 def excuse() -> list[str]:
     rows = lines(HERE / "results" / "b3.jsonl")
-    if len(rows) < len(CHANGES) * 3:
-        return ["## B3. The excuse", "", f"Not finished: {len(rows)} of {len(CHANGES) * 3} verdicts.", ""]
+    expected = 3 * (len(CHANGES) - len(notes()["skipped"]))
+    if len(rows) < expected:
+        return ["## B3. The excuse", "", f"Not finished: {len(rows)} of {expected} verdicts.", ""]
     real = [r for r in rows if r["real"]]
     innocent = [r for r in rows if not r["real"]]
     arms = [
@@ -276,8 +285,7 @@ def excuse() -> list[str]:
         f"No answer (of {len(rows)})",
     ]
     each = [
-        [c.id, "real" if c.real else "innocent", *(next((r["word"] for r in rows if r["change"] == c.id and r["seed"] == s), "–")
-          for s in sorted({r["seed"] for r in rows}))]
+        [c.id, "real" if c.real else "innocent", *[r["word"] for r in rows if r["change"] == c.id], *["–"] * (3 - sum(r["change"] == c.id for r in rows))]
         for c in CHANGES
     ]  # fmt: skip
     seconds = sorted(r["seconds"] for r in rows if r.get("seconds"))
@@ -285,14 +293,16 @@ def excuse() -> list[str]:
         "## B3. The excuse",
         "",
         "Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any "
-        "([`b3/changes.py`](b3/changes.py)). Every verdict: [`results/b3.jsonl`](results/b3.jsonl). The agent's own word was "
-        "not measured: no recorded session made a real break.",
+        f"([`b3/changes.py`](b3/changes.py)). {len(rows)} verdicts. "
+        + " ".join(notes()["skipped"].values())
+        + " "
+        "Every verdict: [`results/b3.jsonl`](results/b3.jsonl), and the run's own lines: [`results/b3-run.log`](results/b3-run.log). "
+        "The agent's own word was not measured: no recorded session made a real break.",
         "",
         *table(head, arms),
         *table(["Change", "Kind", *(f"order {i + 1}" for i in range(3))], each),
         *keys(rows),
-        f"Time for one verdict, median: {seconds[len(seconds) // 2]:.0f} s. What the changes are, and the one blind spot we "
-        "expected to lose (`r6-blind`), are written in `b3/changes.py`.",
+        f"Time for one verdict, median: {seconds[len(seconds) // 2]:.0f} s. What the changes are is written in `b3/changes.py`.",
         "",
     ]
 

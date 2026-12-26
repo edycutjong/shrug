@@ -2,5 +2,13 @@
  {
   "change": "r1-after",
   "without_the_cause": "141 passed, 6 skipped, 4 warnings"
+ },
+ {
+  "change": "r2-different",
+  "without_the_cause": "6 failed, 135 passed, 6 skipped, 4 warnings"
+ },
+ {
+  "change": "r6-blind",
+  "without_the_cause": "141 passed, 6 skipped, 4 warnings"
  }
 ]

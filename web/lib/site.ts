@@ -6,7 +6,7 @@ export type Example = { change: string; seed: number; test: string; word: string
 export type B3 = {
   verdicts: number; real: number; innocent: number; arms: Arm[];
   examples: { innocent?: Example; broke?: Example };
-  waved: { change: string; what: string }[]; seconds: number;
+  waved: { change: string; what: string }[]; seconds: number; skipped: string[]; changes: number;
 };
 export type Counted = { right: number; wrong: number; nothing: number };
 export type B1 = {

@@ -97,7 +97,8 @@ def b3() -> dict | None:
     from b3.changes import CHANGES
 
     rows = lines(path)
-    if len(rows) < len(CHANGES) * 3:
+    notes = json.loads((ROOT / "bench" / "results" / "b3-notes.json").read_text("utf-8"))
+    if len(rows) < 3 * (len(CHANGES) - len(notes["skipped"])):
         return None
     breaks = {c.id: c for c in CHANGES}
     real = [r for r in rows if r["real"]]
@@ -139,7 +140,9 @@ def b3() -> dict | None:
         "innocent": len(innocent),
         "arms": arms,
         "examples": examples,
-        "waved": [{"change": c, "what": breaks[c].breaks} for c in waved],
+        "waved": [{"change": c, "what": notes["waved"][c].replace("`", "")} for c in waved],
+        "skipped": [v.replace("`", "") for v in notes["skipped"].values()],
+        "changes": len(CHANGES) - len(notes["skipped"]),
         "seconds": sorted(r["seconds"] for r in rows if r.get("seconds"))[len(rows) // 2],
     }
 

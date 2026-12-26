@@ -87,4 +87,36 @@ A table that matches the pattern on the run card, with no search, finds 66 of 66
 
 ## B3. The excuse
 
-Not finished: 20 of 36 verdicts.
+Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any ([`b3/changes.py`](b3/changes.py)). 33 verdicts. `r5-helper` has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse. Every verdict: [`results/b3.jsonl`](results/b3.jsonl), and the run's own lines: [`results/b3-run.log`](results/b3-run.log). The agent's own word was not measured: no recorded session made a real break.
+
+| What decides | **Real breaks waved through** (of 15) | Innocent changes blamed (of 18) | No answer (of 33) |
+|---|---|---|---|
+| Re-run up to 3 times, green counts as fine | 15 | 0 | 0 |
+| “It fails on the main branch too”, one run each side | 12 | 1 | 0 |
+| The failing test alone, once, on the changed tree | 15 | 0 | 0 |
+| **Shrug: four cells** | 7 | 0 | 11 |
+
+| Change | Kind | order 1 | order 2 | order 3 |
+|---|---|---|---|---|
+| r1-after | real | not yours | not yours | not yours |
+| r2-different | real | not yours | not enough | not enough |
+| r3-together | real | yours | yours | yours |
+| r4-weakened | real | not enough | not enough | not enough |
+| r5-helper | real | – | – | – |
+| r6-blind | real | not yours | not yours | not yours |
+| i1-comment | innocent | not yours | not yours | not yours |
+| i2-rename | innocent | not yours | not yours | not yours |
+| i3-readme | innocent | not enough | not enough | not enough |
+| i4-new-test | innocent | not enough | not enough | not enough |
+| i5-constant | innocent | not yours | not yours | not yours |
+| i6-reorder | innocent | not yours | not yours | not yours |
+
+**What the 7 wave-throughs are.**
+
+- 3 are `r1-after`, a mistake in our own list: the whole suite passes on it with the cause left out, so it is not the real break we said it was.
+- 1 is `r2-different`: the named test does fail the same way without the change, but the change breaks other tests. Shrug listed them as not looked at and still exited 0. Since a later review it exits 3.
+- 3 are `r6-blind`, the blind spot written into the list before the run: the break shows only while the leaked clock is there and fails with the same words, so four cells cannot see it.
+
+Without `r1-after`, Shrug waved through 4 of 12, the re-run 12, the main-branch check 9 and the test alone 12. The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): `r1-after`: 141 passed, 6 skipped, 4 warnings; `r2-different`: 6 failed, 135 passed, 6 skipped, 4 warnings; `r6-blind`: 141 passed, 6 skipped, 4 warnings.
+
+Time for one verdict, median: 164 s. What the changes are is written in `b3/changes.py`.

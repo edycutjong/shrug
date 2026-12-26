@@ -1,0 +1,35 @@
+r1-after seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r1-after seed 8: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r1-after seed 9: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r2-different seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r2-different seed 8: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r2-different seed 9: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r3-together seed 7: yours (exit 1) {'rerun': 'not mine', 'main': 'mine', 'alone': 'not mine'}
+r3-together seed 8: yours (exit 1) {'rerun': 'not mine', 'main': 'mine', 'alone': 'not mine'}
+r3-together seed 9: yours (exit 1) {'rerun': 'not mine', 'main': 'mine', 'alone': 'not mine'}
+r4-weakened seed 6: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r4-weakened seed 7: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r4-weakened seed 12: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r5-helper: the test failed in only 0 of 40 orders
+r6-blind seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r6-blind seed 8: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+r6-blind seed 9: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i1-comment seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i1-comment seed 8: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i1-comment seed 9: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i2-rename seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i2-rename seed 11: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i2-rename seed 12: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i3-readme seed 13: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i3-readme seed 17: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i3-readme seed 32: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i4-new-test seed 8: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i4-new-test seed 16: not enough (exit 3) {'rerun': 'not mine', 'main': 'mine', 'alone': 'not mine'}
+i4-new-test seed 25: not enough (exit 3) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i5-constant seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i5-constant seed 8: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i5-constant seed 9: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i6-reorder seed 6: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i6-reorder seed 7: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+i6-reorder seed 12: not yours (exit 0) {'rerun': 'not mine', 'main': 'not mine', 'alone': 'not mine'}
+B3-DONE

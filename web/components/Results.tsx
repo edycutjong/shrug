@@ -62,11 +62,14 @@ export function Excuse() {
         </table>
       </div>
       {b3.waved.length ? (
-        <p className="note">What Shrug waved through, in full: {b3.waved.map((w) => w.what).join(" ")}</p>
+        <div className="note">
+          <p>Every break Shrug waved through, explained:</p>
+          <ul>{b3.waved.map((w) => <li key={w.change}>{w.what}</li>)}</ul>
+        </div>
       ) : null}
       <p className="note">
-        12 changes to <code>freezegun</code>, 3 orders each, chosen and committed before <code>excuse</code> ran on any of
-        them. <a href={`${REPO}/bench/b3/changes.py`}>The changes</a> · <a href={`${REPO}/bench/results/b3.jsonl`}>every verdict</a>
+        {b3.changes} changes to <code>freezegun</code>, 3 orders each, chosen and committed before <code>excuse</code> ran
+        on any of them. {b3.skipped.join(" ")} <a href={`${REPO}/bench/b3/changes.py`}>The changes</a> · <a href={`${REPO}/bench/results/b3.jsonl`}>every verdict</a>
       </p>
     </section>
   );

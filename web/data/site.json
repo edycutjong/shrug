@@ -1329,5 +1329,111 @@
    }
   ]
  },
- "b3": null
+ "b3": {
+  "verdicts": 33,
+  "real": 15,
+  "innocent": 18,
+  "arms": [
+   {
+    "arm": "Run the suite three times again; any green counts as fine",
+    "waved": 15,
+    "blamed": 0,
+    "unsure": 0
+   },
+   {
+    "arm": "“It fails on the main branch too” (one run)",
+    "waved": 12,
+    "blamed": 1,
+    "unsure": 0
+   },
+   {
+    "arm": "Run the failing test alone, once, on the change",
+    "waved": 15,
+    "blamed": 0,
+    "unsure": 0
+   },
+   {
+    "arm": "Shrug: four cells",
+    "waved": 7,
+    "blamed": 0,
+    "unsure": 11,
+    "shrug": true
+   }
+  ],
+  "examples": {
+   "innocent": {
+    "change": "i1-comment",
+    "seed": 6,
+    "test": "tests/test_datetimes.py::test_simple_api",
+    "word": "not yours",
+    "why": "It fails the same way without your change (20 of 20), and passes with your change once the cause is out of the way (0 of 20 failures).",
+    "cells": {
+     "a": [
+      20,
+      20
+     ],
+     "b": [
+      0,
+      20
+     ],
+     "c": [
+      20,
+      20
+     ],
+     "d": [
+      0,
+      20
+     ]
+    },
+    "others": [],
+    "breaks": ""
+   },
+   "broke": {
+    "change": "r3-together",
+    "seed": 7,
+    "test": "tests/test_datetimes.py::test_time_ns_with_microseconds",
+    "word": "yours",
+    "why": "With the known cause present it fails 20 of 20 times with your change and 0 of 20 without it: it breaks only together with your change.",
+    "cells": {
+     "a": [
+      20,
+      20
+     ],
+     "b": [
+      0,
+      20
+     ],
+     "c": [
+      0,
+      20
+     ],
+     "d": [
+      0,
+      20
+     ]
+    },
+    "others": null,
+    "breaks": "The current time is read from the oldest freeze, not the newest. The failing test passes alone and breaks only when a clock was leaked."
+   }
+  },
+  "waved": [
+   {
+    "change": "r1-after",
+    "what": "3 are r1-after, a mistake in our own list: the whole suite passes on it with the cause left out, so it is not the real break we said it was."
+   },
+   {
+    "change": "r2-different",
+    "what": "1 is r2-different: the named test does fail the same way without the change, but the change breaks other tests. Shrug listed them as not looked at and still exited 0. Since a later review it exits 3."
+   },
+   {
+    "change": "r6-blind",
+    "what": "3 are r6-blind, the blind spot written into the list before the run: the break shows only while the leaked clock is there and fails with the same words, so four cells cannot see it."
+   }
+  ],
+  "skipped": [
+   "r5-helper has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse."
+  ],
+  "changes": 11,
+  "seconds": 169.4
+ }
 }
