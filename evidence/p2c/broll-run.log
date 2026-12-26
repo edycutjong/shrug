@@ -1,0 +1,63 @@
+The four runs shown in docs/broll.gif, recorded in real time.
+page      https://shrug.edycu.dev
+code      repository at commit bb345b7 when recorded; the map was filmed later
+started   2026-12-26T06:24:14.346Z
+browser   Chromium 159.0.8154.6, headless, 760x900
+errors on the page: none
+
+run 1   pressed "1 · Run one test alone" at 0.06 s, result after 3.29 s   Passed · ran in your browser, 3.3 s including loading Python
+        pytest: 1 passed in 0.43s
+run 2   pressed "1 · Run one test alone" at 4.28 s, result after 2.71 s   Passed · ran in your browser, 2.7 s including loading Python
+        pytest: 1 passed in 0.44s
+run 3   pressed "1 · Run one test alone" at 7.91 s, result after 2.69 s   Passed · ran in your browser, 2.7 s including loading Python
+        pytest: 1 passed in 0.44s
+run 4   pressed "2 · Now run it after one other test" at 11.53 s, result after 2.76 s   Failed · ran in your browser, 2.8 s including loading Python
+        pytest: 1 failed, 1 passed in 1326499197.85s (15352 days, 23:59:57)
+
+What the terminal on the page said at the end (it keeps the last three runs):
+
+$ pytest tests/test_datetimes.py::test_min_and_max
+
+============================= test session starts ==============================
+collecting ... collected 1 item
+
+tests/test_datetimes.py::test_min_and_max PASSED                         [100%]
+
+============================== 1 passed in 0.44s ===============================
+
+Passed · ran in your browser, 2.7 s including loading Python
+
+----
+
+$ pytest tests/test_datetimes.py::test_min_and_max
+
+============================= test session starts ==============================
+collecting ... collected 1 item
+
+tests/test_datetimes.py::test_min_and_max PASSED                         [100%]
+
+============================== 1 passed in 0.44s ===============================
+
+Passed · ran in your browser, 2.7 s including loading Python
+
+----
+
+$ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+
+============================= test session starts ==============================
+collecting ... collected 2 items
+
+tests/test_utils.py::test_should_skip_non_cpython PASSED                 [ 50%]
+tests/test_datetimes.py::test_min_and_max FAILED                         [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime
+     +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__
+     +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min
+     +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+/home/pyodide/fz/tests/test_datetimes.py:648: AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime
+=========================== short test summary info ============================
+FAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...
+========= 1 failed, 1 passed in 1326499197.85s (15352 days, 23:59:57) ==========
+
+Failed · ran in your browser, 2.8 s including loading Python
