@@ -226,6 +226,8 @@ def test_ctrl_c_leaves_a_card_without_the_test_it_stopped(project: Path) -> None
     p = subprocess.Popen(
         [sys.executable, "-m", "shrug.cli", "run", "--", *PYTEST, "tests/test_e.py"],
         cwd=project, stdout=subprocess.PIPE, text=True, start_new_session=True,
+        # A suite run under nohup or `&` in a script has Ctrl-C ignored, and every child would inherit that.
+        preexec_fn=lambda: signal.signal(signal.SIGINT, signal.default_int_handler),
     )  # fmt: skip
     deadline = time.monotonic() + 30
     while not (project / "started").exists() and time.monotonic() < deadline:
