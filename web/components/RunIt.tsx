@@ -102,6 +102,12 @@ export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) =>
     else answer.current.scrollIntoView({ block: "nearest" });
   }, [over, broken]);
 
+  // While it runs, the command that is running stays in view.
+  const running = now?.args;
+  useEffect(() => {
+    if (running) answer.current?.scrollIntoView({ block: "nearest" });
+  }, [running]);
+
   // Two runs, one after the other: the test alone, then the same test after one other.
   const run = async () => {
     if (!asked.current) {
