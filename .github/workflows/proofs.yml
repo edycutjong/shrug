@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   freezegun:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

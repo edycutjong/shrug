@@ -8,10 +8,15 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+# While the repository is private every job is skipped (private minutes are a shared, paid quota).
+# The same steps run in containers with scripts/ci_local.sh.
 jobs:
+  # The suite runs in a shuffled file order, under Shrug itself. The seed is in the log, so a failure can be replayed.
   python:
+    name: Python ${{ matrix.python }}, shuffled, under Shrug
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -25,10 +30,54 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run mypy
-      - run: uv run pytest
-  web:
+      - run: uv run scripts/shuffled_suite.sh ${{ github.run_number }} ${{ github.run_number }}
+
+  # The tests that need a database are skipped above; here they run on YugabyteDB.
+  database:
+    name: Run table on YugabyteDB
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Start YugabyteDB
+        run: |
+          docker run -d --name yb -p 127.0.0.1:5433:5433 yugabytedb/yugabyte:2026.1.3.3-b3 \
+            bin/yugabyted start --background=false
+          sql() { docker exec yb bash -c "bin/ysqlsh -h \$(hostname -i) -U yugabyte -c '$1'"; }
+          for _ in $(seq 60); do sql 'select 1' >/dev/null 2>&1 && break; sleep 3; done
+          sql 'create database shrug_test'
+      - run: uv run pytest tests/test_table.py
+        env:
+          SHRUG_TEST_DB: postgresql://yugabyte@127.0.0.1:5433/shrug_test
+
+  audit:
+    name: Dependency audit
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Python packages in the lock file
+        run: |
+          uv export --locked --all-extras --no-hashes --no-emit-project > /tmp/requirements.txt
+          uvx pip-audit@2.10.1 --no-deps --disable-pip -r /tmp/requirements.txt
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - name: Packages of the web page
+        run: cd web && pnpm audit --audit-level=high
+
+  web:
+    name: Web page
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: web
@@ -47,3 +96,11 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-test-traces
+          path: web/test-results/
+          retention-days: 7
