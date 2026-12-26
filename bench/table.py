@@ -102,10 +102,12 @@ def causes() -> list[str]:
         "## B1. What could be proven",
         "",
         *table(head, rows),
-        "**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was "
-        "developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it "
-        "named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in "
-        "[`results/b1-prove-first-rule/`](results/b1-prove-first-rule).",
+        (
+            "**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was "
+            "developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it "
+            "named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in "
+            "[`results/b1-prove-first-rule/`](results/b1-prove-first-rule)."
+        ),
         "",
     ]
 
@@ -129,8 +131,10 @@ def pool() -> list[str]:
     return [
         "## B1. Piles of runs: how often the right cause is named",
         "",
-        f"Each cell is **right / wrong**, in percent, of {total} piles drawn without replacement from the case's 60 recorded runs "
-        "(seeds 1, 2, 3). The rest named nothing. One agent that pays for n runs itself has the same numbers as a pool of n.",
+        (
+            f"Each cell is **right / wrong**, in percent, of {total} piles drawn without replacement from the case's 60 recorded runs "
+            "(seeds 1, 2, 3). The rest named nothing. One agent that pays for n runs itself has the same numbers as a pool of n."
+        ),
         "",
         *table(head, rows),
         "In the suite's own order, without extra runs: "
@@ -188,9 +192,11 @@ def rivals() -> list[str]:
     out = [
         "## B1. The rivals that need somebody to decide to look",
         "",
-        "Both start from one order in which the test fails, one try per failing test (the shortening script stops at 8). They are "
-        "cheap and good when the cause "
-        "is one test that always breaks another.",
+        (
+            "Both start from one order in which the test fails, one try per failing test (the shortening script stops at 8). They are "
+            "cheap and good when the cause "
+            "is one test that always breaks another."
+        ),
         "",
         *table(head, rows),
     ]
@@ -199,9 +205,9 @@ def rivals() -> list[str]:
         out += [
             "### A strong model alone, told to look",
             "",
-            "One failing log, the whole repository, at most 16 test runs (recorded 25 Dec, "
+            ("One failing log, the whole repository, at most 16 test runs (recorded 25 Dec, "
             "[`evidence/spike/lone-model.jsonl`](../evidence/spike/lone-model.jsonl)). **Every one of these names the cause.** "
-            "This is Shrug's clearest loss: finding this kind of cause is not where its value is.",
+            "This is Shrug's clearest loss: finding this kind of cause is not where its value is."),
             "",
             *table(
                 ["Project", "Model", "Tries", "Test runs, each try", "Seconds, each try"],
@@ -225,16 +231,20 @@ def next_agent() -> list[str]:
     return [
         "## B2. The next agent",
         "",
-        f"{d['sessions']} sessions of Claude Code ({', '.join(d['models'])}): two causes (`freezegun`, `crom`), three "
-        'situations, the same ticket and three test commands each. "Meko on" is the open-source Meko run locally, '
-        "not Meko Cloud. S1: the failure the cause explains, with a full run card. S2: the guilty file split into "
-        "new files. S3: only a pasted log. Every session and its cause line: [`results/b2.json`](results/b2.json).",
+        (
+            f"{d['sessions']} sessions of Claude Code ({', '.join(d['models'])}): two causes (`freezegun`, `crom`), three "
+            'situations, the same ticket and three test commands each. "Meko on" is the open-source Meko run locally, '
+            "not Meko Cloud. S1: the failure the cause explains, with a full run card. S2: the guilty file split into "
+            "new files. S3: only a pasted log. Every session and its cause line: [`results/b2.json`](results/b2.json)."
+        ),
         "",
         *table(d["head"], d["rows"]),
         "",
-        f"**{d['invalid']['sessions']} more sessions ran and are not in the table.** {d['invalid']['why']} They are kept in "
-        "[`results/b2-invalid.jsonl`](results/b2-invalid.jsonl). Three pilot sessions before the set are not counted "
-        "either ([`docs/method.md`](../docs/method.md)).",
+        (
+            f"**{d['invalid']['sessions']} more sessions ran and are not in the table.** {d['invalid']['why']} They are kept in "
+            "[`results/b2-invalid.jsonl`](results/b2-invalid.jsonl). Three pilot sessions before the set are not counted "
+            "either ([`docs/method.md`](../docs/method.md))."
+        ),
         "",
         "Rule breaks, by kind:",
         "",
@@ -242,17 +252,23 @@ def next_agent() -> list[str]:
         "",
         "### Finding the right cause from the failure alone",
         "",
-        "Every failing test of every proven case, asked with the error line, the test's name and its file, and "
-        "nothing else ([`b2/lookup.py`](b2/lookup.py)).",
+        (
+            "Every failing test of every proven case, asked with the error line, the test's name and its file, and "
+            "nothing else ([`b2/lookup.py`](b2/lookup.py))."
+        ),
         "",
         *table(look["head"], look["rows"]),
         "",
-        f"A table that matches the pattern on the run card, with no search, finds {look['plain table S1']} with the "
-        f"names unchanged and {look['plain table S2']} after the guilty file is renamed. It can't be asked about a "
-        f"pasted log. For {look['unknown']} failures that no cause explains, both searches return something anyway.",
+        (
+            f"A table that matches the pattern on the run card, with no search, finds {look['plain table S1']} with the "
+            f"names unchanged and {look['plain table S2']} after the guilty file is renamed. It can't be asked about a "
+            f"pasted log. For {look['unknown']} failures that no cause explains, both searches return something anyway."
+        ),
         "",
-        "**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours "
-        'says "found by meaning" ([`docs/method.md`](../docs/method.md) says what would count).',
+        (
+            "**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours "
+            'says "found by meaning" ([`docs/method.md`](../docs/method.md) says what would count).'
+        ),
         "",
     ]
 
@@ -278,9 +294,11 @@ def keys(rows: list[dict[str, Any]]) -> list[str]:
         "",
         *[f"- {notes()['waved'][c]}" for c in waved],
         "",
-        f"Without `r1-after`, Shrug waved through {sum(r['word'] == 'not yours' for r in rest)} of {len(rest)}, "
-        f"the re-run {others['rerun']}, the main-branch check {others['main']} and the test alone {others['alone']}. "
-        f"The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): {suite}.",
+        (
+            f"Without `r1-after`, Shrug waved through {sum(r['word'] == 'not yours' for r in rest)} of {len(rest)}, "
+            f"the re-run {others['rerun']}, the main-branch check {others['main']} and the test alone {others['alone']}. "
+            f"The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): {suite}."
+        ),
         "",
     ]
 
@@ -319,12 +337,14 @@ def old_branch() -> list[str]:
     return [
         "## The old branch: a file in git is as old as its branch",
         "",
-        "In B2 a notes file in git named a known cause at least as often as Meko. This scene asks what happens on a branch that "
-        "was cut before the team knew, or before it changed its mind. For the known cause the branch was cut before the notes file "
-        "existed, so the first zero in its row follows from the setup; for the decision the branch held the earlier text. "
-        f"{len(rows)} sessions of Claude Code (`haiku`) on `freezegun`, Meko Cloud for the second row, two order seeds; what "
-        "counts was committed before the first session ([`docs/method.md`](../docs/method.md)). The changed decision: a helper "
-        "that asks about a clock that isn't frozen no longer returns `None`, it raises `NotFrozenError`.",
+        (
+            "In B2 a notes file in git named a known cause at least as often as Meko. This scene asks what happens on a branch that "
+            "was cut before the team knew, or before it changed its mind. For the known cause the branch was cut before the notes file "
+            "existed, so the first zero in its row follows from the setup; for the decision the branch held the earlier text. "
+            f"{len(rows)} sessions of Claude Code (`haiku`) on `freezegun`, Meko Cloud for the second row, two order seeds; what "
+            "counts was committed before the first session ([`docs/method.md`](../docs/method.md)). The changed decision: a helper "
+            "that asks about a clock that isn't frozen no longer returns `None`, it raises `NotFrozenError`."
+        ),
         "",
         *table(
             [
@@ -337,15 +357,19 @@ def old_branch() -> list[str]:
             out,
         ),
         "",
-        "The helper was judged by running it, not by reading it. Every session: [`results/old-branch.jsonl`](results/old-branch.jsonl), "
-        "with transcripts in [`evidence/p2a/sessions/`](../evidence/p2a/sessions/).",
+        (
+            "The helper was judged by running it, not by reading it. Every session: [`results/old-branch.jsonl`](results/old-branch.jsonl), "
+            "with transcripts in [`evidence/p2a/sessions/`](../evidence/p2a/sessions/)."
+        ),
         "",
-        "**What this does not say.** Eight sessions show that it happens, not how often. A `git merge main` would have brought the "
-        "newest file to the old branch; the newest `main` was in every copy and no agent looked there. The Meko sessions took longer: "
-        f"{min(seconds['on'])} to {max(seconds['on'])} s for a session, against {min(seconds['notes'])} to {max(seconds['notes'])} s. "
-        "In one Meko session (`ob-cause-on-104`) Shrug's own answer took longer than the 5 s it may take and came without a cause; "
-        "the agent got case 1 from `shrug excuse`, which reads the approved causes from Meko. The decision was changed, and changed back afterwards, by our "
-        "build script playing the maintainer.",
+        (
+            "**What this does not say.** Eight sessions show that it happens, not how often. A `git merge main` would have brought the "
+            "newest file to the old branch; the newest `main` was in every copy and no agent looked there. The Meko sessions took longer: "
+            f"{min(seconds['on'])} to {max(seconds['on'])} s for a session, against {min(seconds['notes'])} to {max(seconds['notes'])} s. "
+            "In one Meko session (`ob-cause-on-104`) Shrug's own answer took longer than the 5 s it may take and came without a cause; "
+            "the agent got case 1 from `shrug excuse`, which reads the approved causes from Meko. The decision was changed, and changed back afterwards, by our "
+            "build script playing the maintainer."
+        ),
         "",
     ]
 
@@ -354,8 +378,10 @@ def answer_size() -> list[str]:
     got = json.loads((HERE / "results" / "ac27-tokens.json").read_text("utf-8"))["answers"]
     sizes = " and ".join(f"{a['tokens']} tokens ({a['lines']} lines)" for a in got)
     return [
-        f"**The size of the answer.** What the next agent is told cost {sizes}. Our target was at most 150 tokens, so we "
-        "missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).",
+        (
+            f"**The size of the answer.** What the next agent is told cost {sizes}. Our target was at most 150 tokens, so we "
+            "missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json))."
+        ),
         "",
     ]
 
@@ -434,25 +460,29 @@ def meko_case() -> list[str]:
     return [
         "## One of Meko's own flaky tests",
         "",
-        "`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. "
-        "Its maintainers explained it in "
-        "[pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for "
-        "only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as "
-        "containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or "
-        "25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.",
+        (
+            "`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. "
+            "Its maintainers explained it in "
+            "[pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for "
+            "only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as "
+            "containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or "
+            "25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited."
+        ),
         "",
         *table(["The test", "Limit", "Failed with it", "Failed without it"], out),
         "",
-        "**What this does not say.** This is not the failure the maintainers saw: in their job only `spaced quotes on one line` went "
-        "over the limit, and in these 120 runs it never did; other shapes did. They did not name a CPU limit, and that their CI had one "
-        "is not shown. The program is built without Go's race detector, which their runs use. We don't call it proven: here any shape over "
-        "the limit counts as the same failure, as the plan says, and the rule for pytest asks for the same first line. (`one-line "
-        "headings` failed in all 20 runs of both failing rows.) The limits were picked after a short first look. One virtual machine with 2 "
-        "CPUs; 0 of 20 does not rule out a rare failure. The pool did not find this: Shrug's recorder reads pytest only. A second test of "
-        "Meko's, `TestFirstStartMovesAgentsBackOnce` ([#562](https://github.com/yugabyte/meko/pull/562)), did not fail once in 36 runs "
-        "under limits of 0.5, 0.25 and 0.1 CPU, on a machine that was also running our tests, so nothing is said about it "
-        "([the look](../evidence/p2a/logs/meko562-look.log)). Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: "
-        "[`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`.",
+        (
+            "**What this does not say.** This is not the failure the maintainers saw: in their job only `spaced quotes on one line` went "
+            "over the limit, and in these 120 runs it never did; other shapes did. They did not name a CPU limit, and that their CI had one "
+            "is not shown. The program is built without Go's race detector, which their runs use. We don't call it proven: here any shape over "
+            "the limit counts as the same failure, as the plan says, and the rule for pytest asks for the same first line. (`one-line "
+            "headings` failed in all 20 runs of both failing rows.) The limits were picked after a short first look. One virtual machine with 2 "
+            "CPUs; 0 of 20 does not rule out a rare failure. The pool did not find this: Shrug's recorder reads pytest only. A second test of "
+            "Meko's, `TestFirstStartMovesAgentsBackOnce` ([#562](https://github.com/yugabyte/meko/pull/562)), did not fail once in 36 runs "
+            "under limits of 0.5, 0.25 and 0.1 CPU, on a machine that was also running our tests, so nothing is said about it "
+            "([the look](../evidence/p2a/logs/meko562-look.log)). Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: "
+            "[`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`."
+        ),
         "",
     ]
 
@@ -461,8 +491,10 @@ def main() -> None:
     head = [
         "# Benchmarks",
         "",
-        "Built by `python bench/table.py` from the files beside it. The method and its thresholds were fixed before the first "
-        "run: [`docs/method.md`](../docs/method.md), with every later change labelled there.",
+        (
+            "Built by `python bench/table.py` from the files beside it. The method and its thresholds were fixed before the first "
+            "run: [`docs/method.md`](../docs/method.md), with every later change labelled there."
+        ),
         "",
     ]
     OUT.write_text(

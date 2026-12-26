@@ -2,6 +2,8 @@
 const BASE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 
 self.onmessage = async (event) => {
+  // Only the page that made this worker can post to it; its messages carry no origin, or our own.
+  if (event.origin && event.origin !== self.location.origin) return;
   const say = (step) => self.postMessage({ step });
   try {
     say("Fetching Python, 1 of 3");

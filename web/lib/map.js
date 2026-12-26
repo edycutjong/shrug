@@ -95,7 +95,7 @@ export function layout(cfg){
   for(const d of Object.values(D)){let q=4;do d.b=blk(d.x+d.nx*q,d.y+d.ny*q);while(d.b<1&&(q+=3)<40)}
   const same=(d,c)=>blk(c.x,c.y)===d.b;
   const Q=Object.entries(cfg.counts).map(([t,n])=>{const d=D[t];if(!d)throw Error('no door '+t);return{t,n:Array.isArray(n)?n[1]:n,d,c:C.map(c=>({c,q:Math.hypot(c.x-d.x,c.y-d.y)*(1+.25*(1-((c.x-d.x)*d.nx+(c.y-d.y)*d.ny)/(Math.hypot(c.x-d.x,c.y-d.y)||1)))})).sort((a,b)=>a.q-b.q)}});
-  let left=Q.reduce((a,q)=>a+q.n,0); const out=[]; let moved=true;
+  let left=Q.reduce((a,q)=>a+q.n,0); const out=[]; let moved;
   const gapOK=(c,t)=>out.every(p=>p.t===t||Math.abs(p.x-c.x)>cx*1.45||Math.abs(p.y-c.y)>cy*1.3);
   for(const strict of[true,false]){moved=true;for(const q of Q)q.i=0;while(left&&moved){moved=false;for(const q of Q){while(q.n&&q.i<q.c.length){const{c}=q.c[q.i++];if(c.used||!same(q.d,c)||(strict&&!gapOK(c,q.t)))continue;c.used=1;q.n--;left--;moved=true;out.push({...c,t:q.t});break}}}}
   const J=cfg.loose??.34, ok=(c,X,Y)=>X>cx*.62&&X<w-cx*.62&&Y>cy*m&&Y<h-cy*m*.8&&free(X,Y,(cfg.clear??17)*fig)&&blk(X,Y)===D[c.t].b&&Object.values(D).every(d=>Math.hypot(d.x-X,d.y-Y)>(cfg.doorGap||21)*fig);

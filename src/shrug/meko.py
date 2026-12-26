@@ -45,11 +45,14 @@ class Link(Protocol):
     datapack: str
     where: str
 
-    def call(self, tool: str, purpose: str, **args: Any) -> Any: ...
+    def call(self, tool: str, purpose: str, **args: Any) -> Any:
+        """One MCP tool call, logged with its purpose."""
 
-    def rest(self, method: str, path: str, purpose: str) -> Any: ...
+    def rest(self, method: str, path: str, purpose: str) -> Any:
+        """One REST call, for what MCP does not offer."""
 
-    def upload(self, name: str, content: bytes, conversation: str) -> str: ...
+    def upload(self, name: str, content: bytes, conversation: str) -> str:
+        """Puts a document into the knowledge base and returns its id."""
 
 
 def setting(name: str, default: str = "") -> str:

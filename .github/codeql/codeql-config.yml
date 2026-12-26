@@ -1,0 +1,6 @@
+name: shrug
+queries:
+  - uses: security-and-quality
+paths-ignore:
+  # Scripts and logs kept exactly as they ran, so that the numbers can be traced. Not shipped code.
+  - evidence
