@@ -64,7 +64,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <p className="label">Case {c.number} · from many failed runs to one cause</p>
         <h1>One test file reloads the library. Clock tests that run after it can break.</h1>
         <p className="lead">
-          A coding agent sees a test fail, says &ldquo;not my change&rdquo; and runs it again. We call that a <b>shrug</b>. Shrug
+          A <b>case</b> is one cause, written down with its proof. A coding agent sees a test fail, says &ldquo;not my change&rdquo; and runs it again. We call that a <b>shrug</b>. Shrug
           keeps every run and every shrug, from all agents, in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
           follows one cause from the pile to the agent that no longer had to guess.
         </p>
@@ -121,17 +121,21 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <section>
             <h2>Why it happens</h2>
             <blockquote>{c.because}</blockquote>
+            <p>
+              In plain words: <code>reload(api)</code> creates the library&rsquo;s classes a second time. Test files loaded earlier still
+              hold the first ones. One test stops halfway because the two don&rsquo;t match, and never lets the clock go.
+            </p>
             <p className="meta">We wrote this explanation. No <code>freezegun</code> maintainer has reviewed it.</p>
             <h2 className="gap">What it explains, and what not</h2>
             <p>
-              It breaks <code>{FIRST}</code>, and that failure takes <b>{links.followers}</b> more tests with it: {1 + links.followers}{" "}
-              of the {links.failing} tests that ever failed in the pile, in {links.runs} of the {s.failed} failed runs. About the other{" "}
+              It breaks <code>{FIRST}</code>, and when it fails, <b>{links.followers}</b> more tests fail too: {1 + links.followers}{" "}
+              of the {links.failing} tests that failed at least once, in {links.runs} of the {s.failed} failed runs. About the other{" "}
               {links.others} this case claims nothing.
             </p>
             <h2>Could it be luck?</h2>
             <p>
-              In the real pile, the failures stand almost only in runs where that file came first. We dealt the same failures out at
-              random, 999 times, and never got a split that clear. That makes a suspect. Only the experiment makes a cause.
+              Almost all failures happened in runs where that file ran first. We shuffled the failures between the runs 999 times,
+              and chance never gave such a clear pattern. So the file is a suspect. Only the experiment proves it.
             </p>
             <p className="meta">
               In the record: 80 runs (2 of the {s.runs} ran no test) and 41 failing tests (each variant of a test counted on its own, not{" "}
@@ -189,8 +193,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <b>{s.failed}</b> failed runs
           </p>
           <p>
-            The failed runs come from {s.failedSessions} of the {s.sessions} sessions. A phrase search found a sentence after{" "}
-            {s.said.length + s.aside.length} of them; read by hand, {s.said.length} wave the failure away. They are below, word for
+            The failed runs come from {s.failedSessions} of the {s.sessions} sessions. After{" "}
+            {s.said.length + s.aside.length} of them a keyword search found a comment by the agent. We read those: {s.said.length} wave the failure away. They are below, word for
             word. The {s.silent} without a word are never counted as waved away: running again can also be looking into it.
           </p>
           <ul className="shrugs">

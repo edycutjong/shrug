@@ -316,10 +316,11 @@ def old_branch() -> list[str]:
         out.append([name, f"{named} of {n}", f"{shown} of {n}", f"**{new} of {m}**", f"{old} of {m}"])
     seconds = {arm: sorted(r["seconds"] for r in rows if r["arm"] == arm) for arm in ("notes", "on")}
     return [
-        "## The old branch: what a file in git can't do",
+        "## The old branch: a file in git is as old as its branch",
         "",
-        "In B2 a notes file in git named a known cause at least as often as Meko. So this scene asks for something the file "
-        "can't do: help on a branch that was cut before the team knew, or before it changed its mind. "
+        "In B2 a notes file in git named a known cause at least as often as Meko. This scene asks what happens on a branch that "
+        "was cut before the team knew, or before it changed its mind. For the known cause the branch was cut before the notes file "
+        "existed, so the first zero in its row follows from the setup; for the decision the branch held the earlier text. "
         f"{len(rows)} sessions of Claude Code (`haiku`) on `freezegun`, Meko Cloud for the second row, two order seeds; what "
         "counts was committed before the first session ([`docs/method.md`](../docs/method.md)). The changed decision: a helper "
         "that asks about a clock that isn't frozen no longer returns `None`, it raises `NotFrozenError`.",
@@ -339,10 +340,10 @@ def old_branch() -> list[str]:
         "with transcripts in [`evidence/p2a/sessions/`](../evidence/p2a/sessions/).",
         "",
         "**What this does not say.** Eight sessions show that it happens, not how often. A `git merge main` would have brought the "
-        "newest file to the old branch; the newest `main` was in every copy and no agent looked there. Meko was slower: "
+        "newest file to the old branch; the newest `main` was in every copy and no agent looked there. The Meko sessions took longer: "
         f"{min(seconds['on'])} to {max(seconds['on'])} s for a session, against {min(seconds['notes'])} to {max(seconds['notes'])} s. "
-        "In one Meko session (`ob-cause-on-104`) Meko's search took longer than the 5 s Shrug waits, so Shrug answered without "
-        "the cause and the agent found it by searching Meko itself. The decision was changed, and changed back afterwards, by our "
+        "In one Meko session (`ob-cause-on-104`) Shrug's own answer took longer than the 5 s it may take and came without a cause; "
+        "the agent got case 1 from `shrug excuse`, which reads the approved causes from Meko. The decision was changed, and changed back afterwards, by our "
         "build script playing the maintainer.",
         "",
     ]

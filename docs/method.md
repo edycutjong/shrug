@@ -101,6 +101,9 @@ cause** · a strong model alone with the whole project, one failure log and as m
 one failing order shortened step by step · a notes file in git that holds every card, read by a strong model · the suite in its own
 order.
 
+*Added 26 December 2026: planned here and not measured.* The arm with a notes file that holds every card, and the intervals. The strong
+model alone had at most 16 runs, fewer than the pool.
+
 ### B2. The next agent
 
 Two causes, three situations (same condition; the guilty file split under new names; only a pasted log), 3 seeds, at most 3 test runs
