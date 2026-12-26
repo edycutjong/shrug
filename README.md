@@ -10,7 +10,7 @@ A test is a small check that runs after every change. Some fail now and then for
 
 **Unplug Meko** and the tests still run, but nothing new is shared, and no agent is told about a known cause or a team decision. A case file that is already in the folder can still be checked; everyone else starts from zero.
 
-**[shrug.edycu.dev](https://shrug.edycu.dev)**: watch a test break in your browser because another test left the clock frozen, and read who shrugged. No login, no key.
+**[shrug.edycu.dev](https://shrug.edycu.dev)**: watch a test break in your browser because of the test that ran before it, and read who shrugged. No login, no key.
 
 *Built for [ContextCon](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/), theme 01: One Memory, Every Coding Agent.*
 

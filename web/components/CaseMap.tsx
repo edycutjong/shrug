@@ -80,7 +80,7 @@ export function CaseMap() {
     const step = (at: number) => {
       setN(at);
       if (at >= RUNS) return stop();
-      const [wait, next] = at < NAMED - 1 ? [110, at + 1] : at === NAMED - 1 ? [350, NAMED] : at === NAMED ? [1300, at + 2] : [40, at + 2];
+      const [wait, next] = at < NAMED - 1 ? [110, at + 1] : at === NAMED - 1 ? [350, NAMED] : at === NAMED ? [1300, at + 2] : [40, at + 3];
       playing.current = setTimeout(() => step(Math.min(next, RUNS)), wait);
     };
     step(1);
