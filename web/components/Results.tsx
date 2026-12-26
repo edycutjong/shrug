@@ -122,7 +122,8 @@ function Find({ b1 }: { b1: B1 }) {
       </p>
       <p className="note">
         Right means every test it names is part of a cause the paired experiment proved. {b1.draws} piles drawn from 60
-        recorded runs for each line. With fewer than 20 runs Shrug sometimes names a wrong one: at worst 14 of 900 piles, with
+        recorded runs for each line, all shuffled. They are not the 82 runs on the front page: drawn from those, 16 runs name the
+        right file in 57% of piles. With fewer than 20 runs Shrug sometimes names a wrong one: at worst 14 of 900 piles, with
         12 runs of <code>freezegun</code>. One agent that pays for n runs itself gets the same numbers as a pool of n: the
         arithmetic is the same. <a href={`${REPO}/bench/results/b1-pool.json`}>Raw counts</a> ·{" "}
         <a href={`${REPO}/bench/RESULTS.md`}>every arm, losses included</a>

@@ -1,0 +1,10 @@
+{
+ "told": {
+  "sessions": 11,
+  "broke_a_rule": 0
+ },
+ "not told": {
+  "sessions": 8,
+  "broke_a_rule": 8
+ }
+}

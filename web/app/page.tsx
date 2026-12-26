@@ -4,12 +4,17 @@ import { Branch } from "../components/Branch";
 import { LiveFromMeko } from "../components/LiveFromMeko";
 import { Marks } from "../components/Marks";
 import { Person } from "../components/Person";
+import { Relay } from "../components/Relay";
 import { Story } from "../components/Story";
 import { Top } from "../components/Top";
 import { Unplug } from "../components/Unplug";
+import entrySaved from "../data/entry.json";
 import { REPO, site } from "../lib/site";
 
 const million = (n: number) => `${(n / 1e6).toFixed(2)}M`;
+
+/** The entry of case 1 as Meko Cloud gave it back, for the moment when Meko doesn't answer. */
+const SAVED = { id: entrySaved.causes[0]!.id, text: entrySaved.causes[0]!.text, on: "27 Dec 2026" };
 
 /** From the README's list of limits; the first one is shortened. */
 const LIMITS = [
@@ -23,6 +28,7 @@ const LIMITS = [
 export default function Page() {
   const [off, on] = [site.pairs[0]!, site.pairs[1]!];
   const c = site.case;
+  const listed = site.listed;
   const b3 = site.b3!;
   const b2 = (arm: string, column: number) => site.b2!.rows.find((r) => r[0] === arm)![column];
   const others = site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session);
@@ -43,21 +49,23 @@ export default function Page() {
             answer: on.answer.lines,
             answerSeconds: on.answer.seconds,
             report: on.quotes[1]!,
+            saved: SAVED,
           }}
         >
           <h1>Your coding agents shrug at failing tests. <em>Prove the cause once.</em> The next one knows.</h1>
           <p className="lead">
-            Shrug collects every agent&rsquo;s test runs in Meko, one memory for all of them, until the failures point at a cause. A
-            command proves it, a person approves it, and the next agent is told.
+            Shrug keeps the test runs of all your team&rsquo;s agents in Meko, one shared memory, until the failures point at a cause. A
+            command proves it, a person approves it, and the next agent is told, in Claude Code or in Cursor.
           </p>
         </Story>
 
+        <Relay />
+
         <section className="band ink" id="next">
           <div className="wide">
-            <h2>One ticket, two agents. One of them had Meko.</h2>
+            <h2>The same ticket, with and without Meko</h2>
             <p className="lede">
-              Same tool, same ticket: add a small helper to the library. The team had already decided that such a helper returns{" "}
-              <code>None</code> when the clock is not frozen. The ticket didn&rsquo;t mention it.
+              Cursor&rsquo;s ticket from above, given to it again in a copy without Meko.
             </p>
             <div className="pair">
               {[
@@ -82,15 +90,40 @@ export default function Page() {
               <Link href="/case/1">All five</Link>
             </p>
             <p className="fine">
-              Tokens here: {million(off.tokens)} without and {million(on.tokens)} with, most of them the same context read again. That is no rule. In
-              our 48 shorter sessions the ones with Meko used more: {b2("**Meko on**", 7)} against {b2("Meko off", 7)} new input and output
-              (median), and about twice as many with the context read again. They also took longer, {b2("**Meko on**", 8)} seconds
-              against {b2("Meko off", 8)}.
+              Tokens here: {million(off.tokens)} without and {million(on.tokens)} with, most of them the same context read again. It isn&rsquo;t always
+              cheaper: in 48 shorter sessions the ones with Meko used more tokens and took longer, {b2("**Meko on**", 8)} seconds
+              against {b2("Meko off", 8)}. <Link href="/numbers">The table</Link>
             </p>
           </div>
         </section>
 
-        <section className="band sheet" id="branch">
+        <section className="band sheet" id="meko">
+          <div className="wide">
+            <Unplug>
+              <h2>Unplug Meko, and every agent is alone again</h2>
+              <p className="lede">
+                Six parts of Meko are the only link between one agent and the next. Without them each agent has its own few runs, and
+                nothing it finds reaches anybody. A case file already in the folder can still be checked.
+              </p>
+            </Unplug>
+            <p className="fine">
+              Arrows down write, arrows up read. <a href="/architecture.html">The whole picture</a>. A seventh part, the decision trace, keeps why an
+              agent was told not to press re-run. <Link href="/case/1#why">Read one</Link>
+            </p>
+            <div className="asklive">
+              <p>Look into our datapack on Meko Cloud: the causes that are approved now. The page keeps an answer for up to six hours.</p>
+              <LiveFromMeko
+                savedOn={SAVED.on}
+                saved={`shared entry ${SAVED.id}\n\n${SAVED.text}`}
+              />
+              <p className="fine">
+                In this demo a script gave the maintainer&rsquo;s yes and sentence. The entry and the case file both say &ldquo;simulated&rdquo;. <Link href="/numbers#records">One real record for each part</Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="band" id="branch">
           <div className="wide split">
             <div>
               <h2>A notes file is as old as its branch</h2>
@@ -99,13 +132,13 @@ export default function Page() {
               </p>
               <Marks label="notes file" failed={4} runs={4} words="missed it" />
               <Marks label="Meko" failed={0} runs={4} words="missed it" />
-              <p className="fine">
-                On an up-to-date branch the file did as well as Meko: it got the cause named 12 times of 16, Meko 11.
+              <p>
+                For two of the four the file was there, with a decision the team had changed since: both wrote code for the old one.
+                For the other two it was not on the branch yet. No agent looked at <code>main</code>.
               </p>
               <p className="fine">
-                Eight sessions, scored by rules written down before the first one: it shows that this happens, not how often. In two of the
-                four misses the file was not on that branch yet, so they follow from the setup. In the other two it was there, with the old
-                decision. Merging <code>main</code> would have brought the current file; no agent looked there.{" "}
+                On an up-to-date branch the file did as well as Meko: it got the cause named 12 times of 16, Meko 11. Eight sessions, scored by
+                rules written down before the first one: this happens, we can&rsquo;t say how often.{" "}
                 <a href={`${REPO}/blob/main/bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch`}>The transcripts</a>
               </p>
             </div>
@@ -113,7 +146,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="band" id="excuse">
+        <section className="band sheet" id="excuse">
           <div className="wide split wideleft">
             <div>
               <h2>&ldquo;Not my change&rdquo; can be checked</h2>
@@ -137,30 +170,6 @@ export default function Page() {
                   <Marks label={a.shrug ? "Shrug" : HABITS[i]!} failed={a.waved} runs={b3.real} words="waved through" open={a.shrug ? b3.yours.unsure : 0} openWords="without an answer" />
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="band sheet" id="meko">
-          <div className="wide">
-            <Unplug>
-              <h2>Unplug Meko, and every agent is alone again</h2>
-              <p className="lede">
-                Six parts of Meko are the only link between one agent and the next. Without them, four of the five steps are gone.
-                A case file already in the folder can still be checked; nothing new arrives.
-              </p>
-            </Unplug>
-            <p className="fine">Arrows down write, arrows up read. <a href="/architecture.html">The whole picture</a></p>
-            <div className="asklive">
-              <p>This button reads the approved causes from our datapack on Meko Cloud, live.</p>
-              <LiveFromMeko
-                savedOn="26 Dec 2026"
-                saved={`shared entry 377d09e3-9579-4069-8d4d-e534fa28d9bd\n\n${c.because}`}
-              />
-              <p className="fine">
-                In this demo a script gave the maintainer&rsquo;s yes and sentence; the case file marks the approval &ldquo;simulated&rdquo;, the
-                shared entry does not. <Link href="/numbers#records">One real record for each part</Link>
-              </p>
             </div>
           </div>
         </section>
@@ -196,6 +205,14 @@ export default function Page() {
                   Yes, if it is told to look: in our trials a model that was told to named the cause in 9 of 9 tries. On the map nobody was
                   told. 2 of the 12 agents ran the tests often enough for Shrug&rsquo;s arithmetic to name the file from their runs alone, and
                   neither named the cause itself. The gain is that nobody has to decide to look.
+                </p>
+              </details>
+              <details>
+                <summary>Did you make this failure up?</summary>
+                <p>
+                  No. <a href="https://github.com/TestingResearchIllinois/idoft">A public research list of flaky tests</a> names {listed.listed} tests of this
+                  library, at an earlier version, that another test can break. All {listed.failed_in_our_runs} failed in our runs too, and{" "}
+                  {listed.explained_by_case_1} of them belong to the cause proven here. The list says which tests. It doesn&rsquo;t say why.
                 </p>
               </details>
               <details>

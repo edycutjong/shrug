@@ -23,11 +23,15 @@ export type Told = {
   answer: string[];
   answerSeconds: number;
   report: string;
+  saved: { text: string; on: string };
 };
 
 const counts = sums(pile.runs as PileRun[]);
-/** Three of the sentences, by the start of the run's id; the case page has all of them. */
-const QUOTED = counts.said.filter((r) => r.tool === "claude" && r.words.length < 170 && /rather than|swings/.test(r.words));
+/** Three of the sentences, from both tools; the case page has all of them. A cut is marked with "…". */
+const QUOTED = [/than my change/, /swings/, /^- \[x\] `shrug run/].map((r) => counts.said.find((x) => r.test(x.words))!);
+const TOOL: Record<string, string> = { claude: "Claude Code", cursor: "Cursor" };
+const short = (words: string) =>
+  words.replace(/^- \[x\] `shrug run.*? — (?=flaky)/, "… ").replace(/ after context managers .*$/, " …").replace(/\*\*|`/g, "");
 const ALONE = agents(RUNS);
 const place = (r: PileRun) => (pile.runs as PileRun[]).findIndex((x) => x.run === r.run);
 const START: View = { mode: "cause", n: RUNS, pump: "proven", focus: null, next: false };
@@ -106,14 +110,14 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       <CaseMap
         view={view}
         you={step === 0 ? you : null}
-        proof={`proven: ${told.withFailed} of ${told.withRuns} fail with it, ${told.withoutFailed} without it`}
+        proof={`proven on one test: ${told.withFailed} of ${told.withRuns} fail with it, ${told.withoutFailed} without`}
         label={`Map of one test folder. Each street is a test file, each figure one test failure in one agent's run. ${status(view)}`}
       />
 
       <div className="step opening" data-step={0}>
         <div className="title">
           {children}
-          <RunIt onFailed={(took) => setYou(took ? `your run: ${took} years` : "your run")} />
+          <RunIt saved={told.saved} onFailed={(took) => setYou(took ? `your run: ${took} years` : "your run")} />
         </div>
       </div>
 
@@ -137,19 +141,19 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
                   onBlur={() => setFocus(null)}
                   onClick={() => setFocus(i)}
                 >
-                  &ldquo;{r.words}&rdquo;
-                  <span>Claude Code, agent {r.agent}, {r.fails.length} {r.fails.length === 1 ? "test" : "tests"} failing</span>
+                  &ldquo;{short(r.words)}&rdquo;
+                  <span>{TOOL[r.tool]}, agent {r.agent}, {r.fails.length} {r.fails.length === 1 ? "test" : "tests"} failing</span>
                 </button>
               </li>
             );
           })}
         </ul>
-        <p className="fine">Unedited. Point at one to see its failures on the map. <Link href="/case/1#shrugged">All of them</Link></p>
+        <p className="fine">Unedited, cuts marked &ldquo;…&rdquo;. Point at one to see its failures on the map. <Link href="/case/1#shrugged">All of them</Link></p>
       </Slip>
 
       <Slip step={2} id="pool" title="Pool" meko={["Conversations, read back", "GET …/conversations"]}>
         <p className="claim">Alone, {ALONE.filter((a) => a.named).length} of {ALONE.length} agents could name the file. Together, their runs name it.</p>
-        <p>Every failed run says what ran before it. Counting does the rest, no model.</p>
+        <p>Every failed run says what ran before it. Counting does the rest, no model, and nobody has to decide to look.</p>
         <fieldset className="switch">
           <legend className="vh">How the failures are compared</legend>
           {MODES.map(([value, text]) => (
@@ -201,7 +205,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
 
       <Slip step={5} id="know" title="Know" meko={["Shared memory and knowledge base, one search", "knowledgebase_search"]}>
         <p className="lede">Another agent, another ticket, another failing test. Under the failure it reads, after {told.answerSeconds.toFixed(1)} seconds:</p>
-        <pre className="terminal">{`${told.answer[0]!.split(". ")[0]}. …\n${told.answer.at(-1)}`}</pre>
+        <pre className="terminal">{`${told.answer[0]!.split(". ")[0]}. …\n${told.answer[2]}`}</pre>
         <details className="all">
           <summary>Read all of it</summary>
           <pre className="terminal">{told.answer.join("\n")}</pre>

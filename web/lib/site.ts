@@ -1,6 +1,8 @@
 import data from "../data/site.json";
 
 export const REPO = "https://github.com/edycutjong/shrug";
+/** A file, not a page: the newest version of the case, read from Meko and checked against its hash. */
+export const CASE_FILE = "/api/case/1";
 
 export type Arm = { arm: string; waved: number; blamed: number; unsure: number; shrug?: boolean };
 export type Cells = Record<string, unknown>;

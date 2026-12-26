@@ -1754,3 +1754,23 @@
 {"time": "2026-12-26T02:22:24+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_query_log", "purpose": "which failures did nobody explain", "ms": 1113, "ok": true, "ids": {}}
 {"time": "2026-12-26T02:22:26+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_verify", "purpose": "the same question after the approval", "ms": 2036, "ok": true, "ids": {}}
 {"time": "2026-12-26T02:22:28+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_verify", "purpose": "the same question after the approval", "ms": 1966, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:02+00:00", "where": "Meko Cloud REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 1022, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:03+00:00", "where": "Meko Cloud REST", "tool": "DELETE /promoted-memories/377d09e3-9579-4069-8d4d-e534fa28d9bd", "purpose": "withdraw the shared entry", "ms": 1058, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:05+00:00", "where": "Meko Cloud REST", "tool": "GET /datapacks/24f696fa-3e7e-463d-a588-2571b7fde5a2/knowledge-bases/documents", "purpose": "find its document", "ms": 1437, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:07+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_delete_document", "purpose": "withdraw the document", "ms": 2717, "ok": true, "ids": {"document_id": "bd7fe095-d697-4e57-8c5c-c2e14bbdde96"}}
+{"time": "2026-12-26T22:30:09+00:00", "where": "Meko Cloud MCP", "tool": "artifact_put", "purpose": "store case 1 version 9", "ms": 1305, "ok": true, "ids": {"artifact_id": "f52557ba-ccc5-4680-8223-0869759c9020", "content_hash": "b13d23c863e0a24931afdf96a3aaf2b2f7aa35638d07b83fb93095e1c0c68d1a"}}
+{"time": "2026-12-26T22:30:10+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "is it gone", "ms": 1413, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:40+00:00", "where": "Meko Cloud REST", "tool": "GET /promoted-memories", "purpose": "list shared entries", "ms": 980, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:43+00:00", "where": "Meko Cloud MCP", "tool": "artifact_put", "purpose": "store case 1 version 10", "ms": 2754, "ok": true, "ids": {"artifact_id": "63186bbb-c588-4657-af34-126b96210214", "content_hash": "9067fbfc7b2f7967397aece604a3ef8e0565f4867f352ffb41eeaaf79dcc64a2"}}
+{"time": "2026-12-26T22:30:44+00:00", "where": "Meko Cloud MCP", "tool": "memory_add", "purpose": "the cause, to be shared", "ms": 1254, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:45+00:00", "where": "Meko Cloud MCP", "tool": "memory_promote", "purpose": "share the approved cause", "ms": 1096, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:46+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_upload_document", "purpose": "upload case-1-65f0697649b8e368.md", "ms": 1173, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:47+00:00", "where": "Meko Cloud upload", "tool": "POST file", "purpose": "upload case-1-65f0697649b8e368.md", "ms": 771, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:48+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-65f0697649b8e368.md indexed yet", "ms": 1011, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:52+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_document_status", "purpose": "is case-1-65f0697649b8e368.md indexed yet", "ms": 1342, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:54+00:00", "where": "Meko Cloud MCP", "tool": "knowledgebase_search", "purpose": "can the new entry be found", "ms": 1520, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:55+00:00", "where": "Meko Cloud MCP", "tool": "conversation_add_message", "purpose": "store a decision", "ms": 1390, "ok": true, "ids": {"message_id": "9f672619523c838c2b0e9a42b11cb077", "conversation_id": "4263d6207f634346a0656524a33abb4a"}}
+{"time": "2026-12-26T22:30:57+00:00", "where": "Meko Cloud MCP", "tool": "context_search", "purpose": "does the other search find it too", "ms": 1603, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:30:58+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_query_log", "purpose": "which failures did nobody explain", "ms": 986, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:31:00+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_verify", "purpose": "the same question after the approval", "ms": 1888, "ok": true, "ids": {}}
+{"time": "2026-12-26T22:31:02+00:00", "where": "Meko Cloud MCP", "tool": "selflearning_verify", "purpose": "the same question after the approval", "ms": 1743, "ok": true, "ids": {}}

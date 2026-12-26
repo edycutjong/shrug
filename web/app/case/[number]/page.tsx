@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Copy } from "../../../components/Copy";
 import { Marks } from "../../../components/Marks";
 import { Top } from "../../../components/Top";
+import entrySaved from "../../../data/entry.json";
 import pile from "../../../data/pile.json";
 import { chain, sums, type PileRun } from "../../../lib/pile";
-import { REPO, site } from "../../../lib/site";
+import { CASE_FILE, REPO, site } from "../../../lib/site";
 
 const FIRST = "tests/test_datetimes.py::test_min_and_max";
 
@@ -187,9 +189,10 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </p>
           <h3 className="tight">Where to look it up</h3>
           <p>
-            The case is a versioned file in Meko (first version <code>2930e940f471</code>, read back by its hash) and a shared entry
-            that Meko&rsquo;s search finds (<code>377d09e3</code>).{" "}
-            <a href={`${REPO}/blob/main/evidence/p1b/case-1.json`}>The file</a> ·{" "}
+            The case is a file in Meko with {site.versions.length} versions, one for each time it was proven, approved or withdrawn, and a shared entry
+            that Meko&rsquo;s search finds (<code>{entrySaved.causes[0]!.id.slice(0, 8)}</code>).{" "}
+            <a href={CASE_FILE}>The newest version, straight from Meko</a> ·{" "}
+            <Link href="/numbers#records">every version</Link> ·{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/logs/prove-1.log`}>the experiment&rsquo;s log</a>
           </p>
         </section>
@@ -225,7 +228,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </ul>
         </section>
 
-        <section>
+        <section id="why">
           <h2>The reason, kept in Meko</h2>
           <p>
             If somebody asks later why an agent was told not to re-run, the reason is still there. Shrug writes it into the message when

@@ -1,0 +1,10 @@
+{
+ "listed": 15,
+ "failed_in_our_runs": 15,
+ "explained_by_case_1": 14,
+ "not_explained_by_case_1": [
+  "tests/test_class_import.py::test_import_after_start"
+ ],
+ "failed_here_with_variants": 41,
+ "failed_here_variants_counted_once": 37
+}

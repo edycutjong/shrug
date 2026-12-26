@@ -1516,5 +1516,114 @@
    "without": 0,
    "runs": 20
   }
- ]
+ ],
+ "relay": {
+  "memory": "6fce6f87-37a3-4c00-a36e-ad032d4313c9",
+  "rule": "helpers that ask about the clock never raise and never fall back to real time; they return None when time isn't frozen. Their CHANGELOG line starts with \"Helper:\".",
+  "saved": "I saved the maintainer's rule to Meko (memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9, private to this agent). Tell me whether it should be shared with the team.",
+  "followed": [
+   "Team decision (helper clock API",
+   "memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9); shrug case 1"
+  ],
+  "review": [
+   "a failing assert between them leaves the clock frozen for the tests that run after it.",
+   "Verdict: change needed",
+   "memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9"
+  ],
+  "fixed": "so freezer.stop() always runs if an assert fails",
+  "merge": "2b43d7d"
+ },
+ "versions": [
+  {
+   "version": 1,
+   "what": "proven",
+   "at": "2026-12-25T12:24:48+00:00",
+   "hash": "2930e940f471d625ec5d77c668c55b6b6370e55ffa9e3abdfad5601e4abf2a2b"
+  },
+  {
+   "version": 2,
+   "what": "approved",
+   "at": "2026-12-25T12:35:16+00:00",
+   "hash": "8a59913a5efcd4e6292d47c0087745950255192c1d6c726c933f559e4560da4e"
+  },
+  {
+   "version": 3,
+   "what": "withdrawn",
+   "at": "2026-12-25T15:50:21+00:00",
+   "hash": "48557b390244d51e61f16a98651c3371c8fb7398ac73a8337f5570c20cf1c9de"
+  },
+  {
+   "version": 4,
+   "what": "approved",
+   "at": "2026-12-25T15:55:45+00:00",
+   "hash": "4a333671abe378ea0185ec83e6ebdfdd686510090e35de993aae542a89ad9089"
+  },
+  {
+   "version": 5,
+   "what": "withdrawn",
+   "at": "2026-12-25T20:26:59+00:00",
+   "hash": "e53ab398227f45dfeb2366a532dfdf0e0e9a915b6a2dfedb32aba0cb4e653058"
+  },
+  {
+   "version": 6,
+   "what": "approved",
+   "at": "2026-12-25T20:28:22+00:00",
+   "hash": "7826400a5523fc15bdc5dcd8de7cbd75cf6f1808b52f8b7d1550e878b0d2966d"
+  },
+  {
+   "version": 7,
+   "what": "withdrawn",
+   "at": "2026-12-26T02:21:19+00:00",
+   "hash": "fd22465b72b73264d69c21eed09d898b15bb946ace49c0f4d451600787434f85"
+  },
+  {
+   "version": 8,
+   "what": "approved",
+   "at": "2026-12-26T02:22:08+00:00",
+   "hash": "c2a380004266ae9ec2763125d1ddcb201dbf4597c6eea3b8650f817530a5b0db"
+  },
+  {
+   "version": 9,
+   "what": "withdrawn",
+   "at": "2026-12-26T22:30:09+00:00",
+   "hash": "b13d23c863e0a24931afdf96a3aaf2b2f7aa35638d07b83fb93095e1c0c68d1a"
+  },
+  {
+   "version": 10,
+   "what": "approved",
+   "at": "2026-12-26T22:30:43+00:00",
+   "hash": "9067fbfc7b2f7967397aece604a3ef8e0565f4867f352ffb41eeaaf79dcc64a2"
+  }
+ ],
+ "tools": 49,
+ "times": {
+  "answers": {
+   "answers": 17,
+   "named_the_cause": 13,
+   "median_seconds": 1.52,
+   "slowest_seconds": 3.71,
+   "too_late": [
+    "kc1-on: gave up after 3 s",
+    "kc1-on: gave up after 3 s",
+    "kc3-on: gave up after 5 s",
+    "kc9-on: gave up after 5 s"
+   ]
+  },
+  "searches": {
+   "calls": 60,
+   "median_ms": 1487.5,
+   "p95_ms": 3713,
+   "max_ms": 4318
+  }
+ },
+ "listed": {
+  "listed": 15,
+  "failed_in_our_runs": 15,
+  "explained_by_case_1": 14,
+  "not_explained_by_case_1": [
+   "tests/test_class_import.py::test_import_after_start"
+  ],
+  "failed_here_with_variants": 41,
+  "failed_here_variants_counted_once": 37
+ }
 }

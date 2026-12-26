@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { entry, fits, printed } from "../lib/entry";
+import { approved, at, type Answer } from "./LiveFromMeko";
+
 const ALONE = ["tests/test_datetimes.py::test_min_and_max"];
 const AFTER = ["tests/test_utils.py::test_should_skip_non_cpython", "tests/test_datetimes.py::test_min_and_max"];
 const INSTALL =
@@ -29,10 +32,38 @@ export function years(text: string): number | null {
 /** A test's name may break after the file, never inside a word. */
 const breakable = (text: string) => text.split("::").flatMap((part, i) => (i ? ["::", <wbr key={i} />, part] : [part]));
 
-export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }) {
+const KNOWN = "KNOWN CAUSE";
+
+/** The visitor's run has failed, as an agent's would: this is what the next one is told. */
+function Told({ meko, saved, order }: { meko: Answer | "away" | null; saved: { text: string; on: string }; order: string[] }) {
+  const failed = order.at(-1)!;
+  if (!meko) return <p className="asking">The page asks Meko whether somebody knows why…</p>;
+  const found = (meko === "away" ? [saved.text] : meko.causes.map((c) => c.text))
+    .map(entry)
+    .find((e) => e && fits(e, order, failed));
+  if (!found) return <p className="asking">No approved cause in Meko fits this run at the moment.</p>;
+  const words = printed(found, failed);
+  return (
+    <div className="toldyou">
+      <p className="next">Now you are the next agent. Somebody knows why:</p>
+      <pre className="terminal">
+        {words.slice(0, words.indexOf(KNOWN))}<b>{KNOWN}</b>{words.slice(words.indexOf(KNOWN) + KNOWN.length)}
+      </pre>
+      <p className="meta">
+        {meko === "away"
+          ? `Meko isn’t answering right now. This is the entry as saved on ${saved.on}.`
+          : `Read from Meko Cloud, ${at(meko)}. Compared with your run here in the browser; nothing about it was sent.`}
+      </p>
+    </div>
+  );
+}
+
+export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) => void; saved: { text: string; on: string } }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [copied, setCopied] = useState(false);
   const [ran, setRan] = useState({ alone: false, after: false });
+  const [meko, setMeko] = useState<Answer | "away" | null>(null);
+  const asked = useRef(false);
   const worker = useRef<Worker | null>(null);
   const busy = shown?.state === "running";
 
@@ -50,6 +81,10 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
 
   const run = (args: string[]) => {
     worker.current?.terminate();
+    if (!asked.current) {
+      asked.current = true; // read while Python loads, so that the answer is there when the test fails
+      void approved().then((a) => setMeko(a ?? "away"));
+    }
     const w = new Worker("/rerun-worker.js", { type: "module" });
     worker.current = w;
     const t0 = performance.now();
@@ -84,7 +119,7 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
   const long = shown?.state === "failed" ? years(shown.text) : null;
   return (
     <div className="runit" id="run" data-ran={ran.after ? "after" : undefined}>
-      <p className="ask">Same test. Alone, it passes. After one other test, it fails.</p>
+      <p className="ask">Same test. Alone, it passes. After one other test, it fails, and pytest says the two took 42 years.</p>
       <div className="buttons">
         <button type="button" className={ran.alone ? "quiet" : "primary"} disabled={busy} onClick={() => run(ALONE)}>
           Run it alone
@@ -112,14 +147,14 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
             <pre>{done ? breakable(told(shown.text).join("\n")) : shown.text}</pre>
           </div>
         ) : null}
+        {done && shown.state === "failed" ? <Told meko={meko} saved={saved} order={shown.args} /> : null}
         {done && shown.state === "failed" ? (
           <p className="moral">
-            9 of our 12 agents saw tests fail in this library. Shrug pooled their runs in Meko, and the runs pointed at one file.{" "}
-            <a href="#map">Your run is on the map now</a>
+            82 test runs by 12 agents found this. <a href="#map">Your run is on the map now</a>
           </p>
         ) : null}
         {shown ? null : (
-          <p className="fine">Real pytest and a real library, in your browser. About 10 MB the first time. Nothing you do is sent anywhere.</p>
+          <p className="fine">Real pytest and a real library, in your browser. About 10 MB the first time. Your run stays here; the page only reads from Meko what other agents found.</p>
         )}
       </div>
       <details className="own">

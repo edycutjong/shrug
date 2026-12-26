@@ -1,0 +1,70 @@
+{
+ "asked": "2026-12-26T22:17:56+00:00",
+ "server": {
+  "name": "Meko MCP",
+  "version": "3.2.4",
+  "websiteUrl": "https://mekodata.ai",
+  "icons": [
+   {
+    "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAABI0lEQVRYhe3VsS4EURTG8d8uoiBBFGqVgsYLCAnRKyT7HryAksoLSBSiVqiIkChWoiJRrAIVihUPsNlVWDKZvXfNboTmfslJJvf8z3e+mWRmSEpK+meVCjATmMUk3lHDc4Sdwkx7po47vPUbbgmnaKCVqSausZ65gTVctXtZtoFzLPeyuISdnFGsDnFQkN3FQJEAWwUN+6ntn5bP6Xzkv1lNzHcLsBcYusQqprGAoy4LjrHYZldwEWD2uwV4ycG3GM4xJZwEjM90vlVDuMlxr7HlowHTjQhbCbCVCLsZYEe+muUMOBYYfoqYPvTAPgbOxkMBQh+lVsQ0dN4L+72rHGj+qVKAFCAFGMxc133+47OqRubuA2wtwlYDbL1QuqSkpL/QB9QRlZZThrRgAAAAAElFTkSuQmCC",
+    "mimeType": "image/png",
+    "sizes": [
+     "32x32"
+    ]
+   }
+  ]
+ },
+ "call": "tools/list",
+ "count": 49,
+ "tools": [
+  "artifact_get",
+  "artifact_put",
+  "context_search",
+  "conversation_add_message",
+  "conversation_create",
+  "conversation_delete",
+  "conversation_get",
+  "conversation_list",
+  "conversation_update",
+  "datapack_create",
+  "datapack_delete",
+  "datapack_describe",
+  "datapack_list",
+  "datapack_search",
+  "datapack_share",
+  "datapack_share_revoke",
+  "datapack_update",
+  "knowledgebase_delete_document",
+  "knowledgebase_document_status",
+  "knowledgebase_search",
+  "knowledgebase_upload_document",
+  "memory_add",
+  "memory_delete_all",
+  "memory_delete_by_id",
+  "memory_get_all",
+  "memory_get_by_id",
+  "memory_promote",
+  "memory_search",
+  "memory_update",
+  "project_add_datapack",
+  "project_change_role",
+  "project_create",
+  "project_delete",
+  "project_describe",
+  "project_folder_create",
+  "project_folder_delete",
+  "project_folder_update",
+  "project_list",
+  "project_members",
+  "project_remove_datapack",
+  "project_share",
+  "project_stats",
+  "project_unshare",
+  "project_update",
+  "selflearning_query_log",
+  "selflearning_shortfalls",
+  "selflearning_status",
+  "selflearning_verify",
+  "track_token_usage"
+ ]
+}

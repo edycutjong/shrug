@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 
 import { Benchmarks, Excuse } from "../../components/Results";
 import { Top } from "../../components/Top";
-import { REPO, site } from "../../lib/site";
+import entrySaved from "../../data/entry.json";
+import { CASE_FILE, REPO, site } from "../../lib/site";
 
 export const metadata: Metadata = { title: "The numbers, losses included · Shrug", alternates: { canonical: "/numbers" } };
 
 const PARTS: [string, string, string, string][] = [
   ["Conversations", "The shrug, word for word", "conversation_add_message", "conversation 2b5d73a78690b10eaeb0127b18e78d44"],
-  ["Private memory", "What an agent keeps before a person approves it: a decision, or its own guess", "memory_add · memory_search", "decision 3450343b-f11f-4fa7-b866-2e543e2cfa5b, saved by an agent, then shared, withdrawn since. No agent made a guess"],
-  ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
+  ["Private memory", "A decision as the agent noted it, before a person makes it the team's", "memory_add · memory_search", `decision ${site.relay.memory}, saved by Claude Code, shared after a yes, followed by Cursor, withdrawn since. An agent's own guess about a cause would go here too; none was saved`],
+  ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", `entry ${entrySaved.causes[0]!.id}, the one that stands now`],
   ["Knowledge base", "The approved cause once more, the team's testing rules, one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
-  ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After two later approvals neither rose"],
+  ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", `${site.versions.length} versions, below. The newest: ${site.versions.at(-1)!.hash.slice(0, 12)}`],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After three later approvals neither rose, and after the last one the first fell back to mid"],
   ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
+
+const again = site.versions.filter((v) => v.what === "withdrawn").length;
+const day = (at: string) => new Date(at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
 export default function Numbers() {
   const { sameTicket } = site;
@@ -113,7 +117,34 @@ export default function Numbers() {
           </div>
           <p>
             The pile&rsquo;s verdict is computed in Python. With a database set, the same counts are recounted in SQL over a run
-            table rebuilt from Meko&rsquo;s records. In our runs that database was YugabyteDB, in a container. We don&rsquo;t use Meko&rsquo;s own Postgres tools.
+            table rebuilt from Meko&rsquo;s records. In our runs that database was YugabyteDB, in a container. It is not Meko&rsquo;s own Postgres:
+            Meko Cloud offers our key {site.tools} tools, and none of them is for a database.{" "}
+            <a href={`${REPO}/blob/main/evidence/p4b/meko-tools.json`}>The list</a>
+          </p>
+          <h3>One case, {site.versions.length} versions</h3>
+          <p>
+            Each time the cause was proven, approved or withdrawn, the whole case file went into Meko as a new version. The entry names the hash of
+            its version, so the file can be checked. <a href={CASE_FILE}>The newest one, straight from Meko</a>
+          </p>
+          <ol className="versions">
+            {site.versions.map((v) => (
+              <li key={v.version} className={v.what}>
+                <b>{v.what}</b>
+                <span>{day(v.at)}</span>
+                <code>{v.hash.slice(0, 12)}</code>
+              </li>
+            ))}
+          </ol>
+          <p className="note">
+            Withdrawn and approved again {again} times, always by our script: to show a withdrawal or repeat a scene, and the last time so
+            that the entry itself says who approved it.
+          </p>
+          <h3>How long an answer takes</h3>
+          <p>
+            Shrug asked Meko {site.times.answers.answers} times in agents&rsquo; sessions, right after a failed run. {site.times.answers.named_the_cause} times
+            it named the cause: half of those took {site.times.answers.median_seconds} seconds or less, the slowest {site.times.answers.slowest_seconds}. {site.times.answers.too_late.length} times
+            it gave up at its limit, 3 seconds and later 5, and the agent&rsquo;s own test run was not held up any longer.{" "}
+            <a href={`${REPO}/blob/main/evidence/p4b/answer-times.json`}>The counts</a>
           </p>
         </section>
 
@@ -129,7 +160,7 @@ export default function Numbers() {
             <li><code>shrug excuse</code> is not a safety gate: in our test, 7 of its 15 verdicts on changes written as breaks said “not yours” (3 of the 7 about a change that was a mistake in our own list).</li>
             <li>In 3 of the 9 sessions with a known cause, Shrug&rsquo;s own answer came too late, and the agent found the cause by searching Meko itself.</li>
             <li><code>shrug excuse</code> says “not yours” after 20 runs with your change and without the known cause, none of them failing. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
-            <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;. In real use a maintainer approves.</li>
+            <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;, in the entry and in the file. In real use a maintainer approves.</li>
           </ul>
         </section>
       </main>
