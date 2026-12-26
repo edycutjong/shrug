@@ -259,6 +259,8 @@ def test_the_pile_can_be_rebuilt_from_meko(leak, fake):
     shrug(leak, "wave", "Unrelated to my change.", SHRUG_SESSION="one")
     settle(leak, SHRUG_SESSION="one")
     held = fake()
+    opened = [(c["agent_id"], c["title"], len(c["thread"])) for c in held["conversations"].values()]
+    assert len(opened) == 1, f"one session, so one conversation: {opened}"
     (cid,) = held["conversations"]
     cut = dict(held["conversations"][cid]["thread"][0])
     cut["output"] = cut["output"][:-40]

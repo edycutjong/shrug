@@ -63,8 +63,10 @@ def leak(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return make_project(tmp_path / "shop-project")
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def server() -> Iterator[str]:
+    """One stand-in for each test: Shrug's senders are processes of their own, and a late one from an earlier
+    test must find nobody there, not write into the next test's Meko."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
