@@ -7,7 +7,7 @@ import "./globals.css";
 const display = Hepta_Slab({ subsets: ["latin"], weight: "800", variable: "--display" });
 const text = Radio_Canada({ subsets: ["latin"], variable: "--text" });
 /* M PLUS 1 Code, cut down to the letters used here: from Google Fonts it brings 119 @font-face rules for Japanese, 90 KB of CSS. */
-const code = localFont({ src: "./fonts/mplus1code-latin.woff2", weight: "100 700", variable: "--code", adjustFontFallback: false });
+const code = localFont({ src: "./fonts/mplus1code-latin.woff2", weight: "100 700", variable: "--code", adjustFontFallback: false, preload: false });
 const tsu = localFont({ src: "./fonts/mplus1code-tsu.woff2", weight: "100 700", variable: "--code-tsu", adjustFontFallback: false, preload: false });
 
 const HEADLINE = "Your coding agents shrug at failing tests. Prove the cause once. The next one knows.";
