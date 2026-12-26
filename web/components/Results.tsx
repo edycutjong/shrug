@@ -105,6 +105,11 @@ function Find({ b1 }: { b1: B1 }) {
           </tbody>
         </table>
       </div>
+      <p>
+        <b>Where the pool lost:</b> on <code>crom</code> it names nothing by cause at any size, while{" "}
+        <code>detect-test-pollution</code> and a shortening script find a cause from one failing order; there, sorting by
+        test name is ahead at 30 runs (8% against 0%).
+      </p>
       <p className="note">
         Right means every test it names is part of a cause the paired experiment proved. {b1.draws} piles drawn from 60
         recorded runs for each line. One agent that pays for n runs itself gets the same numbers as a pool of n: the
