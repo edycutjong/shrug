@@ -2,7 +2,8 @@
 
     python3 build/web/scripts/make_plan.py        needs Pillow
 
-The second one is made from the same picture: the lower strip ("this is left") on the street, and the pipes as empty outlines.
+The second one is made from the same picture: the lower strip ("this is left") on the street, and the
+pipes as empty outlines.
 """
 
 from pathlib import Path
