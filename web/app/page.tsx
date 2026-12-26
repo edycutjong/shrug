@@ -5,6 +5,7 @@ import { LiveFromMeko } from "../components/LiveFromMeko";
 import { RunIt } from "../components/RunIt";
 import { Benchmarks, Excuse } from "../components/Results";
 import { site } from "../lib/site";
+import pile from "../data/pile.json";
 
 const REPO = "https://github.com/edycutjong/shrug";
 
@@ -14,12 +15,13 @@ const PARTS: [string, string, string, string][] = [
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
   ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two gaps: mid before, high after; low before, mid after"],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after the approval: Meko rated its answers mid to high, and low to mid"],
   ["Decision trace", "Why the next agent did not re-run", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
 
 export default function Page() {
+  const { failures, names, after } = pile.sizes.at(-1)!;
   const off = site.pairs[0]!;
   const on = site.pairs[1]!;
   return (
@@ -56,8 +58,9 @@ export default function Page() {
             <CaseMap />
             <p className="snow">
               In 1854 John Snow stacked one mark per death at its own door, until the marks pointed at one water pump. Here
-              each figure is one failed test from the runs of 12 real agent sessions, and it points at what those runs had in common. The
-              proof covers 15 of the 37 tests; the <Link href="/case/1">case file</Link> says which.
+              each figure is one test failure from the runs of 12 real agent sessions. {after} of the {failures} came after one file, and those
+              point at it. The proof is about one test. In these runs 14 more failed only once that one had: 15 of the {names} tests
+              in all. <Link href="/case/1">The case, step by step</Link>
             </p>
           </div>
           <figure className="receipt">
@@ -81,7 +84,7 @@ export default function Page() {
           <h2>The next agent, with the shared memory and without it</h2>
           <p>
             Same tool (Cursor), same ticket: add one small helper to the library. The team had decided, in another session,
-            that such a helper returns <code>None</code> when the clock is not frozen. Neither agent was told.
+            that such a helper returns <code>None</code> when the clock is not frozen. The ticket did not mention it.
           </p>
           <div className="pair">
             {[
@@ -105,17 +108,23 @@ export default function Page() {
               </article>
             ))}
           </div>
+          <p className="verdict">
+            With Meko the agent followed the team&rsquo;s decision and checked the known cause. Without it, the agent chose to raise
+            an error instead.
+          </p>
           <p className="note">
             A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run. One pair of the <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>five sessions on this ticket</a>; the other
-            three: {site.sameTicket.map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again, and on the smaller ticket Meko made them no fewer.
-            A review agent found one testing-rule break in a session with Meko; it was sent back and fixed. Fairness: an
-            agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
-            after 2 test runs (they went on to 15 and 16). Neither proved it, and nobody after them would have known.
+            three: {site.sameTicket.map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again. On a second, smaller ticket Meko saved no tokens.
+          </p>
+          <p className="note">
+            An agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
+            after 2 test runs (they went on to 15 and 16). Neither proved it, and nobody after them would have known. In one
+            session with Meko a review agent found a break of the team&rsquo;s testing rules; it was sent back and fixed.
           </p>
 
-          <h3 className="gap">On an old branch, the notes are old too</h3>
+          <h3 className="gap">A notes file is as old as its branch</h3>
           <p>
-            A notes file in git is as old as the branch it is on. We gave agents a branch cut before the team knew something: once
+            We gave agents a branch that was cut before the team knew something: once
             the proven cause, once a changed decision (such a helper no longer returns <code>None</code>, it raises{" "}
             <code>NotFrozenError</code>).
           </p>
@@ -132,7 +141,9 @@ export default function Page() {
           </div>
           <p className="note">
             Eight sessions of Claude Code with a small model, two for each cell. What counts was written down before the first one. They
-            show that this happens, not how often. Merging <code>main</code> would have helped the file; no agent looked there. The Meko sessions took longer.{" "}
+            show that this happens, not how often. The first zero follows from the setup: the branch is older than the notes file. The second is the
+            test: there the file was on the branch, with the old text. Merging <code>main</code> would have helped both; no agent
+            looked there. The Meko sessions took longer: 62 to 232 seconds, against 50 to 59.{" "}
             <a href={`${REPO}/blob/main/bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch`}>The scene and its transcripts</a>
           </p>
         </section>
@@ -146,8 +157,7 @@ export default function Page() {
             With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
             can pass a cause on too. In our benchmark above it did a little better at getting the cause named (12 of 16 against
             11), and Meko at getting it shown with a command (8 against 7). But somebody has to find the cause first, and the
-            file stays on its branch. Meko collects the runs that get it found, and an agent that asks Meko gets today&rsquo;s
-            answer on every branch. Ids are from our datapack on Meko Cloud.
+            file stays on its branch. Meko collects the runs that get it found, and what it holds does not depend on the branch. Ids are from our datapack on Meko Cloud.
           </p>
           <div className="scroll">
             <table>
@@ -168,7 +178,7 @@ export default function Page() {
           </div>
           <p>
             The pile&rsquo;s verdict is computed in Python. With a database set, the same counts are recounted in SQL over a run
-            table rebuilt from Meko&rsquo;s records, here YugabyteDB in a container. We don&rsquo;t use Meko&rsquo;s own Postgres tools.
+            table rebuilt from Meko&rsquo;s records. In our runs that database was YugabyteDB, in a container. We don&rsquo;t use Meko&rsquo;s own Postgres tools.
           </p>
           <LiveFromMeko
             savedOn="26 Dec 2026"
@@ -180,23 +190,23 @@ export default function Page() {
           <h2>Limits</h2>
           <ul>
             <li>Sharing the runs is the main gain. Sorting by cause rather than by test name is a smaller one.</li>
-            <li>One agent that runs the tests as many times finds the same cause. The pool&rsquo;s point is that nobody has to decide to look.</li>
+            <li>One agent that makes as many runs itself, and applies the same rule, does as well as the pool. The pool&rsquo;s point is that nobody has to decide to look.</li>
             <li>A strong model that is told to look finds an order cause like this one cheaply. Shrug&rsquo;s gain is that the next agent does not have to look.</li>
             <li>The <code>freezegun</code> failures need a shuffled order or two files named together. In its own order the suite passes. The rule was developed on this project.</li>
             <li>Most known causes are faults in tests, not in products, so we say &ldquo;cause&rdquo;, not &ldquo;bug&rdquo;.</li>
             <li><code>shrug excuse</code> is not a safety gate: in our test it let 7 of 15 real breaks through (3 of them a mistake in our own list).</li>
             <li>In 3 of the 9 sessions with a known cause, Shrug&rsquo;s own answer came too late, and the agent found the cause by searching Meko itself.</li>
-            <li>&ldquo;Not your change&rdquo; rules out, with 95% confidence, only breaks that show in at least 14% of runs.</li>
+            <li>It uses 20 runs. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
             <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;. In real use a maintainer approves.</li>
           </ul>
         </section>
 
         <section id="use">
           <h2>Use it on your project</h2>
-          <pre className="install">{`git clone ${REPO} && pip install ./shrug
+          <pre className="install">{`git clone ${REPO} && pip install "./shrug[meko]"
 shrug run -- pytest tests`}</pre>
           <p>
-            Python 3.10 or later, and pytest. Recording runs needs no key; sharing them needs a Meko key. The rule text for your agent is in the{" "}
+            Python 3.10 or later, and pytest. Recording runs needs no key; sharing them needs a Meko key and a datapack. The rule text for your agent is in the{" "}
             <a href={REPO}>repository</a>.
           </p>
         </section>

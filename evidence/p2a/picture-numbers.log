@@ -1,3 +1,3 @@
-all: 82 runs of 12 agent sessions, 53 runs with a failure, 464 failed tests; 417 of 464 came after tests/test_utils.py, 47 did not
-one agent alone (cu2): 7 runs of 1 agent sessions, 5 runs with a failure, 28 failed tests; 28 of 28 came after tests/test_utils.py, 0 did not
-failed tests for each agent session: {'cu1': 174, 'cu2': 28, 'cc2': 7, 'cc3': 28, 'cc4': 22, 'cu4': 51, 'cc5': 79, 'cc6': 39, 'cu6': 36}
+all: 82 runs of 12 agent sessions, 53 runs with a failure, 464 test failures; 417 of 464 came after tests/test_utils.py, 47 did not
+one agent alone (cu2): 7 runs of 1 agent sessions, 5 runs with a failure, 28 test failures; 28 of 28 came after tests/test_utils.py, 0 did not
+test failures for each agent session: {'cu1': 174, 'cu2': 28, 'cc2': 7, 'cc3': 28, 'cc4': 22, 'cu4': 51, 'cc5': 79, 'cc6': 39, 'cu6': 36}

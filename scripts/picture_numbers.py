@@ -31,7 +31,7 @@ def say(what: str, runs: list[dict]) -> None:
     broke = [f for run in runs for f in failures(run)]
     agents, red, n = len({r["agent"] for r in runs}), sum(bool(failures(r)) for r in runs), len(broke)
     print(
-        f"{what}: {len(runs)} runs of {agents} agent sessions, {red} runs with a failure, {n} failed tests;",
+        f"{what}: {len(runs)} runs of {agents} agent sessions, {red} runs with a failure, {n} test failures;",
         end=" ",
     )
     print(f"{sum(broke)} of {n} came after {FILE}, {n - sum(broke)} did not")
@@ -40,4 +40,4 @@ def say(what: str, runs: list[dict]) -> None:
 rows = load()
 say("all", rows)
 say("one agent alone (cu2)", [r for r in rows if r["agent"] == "cu2"])
-print("failed tests for each agent session:", dict(Counter(r["agent"] for r in rows for _ in failures(r))))
+print("test failures for each agent session:", dict(Counter(r["agent"] for r in rows for _ in failures(r))))

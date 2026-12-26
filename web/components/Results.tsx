@@ -62,6 +62,10 @@ export function Excuse() {
           </tbody>
         </table>
       </div>
+      <p>
+        Of the {b3.real} real breaks, Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
+        {b3.yours.waved}, and gave no answer for {b3.yours.unsure}.
+      </p>
       {b3.waved.length ? (
         <div className="note">
           <p>Every break Shrug waved through, explained:</p>
@@ -161,7 +165,7 @@ function Next({ b2 }: { b2: B2 }) {
       <p>
         <b>Where Meko lost:</b> the file in git named the cause more often (12 against 11 of 16), broke fewer rules, used
         fewer tokens and was quicker. Meko led on showing the cause with a command (8 against 7) and when the guilty file
-        was split and renamed (1 of 4 against 0 of 4), each by one session. The answer itself cost
+        was split and renamed (1 of 4 against 0 of 4; with no memory also 1 of 4), each by one session. The answer itself cost
         241 and 293 tokens; our target was 150, so we missed it.
       </p>
       <p className="note">

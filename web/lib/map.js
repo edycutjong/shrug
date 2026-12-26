@@ -3,7 +3,7 @@
 export const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const f1=v=>(+v).toFixed(1);
 // ---- figure, about 30 units tall. aim = [x,y] in page units, or null for a shrug.
-// Pointing: elbow bent and low, forearm on the line to the pump. A straight raised arm reads as a salute, a stepped tip as a gun: never draw either.
+// Pointing: elbow bent, low and clear of the body, forearm on the line to the pump, the other arm hangs. A straight raised arm reads as a salute, a stepped tip as a gun: never draw either.
 export function figure(x,y,s,aim,o={}){
   const r=o.r||(()=>.5), col=aim==null?'var(--before,#65726C)':'var(--ink,#17221E)', halo=o.halo||'var(--block,#D3DDD3)';
   const k=s*(1+(r()-.5)*.14), head=o.filled?col:halo, flip=r()<.5?-1:1;
@@ -15,10 +15,10 @@ export function figure(x,y,s,aim,o={}){
       `<circle cx="${f1(flip*(1.1+r()*.7))}" cy="-10.4" r="4" fill="${head}" stroke-width="2.2"/></g>`;
   }
   const side=aim[0]>=x?1:-1, sx=side*3.7, sy=-3.1;
-  const v=r(), ex=side*(8+v*1.2), ey=1.6+r()*1.4, dx=(aim[0]-x)/k-ex, dy=(aim[1]-y)/k-ey, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, n=10.6+r()*1.2;
+  const v=r(), ex=side*(9.3+v*1.1), ey=0.9+r()*1.3, dx=(aim[0]-x)/k-ex, dy=(aim[1]-y)/k-ey, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, n=(12.6+r()*1.4)*(1-.16*uy*uy);
   const P=(d,w)=>`${f1(ex+ux*d-uy*w)},${f1(ey+uy*d+ux*w)}`;
-  const other=v<.35?`M${-side*4},-3 L${-side*8.6},2 L${-side*4.2},5`:`M${-side*4},-3 L${-side*(5.6+v*1.6)},${f1(2.6+v)} L${-side*(5.2+v)},${f1(7.4+v)}`;
-  return open+`<g transform="rotate(${f1(ux*2.6)} 0 13)">`+body(-4.2)+`<path d="${other}" stroke-width="2.6"/><circle cx="${f1(ux*1)}" cy="${f1(-11.3+uy*.5)}" r="4.1" fill="${head}" stroke-width="2.2"/></g>`+
+  const other=`M${-side*4},-3 L${-side*(5.6+v*1.6)},${f1(2.6+v)} L${-side*(5.2+v)},${f1(7.4+v)}`;
+  return open+`<g transform="rotate(${f1(side*(2+4*Math.abs(ux)))} 0 13)">`+body(-4.2)+`<path d="${other}" stroke-width="2.6"/><circle cx="${f1(ux*1)}" cy="${f1(-11.3+uy*.5)}" r="4.1" fill="${head}" stroke-width="2.2"/></g>`+
     `<path d="M${sx},${sy} L${f1(ex)},${f1(ey)}" stroke-width="3.1"/>`+
     `<path d="M${P(0,1.55)} L${P(n,.95)} A.95,.95 0 0 0 ${P(n,-.95)} L${P(0,-1.55)} A1.55,1.55 0 0 0 ${P(0,1.55)}Z" fill="${col}" stroke-width=".4"/></g>`;
 }

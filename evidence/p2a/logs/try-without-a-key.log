@@ -1,4 +1,4 @@
-# the README's keyless steps, run in a clean container (ghcr.io/astral-sh/uv, Python 3.12)
+# the README's keyless steps, run in a clean container (ghcr.io/astral-sh/uv, Python 3.12), with this repository mounted instead of cloned
 + git clone -q https://github.com/spulec/freezegun
 + cd freezegun
 + git checkout -q 92d61b3
@@ -50,8 +50,8 @@ _________________________________ test_time_ns _________________________________
     
 >       assert time.time() != expected_timestamp
 E       assert 1326499200.0 != 1326499200.0
-E        +  where 1326499200.0 = <function fake_time at 0xf5738c533420>()
-E        +    where <function fake_time at 0xf5738c533420> = time.time
+E        +  where 1326499200.0 = <function fake_time at 0xe8be7f103420>()
+E        +    where <function fake_time at 0xe8be7f103420> = time.time
 
 tests/test_datetimes.py:768: AssertionError
 =============================== warnings summary ===============================
@@ -71,13 +71,23 @@ tests/test_datetimes.py::test_timestamp_with_tzoffset
 =========================== short test summary info ============================
 FAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...
 FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
-= 2 failed, 67 passed, 5 skipped, 3 warnings in 1326496839.95s (15352 days, 23:20:39) =
-shrug: run c6ab3a9522b9 failed
+= 2 failed, 67 passed, 5 skipped, 3 warnings in 1326495580.43s (15352 days, 22:59:40) =
+shrug: run cf2a4a6c967b failed
 shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later.
 + echo 'exit 1'
 + uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_max
 exit 1
 Same cause. Case 1 explains this failure. Checked just now: fails 3 of 3 times with it, 0 of 3 without.
 + echo 'exit 0'
-+ git status --short
++ grep '"because"' .shrug/cases/case-1.json
 exit 0
+ "because": "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
++ git status --short
+seconds, all steps: 26
+# the Meko part, for a team: without it and with it
++ .venv/bin/python -c 'import mcp'
++ tail -1
+ModuleNotFoundError: No module named 'mcp'
++ uv pip install -q '/shrug[meko]'
++ .venv/bin/python -c 'from mcp.client.streamable_http import streamablehttp_client; print("the Meko client is there")'
+the Meko client is there

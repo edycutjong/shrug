@@ -1436,6 +1436,12 @@
     "breaks": "The current time is read from the oldest freeze, not the newest. The failing test passes alone and breaks only when a clock was leaked."
    }
   },
+  "yours": {
+   "verdicts": 3,
+   "changes": 1,
+   "waved": 7,
+   "unsure": 5
+  },
   "waved": [
    {
     "change": "r1-after",

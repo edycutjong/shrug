@@ -128,14 +128,15 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <p className="meta">We wrote this explanation. No <code>freezegun</code> maintainer has reviewed it.</p>
             <h2 className="gap">What it explains, and what not</h2>
             <p>
-              It breaks <code>{FIRST}</code>, and when it fails, <b>{links.followers}</b> more tests fail too: {1 + links.followers}{" "}
-              of the {links.failing} tests that failed at least once, in {links.runs} of the {s.failed} failed runs. About the other{" "}
-              {links.others} this case claims nothing.
+              It breaks <code>{FIRST}</code>, and once that test has failed, <b>{links.followers}</b> more fail if they run after it. That makes{" "}
+              {1 + links.followers} of the {links.failing} tests that ever failed here, in {links.runs} of the {s.failed} failed runs. The
+              experiment above replayed the first test; the {links.followers} are what the recorded runs show. This case claims nothing about the
+              other {links.others}.
             </p>
             <h2>Could it be luck?</h2>
             <p>
-              Almost all failures happened in runs where that file ran first. We shuffled the failures between the runs 999 times,
-              and chance never gave such a clear pattern. So the file is a suspect. Only the experiment proves it.
+              Almost all failures came after that file had run. To see if chance could do that, we dealt the same failures out to
+              the runs at random, 999 times. Not once was the pattern as clear. That makes the file a suspect. Only the experiment proves it.
             </p>
             <p className="meta">
               In the record: 80 runs (2 of the {s.runs} ran no test) and 41 failing tests (each variant of a test counted on its own, not{" "}
@@ -148,7 +149,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <h2>Why did the next agent not press re-run?</h2>
           <ol className="steps">
             <li>
-              <h3>It ran the tests, and the answer from Meko stood under the failure ({answer.seconds} s)</h3>
+              <h3>It ran the tests. Under the failure, Shrug printed what Meko knew ({answer.seconds} s)</h3>
               <pre>{answer.lines.join("\n")}</pre>
               <p className="meta">
                 The cause it was given had been approved by our build script, not by a person.
@@ -173,7 +174,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <h3 className="tight">The same ticket with Meko unplugged</h3>
           <p>
             {off.runs} test runs, {off.reruns} of them repeats with nothing changed, {million(off.tokens)} tokens. With Meko, above:{" "}
-            {on.runs} test run, no repeats, {million(on.tokens)} tokens (the check is not counted as a run). The other sessions on
+            {on.runs} test run, no repeats, {million(on.tokens)} tokens (the check is not counted as a run). Two of the three
+            sessions without Meko named this cause too; neither proved it. The other sessions on
             this ticket: {site.sameTicket.map((o) => `${o.runs} runs and ${million(o.tokens)} tokens ${o.meko ? "with" : "without"}`).join(", ")}.{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
           </p>
@@ -193,8 +195,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <b>{s.failed}</b> failed runs
           </p>
           <p>
-            The failed runs come from {s.failedSessions} of the {s.sessions} sessions. After{" "}
-            {s.said.length + s.aside.length} of them a keyword search found a comment by the agent. We read those: {s.said.length} wave the failure away. They are below, word for
+            The failed runs come from {s.failedSessions} of the {s.sessions} sessions. In{" "}
+            {s.said.length + s.aside.length} of the {s.failed} failed runs a keyword search found a comment by the agent. We read those: {s.said.length} wave the failure away. They are below, word for
             word. The {s.silent} without a word are never counted as waved away: running again can also be looking into it.
           </p>
           <ul className="shrugs">

@@ -7,7 +7,7 @@
 | `logs/recheck.log` | `shrug recheck` on the commit the cause was proven on ("Still holds"), then on the same commit with our fix ("It no longer holds", exit code 5). |
 | `logs/retire.log`, `logs/approve-again.log` | A cause is withdrawn, then approved again because the main branch still has it. |
 | `logs/weekly-job.log` | The steps of the weekly job `.github/workflows/proofs.yml`, run by hand in a container on the project's newest version. The job has not run on GitHub yet. |
-| `logs/try-without-a-key.log` | The README's steps without a key, in a clean container: the failure, then `shrug check` with the case file. |
+| `logs/try-without-a-key.log` | The README's steps without a key, in a clean container, with this repository mounted instead of cloned: the failure, then `shrug check` with the case file. |
 | `picture-numbers.log` | 464, 417, 47, 28, 82, 12 and 7: the counts of runs and failures on the pictures, by `scripts/picture_numbers.py`. The "20 of 20" and "0 of 20" on the animated one are in [`../p1b/case-1.json`](../p1b/case-1.json) and `logs/recheck.log`. |
 
 The scene was written down before its first session ([`docs/method.md`](../../docs/method.md)); its table is in [`bench/RESULTS.md`](../../bench/RESULTS.md). The maintainer in it was our build script, and the records say "simulated".

@@ -23,7 +23,21 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "evidence" / "p1b"
 OUT = ROOT / "web" / "data" / "pile.json"
 # the phrase search also picks up sentences that wave nothing away; which ones was decided by reading them
+FILE = "tests/test_utils.py"  # the file the case names
 ASIDE = json.loads((EVIDENCE / "read-by-hand.json").read_text("utf-8"))
+
+
+def not_after(card, file: str) -> list[str]:
+    """The failed tests of a run that did not come after a test of this file, on the same worker."""
+    found = set()
+    for worker in card.workers:
+        after = False
+        for result in card.results(worker):
+            own = result.test.startswith(file)
+            after = after or own
+            if result.broke and (own or not after):
+                found.add(result.test)
+    return sorted(found)
 
 
 def load() -> list[dict]:
@@ -44,6 +58,7 @@ def load() -> list[dict]:
                 "fails": sorted({r.test for r in card.results("main") if r.broke})
                 if "main" in card.workers
                 else sorted({r.test for w in card.workers for r in card.results(w) if r.broke}),
+                "other": not_after(card, FILE),
                 "card": card,
             }
         )
@@ -66,6 +81,9 @@ def size(n: int) -> dict:
         "suspects": [s.name for s in verdict.suspects],
         "failures": sum(len(r["fails"]) for r in rows),
         "tests": len({t for r in rows for t in r["fails"]}),
+        # without counting each variant of a test on its own
+        "names": len({t.split("[")[0] for r in rows for t in r["fails"]}),
+        "after": sum(len(r["fails"]) - len(r["other"]) for r in rows),
         "byName": by_name,
     }
 

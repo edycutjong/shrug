@@ -1,8 +1,8 @@
 # Shrug
 
-<img src="docs/assets/readme-hero-animated.svg" width="100%" alt="464 small figures, one for each failed test in 82 recorded runs, gather on a street map and shrug. The 417 that came after one file turn and point at one red street pump labelled tests/test_utils.py. A new coding agent walks in and is told: known cause.">
+<img src="docs/assets/readme-hero-animated.svg" width="100%" alt="464 small figures, one for each test failure in 82 recorded runs, gather on a street map and shrug. The 417 that came after one file turn and point at one red street pump labelled tests/test_utils.py. A new coding agent walks in and is told which file it is.">
 
-<sub>Each figure is one failed test from recorded runs of coding agents on one library. The 417 that point came after that file: it says where they happened. The proof covers one of these tests and the 14 that fail along with it.</sub>
+<sub>Each figure is one test failure from recorded runs of coding agents on one library. The 417 that point came after that file. The proof is about one of these tests. In the recorded runs, 14 more failed only once that one had.</sub>
 
 **Your coding agents shrug at failing tests. Prove the cause once, and the next one knows.**
 
@@ -17,22 +17,22 @@ A test is a small check that runs after every change. Some fail now and then for
 One project ([`freezegun`](https://github.com/spulec/freezegun)), one cause, two coding tools, small numbers. `freezegun` is our **development data**: the rule for naming a suspect was built on earlier runs of it. Everything is in [`evidence/p1b/`](evidence/p1b/README.md), the losses too.
 
 - **Without help:** 7 agents met a failure and finished their ticket. None named the cause. 5 said "flaky" or "not mine", which was true and helped nobody after them. 2 ran the tests again until they passed.
-- **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. How many runs it takes depends on which: drawn at random, 16 runs are right 57% of the time, 30 runs 80%, and up to 4% name a wrong file. A wrong name is what the next step is for.
+- **Pooled:** the 82 runs of 12 agents name the right test file. Alone, 10 of the 12 had too few runs to name anything. How many runs it takes depends on which: drawn at random from these 82, 16 runs are right 57% of the time, 30 runs 80%, and up to 4% name a wrong file. (The [benchmark](bench/RESULTS.md) draws from 60 other recorded runs and does better: 95% at 16.) A wrong name is what the next step is for.
 - **Proven:** a command of two tests fails 20 of 20 times with the cause and 0 of 20 without it.
-- **Known:** with the approved cause in Meko, 7 of 7 Cursor sessions on a small ticket named it and checked it, and so did 2 of 2 Claude Code sessions. Without it, 0 of 5. In three of the nine Shrug's own answer came too late, and the agent found the proven cause by searching Meko itself.
+- **Known:** with the approved cause in Meko, 7 of 7 Cursor sessions on a small ticket named it and checked it, and so did 2 of 2 Claude Code sessions. Without it, 0 of 5. In 3 of those 9 sessions Shrug answered too late, and the agent found the cause by searching Meko itself.
 - **Cheaper only where the search was long:** on the bigger ticket the three sessions without Meko took 15, 16 and 17 test runs, the two with it 1 and 2. On the small ticket it saved nothing: in Cursor 17,361 to 34,294 new input tokens without Meko and 18,466 to 29,306 with it, in Claude Code 19,034 and 50,869 with it.
 - **Learned once:** a decision made with Claude Code was followed by Cursor on the next ticket in 2 of 2 rounds. The ticket didn't mention it; the rule text tells agents to search the team's memory first. Without Meko, in 0 of 3.
 
-### On an old branch, the notes are old too
+### A notes file is as old as its branch
 
-A notes file in git is as old as the branch it is on. We gave agents a branch cut before the team knew something: once a proven cause, once a changed decision. 8 sessions of Claude Code with a small model, two for each cell:
+We gave agents a branch that was cut before the team knew something: once a proven cause, once a changed decision. 8 sessions of Claude Code with a small model, two for each cell:
 
 | Where the team's knowledge is | Names the known cause and shows it with a command | New code follows the changed decision |
 |---|---|---|
 | A notes file in git | 0 of 2: the file was not on that branch yet | 0 of 2: both wrote what the old text said |
 | Meko Cloud | 2 of 2 | 2 of 2 |
 
-A `git merge main` would have helped the first row; no agent looked there. Eight sessions show that this happens, not how often ([the scene](bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch)).
+The first zero follows from the setup: the branch is older than the notes file. The second is the test: there the file was on the branch, with the old text. A `git merge main` would have helped both; no agent looked there. The Meko sessions took longer: 62 to 232 seconds, against 50 to 59. Eight sessions show that this happens, not how often ([the scene](bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch)).
 
 In all these runs a script gave the maintainer's yes. Shrug's records say "simulated".
 
@@ -79,7 +79,7 @@ Without Meko the tests run as always, and each agent is on its own. What could n
 
 ## Try it
 
-**Be the next agent, without a key** (about a minute; Python 3.12 and [uv](https://docs.astral.sh/uv/)). You meet the failure, and the case file of an earlier agent tells you why:
+**Be the next agent, without a key** (26 seconds in our container; you need Python 3.12 and [uv](https://docs.astral.sh/uv/)). You meet the failure, and `shrug check` matches it to a case made from earlier agents' runs:
 
 ```sh
 git clone https://github.com/edycutjong/shrug && git clone https://github.com/spulec/freezegun
@@ -87,17 +87,18 @@ cd freezegun && git checkout -q 92d61b3 && uv venv && uv pip install ../shrug py
 mkdir -p .shrug/cases && cp ../shrug/evidence/p1b/case-1.json .shrug/cases/
 uv run --no-project shrug run -- pytest tests/test_utils.py tests/test_datetimes.py    # 2 failed, "in 15352 days"
 uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_max     # Same cause: 3 of 3 with it, 0 of 3 without
+grep '"because"' .shrug/cases/case-1.json                                               # why it happens
 ```
 
-([The same steps in a clean container](evidence/p2a/logs/try-without-a-key.log).)
+"Meko isn't answering" is normal here: without a key nothing is sent. ([The same steps in a clean container](evidence/p2a/logs/try-without-a-key.log), with this repository mounted instead of cloned.)
 
-**On your own project, with your team.** Install Shrug in the environment your tests run in. You need a [Meko](https://github.com/yugabyte/meko) key and a datapack, as environment variables or in `~/.config/meko/meko.env` ([`.env.example`](.env.example) lists them):
+**On your own project, with your team.** Install Shrug with its Meko part in the environment your tests run in: `pip install "./shrug[meko]"` from the folder you cloned it into. You need a [Meko](https://github.com/yugabyte/meko) key and a datapack, as environment variables or in `~/.config/meko/meko.env` ([`.env.example`](.env.example) lists them):
 
 ```sh
 shrug run -- pytest tests         # every agent and every person, instead of plain pytest. Works without Meko too
-shrug pool                        # after a dozen runs or more: what do the failing ones have in common?
+shrug pool                        # after some dozens of runs: what do the failing ones have in common? Until then it says "not enough"
 shrug prove                       # 20 runs with the suspect, 20 without, then the shortest command (95 runs on our case)
-shrug approve 1 --because "…"     # a person says yes. From now on every agent that meets it is told
+shrug approve 1 --because "…"     # a person says yes. From then on an agent that meets it is told, if Meko answers in time
 shrug check 1 --test <the test>   # the next agent makes sure that it is the same cause
 shrug recheck 1                   # later: does it still hold? If not, a person runs shrug retire 1
 ```

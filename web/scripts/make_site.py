@@ -141,6 +141,12 @@ def b3() -> dict | None:
         "innocent": len(innocent),
         "arms": arms,
         "examples": examples,
+        "yours": {
+            "verdicts": sum(r["word"] == "yours" for r in real),
+            "changes": len({r["change"] for r in real if r["word"] == "yours"}),
+            "waved": sum(r["word"] == "not yours" for r in real),
+            "unsure": sum(r["word"] not in ("yours", "not yours") for r in real),
+        },
         "waved": [{"change": c, "what": notes["waved"][c].replace("`", "")} for c in waved],
         "skipped": [v.replace("`", "") for v in notes["skipped"].values()],
         "changes": len(CHANGES) - len(notes["skipped"]),

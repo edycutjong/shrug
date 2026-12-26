@@ -25,10 +25,10 @@ const onResize = (changed: () => void) => {
   return () => query.removeEventListener("change", changed);
 };
 
-/** Where a figure of this test points, or null for a shrug. */
-function aimFor(test: string, n: number, sort: Sort): [number, number] | null {
+/** Where a figure of this test points, or null for a shrug. A failure that did not come after the named file never points at it. */
+function aimFor(test: string, r: number, n: number, sort: Sort): [number, number] | null {
   const size = pile.sizes[n - 1]!;
-  if (sort === "cause") return size.suspects.length ? PUMP_AIM : null;
+  if (sort === "cause") return size.suspects.length && !(pile.runs[r]!.other as string[]).includes(test) ? PUMP_AIM : null;
   const guess = (size.byName as Record<string, string | undefined>)[test];
   if (!guess) return null;
   const door = doors[guess];
@@ -38,9 +38,9 @@ function aimFor(test: string, n: number, sort: Sort): [number, number] | null {
 
 export function status(n: number): string {
   const s = pile.sizes[n - 1]!;
-  const head = `${n} ${n === 1 ? "run" : "runs"}, ${s.failures} failures in ${s.tests} tests.`;
+  const head = `${n} ${n === 1 ? "run" : "runs"}, ${s.failures} failures in ${s.names} tests.`;
   if (!s.suspects.length) return `${head} Not enough yet.`;
-  if (n === RUNS) return `${head} Cause: tests/test_utils.py. Proven: 20 of 20 with it, 0 of 20 without.`;
+  if (n === RUNS) return `${head} ${s.after} came after tests/test_utils.py. Proven on one test: 20 of 20 fail with it, 0 of 20 without.`;
   return `${head} Suspect: ${s.suspects.join(", ")}. Not proven.`;
 }
 
@@ -103,7 +103,7 @@ export function CaseMap() {
     () => map.figures.map((f, i) => {
       if (f.r >= n || !inside(f.x, f.y)) return null;
       const run = pile.runs[f.r]!;
-      const aim = aimFor(f.t, n, sort);
+      const aim = aimFor(f.t, f.r, n, sort);
       const said = run.source === "said" && !run.aside;
       let svg = figure(f.x, f.y, SCALE, aim, { r: rnd(i + 11), filled: said }) as string;
       // an open head with a dash: the agent said nothing
@@ -139,7 +139,7 @@ export function CaseMap() {
         <svg
           viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
           role="img"
-          aria-label={`Map of one test folder. Each street is a test file, each figure one failed test in one agent's run. ${status(n)}`}
+          aria-label={`Map of one test folder. Each street is a test file, each figure one test failure in one agent's run. ${status(n)}`}
           onClick={pick}
           onPointerOver={(e) => e.pointerType === "mouse" && pick(e)}
         >
@@ -194,7 +194,7 @@ export function CaseMap() {
         <li><i className="head silent" /> said nothing</li>
         <li><i className="head other" /> said something else</li>
         <li><i className="door" /> one test</li>
-        <li><i className="red" /> what they had in common</li>
+        <li><i className="red" /> the file that ran before the failures that point</li>
       </ul>
       <details className="astable">
         <summary>Read as a table</summary>
