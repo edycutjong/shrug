@@ -104,6 +104,14 @@ order.
 *Added 26 December 2026: planned here and not measured.* The arm with a notes file that holds every card, the intervals, and cases 5
 and 6 (the spare, `accessify`, was run and is in the table). The strong model alone had at most 16 runs, fewer than the pool.
 
+*Added 26 December 2026, before the runs that count: case 5.* The suspect was chosen by hand from the maintainers' written diagnosis
+("the limit left room for only 2x noise"), not by the pool: Shrug's recorder reads pytest only, and this is a Go test. We looked first,
+4 runs for each setting: busy loops beside the test failed it once in 8 runs; a limit of half a CPU failed it 4 of 4 times, no limit 0
+of 4; with the pull request's fix half a CPU failed it 0 of 4 times and a quarter of a CPU 4 of 4. Now the same experiment as for every
+other cause (20 runs with, 20 without, in turns, 19 and 1 as thresholds) on three pairs: the old test with half a CPU, the fixed test
+with half a CPU, the fixed test with a quarter. The test program is built without Go's race detector; Meko's own runs use it. A failure
+counts only if every line of it is about the ratio of the two times. Published whatever it says ([`bench/meko549.py`](../bench/meko549.py)).
+
 ### B2. The next agent
 
 Two causes, three situations (same condition; the guilty file split under new names; only a pasted log), 3 seeds, at most 3 test runs
