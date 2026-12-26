@@ -12,7 +12,7 @@ function errorsOf(page: Page): string[] {
   return errors;
 }
 
-for (const path of ["/", "/case/1", "/architecture.html"]) {
+for (const path of ["/", "/numbers", "/case/1", "/architecture.html", "/deck.html"]) {
   test(`${path} opens with a heading and no errors`, async ({ page }) => {
     const errors = errorsOf(page);
     const answer = await page.goto(path);
@@ -41,21 +41,48 @@ for (const path of ["/", "/case/1", "/architecture.html"]) {
 }
 
 // The claim of the page, run for real: real pytest and freezegun in the browser, fetched from the Pyodide CDN.
-test("the test passes alone and fails after one other test", async ({ page }) => {
+test("the test passes alone, fails after one other test, and the visitor's run lands on the map", async ({ page }) => {
   await page.goto("/");
-  const run = async (button: string, block: number) => {
-    await page.getByRole("button", { name: button }).click();
-    const terminal = page.locator(".terminal .block").nth(block);
-    await expect(terminal.locator(".where")).toBeVisible({ timeout: 90_000 });
-    return terminal;
-  };
-  const alone = await run("1 · Run one test alone", 0);
-  await expect(alone.locator(".where")).toContainText("Passed");
-  await expect(alone.locator("pre")).toContainText("1 passed");
-  const after = await run("2 · Now run it after one other test", 1);
-  await expect(after.locator(".where")).toContainText("Failed");
-  await expect(after.locator("pre")).toContainText("1 failed");
-  await expect(after.locator("pre")).toContainText("FAILED tests/test_datetimes.py::test_min_and_max");
+  const answer = page.locator(".answer");
+  await page.getByRole("button", { name: "Run it alone" }).click();
+  await expect(answer.locator(".where")).toContainText("Passed", { timeout: 90_000 });
+  await expect(answer.locator("pre")).toContainText("1 passed");
+  await page.getByRole("button", { name: "Run it after the other" }).click();
+  await expect(answer.locator(".where")).toContainText("Failed", { timeout: 90_000 });
+  await expect(answer.locator("pre")).toContainText("test_datetimes.py::test_min_and_max FAILED");
+  await expect(answer.locator("pre")).toContainText("1 failed, 1 passed");
+  await expect(answer.locator(".years")).toHaveText("42 years.");
+  await expect(page.locator(".stage .guest-t")).toHaveText("your run: 42 years");
+});
+
+test("the map follows the slips: shrugs, a suspect, the proven pump, the next agent", async ({ page }) => {
+  await page.goto("/");
+  const points = page.locator(".stage .fig .points");
+  const at = (id: string) => page.locator(`#${id} h2`).evaluate((h) => h.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(points).toHaveCount(417);
+  await at("shrug");
+  await expect(points).toHaveCount(0);
+  await at("pool");
+  await expect(points).toHaveCount(417);
+  await expect(page.locator(".stage .asked")).toBeVisible();
+  await page.getByText("Without Meko", { exact: true }).first().click();
+  await expect(page.locator("#pool .status")).toContainText("2 of them could name the file");
+  await expect(page.locator(".stage .asked")).toHaveCount(0);
+  await at("prove");
+  await expect(page.locator(".stage .pumped")).toBeVisible();
+  await at("know");
+  await expect(page.locator(".stage .guest-t")).toHaveText("the next agent");
+});
+
+test("Meko can be unplugged, on a wide screen and on a phone", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Unplug Meko" }).click();
+  await expect(page.locator(".plan .over")).toHaveCSS("opacity", "1");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator(".parts .gone")).toHaveText([/Pool.*No pile/, /Prove.*No proof/, /Approve.*Nothing to sign/, /Know.*on your own/]);
+  await page.getByRole("button", { name: "Plug it in again" }).click();
+  await expect(page.locator(".parts .gone")).toHaveCount(0);
+  await expect(page.locator(".parts")).toContainText("Shared memory");
 });
 
 test("when Meko does not answer, the page says so and dates what it shows instead", async ({ page }) => {

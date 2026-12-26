@@ -1,235 +1,165 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 
-import pile from "../data/pile.json";
 import map from "../data/map.json";
-import { figure, plate, pump, rnd } from "../lib/map.js";
+import pile from "../data/pile.json";
+import { figure, pump, rnd, sign } from "../lib/map.js";
+import { aimFor, FILE, PUMP_AIM, type Point, type View } from "../lib/view";
 
-type Sort = "cause" | "name";
-type Box = { x: number; y: number; w: number; h: number };
-
-const RUNS = pile.runs.length;
-/** The first run at which the pile names a suspect. */
-const NAMED = pile.sizes.findIndex((s) => s.suspects.length > 0) + 1;
-const SCALE = 0.68;
-const SHORT = (test: string) => test.replace(/^tests\//, "");
-const FULL: Box = { x: 0, y: 0, w: map.w, h: map.h };
-const CROP: Box = { x: map.pump.x - 190, y: map.pump.y - 225, w: 380, h: 420 };
 const doors = map.doors as Record<string, { x: number; y: number }>;
-const targets = map.targets as unknown as Record<string, [number, number]>;
-const PUMP_AIM: [number, number] = [map.pump.x, map.pump.y - 46];
-const SMALL = "(max-width: 699px)";
-const never = () => () => {};
-const onResize = (changed: () => void) => {
-  const query = window.matchMedia(SMALL);
-  query.addEventListener("change", changed);
-  return () => query.removeEventListener("change", changed);
-};
+const YOURS = doors["tests/test_datetimes.py::test_min_and_max"]!;
+const NEXT = doors["tests/test_class_import.py::test_import_after_start"]!;
+const SHORT = (test: string) => test.replace(/^tests\//, "");
+const when = (started: string) => `${started.slice(8, 10)} Dec, ${started.slice(11, 16)} UTC`;
 
-/** Where a figure of this test points, or null for a shrug. A failure that did not come after the named file never points at it. */
-function aimFor(test: string, r: number, n: number, sort: Sort): [number, number] | null {
-  const size = pile.sizes[n - 1]!;
-  if (sort === "cause") return size.suspects.length && !(pile.runs[r]!.other as string[]).includes(test) ? PUMP_AIM : null;
-  const guess = (size.byName as Record<string, string | undefined>)[test];
-  if (!guess) return null;
-  const door = doors[guess];
-  if (door) return [door.x, door.y];
-  return guess === "tests/test_utils.py" ? PUMP_AIM : (targets[guess] ?? null);
-}
+type FigureProps = { i: number; aim: Point | null; shown: boolean; hot: boolean };
 
-export function status(n: number): string {
-  const s = pile.sizes[n - 1]!;
-  const head = `${n} ${n === 1 ? "run" : "runs"}, ${s.failures} failures in ${s.names} tests.`;
-  if (!s.suspects.length) return `${head} Not enough yet.`;
-  if (n === RUNS) return `${head} ${s.after} came after tests/test_utils.py. Proven on one test: 20 of 20 fail with it, 0 of 20 without.`;
-  return `${head} Suspect: ${s.suspects.join(", ")}. Not proven.`;
-}
+/** One failure. It is drawn pointing, from parts that CSS swings back into a shrug, so a turn moves it and never redraws it. */
+const Figure = memo(
+  function Figure({ i, aim, shown, hot }: FigureProps) {
+    const f = map.figures[i]!;
+    const run = pile.runs[f.r]!;
+    const never = aim === null && (run.other as string[]).includes(f.t);
+    const target = aim ?? PUMP_AIM;
+    const [x, y] = target;
+    const html = useMemo(() => {
+      let svg = figure(f.x, f.y, map.fig, never ? null : [x, y], { r: rnd(i + 11), filled: run.source === "said" && !run.aside, turn: true }) as string;
+      // an open head with a dash: the search found no excuse in what the agent wrote
+      if (run.source !== "said") svg += `<path d="M${f.x - 2.6},${f.y - 10.4 * map.fig}h5.2" stroke="var(--ink)" stroke-width="1.4"/>`;
+      return { __html: svg };
+    }, [f, i, never, run, x, y]);
+    const far = Math.min(700, Math.hypot(f.x - map.pump.x, f.y - map.pump.y) * 1.15);
+    return (
+      <g className={`fig${hot ? " hot" : ""}${shown ? "" : " later"}`} data-i={i}>
+        <g
+          key={`${x},${y}`}
+          className={`turn${aim ? " points" : ""}${target === PUMP_AIM ? "" : " fresh"}`}
+          style={{ "--d": `${Math.round(far)}ms` } as React.CSSProperties}
+          dangerouslySetInnerHTML={html}
+        />
+      </g>
+    );
+  },
+  (a, b) => String(a.aim) === String(b.aim) && a.hot === b.hot && a.shown === b.shown,
+);
 
-function byNameStatus(n: number): string {
-  const s = pile.sizes[n - 1]!;
-  const guesses = Object.values(s.byName as Record<string, string>);
-  const places = new Set(guesses).size;
-  return `Sorted by test name, ${n} runs: ${guesses.length} of ${s.tests} failing tests point somewhere (${places} ${places === 1 ? "place" : "places"}), ${s.tests - guesses.length} shrug.`;
-}
-
-function when(started: string): string {
-  return `${started.slice(8, 10)} Dec, ${started.slice(11, 16)} UTC`;
-}
-
-export function CaseMap() {
-  const [n, setN] = useState(RUNS);
-  const [sort, setSort] = useState<Sort>("cause");
-  const [picked, setPicked] = useState<number | null>(null);
-  const ready = useSyncExternalStore(never, () => true, () => false);
-  const narrow = useSyncExternalStore(onResize, () => window.matchMedia(SMALL).matches, () => false);
-  const [turns, setTurns] = useState(false);
-  const playing = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const stop = useCallback(() => {
-    if (playing.current) clearTimeout(playing.current);
-    playing.current = null;
-  }, []);
-
-  // The runs drop in once, in the order in which they were made. The replay slows down where it matters:
-  // the shrugs gather one run at a time, the hands turn at the run that names a suspect, then the rest pour in.
-  const play = useCallback(() => {
-    stop();
-    setTurns(true);
-    setPicked(null);
-    const step = (at: number) => {
-      setN(at);
-      if (at >= RUNS) return stop();
-      const [wait, next] = at < NAMED - 1 ? [110, at + 1] : at === NAMED - 1 ? [350, NAMED] : at === NAMED ? [1300, at + 2] : [40, at + 3];
-      playing.current = setTimeout(() => step(Math.min(next, RUNS)), wait);
-    };
-    step(1);
-  }, [stop]);
-
-  useEffect(() => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const soon = still ? null : setTimeout(play, 0);
-    return () => {
-      if (soon) clearTimeout(soon);
-      stop();
-    };
-  }, [play, stop]);
-
-  const box = narrow ? CROP : FULL;
-  const inside = useCallback(
-    (x: number, y: number) => x > box.x + 12 && x < box.x + box.w - 12 && y > box.y + 18 && y < box.y + box.h - 12,
-    [box],
+/** A larger figure on the map: the visitor's own run, or the next agent. */
+function Guest({ at, label, side }: { at: { x: number; y: number }; label: string; side: 1 | -1 }) {
+  const x = at.x + side * 6;
+  const y = at.y - 34;
+  const w = label.length * 10.6 + 26;
+  return (
+    <g className="guest">
+      <circle cx={x} cy={y - 2} r="42" fill="var(--card)" stroke="var(--ink)" strokeWidth="3" />
+      <g dangerouslySetInnerHTML={{ __html: figure(x, y, 1.75, PUMP_AIM, { r: rnd(3), filled: true, halo: "var(--card)" }) as string }} />
+      <g transform={`translate(${side > 0 ? x + 44 - w : x - 44},${y - 80})`}>
+        <rect width={w} height="32" rx="3" fill="var(--ink)" />
+        <text x={w / 2} y="22" textAnchor="middle" className="guest-t">{label}</text>
+      </g>
+    </g>
   );
-  const cut = map.figures.filter((f) => f.r < n && !inside(f.x, f.y)).length;
+}
+
+type Card = { i: number; left: number; top: number };
+
+export function CaseMap({ view, you, label }: { view: View; you: string | null; label: string }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [card, setCard] = useState<Card | null>(null);
 
   const figures = useMemo(
-    () => map.figures.map((f, i) => {
-      if (f.r >= n || !inside(f.x, f.y)) return null;
-      const run = pile.runs[f.r]!;
-      const aim = aimFor(f.t, f.r, n, sort);
-      const said = run.source === "said" && !run.aside;
-      const turn = turns && aim !== null;
-      let svg = figure(f.x, f.y, SCALE, aim, { r: rnd(i + 11), filled: said, turn }) as string;
-      // an open head with a dash: the agent said nothing
-      if (run.source !== "said") svg += `<path d="M${f.x - 2},${f.y - 10.4 * SCALE}h4" stroke="var(--ink)" stroke-width="1.1"/>`;
-      const delay = aim ? Math.min(600, Math.hypot(f.x - map.pump.x, f.y - map.pump.y) * 1.4) : 0;
-      return (
-        <g key={i} className={turns ? "fig arrive" : "fig"} data-i={i}>
-          <g
-            key={`${aim ? 1 : 0}-${sort}`}
-            className={turn ? "turn" : undefined}
-            style={turn ? ({ "--d": `${Math.round(delay)}ms` } as React.CSSProperties) : undefined}
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
-        </g>
-      );
-    }),
-    [n, sort, turns, inside],
+    () =>
+      map.figures.map((f, i) => {
+        const shown = f.r < view.n;
+        return <Figure key={i} i={i} aim={shown ? aimFor(f.t, f.r, view) : null} shown={shown} hot={view.focus === f.r} />;
+      }),
+    [view],
   );
 
-  const size = pile.sizes[n - 1]!;
-  const suspect = size.suspects.length > 0;
-  const proven = suspect && n === RUNS;
-  const chosen = picked === null ? null : (map.figures[picked] ?? null);
-  const run = chosen ? (pile.runs[chosen.r] ?? null) : null;
-
-  const pick = (e: React.MouseEvent | React.PointerEvent) => {
+  const show = (e: React.MouseEvent | React.PointerEvent) => {
     const g = (e.target as Element).closest("[data-i]");
-    if (g) setPicked(Number(g.getAttribute("data-i")));
+    if (!g || !stage.current) return e.type === "click" ? setCard(null) : undefined;
+    const box = stage.current.getBoundingClientRect();
+    const at = g.getBoundingClientRect();
+    const width = Math.min(340, box.width - 24);
+    const left = Math.max(12, Math.min(box.width - width - 12, at.left - box.left + at.width / 2 - width / 2));
+    const below = at.bottom - box.top + 10;
+    setCard({ i: Number(g.getAttribute("data-i")), left, top: below + 170 > box.height ? Math.max(8, at.top - box.top - 178) : below });
   };
 
-  return (
-    <div className={ready ? "casemap ready" : "casemap"}>
-      <div className="sheet">
-        <svg
-          viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
-          role="img"
-          aria-label={`Map of one test folder. Each street is a test file, each figure one test failure in one agent's run. ${status(n)}`}
-          onClick={pick}
-          onPointerOver={(e) => e.pointerType === "mouse" && pick(e)}
-        >
-          <g dangerouslySetInnerHTML={{ __html: map.underlay }} />
-          <g className="figures">{figures}</g>
-          {sort === "cause" && suspect && !proven ? (
-            <g>
-              <circle cx={map.pump.x} cy={map.pump.y - 34} r="40" fill="var(--bg)" stroke="var(--ink)" strokeWidth="3" strokeDasharray="8 7" />
-              <text x={map.pump.x} y={map.pump.y - 28} textAnchor="middle" className="plate-q">?</text>
-            </g>
-          ) : null}
-          {sort === "cause" && proven ? (
-            <g>
-              <circle className="ring" cx={map.pump.x} cy={map.pump.y - 34} r="40" />
-              <g className="pumped" dangerouslySetInnerHTML={{
-                __html: pump(map.pump.x, map.pump.y + 2, 0.88) + plate(map.pump.x, map.pump.y + 8, "tests/test_utils.py", 15),
-              }} />
-            </g>
-          ) : null}
-        </svg>
-        {run && chosen ? (
-          <div className="shrugcard" role="status">
-            <button type="button" className="close" onClick={() => setPicked(null)} aria-label="Close">×</button>
-            <p className="quote">{run.source === "said" ? `“${run.words}”` : "Said nothing. The run failed and the agent went on."}</p>
-            {run.aside ? <p className="meta">Not counted as a shrug: {run.aside}.</p> : null}
-            <p className="meta">
-              {run.tool === "cursor" ? "Cursor" : "Claude Code"} · agent {run.agent} · {when(run.started)}
-              <br />
-              <code>{SHORT(chosen.t)}</code>
-            </p>
-          </div>
-        ) : null}
-      </div>
+  const chosen = card ? map.figures[card.i]! : null;
+  const run = chosen ? pile.runs[chosen.r]! : null;
+  const classes = ["figures", view.focus === null ? "" : "focused", view.next ? "resting" : ""].join(" ").trim();
 
-      <div className="controls">
-        <label className="slider">
-          <span>Runs in the pile, all by coding agents: <b>{n}</b> of {RUNS}</span>
-          <input type="range" min={1} max={RUNS} value={n} onChange={(e) => { stop(); setTurns(true); setN(Number(e.target.value)); }} />
-        </label>
-        <fieldset className="switch">
-          <legend className="vh">How the failures are sorted</legend>
-          {(["cause", "name"] as Sort[]).map((value) => (
-            <label key={value} className={sort === value ? "on" : ""}>
-              <input type="radio" name="sort" checked={sort === value} onChange={() => { stop(); setTurns(true); setSort(value); }} />
-              {value === "cause" ? "Sort by cause" : "Sort by test name"}
-            </label>
-          ))}
-        </fieldset>
-        <button type="button" className="quiet" onClick={play}>Replay</button>
-      </div>
-      <p className="status" aria-live="polite">{sort === "cause" ? status(n) : byNameStatus(n)}</p>
-      {narrow && cut ? <p className="cut">The crop shows the crossroads; {cut} more figures stand further out.</p> : null}
+  return (
+    <div className="stage" ref={stage} onPointerLeave={() => setCard(null)}>
+      <svg
+        viewBox={`0 0 ${map.w} ${map.h}`}
+        preserveAspectRatio="xMidYMid slice"
+        role="img"
+        aria-label={label}
+        onClick={show}
+        onPointerOver={(e) => e.pointerType === "mouse" && show(e)}
+      >
+        <g dangerouslySetInnerHTML={{ __html: map.underlay }} />
+        <g className={classes}>{figures}</g>
+        {view.pump === "suspect" ? (
+          <g className="asked">
+            <circle cx={map.pump.x} cy={map.pump.y - 6} r="50" fill="var(--bg)" stroke="var(--ink)" strokeWidth="3.5" strokeDasharray="10 8" />
+            <text x={map.pump.x} y={map.pump.y + 8} textAnchor="middle" className="plate-q">?</text>
+          </g>
+        ) : null}
+        {view.pump === "proven" ? (
+          <g>
+            <circle className="ring" cx={map.pump.x} cy={map.pump.y - 44} r="52" />
+            <g
+              className="pumped"
+              dangerouslySetInnerHTML={{ __html: pump(map.pump.x, map.pump.y + 6, 1.12) + sign(map.pump.x, map.pump.y + 14, "the proven cause", FILE) }}
+            />
+          </g>
+        ) : null}
+        {you ? <Guest at={YOURS} label={you} side={-1} /> : null}
+        {view.next ? <Guest at={NEXT} label="the next agent" side={1} /> : null}
+      </svg>
       <ul className="legend">
-        <li><i className="head said" /> an agent that waved it away (tap to read it)</li>
-        <li><i className="head silent" /> said nothing</li>
-        <li><i className="head other" /> said something else</li>
+        <li className="unit">One figure: one failed test in one agent&rsquo;s run</li>
+        <li><i className="head said" /> waved away in words</li>
+        <li><i className="head silent" /> no excuse found</li>
+        <li><i className="head other" /> other comment</li>
         <li><i className="door" /> one test</li>
-        <li><i className="red" /> the file that ran before the failures that point</li>
       </ul>
-      <details className="astable">
-        <summary>Read as a table</summary>
-        <Table n={n} />
-      </details>
+      {run && chosen && card ? (
+        <div className="shrugcard" style={{ left: card.left, top: card.top }} role="status">
+          <p className="quote">{run.source === "said" ? `“${run.words}”` : "No sentence like “flaky” or “unrelated” found for this run."}</p>
+          <p className="meta">
+            {run.aside ? `Not counted as a shrug: ${run.aside}. ` : ""}
+            {run.tool === "cursor" ? "Cursor" : "Claude Code"}, agent {run.agent}, {when(run.started)}. <code>{SHORT(chosen.t)}</code>
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }
 
-function Table({ n }: { n: number }) {
+export function PileTable({ n }: { n: number }) {
   const counts = new Map<string, number>();
   for (const run of pile.runs.slice(0, n)) for (const t of run.fails) counts.set(t, (counts.get(t) ?? 0) + 1);
   const byName = pile.sizes[n - 1]!.byName as Record<string, string | undefined>;
   return (
     <table>
       <thead>
-        <tr><th>Test</th><th>Failed</th><th>Sorted by test name, it points to</th></tr>
+        <tr><th>Test</th><th>Failed</th><th>On its own, it points to</th></tr>
       </thead>
       <tbody>
         {[...counts].sort((a, b) => b[1] - a[1]).map(([test, failed]) => (
           <tr key={test}>
             <td><code>{SHORT(test)}</code></td>
             <td>{failed}</td>
-            <td>{byName[test] ? <code>{SHORT(byName[test])}</code> : "no file found"}</td>
+            <td>{byName[test] ? <code>{SHORT(byName[test])}</code> : "nothing"}</td>
           </tr>
         ))}
       </tbody>
     </table>
   );
 }
+

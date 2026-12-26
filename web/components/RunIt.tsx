@@ -8,51 +8,65 @@ const INSTALL =
   "git clone https://github.com/spulec/freezegun && cd freezegun && git checkout 92d61b3\n" +
   "python -m venv .venv && . .venv/bin/activate && pip install -e . pytest";
 const command = (args: string[]) => `pytest ${args.join(" ")}`;
+const same = (a: string[], b: string[]) => a.length === b.length;
 
-type Shown = { args: string[]; lines: string[]; state: "running" | "passed" | "failed" | "broken"; seconds?: string };
+type Shown = { args: string[]; text: string; state: "running" | "passed" | "failed" | "broken"; seconds?: string };
 
-export function RunIt() {
-  const [shown, setShown] = useState<Shown[]>([]);
+/** The lines of pytest's report that answer the question: one per test, and its last line. */
+export function told(text: string): string[] {
+  const lines = text.split("\n").filter(Boolean);
+  const tests = lines.filter((l) => /::\S+ (PASSED|FAILED|ERROR)/.test(l)).map((l) => l.replace(/^tests\//, "").replace(/\s+\[\s*\d+%\]$/, ""));
+  const last = lines.at(-1)?.replace(/^=+ | =+$/g, "");
+  return last ? [...tests, last] : tests;
+}
+
+/** pytest's own stopwatch, in years, when it ran for more than one. */
+export function years(text: string): number | null {
+  const days = Number(/\((\d+) days?,/.exec(text)?.[1] ?? 0);
+  return days > 365 ? Math.round(days / 365.25) : null;
+}
+
+export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }) {
+  const [shown, setShown] = useState<Shown | null>(null);
   const [copied, setCopied] = useState(false);
   const [ran, setRan] = useState({ alone: false, after: false });
   const worker = useRef<Worker | null>(null);
-  const busy = shown.at(-1)?.state === "running";
+  const busy = shown?.state === "running";
+
+  const answer = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => worker.current?.terminate(), []);
+
+  // The headline and the answer in one view, when the screen is high enough. On a low one, the answer.
+  const state = shown?.state;
+  useEffect(() => {
+    if (!answer.current || !state || state === "running") return;
+    if (answer.current.getBoundingClientRect().bottom + window.scrollY <= window.innerHeight) window.scrollTo({ top: 0 });
+    else answer.current.scrollIntoView({ block: "nearest" });
+  }, [state]);
 
   const run = (args: string[]) => {
     worker.current?.terminate();
     const w = new Worker("/rerun-worker.js", { type: "module" });
     worker.current = w;
     const t0 = performance.now();
-    const update = (patch: (last: Shown) => Shown) => setShown((all) => [...all.slice(0, -1), patch(all[all.length - 1]!)]);
-    setShown((all) => [...all.slice(-2), { args, lines: ["Starting Python in your browser"], state: "running" }]);
+    setShown({ args, text: "Starting Python in your browser", state: "running" });
     const fail = () => {
       clearTimeout(timer);
       w.terminate();
-      update((last) => ({
-        ...last,
-        state: "broken",
-        lines: ["Your browser couldn't load Python. Here is the same command for your terminal."],
-      }));
+      setShown({ args, state: "broken", text: "Your browser couldn't load Python. The same command for your own terminal is below." });
     };
     const timer = setTimeout(fail, 60_000);
     w.onerror = fail;
     w.onmessage = (e: MessageEvent<{ step?: string; error?: string; code?: number; text?: string }>) => {
-      if (e.data.step) {
-        update((last) => ({ ...last, lines: [...last.lines, e.data.step!] }));
-        return;
-      }
+      if (e.data.step) return setShown({ args, text: e.data.step, state: "running" });
       if (e.data.error) return fail();
       clearTimeout(timer);
       w.terminate();
-      update((last) => ({
-        ...last,
-        state: e.data.code === 0 ? "passed" : "failed",
-        lines: e.data.text!.split("\n"),
-        seconds: ((performance.now() - t0) / 1000).toFixed(1),
-      }));
-      setRan((r) => (args === AFTER ? { ...r, after: true } : { ...r, alone: true }));
+      const failed = e.data.code !== 0;
+      setShown({ args, text: e.data.text!, state: failed ? "failed" : "passed", seconds: ((performance.now() - t0) / 1000).toFixed(1) });
+      setRan((r) => (same(args, AFTER) ? { ...r, after: true } : { ...r, alone: true }));
+      if (failed && same(args, AFTER)) onFailed(years(e.data.text!));
     };
     w.postMessage({ args });
   };
@@ -63,49 +77,46 @@ export function RunIt() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const done = shown && shown.state !== "running" && shown.state !== "broken";
+  const long = shown?.state === "failed" ? years(shown.text) : null;
   return (
-    <div className="runit">
+    <div className="runit" id="run" data-ran={ran.after ? "after" : ran.alone ? "alone" : undefined}>
+      <p className="ask">Same test. Alone, it passes. After one other test, it fails.</p>
       <div className="buttons">
         <button type="button" className={ran.alone ? "quiet" : "primary"} disabled={busy} onClick={() => run(ALONE)}>
-          1 · Run one test alone
+          Run it alone
         </button>
         <button type="button" className={ran.alone ? "primary" : "quiet"} disabled={busy} onClick={() => run(AFTER)}>
-          2 · Now run it after one other test
+          Run it after the other
         </button>
       </div>
-      <div className="terminal" role="log" aria-live="polite">
-        {shown.length === 0 ? (
-          <p className="idle">
-            Real pytest, real freezegun tests, on your machine. The first run downloads Python for the browser
-            (about 10 MB). Nothing about your run is sent anywhere.
-          </p>
+      <div className="answer" ref={answer} role="log" aria-live="polite">
+        {done && shown.state === "failed" ? (
+          <>
+            {long ? <p className="years"><span>Two tests took</span> {long} years.</p> : null}
+            <p className="where">
+              <b>Failed</b> in your browser, {shown.seconds} s with loading Python.{" "}
+              {long ? "The failed test left the clock frozen in 2012, so pytest measures from there. " : null}Your run now stands on the map.
+            </p>
+          </>
+        ) : null}
+        {done && shown.state === "passed" ? (
+          <p className="where"><b>Passed</b> in your browser, {shown.seconds} s with loading Python. Now the other button.</p>
+        ) : null}
+        {shown ? (
+          <div className={`terminal ${shown.state}`}>
+            <p className="cmd">$ {command(shown.args)}</p>
+            <pre>{done ? told(shown.text).join("\n") : shown.text}</pre>
+          </div>
         ) : (
-          shown.map((s, i) => (
-            <div key={i} className={`block ${s.state}`}>
-              <p className="cmd">$ {command(s.args)}</p>
-              <pre>{s.lines.join("\n")}</pre>
-              {s.seconds ? (
-                <p className="where">
-                  {s.state === "passed" ? "Passed" : "Failed"} · ran in your browser, {s.seconds} s including loading Python
-                </p>
-              ) : null}
-            </div>
-          ))
+          <p className="fine">Real pytest and a real library, in your browser. About 10 MB the first time. Nothing you do is sent anywhere.</p>
         )}
       </div>
-      {ran.after ? (
-        <div className="same">
-          <p>
-            <b>Same code. Same test. What changed is which test ran before it.</b> That test reloads the library, and
-            the next one stops while the clock is still frozen.
-          </p>
-        </div>
-      ) : null}
-      <div className="buttons">
-        <button type="button" className="quiet" onClick={copy}>{copied ? "Copied" : "Copy the command for your terminal"}</button>
-        {ran.after ? <button type="button" className="quiet" disabled={busy} onClick={() => run(ALONE)}>Run it alone again</button> : null}
-      </div>
-      <pre className="copytext">{`${INSTALL}\n${command(AFTER)}`}</pre>
+      <details className="own">
+        <summary>Run it in your own terminal</summary>
+        <pre>{`${INSTALL}\n${command(AFTER)}`}</pre>
+        <button type="button" className="quiet" onClick={copy}>{copied ? "Copied" : "Copy these commands"}</button>
+      </details>
     </div>
   );
 }

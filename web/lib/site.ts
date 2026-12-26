@@ -1,5 +1,7 @@
 import data from "../data/site.json";
 
+export const REPO = "https://github.com/edycutjong/shrug";
+
 export type Arm = { arm: string; waved: number; blamed: number; unsure: number; shrug?: boolean };
 export type Cells = Record<string, unknown>;
 export type Example = { change: string; seed: number; test: string; word: string; why: string; cells: Cells; others: unknown; breaks: string };

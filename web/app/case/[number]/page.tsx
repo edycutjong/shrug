@@ -1,32 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Copy } from "../../../components/Copy";
+import { Marks } from "../../../components/Marks";
+import { Top } from "../../../components/Top";
 import pile from "../../../data/pile.json";
 import { chain, sums, type PileRun } from "../../../lib/pile";
-import { site } from "../../../lib/site";
+import { REPO, site } from "../../../lib/site";
 
-const REPO = "https://github.com/edycutjong/shrug";
 const FIRST = "tests/test_datetimes.py::test_min_and_max";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ number: String(site.case.number) }];
 export const metadata: Metadata = { title: "Case 1: tests/test_utils.py · Shrug", alternates: { canonical: "/case/1" } };
-
-const Marks = ({ failed, runs, label }: { failed: number; runs: number; label: string }) => (
-  <div className="marks">
-    <span className="label">{label}</span>
-    <span aria-hidden="true">
-      {Array.from({ length: runs }, (_, i) => (
-        <i key={i} className={i < failed ? "full" : "empty"} />
-      ))}
-    </span>
-    <b>
-      {failed} of {runs} failed
-    </b>
-  </div>
-);
 
 // the agent wrote Markdown: show its bold and its code as such, change no word; a list mark at the start is cut with "…"
 const Words = ({ text }: { text: string }) =>
@@ -48,18 +34,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
   const answer = on.answer;
   return (
     <>
-      <header className="top">
-        <p className="mark">
-          <Link href="/">
-            <span aria-hidden="true">¯\_(ツ)_/¯</span> Shrug
-          </Link>
-        </p>
-        <nav aria-label="Pages">
-          <Link href="/#run">Run it</Link>
-          <Link href="/#proof">Numbers</Link>
-          <a href={REPO}>Code</a>
-        </nav>
-      </header>
+      <Top />
       <main className="case">
         <p className="label">Case {c.number} · from many failed runs to one cause</p>
         <h1>One test file reloads the library. Clock tests that run after it can break.</h1>
@@ -215,13 +190,13 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <section id="shrugged">
           <h2>Who shrugged</h2>
           <p className="sum">
-            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> without a word ={" "}
+            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> where the search found none ={" "}
             <b>{s.failed}</b> failed runs
           </p>
           <p>
             The failed runs come from {s.failedSessions} of the {s.sessions} sessions. In{" "}
             {s.said.length + s.aside.length} of the {s.failed} failed runs a keyword search found a comment by the agent. We read those: {s.said.length} wave the failure away. They are below, word for
-            word. The {s.silent} without a word are never counted as waved away: running again can also be looking into it.
+            word. The other {s.silent} are never counted as waved away: running again can also be looking into it.
           </p>
           <ul className="shrugs">
             {s.said.map((r) => (
