@@ -163,6 +163,17 @@ def b2() -> dict | None:
     return json.loads(path.read_text("utf-8")) if path.exists() else None
 
 
+def own() -> list[dict]:
+    """One of Meko's own flaky tests: the counts of bench/meko549.py."""
+    sys.path.insert(0, str(ROOT / "bench"))
+    import meko549
+
+    return [
+        {"test": test, "cpus": cpus, "with": c.with_failed, "without": c.without_failed, "runs": c.with_runs}
+        for test, cpus, c in meko549.counts()
+    ]
+
+
 def rivals() -> list[dict]:
     found = []
     for path in sorted((ROOT / "bench" / "logs").glob("*-*.log")):
@@ -219,6 +230,7 @@ def main() -> None:
         "b1": b1(),
         "b2": b2(),
         "b3": b3(),
+        "own": own(),
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
     missing = [k for k in ("b1", "b2", "b3") if data[k] is None]

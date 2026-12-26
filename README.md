@@ -36,7 +36,19 @@ We gave agents a branch that was cut before the team knew something: once a prov
 
 The first zero follows from the setup: the branch is older than the notes file. The second is the test: there the file was on the branch, with the old text. A `git merge main` would have brought the newer file to both; no agent looked there. The Meko sessions took longer: 62 to 232 seconds, against 50 to 59. Eight sessions show that this happens, not how often ([the scene](bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch)).
 
-In all these runs a script gave the maintainer's yes. Shrug's records say "simulated".
+### One of Meko's own flaky tests
+
+A timing test in Meko failed on `main` in November and passed on the same commit elsewhere. The maintainers fixed it and wrote down why: its limit left room for only 2 times noise ([#549](https://github.com/yugabyte/meko/pull/549)). We put one suspect for that noise, a limit on CPU time as containers often have, through the same experiment, 20 runs with it and 20 without:
+
+| Meko's test | With the limit | Without it |
+|---|---|---|
+| before their fix, half a CPU | 20 of 20 failed | 0 of 20 |
+| after their fix, half a CPU | 0 of 20 | 0 of 20 |
+| after their fix, a quarter of a CPU | 20 of 20 failed | 0 of 20 |
+
+So the fix holds at half a CPU, and at a quarter the test fails again. We chose this suspect from the maintainers' words; the pool did not find it, because Shrug records pytest only and this is a Go test ([every run](bench/RESULTS.md#one-of-mekos-own-flaky-tests)).
+
+Wherever a cause or a decision was approved above, a script gave the maintainer's yes. Shrug's records say "simulated".
 
 An agent can find this cause alone. Told to look, a lone model named it in 5 of 5 tries on `freezegun` ([the tries](evidence/spike/lone-model.jsonl)). On a bigger ticket two of three sessions without Meko named the test file too, one of them after 2 test runs, and proved nothing. The point is that the next agent starts from zero again, unless somebody proves it once and it stays known.
 

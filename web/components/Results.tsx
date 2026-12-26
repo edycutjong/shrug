@@ -196,12 +196,50 @@ function Next({ b2 }: { b2: B2 }) {
   );
 }
 
+/** The pull request's own words for the limits: 16 times before, 32 times after. */
+const OWN: Record<string, string> = { "old 0.5": "before their fix, half a CPU", "new 0.5": "after their fix, half a CPU", "new 0.25": "after their fix, a quarter of a CPU" };
+
+function Own() {
+  return (
+    <>
+      <h3>We tried it on one of Meko&rsquo;s own flaky tests</h3>
+      <p>
+        A timing test in Meko failed on <code>main</code> in November and passed on the same commit elsewhere. The maintainers fixed it and
+        wrote down why: its limit left room for only 2 times noise (<a href="https://github.com/yugabyte/meko/pull/549">pull request #549</a>).
+        We asked what makes such noise. One suspect, a limit on CPU time as containers often have, went through the same experiment.
+      </p>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr><th>Meko&rsquo;s test</th><th>With the CPU limit</th><th>Without it</th></tr>
+          </thead>
+          <tbody>
+            {site.own.map((r) => (
+              <tr key={`${r.test}-${r.cpus}`}>
+                <th scope="row">{OWN[`${r.test} ${r.cpus}`]}</th>
+                <td>{r.with} of {r.runs} failed</td>
+                <td>{r.without} of {r.runs} failed</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>So their fix holds at half a CPU. At a quarter the test fails again, every time.</p>
+      <p className="note">
+        We chose the suspect from the maintainers&rsquo; words; the pool did not find it, because Shrug records pytest only and this is a Go test. That
+        their CI had such a limit is not shown. <a href={`${REPO}/bench/RESULTS.md#one-of-mekos-own-flaky-tests`}>Every run, and how to repeat it</a>
+      </p>
+    </>
+  );
+}
+
 export function Benchmarks() {
   return (
     <section id="proof">
       <h2>What it is worth</h2>
       {site.b2 ? <Next b2={site.b2} /> : null}
       {site.b1 ? <Find b1={site.b1} /> : null}
+      <Own />
       {!site.b1 ? <p>The benchmarks are running. Nothing is shown before it is measured.</p> : null}
     </section>
   );

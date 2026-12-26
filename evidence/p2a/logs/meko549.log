@@ -1,0 +1,5 @@
+2026-12-26T03:25:09Z
+old test, suspect --cpus 0.5: fails 20 of 20 times with it, 0 of 20 without. Proven.
+new test, suspect --cpus 0.5: fails 0 of 20 times with it, 0 of 20 without. Not proven.
+new test, suspect --cpus 0.25: fails 20 of 20 times with it, 0 of 20 without. Proven.
+2026-12-26T03:34:47Z

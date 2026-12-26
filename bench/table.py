@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import meko549
 from b3.changes import CHANGES
 from cases import CASES, HERE
 
@@ -416,6 +417,45 @@ def excuse() -> list[str]:
     ]
 
 
+def meko_case() -> list[str]:
+    """Case 5: one of Meko's own flaky tests, the paired experiment without a pile."""
+    if not meko549.OUT.exists():
+        return []
+    names = {"old": "before the pull request (limit 16 times)", "new": "after it (limit 32 times, best of 5)"}
+    out = [
+        [
+            names[test],
+            f"`--cpus {cpus}`",
+            f"{c.with_failed} of {c.with_runs}",
+            f"{c.without_failed} of {c.without_runs}",
+            "**proven**"
+            if c.proven
+            else "no failure either way"
+            if not c.with_failed + c.without_failed
+            else "not proven",
+        ]
+        for test, cpus, c in meko549.counts()
+    ]
+    return [
+        "## One of Meko's own flaky tests",
+        "",
+        "`TestMarkdownHostileShapesLinear` failed in one job on Meko's main branch and passed on the same commit in others. "
+        "Its maintainers explained it in "
+        "[pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for "
+        "only 2 times noise. We asked what makes that noise, and put one suspect through the experiment used for every other cause: "
+        "a limit on the CPU time the test may use, as containers often have. The short measurement fits into its "
+        "share, the long one has to wait.",
+        "",
+        *table(["The test", "Suspect", "Fails with it", "Fails without it", "Verdict"], out),
+        "",
+        "**What this does not say.** The pool did not find this: Shrug's recorder reads pytest only, and we chose the suspect by hand "
+        "from the maintainers' own words. That CI hit this limit is not shown, only that such a limit is enough. The program is built "
+        "without Go's race detector; the failures in the pull request came with it. Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: "
+        "[`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`.",
+        "",
+    ]
+
+
 def main() -> None:
     head = [
         "# Benchmarks",
@@ -426,7 +466,15 @@ def main() -> None:
     ]
     OUT.write_text(
         "\n".join(
-            head + causes() + pool() + rivals() + next_agent() + old_branch() + answer_size() + excuse()
+            head
+            + causes()
+            + pool()
+            + rivals()
+            + next_agent()
+            + old_branch()
+            + answer_size()
+            + excuse()
+            + meko_case()
         ),
         "utf-8",
     )

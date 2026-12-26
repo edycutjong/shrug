@@ -1493,5 +1493,28 @@
   "changes": 11,
   "seconds": 161,
   "replayed": 30
- }
+ },
+ "own": [
+  {
+   "test": "old",
+   "cpus": "0.5",
+   "with": 20,
+   "without": 0,
+   "runs": 20
+  },
+  {
+   "test": "new",
+   "cpus": "0.5",
+   "with": 0,
+   "without": 0,
+   "runs": 20
+  },
+  {
+   "test": "new",
+   "cpus": "0.25",
+   "with": 20,
+   "without": 0,
+   "runs": 20
+  }
+ ]
 }

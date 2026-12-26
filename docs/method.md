@@ -101,8 +101,8 @@ cause** · a strong model alone with the whole project, one failure log and as m
 one failing order shortened step by step · a notes file in git that holds every card, read by a strong model · the suite in its own
 order.
 
-*Added 26 December 2026: planned here and not measured.* The arm with a notes file that holds every card, the intervals, and cases 5
-and 6 (the spare, `accessify`, was run and is in the table). The strong model alone had at most 16 runs, fewer than the pool.
+*Added 26 December 2026: planned here and not measured.* The arm with a notes file that holds every card, the intervals, and case
+6 (the spare, `accessify`, was run and is in the table). The strong model alone had at most 16 runs, fewer than the pool.
 
 *Added 26 December 2026, before the runs that count: case 5.* The suspect was chosen by hand from the maintainers' written diagnosis
 ("the limit left room for only 2x noise"), not by the pool: Shrug's recorder reads pytest only, and this is a Go test. We looked first,

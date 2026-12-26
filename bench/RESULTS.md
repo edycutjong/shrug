@@ -138,3 +138,16 @@ Six real breaks and six innocent changes to `freezegun`, three orders each, comm
 Without `r1-after`, Shrug waved through 4 of 12, the re-run 12, the main-branch check 9 and the test alone 12. The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): `r1-after`: 141 passed, 6 skipped, 4 warnings; `r2-different`: 6 failed, 135 passed, 6 skipped, 4 warnings; `r6-blind`: 141 passed, 6 skipped, 4 warnings.
 
 Time for one verdict, median of the 30 that replayed: 161 s. What the changes are is written in `b3/changes.py`.
+
+## One of Meko's own flaky tests
+
+`TestMarkdownHostileShapesLinear` failed in one job on Meko's main branch and passed on the same commit in others. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We asked what makes that noise, and put one suspect through the experiment used for every other cause: a limit on the CPU time the test may use, as containers often have. The short measurement fits into its share, the long one has to wait.
+
+| The test | Suspect | Fails with it | Fails without it | Verdict |
+|---|---|---|---|---|
+| before the pull request (limit 16 times) | `--cpus 0.5` | 20 of 20 | 0 of 20 | **proven** |
+| after it (limit 32 times, best of 5) | `--cpus 0.5` | 0 of 20 | 0 of 20 | no failure either way |
+| after it (limit 32 times, best of 5) | `--cpus 0.25` | 20 of 20 | 0 of 20 | **proven** |
+
+
+**What this does not say.** The pool did not find this: Shrug's recorder reads pytest only, and we chose the suspect by hand from the maintainers' own words. That CI hit this limit is not shown, only that such a limit is enough. The program is built without Go's race detector; the failures in the pull request came with it. Every run: [`results/meko549.jsonl`](results/meko549.jsonl), the plan: [`docs/method.md`](../docs/method.md), again: `python bench/meko549.py build`, then `run`.
