@@ -98,10 +98,23 @@ def open_conversation(link: Link, session: str, agent: str, title: str = "") -> 
     return str(made["id"])
 
 
+def held_as(link: Link, agent: str, session: str) -> str:
+    return f"{link.datapack} {session} {agent}"
+
+
+def forget(link: Link, local: Local, agent: str, session: str) -> None:
+    """Drops the remembered conversation, so that the next send asks Meko for it again."""
+    here = held_as(link, agent, session)
+    kept = [e for e in local.lines("conversations.jsonl") if e["for"] != here]
+    (local.folder / "conversations.jsonl").unlink(missing_ok=True)
+    for e in kept:
+        local.append("conversations.jsonl", e)
+
+
 def conversation_of(link: Link, local: Local, agent: str, session: str = "") -> str:
     """The session's conversation. Meko is asked for it once per session, not once per run."""
     session = session or local.session
-    here = f"{link.datapack} {session} {agent}"
+    here = held_as(link, agent, session)
     for e in local.lines("conversations.jsonl"):
         if e["for"] == here:
             return str(e["id"])
@@ -135,27 +148,33 @@ def send(link: Link, local: Local, agent: str, hold: bool = False) -> int:
     made: dict[tuple[str, str], list[dict[str, Any]]] = {}  # by who made them, and in which session
     for e in local.waiting():
         made.setdefault((e.get("agent") or agent, e.get("session") or local.session), []).append(e)
+    if sum(e.get("output") == "silent" for theirs in made.values() for e in theirs) >= 5:
+        hold = False  # five silent shrugs are enough to go out, whoever made them
     todo = [(by, e, seeds) for by, theirs in made.items() for e, seeds in together(theirs, hold)]
     if not todo:
         return 0
-    refused: list[tuple[list[str], MekoError]] = []
-    for (who, session), e, seeds in todo:
-        conversation = conversation_of(link, local, who, session)
+    refused: list[tuple[tuple[str, str], list[str], MekoError]] = []
+    taken: set[tuple[str, str]] = set()
+    for maker, e, seeds in todo:
         try:
-            message = put(link, conversation, who, e)
+            conversation = conversation_of(link, local, *maker)
+            message = put(link, conversation, maker[0], e)
         except MekoAway:
             raise
         except MekoError as why:
-            refused.append((seeds, why))
+            refused.append((maker, seeds, why))
             continue
+        taken.add(maker)
         for seed in seeds:
             local.append(
                 "sent.jsonl",
                 {"seed": seed, "kind": e["kind"], "conversation": conversation, "message": message},
             )
     if len(refused) == len(todo):  # then it is not the record: the conversation may be gone
-        raise refused[0][1]
-    for seeds, reason in refused:
+        raise refused[0][2]
+    for maker in {maker for maker, _, _ in refused} - taken:  # all of theirs: their conversation may be gone
+        forget(link, local, *maker)
+    for _, seeds, reason in refused:
         for seed in seeds:
             local.append("refused.jsonl", {"seed": seed, "why": str(reason)})
     return len(todo) - len(refused)

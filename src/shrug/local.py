@@ -79,15 +79,14 @@ class Local:
             path.write_text(uuid.uuid4().hex, "utf-8")
         return path.read_text("utf-8").strip()
 
-    def queue(self, entry: dict[str, Any]) -> None:
+    def queue(self, entry: dict[str, Any], by: str = "") -> None:
         """Puts a record into the outbox. Its seed is fixed, so sending it twice leaves one.
 
         It keeps who made it, and in which session: whoever sends it later files it there.
         """
         entry.setdefault("seed", hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest())
         entry.setdefault("session", self.session)
-        if who := os.environ.get("SHRUG_AGENT"):  # without a name it goes under the sender's
-            entry.setdefault("agent", scrub(who))
+        entry.setdefault("agent", by or scrub(os.environ.get("SHRUG_AGENT", "unknown")))
         self.append("outbox.jsonl", entry)
 
     def waiting(self) -> list[dict[str, Any]]:

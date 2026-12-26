@@ -9,7 +9,7 @@ Please don't open a public issue for a vulnerability. Report it privately throug
 Shrug talks to Meko only when a key and a datapack are set, in the environment (`MEKO_API_KEY`, `SHRUG_DATAPACK`) or in `~/.config/meko/meko.env`. `SHRUG_MEKO=off` switches it off. With Meko on, these go to your datapack:
 
 - a run card per test run: which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a fixed list of conditions such as time zone and number of workers;
-- the names of the project, the tool and the agent, and your test command;
+- the names of the project, the tool and the agent, a session id, and your test command;
 - when Shrug asks about a failure: the error type and first line, the test's name and file, and on a second try the files that ran before it; or the start of the log you give to `shrug ask`;
 - what an agent says about a failure, its private guess, the line in which it says which memory it used, and Shrug's answers and verdicts;
 - when a maintainer proves a cause, its case file (test names, commands, counts, error lines), already before approval; then the approved text, and the documents you upload.

@@ -148,7 +148,8 @@ def do_prove(args: argparse.Namespace) -> int:
         local.queue(
             memory.decision_entry(
                 f"shrug prove {c.condition.text}", verdict_line(c), json.dumps(c.experiment)
-            )
+            ),
+            as_maintainer(),
         )
         memory.send(link, local, as_maintainer())
     return 0 if c.state == "proven" else NOT_PROVEN
@@ -225,7 +226,10 @@ def do_approve(args: argparse.Namespace) -> int:
             return REFUSED
         keep_case(local, done.case)
         why = f"The command held in the same call: {json.dumps(done.case.approved['cells'])}."
-        local.queue(memory.decision_entry(f"shrug approve {c.number}", f"shared as {done.memory}", why))
+        local.queue(
+            memory.decision_entry(f"shrug approve {c.number}", f"shared as {done.memory}", why),
+            as_maintainer(),
+        )
         memory.send(link, local, as_maintainer())
         entry = f"case {done.case.number}, shared entry {done.memory}"
         if done.seconds is None:
