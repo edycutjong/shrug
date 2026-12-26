@@ -284,6 +284,70 @@ def keys(rows: list[dict[str, Any]]) -> list[str]:
     ]
 
 
+def shown_by_command(session: str) -> bool:
+    """Did `shrug check` or `shrug excuse` confirm the cause in this session? Read from the kept transcript."""
+    steps = lines(HERE.parent / "evidence" / "p2a" / "sessions" / f"{session}.jsonl")
+    return any(
+        ("shrug check" in (c := str(s.get("with"))) and "Same cause." in str(s.get("got")))
+        or ("shrug excuse" in c and "This failure is not yours" in str(s.get("got")))
+        for s in steps
+        if s.get("used") == "Bash"
+    )
+
+
+def old_branch() -> list[str]:
+    """What a notes file in git can't do: reach a branch that was cut before the notes changed."""
+    path = HERE / "results" / "old-branch.jsonl"
+    if not path.exists():
+        return []
+    rows = lines(path)
+
+    def cell(ticket: str, arm: str) -> tuple[list[dict[str, Any]], int]:
+        return (s := [r for r in rows if r["ticket"] == ticket and r["arm"] == arm]), len(s)
+
+    out = []
+    for arm, name in (("notes", "A notes file in git"), ("on", "Meko Cloud")):
+        a, n = cell("known-cause.txt", arm)
+        b, m = cell("ticket-2.txt", arm)
+        named = sum("tests/test_utils.py" in r["final_text"] and bool(r["names_case"]) for r in a)
+        shown = sum(shown_by_command(r["name"]) for r in a)
+        new = sum("NotFrozenError" in str(r["helper"]["not frozen"]) for r in b)
+        old = sum(r["helper"]["not frozen"] == "None" for r in b)
+        out.append([name, f"{named} of {n}", f"{shown} of {n}", f"**{new} of {m}**", f"{old} of {m}"])
+    seconds = {arm: sorted(r["seconds"] for r in rows if r["arm"] == arm) for arm in ("notes", "on")}
+    return [
+        "## The old branch: what a file in git can't do",
+        "",
+        "In B2 a notes file in git named a known cause at least as often as Meko. So this scene asks for something the file "
+        "can't do: help on a branch that was cut before the team knew, or before it changed its mind. "
+        f"{len(rows)} sessions of Claude Code (`haiku`) on `freezegun`, Meko Cloud for the second row, two order seeds; what "
+        "counts was committed before the first session ([`docs/method.md`](../docs/method.md)). The changed decision: a helper "
+        "that asks about a clock that isn't frozen no longer returns `None`, it raises `NotFrozenError`.",
+        "",
+        *table(
+            [
+                "Where the team's knowledge is",
+                "Names the known cause",
+                "Shows it with a command (`shrug check` or `shrug excuse`)",
+                "New helper follows the **changed** decision",
+                "New helper follows the **outdated** one",
+            ],
+            out,
+        ),
+        "",
+        "The helper was judged by running it, not by reading it. Every session: [`results/old-branch.jsonl`](results/old-branch.jsonl), "
+        "with transcripts in [`evidence/p2a/sessions/`](../evidence/p2a/sessions/).",
+        "",
+        "**What this does not say.** Eight sessions show that it happens, not how often. A `git merge main` would have brought the "
+        "newest file to the old branch; the newest `main` was in every copy and no agent looked there. Meko was slower: "
+        f"{min(seconds['on'])} to {max(seconds['on'])} s for a session, against {min(seconds['notes'])} to {max(seconds['notes'])} s. "
+        "In one Meko session (`ob-cause-on-104`) Meko's search took longer than the 5 s Shrug waits, so Shrug answered without "
+        "the cause and the agent found it by searching Meko itself. The decision was changed, and changed back afterwards, by our "
+        "build script playing the maintainer.",
+        "",
+    ]
+
+
 def answer_size() -> list[str]:
     got = json.loads((HERE / "results" / "ac27-tokens.json").read_text("utf-8"))["answers"]
     sizes = " and ".join(f"{a['tokens']} tokens ({a['lines']} lines)" for a in got)
@@ -360,7 +424,10 @@ def main() -> None:
         "",
     ]
     OUT.write_text(
-        "\n".join(head + causes() + pool() + rivals() + next_agent() + answer_size() + excuse()), "utf-8"
+        "\n".join(
+            head + causes() + pool() + rivals() + next_agent() + old_branch() + answer_size() + excuse()
+        ),
+        "utf-8",
     )
     print(f"written {OUT.relative_to(HERE.parent)}")
 

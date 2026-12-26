@@ -1,0 +1,32 @@
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..00eda76 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -533,6 +533,10 @@ class FrozenDateTimeFactory:
+         return self.time_to_freeze
+ 
+     def tick(self, delta: Union[datetime.timedelta, float]=datetime.timedelta(seconds=1)) -> datetime.datetime:
++        """Moves the frozen time forward by ``delta`` and returns the new frozen time.
++
++        ``delta`` may be a ``datetime.timedelta`` or a number of seconds.
++        """
+         if isinstance(delta, numbers.Integral):
+             self.move_to(self.time_to_freeze + datetime.timedelta(seconds=int(delta)))
+         elif isinstance(delta, numbers.Real):
+diff --git a/tests/test_operations.py b/tests/test_operations.py
+index 89a52fd..b57cc5d 100644
+--- a/tests/test_operations.py
++++ b/tests/test_operations.py
+@@ -130,10 +130,11 @@ def test_auto_and_manual_tick(
+     first_time = datetime.datetime(2020, 1, 14, 0, 0, 0, 1)
+ 
+     with freeze_time(first_time, auto_tick_seconds=2) as frozen_time:
+-        frozen_time.tick(tick)
++        returned_time = frozen_time.tick(tick)
+         incremented_time = datetime.datetime.now()
+         expected_time = first_time + datetime.timedelta(seconds=expected_diff)
+         assert incremented_time == expected_time
++        assert returned_time == incremented_time
+ 
+         expected_time += datetime.timedelta(seconds=2)  # auto_tick_seconds
+ 

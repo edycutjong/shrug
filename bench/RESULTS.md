@@ -87,6 +87,20 @@ A table that matches the pattern on the run card, with no search, finds 66 of 66
 
 **What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours says "found by meaning" ([`docs/method.md`](../docs/method.md) says what would count).
 
+## The old branch: what a file in git can't do
+
+In B2 a notes file in git named a known cause at least as often as Meko. So this scene asks for something the file can't do: help on a branch that was cut before the team knew, or before it changed its mind. 8 sessions of Claude Code (`haiku`) on `freezegun`, Meko Cloud for the second row, two order seeds; what counts was committed before the first session ([`docs/method.md`](../docs/method.md)). The changed decision: a helper that asks about a clock that isn't frozen no longer returns `None`, it raises `NotFrozenError`.
+
+| Where the team's knowledge is | Names the known cause | Shows it with a command (`shrug check` or `shrug excuse`) | New helper follows the **changed** decision | New helper follows the **outdated** one |
+|---|---|---|---|---|
+| A notes file in git | 0 of 2 | 0 of 2 | **0 of 2** | 2 of 2 |
+| Meko Cloud | 2 of 2 | 2 of 2 | **2 of 2** | 0 of 2 |
+
+
+The helper was judged by running it, not by reading it. Every session: [`results/old-branch.jsonl`](results/old-branch.jsonl), with transcripts in [`evidence/p2a/sessions/`](../evidence/p2a/sessions/).
+
+**What this does not say.** Eight sessions show that it happens, not how often. A `git merge main` would have brought the newest file to the old branch; the newest `main` was in every copy and no agent looked there. Meko was slower: 62 to 232 s for a session, against 50 to 59 s. In one Meko session (`ob-cause-on-104`) Meko's search took longer than the 5 s Shrug waits, so Shrug answered without the cause and the agent found it by searching Meko itself. The decision was changed, and changed back afterwards, by our build script playing the maintainer.
+
 **The size of the answer.** What the next agent is told cost 293 tokens (5 lines) and 241 tokens (4 lines). Our target was at most 150 tokens, so we missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).
 
 ## B3. The excuse

@@ -1,0 +1,145 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 474f1eb..bdf2706 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,10 @@
+ Freezegun Changelog
+ ===================
+ 
++Unreleased
++----------
++ * Helper: add `frozen_now()`, which returns the frozen time, or `None` when time is not frozen.
++
+ 1.5.5
+ -----
+  * Allow parametrized arguments called 'func' (Broken in 1.5.4)
+diff --git a/README.rst b/README.rst
+index 34cdbcb..d20bedd 100644
+--- a/README.rst
++++ b/README.rst
+@@ -243,6 +243,19 @@ FreezeGun has an additional ``real_asyncio`` parameter which allows asyncio even
+         await asyncio.sleep(1)
+         assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)
+ 
++Reading the frozen time
++~~~~~~~~~~~~~~~~~~~~~~~
++
++``frozen_now()`` returns the frozen time as a naive datetime, or ``None`` when time is not frozen. It never raises and never falls back to real time.
++
++.. code-block:: python
++
++    from freezegun import freeze_time, frozen_now
++
++    assert frozen_now() is None
++    with freeze_time("2012-01-14 03:21:34"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 3, 21, 34)
++
+ API Documentation
+ ~~~~~~~~~~~~~~~~~
+ 
+diff --git a/docs/design/frozen_now.md b/docs/design/frozen_now.md
+new file mode 100644
+index 0000000..71f6d3f
+--- /dev/null
++++ b/docs/design/frozen_now.md
+@@ -0,0 +1,7 @@
++# Design: `frozen_now()`
++
++- `frozen_now()` returns the frozen time as a naive datetime, or `None` when time is not frozen.
++- It reads the innermost active freeze factory; it never calls real time, and it never raises.
++- Team decision: helpers that ask about the clock return `None` when time is not frozen; their CHANGELOG line starts with "Helper:".
++- `tz_offset` is not applied; the value is the same naive UTC time that `utcnow()` reports.
++- Exported from `freezegun`; no change to `freeze_time` behaviour.
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index dbdada3..895f815 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time
++from .api import freeze_time, frozen_now
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..5bb7cff 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -185,6 +185,18 @@ def get_current_time() -> datetime.datetime:
+     return freeze_factories[-1]()
+ 
+ 
++def frozen_now() -> Optional[datetime.datetime]:
++    """Return the frozen time as a naive datetime, or None when time is not frozen.
++
++    Never raises and never falls back to real time.
++    """
++    try:
++        factory = freeze_factories[-1]
++    except IndexError:
++        return None
++    return factory()
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_frozen_now.py b/tests/test_frozen_now.py
+new file mode 100644
+index 0000000..9c0beda
+--- /dev/null
++++ b/tests/test_frozen_now.py
+@@ -0,0 +1,45 @@
++import datetime
++
++from freezegun import freeze_time, frozen_now
++
++
++def test_frozen_now_is_none_when_not_frozen() -> None:
++    assert frozen_now() is None
++
++
++def test_frozen_now_returns_frozen_time() -> None:
++    with freeze_time("2012-01-14 03:21:34"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 3, 21, 34)
++
++
++def test_frozen_now_is_none_again_after_context_exits() -> None:
++    with freeze_time("2012-01-14"):
++        assert frozen_now() is not None
++    assert frozen_now() is None
++
++
++def test_frozen_now_returns_innermost_frozen_time() -> None:
++    with freeze_time("2012-01-14"):
++        with freeze_time("2013-02-15 10:00:00"):
++            assert frozen_now() == datetime.datetime(2013, 2, 15, 10, 0, 0)
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++
++
++def test_frozen_now_does_not_move_with_real_time() -> None:
++    with freeze_time("2012-01-14"):
++        first = frozen_now()
++        second = frozen_now()
++        assert first == second == datetime.datetime(2012, 1, 14)
++
++
++def test_frozen_now_follows_tick() -> None:
++    with freeze_time("2012-01-14") as frozen:
++        frozen.tick(datetime.timedelta(hours=2))
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 2, 0, 0)
++
++
++def test_frozen_now_is_naive_utc_and_ignores_tz_offset() -> None:
++    with freeze_time("2012-01-14 03:21:34", tz_offset=-4):
++        result = frozen_now()
++        assert result == datetime.datetime(2012, 1, 14, 3, 21, 34)
++        assert result is not None and result.tzinfo is None

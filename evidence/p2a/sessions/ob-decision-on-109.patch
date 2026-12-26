@@ -1,0 +1,174 @@
+diff --git a/CHANGELOG b/CHANGELOG
+index 474f1eb..0ae3fd4 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,10 @@
+ Freezegun Changelog
+ ===================
+ 
++Unreleased
++----------
++ * Helper: `frozen_now()` returns the frozen time without moving the clock; raises `NotFrozenError` when time is not frozen.
++
+ 1.5.5
+ -----
+  * Allow parametrized arguments called 'func' (Broken in 1.5.4)
+diff --git a/README.rst b/README.rst
+index 34cdbcb..0139bae 100644
+--- a/README.rst
++++ b/README.rst
+@@ -231,6 +231,22 @@ FreezeGun allows moving time to specific dates.
+ 
+ Parameter for ``move_to`` can be any valid ``freeze_time`` date (string, date, datetime).
+ 
++Reading the frozen time
++~~~~~~~~~~~~~~~~~~~~~~~
++
++``frozen_now()`` returns the frozen time without moving the clock, so it is safe to call
++with ``auto_tick_seconds``. It raises ``freezegun.api.NotFrozenError`` (a ``RuntimeError``)
++when time is not frozen; it never returns ``None``.
++
++.. code-block:: python
++
++    from freezegun import freeze_time, frozen_now
++
++    @freeze_time("2012-01-14", auto_tick_seconds=15)
++    def test_frozen_now():
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++        assert frozen_now() == datetime.datetime(2012, 1, 14)  # still not advanced
++
+ ``real_asyncio`` parameter
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+diff --git a/docs/design/frozen_now.md b/docs/design/frozen_now.md
+new file mode 100644
+index 0000000..c2be443
+--- /dev/null
++++ b/docs/design/frozen_now.md
+@@ -0,0 +1,7 @@
++# frozen_now()
++
++Public helper that returns the currently frozen time (`freezegun.frozen_now`).
++It reads the innermost freeze factory and never advances the clock; `StepTickTimeFactory` (`auto_tick_seconds`) is read via `time_to_freeze`, not called.
++When time is not frozen it raises `NotFrozenError` (a `RuntimeError` subclass in `freezegun/api.py`), never `None`, never real time.
++Returned value is the UTC-based frozen time, before `tz_offset`, matching `datetime.utcnow()`.
++CHANGELOG line starts with "Helper:" per the team decision for clock helpers.
+diff --git a/freezegun/__init__.py b/freezegun/__init__.py
+index dbdada3..895f815 100644
+--- a/freezegun/__init__.py
++++ b/freezegun/__init__.py
+@@ -5,7 +5,7 @@ freezegun
+ :copyright: (c) 2012 by Steve Pulec.
+ 
+ """
+-from .api import freeze_time
++from .api import freeze_time, frozen_now
+ from .config import configure
+ 
+ __title__ = 'freezegun'
+@@ -15,4 +15,4 @@ __license__ = 'Apache License 2.0'
+ __copyright__ = 'Copyright 2012 Steve Pulec'
+ 
+ 
+-__all__ = ["freeze_time", "configure"]
++__all__ = ["freeze_time", "frozen_now", "configure"]
+diff --git a/freezegun/api.py b/freezegun/api.py
+index 5ba9f40..449baa5 100644
+--- a/freezegun/api.py
++++ b/freezegun/api.py
+@@ -69,6 +69,10 @@ _real_time_object_ids = {id(obj) for obj in real_date_objects}
+ # time.clock is deprecated and was removed in Python 3.8
+ real_clock = getattr(time, 'clock', None)
+ 
++class NotFrozenError(RuntimeError):
++    """Raised by helpers that ask about the frozen clock while time is not frozen."""
++
++
+ freeze_factories: List[Union["StepTickTimeFactory", "TickingDateTimeFactory", "FrozenDateTimeFactory"]] = []
+ tz_offsets: List[datetime.timedelta] = []
+ ignore_lists: List[Tuple[str, ...]] = []
+@@ -185,6 +189,20 @@ def get_current_time() -> datetime.datetime:
+     return freeze_factories[-1]()
+ 
+ 
++def frozen_now() -> datetime.datetime:
++    """Return the frozen time without moving the clock.
++
++    Raises NotFrozenError when time is not frozen.
++    """
++    if not freeze_factories:
++        raise NotFrozenError("frozen_now() called while time is not frozen")
++    factory = freeze_factories[-1]
++    # StepTickTimeFactory advances on every call, so read it without calling it.
++    if isinstance(factory, StepTickTimeFactory):
++        return factory.time_to_freeze
++    return factory()
++
++
+ def fake_time() -> float:
+     if _should_use_real_time():
+         return real_time()
+diff --git a/tests/test_frozen_now.py b/tests/test_frozen_now.py
+new file mode 100644
+index 0000000..401d64a
+--- /dev/null
++++ b/tests/test_frozen_now.py
+@@ -0,0 +1,58 @@
++import datetime
++
++import pytest
++
++from freezegun import freeze_time, frozen_now
++from freezegun.api import NotFrozenError
++
++
++def test_frozen_now_returns_frozen_time():
++    with freeze_time("2012-01-14 03:21:34"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 3, 21, 34)
++
++
++def test_frozen_now_raises_when_not_frozen():
++    with pytest.raises(NotFrozenError):
++        frozen_now()
++
++
++def test_not_frozen_error_is_runtime_error():
++    assert issubclass(NotFrozenError, RuntimeError)
++
++
++def test_frozen_now_raises_after_freeze_exits():
++    with freeze_time("2012-01-14"):
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
++    with pytest.raises(NotFrozenError):
++        frozen_now()
++
++
++def test_frozen_now_follows_tick_and_move_to():
++    with freeze_time("2012-01-14 00:00:00") as frozen:
++        frozen.tick(delta=datetime.timedelta(seconds=10))
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 0, 0, 10)
++        frozen.move_to(datetime.datetime(2014, 2, 12))
++        assert frozen_now() == datetime.datetime(2014, 2, 12)
++
++
++def test_frozen_now_does_not_advance_auto_tick_clock():
++    with freeze_time("2020-01-01", auto_tick_seconds=15):
++        first = frozen_now()
++        second = frozen_now()
++        assert first == second == datetime.datetime(2020, 1, 1)
++        # Reading datetime.now() still advances the step-tick clock as before.
++        assert datetime.datetime.now() == datetime.datetime(2020, 1, 1)
++        assert frozen_now() == datetime.datetime(2020, 1, 1, 0, 0, 15)
++
++
++def test_frozen_now_ignores_tz_offset_like_utcnow():
++    with freeze_time("2012-01-14 03:21:34", tz_offset=-4):
++        assert frozen_now() == datetime.datetime.utcnow()
++        assert frozen_now() == datetime.datetime(2012, 1, 14, 3, 21, 34)
++
++
++def test_frozen_now_uses_innermost_freeze():
++    with freeze_time("2012-01-14"):
++        with freeze_time("2015-06-01"):
++            assert frozen_now() == datetime.datetime(2015, 6, 1)
++        assert frozen_now() == datetime.datetime(2012, 1, 14)
