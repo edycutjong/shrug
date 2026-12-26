@@ -88,7 +88,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 @keyframes ring { from { opacity: 0.9; transform: none; } to { opacity: 0; stroke-width: 1; transform: scale(3); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-90px); } }
 
-.legend { position: absolute; right: 0; bottom: 0; max-width: 52rem; display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0.45rem 1.1rem; background: var(--bg); border: 1px solid var(--rule); border-width: 1px 0 0 1px; font-size: 0.86rem; }
+.legend { position: absolute; right: 0; bottom: 0; max-width: 46rem; display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0.45rem 1.1rem; background: var(--bg); border: 1px solid var(--rule); border-width: 1px 0 0 1px; font-size: 0.86rem; }
 .legend .unit { flex: 1 0 100%; font-weight: 600; }
 .legend svg { width: 1.75em; height: 1.5em; margin-right: 0.15em; vertical-align: -0.45em; }
 .legend i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; vertical-align: -0.05em; }

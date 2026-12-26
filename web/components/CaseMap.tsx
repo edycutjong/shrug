@@ -142,8 +142,8 @@ export function CaseMap({ view, you, proof, label }: { view: View; you: string |
         <li className="unit">One figure: one failed test in one agent&rsquo;s run</li>
         <li><Sample aim={null} /> shrugs: no cause named yet</li>
         <li><Sample aim={[400, 40]} /> points: failed after that file</li>
-        <li><i className="head said" /> waved away in words</li>
-        <li><i className="door" /> a test that failed</li>
+        <li><i className="head said" /> waved away</li>
+        <li><i className="door" /> a failed test</li>
       </ul>
       {run && chosen && card ? (
         <div className="shrugcard" style={{ left: card.left, top: card.top }} role="status">
