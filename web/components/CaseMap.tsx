@@ -53,7 +53,7 @@ function Guest({ at, label, side }: { at: { x: number; y: number }; label: strin
   return (
     <g className="guest">
       <circle cx={x} cy={y - 2} r="42" fill="var(--card)" stroke="var(--ink)" strokeWidth="3" />
-      <g dangerouslySetInnerHTML={{ __html: figure(x, y, 1.75, PUMP_AIM, { r: rnd(3), filled: true, halo: "var(--card)" }) as string }} />
+      <g dangerouslySetInnerHTML={{ __html: figure(x, y, 1.75, PUMP_AIM, { r: rnd(3), filled: false, halo: "var(--card)" }) as string }} />
       <g transform={`translate(${side > 0 ? x + 44 - w : x - 44},${y - 80})`}>
         <rect width={w} height="32" rx="3" fill="var(--ink)" />
         <text x={w / 2} y="22" textAnchor="middle" className="guest-t">{label}</text>
@@ -79,7 +79,7 @@ const Sample = ({ aim }: { aim: Point | null }) => (
 
 type Card = { i: number; left: number; top: number };
 
-export function CaseMap({ view, you, label }: { view: View; you: string | null; label: string }) {
+export function CaseMap({ view, you, proof, label }: { view: View; you: string | null; proof: string; label: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const [card, setCard] = useState<Card | null>(null);
 
@@ -123,7 +123,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
           <g className="asked">
             <circle cx={map.pump.x} cy={map.pump.y - 6} r="50" fill="var(--bg)" stroke="var(--ink)" strokeWidth="3.5" strokeDasharray="10 8" />
             <text x={map.pump.x} y={map.pump.y + 8} textAnchor="middle" className="plate-q">?</text>
-            <Said text={view.mode === "alone" ? `${alone(view.n).named} of ${alone(view.n).agents} agents could name it` : `${pile.sizes[view.n - 1]!.after} failures came after one file`} />
+            <Said text={view.mode === "alone" ? `${alone(view.n).named} of ${alone(view.n).agents} agents could name it` : `suspect: ${pile.sizes[view.n - 1]!.after} failures came after one file`} />
           </g>
         ) : null}
         {view.pump === "proven" ? (
@@ -131,7 +131,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
             <circle className="ring" cx={map.pump.x} cy={map.pump.y - 44} r="52" />
             <g
               className="pumped"
-              dangerouslySetInnerHTML={{ __html: pump(map.pump.x, map.pump.y + 6, 1.12) + sign(map.pump.x, map.pump.y + 14, `${ALL.after} of ${ALL.failures} failures came after`, FILE) }}
+              dangerouslySetInnerHTML={{ __html: pump(map.pump.x, map.pump.y + 6, 1.12) + sign(map.pump.x, map.pump.y + 14, `${ALL.after} of ${ALL.failures} failures came after`, FILE, proof) }}
             />
           </g>
         ) : null}
@@ -143,7 +143,7 @@ export function CaseMap({ view, you, label }: { view: View; you: string | null; 
         <li><Sample aim={null} /> shrugs: no cause named yet</li>
         <li><Sample aim={[400, 40]} /> points: failed after that file</li>
         <li><i className="head said" /> waved away in words</li>
-        <li><i className="door" /> one test</li>
+        <li><i className="door" /> a test that failed</li>
       </ul>
       {run && chosen && card ? (
         <div className="shrugcard" style={{ left: card.left, top: card.top }} role="status">

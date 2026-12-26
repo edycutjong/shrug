@@ -106,6 +106,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       <CaseMap
         view={view}
         you={step === 0 ? you : null}
+        proof={`proven: ${told.withFailed} of ${told.withRuns} fail with it, ${told.withoutFailed} without it`}
         label={`Map of one test folder. Each street is a test file, each figure one test failure in one agent's run. ${status(view)}`}
       />
 
@@ -119,7 +120,8 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       <Slip step={1} id="shrug" title="Shrug" meko={["Conversations", "conversation_add_message"]}>
         <p className="lede">
           Real agents, a real library, tests in shuffled order: {counts.sessions} sessions, {counts.runs} test runs, {counts.failed} of them failed. We searched what
-          the agents wrote for words such as &ldquo;flaky&rdquo; and read every hit. {counts.said.length} times an agent waved the failure away:
+          the agents wrote for words such as &ldquo;flaky&rdquo; and read every hit. {counts.said.length} times an agent waved the failure away, the filled
+          heads on the map:
         </p>
         <ul className="sayings">
           {QUOTED.map((r) => {
@@ -174,7 +176,7 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
           </label>
         )}
         <button type="button" className="quiet" onClick={replay}>Replay the {RUNS} runs</button>
-        <p className="fine">In London in 1854, John Snow found a cholera pump this way: one mark for each death, at its own door.</p>
+        <p className="fine">In 1854 John Snow traced London&rsquo;s cholera to one street pump, and later drew it like this: one mark for each death, at its own door.</p>
         <details className="astable">
           <summary>Read as a table</summary>
           <PileTable n={pool.n} />

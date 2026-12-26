@@ -103,6 +103,8 @@ The helper was judged by running it, not by reading it. Every session: [`results
 
 **The size of the answer.** What the next agent is told cost 293 tokens (5 lines) and 241 tokens (4 lines). Our target was at most 150 tokens, so we missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).
 
+**Tokens with the context read again.** The table counts new input and output. With the context that is read again from the cache, the medians are 279,124 with Meko, 173,598 with the notes file and 131,998 without either ([`results/b2-sessions.jsonl`](results/b2-sessions.jsonl)).
+
 ## B3. The excuse
 
 Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any ([`b3/changes.py`](b3/changes.py)). 33 verdicts. `r5-helper` has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse. Every verdict: [`results/b3.jsonl`](results/b3.jsonl), and the run's own lines: [`results/b3-run.log`](results/b3-run.log). The agent's own word was not measured: no recorded session made a real break.
@@ -141,7 +143,7 @@ Time for one verdict, median of the 30 that replayed: 161 s. What the changes ar
 
 ## One of Meko's own flaky tests
 
-`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or 25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.
+`TestMarkdownHostileShapesLinear` failed in a job on Meko's main branch; the same commit passed it in other jobs. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or 25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.
 
 | The test | Limit | Failed with it | Failed without it |
 |---|---|---|---|

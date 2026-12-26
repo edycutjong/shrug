@@ -3,12 +3,12 @@
 import { useState } from "react";
 
 /** The five steps for a phone, where the picture's words would be too small. */
-const STEPS: [name: string, parts: [string, string][], left: string][] = [
-  ["Shrug", [["Conversations", "every run, and the agent’s words"]], "Tests run. Shrugs are kept, and nobody hears of them."],
-  ["Pool", [["Conversations", "read back, all agents together"], ["Self-learning", "failures nobody could explain yet"]], "No pile."],
-  ["Prove", [["Artifacts", "the case file, versioned"], ["Private memory", "guesses, not shared yet"]], "No proof."],
-  ["Approve", [["Shared memory", "the approved cause"], ["Knowledge base", "the cause again, the team’s rules"]], "Nothing to sign."],
-  ["Know", [["Shared memory", "searched when a test fails"], ["Artifacts", "the command to check it"]], "“… you are on your own for this run.”"],
+const STEPS: [name: string, parts: [part: string, job: string, call: string][], left: string][] = [
+  ["Shrug", [["Conversations", "every run, and the agent’s words", "conversation_add_message"]], "Tests run. Shrugs are kept, and nobody hears of them."],
+  ["Pool", [["Conversations", "read back, all agents together", "GET …/conversations"], ["Self-learning", "failures nobody could explain yet", "selflearning_query_log"]], "No pile."],
+  ["Prove", [["Artifacts", "the case file, versioned", "artifact_put"], ["Private memory", "guesses and decisions, not shared yet", "memory_add"]], "No proof."],
+  ["Approve", [["Shared memory", "the approved cause", "memory_promote"], ["Knowledge base", "the cause again, the team’s rules", "knowledgebase_upload_document"]], "Nothing to sign."],
+  ["Know", [["Shared memory", "searched when a test fails", "knowledgebase_search"], ["Artifacts", "the command to check it", "artifact_get"]], "“… you are on your own for this run.”"],
 ];
 
 export function Unplug({ children }: { children: React.ReactNode }) {
@@ -46,7 +46,7 @@ export function Unplug({ children }: { children: React.ReactNode }) {
         {STEPS.map(([name, parts, left], i) => (
           <li key={name} className={!on && i ? "gone" : ""}>
             <b><span>{i + 1}</span> {name}</b>
-            {on ? parts.map(([part, job]) => <p key={part}><strong>{part}</strong> {job}</p>) : <p>{left}</p>}
+            {on ? parts.map(([part, job, call]) => <p key={part}><strong>{part}</strong> {job} <code>{call}</code></p>) : <p>{left}</p>}
           </li>
         ))}
       </ol>

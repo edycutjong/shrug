@@ -11,9 +11,9 @@ import { REPO, site } from "../lib/site";
 
 const million = (n: number) => `${(n / 1e6).toFixed(2)}M`;
 
-/** Word for word from the README's list of limits. */
+/** From the README's list of limits; the first one is shortened. */
 const LIMITS = [
-  "The pool named a cause that was then proven on 2 of 5 projects, and neither was new to it: the rule was developed on one and changed after its first, wrong answer on the other. On the other three it named nothing.",
+  "On three new projects the pool named no cause. On two it named one that was then proven, but both had shaped its rule.",
   "Without a maintainer's sentence, Meko's search lost to plain full-text search (42 of 66 against 51), so nothing here says “found by meaning”.",
   "One Meko account. A team with two people was not tried.",
   "Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as “simulated”.",
@@ -83,9 +83,10 @@ export default function Page() {
             </p>
             <p className="fine">
               Tokens here: {million(off.tokens)} without and {million(on.tokens)} with, most of them the same context read again. That is no rule. In
-              our 48 shorter sessions the ones with Meko used more, {b2("**Meko on**", 7)} against {b2("Meko off", 7)} (median), and took longer,{" "}
-              {b2("**Meko on**", 8)} seconds against {b2("Meko off", 8)}.
-              </p>
+              our 48 shorter sessions the ones with Meko used more: {b2("**Meko on**", 7)} against {b2("Meko off", 7)} new input and output
+              (median), and about twice as many with the context read again. They also took longer, {b2("**Meko on**", 8)} seconds
+              against {b2("Meko off", 8)}.
+            </p>
           </div>
         </section>
 
@@ -120,13 +121,14 @@ export default function Page() {
                 In {b3.real} tries with changes written as breaks, re-running the tests let all {b3.arms[0]!.waved} pass. Shrug let {b3.yours.waved} pass.
               </p>
               <p>
-                Before an agent says &ldquo;not my change&rdquo;, <code>shrug excuse</code> replays the failure with and without the change, with
-                and without the known cause, 20 runs each. It caught {b3.yours.verdicts} (one change, in all three test orders) and gave no answer
-                on {b3.yours.unsure}, so <b>it is not a safety gate</b>. In {b3.innocent} tries with innocent changes it blamed none.
+                Before it says so, an agent can run <code>shrug excuse</code>: the failure is replayed with and without the change, with and
+                without the known cause, 20 runs each. It caught {b3.yours.verdicts} (one change, in all three test orders) and gave no answer
+                on {b3.yours.unsure}, so <b>it is not a safety gate</b>. In {b3.innocent} tries with innocent changes it blamed none and gave no
+                answer on {b3.arms.find((a) => a.shrug)!.unsure - b3.yours.unsure}.
               </p>
               <p className="fine">
-                {b3.real} tries are 5 changes in 3 test orders each. We chose them before the tool saw them. 3 of Shrug&rsquo;s {b3.yours.waved} misses
-                are a change that turned out to break nothing. <Link href="/numbers#excuse">Every arm and every miss</Link>
+                5 changes, 3 test orders each, chosen before the tool saw them. 3 of Shrug&rsquo;s {b3.yours.waved} misses are a change that
+                turned out to break no test. <Link href="/numbers#excuse">Every arm and every miss</Link>
               </p>
             </div>
             <div className="arms">
@@ -181,7 +183,8 @@ export default function Page() {
                 <summary>Would a file in git do the same?</summary>
                 <p>
                   For passing on a known cause, nearly. In 48 sessions the file got the cause named 12 times of 16, Meko 11; shown with a
-                  command 7 against 8. But somebody has to find the cause first, and a file stays on its branch. Meko collects the runs that get it found.
+                  command 7 against 8. But somebody has to find the cause first, and a file stays on its branch. Shrug collects
+                  the runs that get it found, in Meko, where every branch reaches them.
                 </p>
               </details>
               <details>
@@ -211,9 +214,10 @@ export default function Page() {
               <details>
                 <summary>What leaves my machine?</summary>
                 <p>
-                  Which tests ran, in which order and how they ended, versions, commit and branch, the test command, and the agent&rsquo;s own
-                  sentence. When Shrug asks about a failure, also its error type and first line. When a cause is proven, its case file. No source
-                  files. Known key formats, e-mail addresses and home folders are masked first. <a href={`${REPO}#what-leaves-your-machine`}>The full list</a>
+                  Which tests ran, in which order and how they ended, versions, commit and branch, a few conditions, the test command, the names
+                  of project, tool and agent, a session id, and the agent&rsquo;s own sentences. When Shrug asks about a failure, also its error
+                  type and first line, or the start of a log you give it. Shrug&rsquo;s answers and verdicts, and the case file of a proven cause.
+                  No source files. Known key formats, e-mail addresses and home folders are masked first. <a href={`${REPO}#what-leaves-your-machine`}>The full list</a>
                 </p>
               </details>
               <details>
@@ -233,15 +237,15 @@ export default function Page() {
             <pre className="install">{`git clone ${REPO} && pip install "./shrug[meko]"
 shrug run -- pytest tests`}</pre>
             <p>
-              Python 3.10 or later, and pytest. Recording needs no key; sharing needs a Meko key and a datapack. Rule texts for Claude Code
-              and Cursor are in the <a href={REPO}>repository</a>.
+              Python 3.10 or later, and pytest. Recording needs no key; sharing needs a Meko key and a datapack. The rule text for Claude
+              Code and Cursor is in the <a href={REPO}>repository</a>.
             </p>
           </div>
         </section>
       </main>
       <footer>
         <p>
-          The map is drawn after John Snow&rsquo;s of 1854: one mark for each case, at its own door, until the marks pointed at one water pump.
+          The map is drawn after John Snow&rsquo;s of 1854: one mark for each death, at its own door, gathered round one water pump.
         </p>
         <p>
           Built for ContextCon: Remember Everything, theme 01, &ldquo;One Memory, Every Coding Agent&rdquo;. <a href="/deck.html">Slides</a> ·{" "}

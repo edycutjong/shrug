@@ -49,6 +49,9 @@ button, .button {
 .quiet { background: transparent; color: var(--ink); }
 .primary:hover:not(:disabled) { background: var(--before); }
 .quiet:hover:not(:disabled) { background: var(--block); }
+.runit .quiet:hover:not(:disabled) { background: var(--block); box-shadow: inset 0 0 0 1px var(--ink); }
+.mark a:hover span { transform: translateY(-3px); }
+.mark span { transition: transform 160ms ease; display: inline-block; }
 button:active:not(:disabled), .button:active { transform: translateY(2px); }
 button:disabled { opacity: 0.55; cursor: progress; }
 
@@ -85,7 +88,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 @keyframes ring { from { opacity: 0.9; transform: none; } to { opacity: 0; stroke-width: 1; transform: scale(3); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-90px); } }
 
-.legend { position: absolute; right: 0; bottom: 0; max-width: 46rem; display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0.45rem 1.1rem; background: var(--bg); border: 1px solid var(--rule); border-width: 1px 0 0 1px; font-size: 0.86rem; }
+.legend { position: absolute; right: 0; bottom: 0; max-width: 52rem; display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0.45rem 1.1rem; background: var(--bg); border: 1px solid var(--rule); border-width: 1px 0 0 1px; font-size: 0.86rem; }
 .legend .unit { flex: 1 0 100%; font-weight: 600; }
 .legend svg { width: 1.75em; height: 1.5em; margin-right: 0.15em; vertical-align: -0.45em; }
 .legend i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; vertical-align: -0.05em; }
@@ -232,6 +235,7 @@ dd { margin: 0; font: 800 clamp(2.4rem, 4.6vw, 4rem)/1 var(--font-display); lett
 .parts b { font: 800 1.35rem var(--font-display); }
 .parts p { margin: 0.5rem 0 0; padding: 0.55rem 0.8rem; background: var(--ink); color: var(--card); font-size: 0.98rem; line-height: 1.4; }
 .parts strong { display: block; font-family: var(--font-display); }
+.parts p code { display: block; font-size: 0.8rem; opacity: 0.85; overflow-wrap: anywhere; }
 .off .parts p { background: none; color: inherit; padding: 0; }
 .parts .gone b { color: var(--before); text-decoration: line-through 3px var(--ink); }
 .asklive { margin-top: 2rem; }
@@ -293,7 +297,7 @@ blockquote + .meta { margin: -1.25rem 0 0; }
 .sum b { font: 800 1.6rem var(--font-display); }
 .case .steps p { max-width: 48rem; }
 .steps h3 { margin-top: 1rem; }
-.shrugs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
+.shrugs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
 .shrugs li { background: var(--card); border: 1px solid var(--rule); padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; overflow-wrap: anywhere; }
 
 
@@ -333,9 +337,10 @@ blockquote + .meta { margin: -1.25rem 0 0; }
   .title:has([data-ran="after"]) h1 { font-size: 1.5rem; }
   .title .lead { font-size: 1rem; line-height: 1.45; margin-bottom: 1rem; }
   .runit { padding: 0.9rem 1rem 0.3rem; }
-  .legend li:nth-child(n + 4) { display: none; }
   .legend { font-size: 0.75rem; gap: 0 0.55rem; padding-inline: 0.2rem; }
   .buttons button { flex: 1 1 100%; }
+  .answer { display: flex; flex-direction: column; }
+  .answer .terminal { order: 2; }
   .slip { padding: 1.2rem 1.1rem 0; }
   .slip .meko { margin-inline: -1.1rem; padding-inline: 1.1rem; }
   .switch { flex-direction: column; }

@@ -12,7 +12,7 @@ const PARTS: [string, string, string, string][] = [
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
   ["Knowledge base", "The approved cause once more, the team's testing rules, one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after the approval: Meko's own rating rose from mid to high for one, from low to mid for the other"],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After two later approvals neither rose"],
   ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
@@ -26,9 +26,12 @@ export default function Numbers() {
         <h1>The numbers, losses included</h1>
         <p className="lead">
           The front page shows the short version. These are the main tables behind it: what was measured, and where Shrug or Meko lost. The
-          rest, with the lone model that named the cause in 9 of 9 tries, is in{" "}
-          <a href={`${REPO}/blob/main/bench/RESULTS.md`}>the results file</a>. All of it was recorded on real runs, and the logs are in the
-          repository.
+          rest is in <a href={`${REPO}/blob/main/bench/RESULTS.md`}>the results file</a>. All of it was recorded on real runs, and the logs are
+          in the repository.
+        </p>
+        <p>
+          <b>One model alone can find such a cause.</b> Told to look for it, a model named it in 9 of 9 tries. Nobody told the agents on the
+          map to look, and none of the seven that met failures and finished named it. That is the gap the pool fills: nobody has to decide to look.
         </p>
         <Benchmarks />
         <Excuse />
@@ -122,8 +125,8 @@ export default function Numbers() {
             <li>One agent that makes as many runs itself, and applies the same rule, does as well as the pool. The pool&rsquo;s point is that nobody has to decide to look.</li>
             <li>A strong model that is told to look finds an order cause like this one cheaply. Shrug&rsquo;s gain is that the next agent does not have to look.</li>
             <li>The <code>freezegun</code> failures need a shuffled order or two files named together. In its own order the suite passes. The rule was developed on this project.</li>
-            <li>Most known causes are faults in tests, not in products, so we say &ldquo;cause&rdquo;, not &ldquo;bug&rdquo;.</li>
-            <li><code>shrug excuse</code> is not a safety gate: in our test, 7 of its 15 verdicts on real breaks said “not yours” (3 of the 7 about a change that was a mistake in our own list).</li>
+            <li>The cause proven here is a fault in tests, not in the product, so we say &ldquo;cause&rdquo;, not &ldquo;bug&rdquo;.</li>
+            <li><code>shrug excuse</code> is not a safety gate: in our test, 7 of its 15 verdicts on changes written as breaks said “not yours” (3 of the 7 about a change that was a mistake in our own list).</li>
             <li>In 3 of the 9 sessions with a known cause, Shrug&rsquo;s own answer came too late, and the agent found the cause by searching Meko itself.</li>
             <li><code>shrug excuse</code> says “not yours” after 20 runs with your change and without the known cause, none of them failing. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
             <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;. In real use a maintainer approves.</li>

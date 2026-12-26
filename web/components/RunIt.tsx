@@ -26,6 +26,9 @@ export function years(text: string): number | null {
   return days > 365 ? Math.round(days / 365.25) : null;
 }
 
+/** A test's name may break after the file, never inside a word. */
+const breakable = (text: string) => text.split("::").flatMap((part, i) => (i ? ["::", <wbr key={i} />, part] : [part]));
+
 export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [copied, setCopied] = useState(false);
@@ -105,8 +108,8 @@ export function RunIt({ onFailed }: { onFailed: (years: number | null) => void }
         ) : null}
         {shown ? (
           <div className={`terminal ${shown.state}`}>
-            <p className="cmd">$ {command(shown.args)}</p>
-            <pre>{done ? told(shown.text).join("\n") : shown.text}</pre>
+            <p className="cmd">$ {breakable(command(shown.args))}</p>
+            <pre>{done ? breakable(told(shown.text).join("\n")) : shown.text}</pre>
           </div>
         ) : null}
         {done && shown.state === "failed" ? (

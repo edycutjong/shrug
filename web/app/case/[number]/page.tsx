@@ -40,7 +40,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <h1>One test file reloads the library. Clock tests that run after it can break.</h1>
         <p className="lead">
           A <b>case</b> is one cause, written down with its proof. A coding agent sees a test fail, says &ldquo;not my change&rdquo; and runs it again. We call that a <b>shrug</b>. Shrug
-          keeps every run and every shrug, from all agents, in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
+          keeps every run, and the shrugs it finds, from all agents in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
           follows one cause from the pile to the agent that no longer had to guess.
         </p>
 

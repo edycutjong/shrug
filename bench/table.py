@@ -374,6 +374,11 @@ def old_branch() -> list[str]:
     ]
 
 
+def everything(arm: str) -> int:
+    rows = [r for r in lines(HERE / "results" / "b2-sessions.jsonl") if r["arm"] == arm]
+    return round(statistics.median(sum(r["tokens"].values()) for r in rows))
+
+
 def answer_size() -> list[str]:
     got = json.loads((HERE / "results" / "ac27-tokens.json").read_text("utf-8"))["answers"]
     sizes = " and ".join(f"{a['tokens']} tokens ({a['lines']} lines)" for a in got)
@@ -381,6 +386,12 @@ def answer_size() -> list[str]:
         (
             f"**The size of the answer.** What the next agent is told cost {sizes}. Our target was at most 150 tokens, so we "
             "missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json))."
+        ),
+        "",
+        (
+            "**Tokens with the context read again.** The table counts new input and output. With the context that is read again from the "
+            f"cache, the medians are {everything('on'):,} with Meko, {everything('notes'):,} with the notes file and {everything('off'):,} "
+            "without either ([`results/b2-sessions.jsonl`](results/b2-sessions.jsonl))."
         ),
         "",
     ]
@@ -461,7 +472,7 @@ def meko_case() -> list[str]:
         "## One of Meko's own flaky tests",
         "",
         (
-            "`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. "
+            "`TestMarkdownHostileShapesLinear` failed in a job on Meko's main branch; the same commit passed it in other jobs. "
             "Its maintainers explained it in "
             "[pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for "
             "only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as "

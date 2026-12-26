@@ -73,8 +73,8 @@ export function Excuse() {
         </details>
       ) : null}
       <p className="note">
-        {b3.changes} changes to <code>freezegun</code>, 3 orders each, chosen and committed before <code>excuse</code> ran
-        on any of them. {b3.skipped.join(" ")} <a href={`${REPO}/bench/b3/changes.py`}>The changes</a> · <a href={`${REPO}/bench/results/b3.jsonl`}>every verdict</a>
+        {b3.changes + b3.skipped.length} changes to <code>freezegun</code> were chosen and committed before <code>excuse</code> ran on any of them;{" "}
+        {b3.changes} were tried, in 3 orders each. {b3.skipped.join(" ")} <a href={`${REPO}/bench/b3/changes.py`}>The changes</a> · <a href={`${REPO}/bench/results/b3.jsonl`}>every verdict</a>
       </p>
     </section>
   );
@@ -122,7 +122,8 @@ function Find({ b1 }: { b1: B1 }) {
       </p>
       <p className="note">
         Right means every test it names is part of a cause the paired experiment proved. {b1.draws} piles drawn from 60
-        recorded runs for each line. One agent that pays for n runs itself gets the same numbers as a pool of n: the
+        recorded runs for each line. With fewer than 20 runs Shrug sometimes names a wrong one: at worst 14 of 900 piles, with
+        12 runs of <code>freezegun</code>. One agent that pays for n runs itself gets the same numbers as a pool of n: the
         arithmetic is the same. <a href={`${REPO}/bench/results/b1-pool.json`}>Raw counts</a> ·{" "}
         <a href={`${REPO}/bench/RESULTS.md`}>every arm, losses included</a>
       </p>
@@ -183,10 +184,13 @@ function Next({ b2 }: { b2: B2 }) {
         <a href={`${REPO}/bench/b2/run.py`}>how they were run</a>
       </p>
       <h3>Finding the right cause from the failure alone: search compared</h3>
-      <p>Meko&rsquo;s search lost to PostgreSQL full-text search on these texts, so we claim nothing from finding by meaning.</p>
+      <p>
+        Without a maintainer&rsquo;s sentence, Meko&rsquo;s search lost to PostgreSQL full-text search on these texts; with one it was ahead. So we
+        claim nothing from finding by meaning.
+      </p>
       <Grid head={look.head} rows={look.rows} />
       <p className="note">
-        The table that matches conditions on the run card, with no search at all, finds {look["plain table S1"]} while the
+        The table that matches the pattern on the run card, with no search at all, finds {look["plain table S1"]} while the
         names are unchanged and {look["plain table S2"]} after the guilty file is renamed. It can&rsquo;t be asked about a
         pasted log. For {look.unknown} failures that no cause explains, both searches still return something, which is why
         nothing is believed until <code>shrug check</code> has replayed it.{" "}
@@ -204,7 +208,7 @@ function Own() {
     <>
       <h3>We tried it on one of Meko&rsquo;s own flaky tests</h3>
       <p>
-        A timing test in Meko failed on <code>main</code> in November and passed on the same commit in another try. The maintainers fixed it and
+        A timing test in Meko failed on <code>main</code> in November; the same commit passed it in other jobs. The maintainers fixed it and
         wrote down why: its limit left room for only 2 times noise (<a href="https://github.com/yugabyte/meko/pull/549">pull request #549</a>).
         We tried one guess of our own at what can make such noise: a limit on CPU time, as containers often have.
       </p>
