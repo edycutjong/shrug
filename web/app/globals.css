@@ -96,7 +96,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .switch label:hover { background: var(--card); }
 .switch label.on { background: var(--ink); color: var(--card); }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.status { font: 500 0.9rem/1.5 var(--font-data); min-height: 2.7em; margin: 0.5rem 0; }
+.status { font: 500 0.9rem/1.5 var(--font-data); min-height: 3em; margin: 0.5rem 0; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; margin: 0 0 0.5rem; font-size: 0.95rem; }
 .legend i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; }
 .head { border-radius: 50%; border: 2px solid var(--ink); }
@@ -186,6 +186,7 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
 }
 @media (max-width: 699px) {
   body { font-size: 17px; }
+  .status { min-height: 4.5em; }
   main { padding: 0 1rem 2rem; }
   .top, footer { padding-left: 1rem; padding-right: 1rem; }
   h1 { font-size: 2.1rem; margin-bottom: 0.75rem; }
