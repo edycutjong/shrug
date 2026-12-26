@@ -154,7 +154,8 @@ function Next({ b2 }: { b2: B2 }) {
       <Grid head={b2.head} rows={b2.rows} />
       <p>
         <b>Where Meko lost:</b> the file in git named the cause more often (12 against 11 of 16), broke fewer rules, used
-        fewer tokens and was quicker. Meko led only on showing the cause with a command (8 against 7). The answer itself cost
+        fewer tokens and was quicker. Meko led on showing the cause with a command (8 against 7) and when the guilty file
+        was split and renamed (1 of 4 against 0 of 4), each by one session. The answer itself cost
         241 and 293 tokens; our target was 150, so we missed it.
       </p>
       <p className="note">

@@ -120,7 +120,7 @@ export default function Page() {
           <h2>What Meko does here</h2>
           <p>
             With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
-            can also hand the next agent a cause, and in our benchmark above it did at least as well at that. It needs
+            can also hand the next agent a cause, and in our benchmark above it did better at that overall. It needs
             somebody to have found the cause first; Meko holds the runs and shrugs that get it found, and a withdrawn cause
             stops reaching every agent without a pull. Ids are from our datapack on Meko Cloud.
           </p>
