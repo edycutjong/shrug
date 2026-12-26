@@ -29,10 +29,14 @@ def main() -> None:
     os.environ["SHRUG_DOCKER"] = "--context colima"
     WORK.mkdir(parents=True, exist_ok=True)
     name = "shrug-bench-" + datetime.now(timezone.utc).strftime("%m%d-%H%M%S")
-    os.environ["SHRUG_DATAPACK"] = "c9b311db-c465-4a87-9867-2d6833302cda"  # the server's own, to ask for a new one
+    os.environ["SHRUG_DATAPACK"] = (
+        "c9b311db-c465-4a87-9867-2d6833302cda"  # the server's own, to ask for a new one
+    )
     with connect() as link:
         conversation = open_conversation(link, f"b2-setup-{name}", AGENT)
-        made = link.call("datapack_create", "a fresh datapack for B2", name=name, conversation_id=conversation)
+        made = link.call(
+            "datapack_create", "a fresh datapack for B2", name=name, conversation_id=conversation
+        )
         datapack = made["datapack_id"]
     os.environ["SHRUG_DATAPACK"] = datapack
     state: dict[str, object] = {"datapack": datapack, "name": name, "cases": []}
@@ -60,7 +64,9 @@ def main() -> None:
                 {"project": project, "number": done.case.number, "key": done.case.key,
                  "memory": done.memory, "proof": done.proof, "findable_seconds": done.seconds}
             )  # fmt: skip
-            print(f"approved case {done.case.number} ({project}); findable after {done.seconds} s", flush=True)
+            print(
+                f"approved case {done.case.number} ({project}); findable after {done.seconds} s", flush=True
+            )
     for doc in KB:
         notes += ["---", "", (BUILD / "data" / "kb" / doc).read_text("utf-8").strip(), ""]
     body = "\n".join(notes) + "\n"

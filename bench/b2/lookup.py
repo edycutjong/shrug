@@ -23,16 +23,15 @@ import tempfile
 from dataclasses import replace
 from pathlib import Path
 
+from cases import kept
 from common import BUILD, CASES, HERE, KB, SOURCES, WORK, proven, use_local
 
-from cases import kept  # noqa: E402
-
-from shrug import know, memory  # noqa: E402
-from shrug.case import loads  # noqa: E402
-from shrug.engine.failure import read  # noqa: E402
-from shrug.local import Local  # noqa: E402
-from shrug.meko import connect  # noqa: E402
-from shrug.names import plain  # noqa: E402
+from shrug import know, memory
+from shrug.case import loads
+from shrug.engine.failure import read
+from shrug.local import Local
+from shrug.meko import connect
+from shrug.names import plain
 
 AGENT = "shrug.maintainer"
 OUT = HERE.parent / "results" / "b2-lookup.json"
@@ -94,7 +93,9 @@ def questions() -> tuple[list[dict], list[dict]]:
     projects = {n: p for n, (p, _) in enumerate(proven(), 1)}
     known: dict[tuple[str, str], dict] = {}
     seen_by_a_case = {
-        (projects[n], plain(t)) for n, c in cases.items() for t in c.pattern  # type: ignore[attr-defined]
+        (projects[n], plain(t))
+        for n, c in cases.items()
+        for t in c.pattern  # type: ignore[attr-defined]
     }
     unknown: dict[tuple[str, str], dict] = {}
     for project in dict.fromkeys(projects.values()):
@@ -107,7 +108,13 @@ def questions() -> tuple[list[dict], list[dict]]:
                     ]
                     words = know.question(run, test)
                     f = read(run.messages.get(test, ""))
-                    row = {"project": project, "test": plain(test), "words": words, "line": f.line, "run": run}
+                    row = {
+                        "project": project,
+                        "test": plain(test),
+                        "words": words,
+                        "line": f.line,
+                        "run": run,
+                    }
                     if len(fit) == 1 and key not in known:
                         known[key] = row | {"case": fit[0]}
                     elif key not in seen_by_a_case and key not in unknown:

@@ -51,7 +51,12 @@ def run(tree: Path, seed: int) -> tuple[str, list[tuple[str, str]]]:
     }  # fmt: skip
     before = len(Local(tree / ".shrug").runs())
     p = subprocess.run(
-        [SHRUG, "run", "--", "pytest", "tests"], cwd=tree, env=env, capture_output=True, text=True, timeout=600
+        [SHRUG, "run", "--", "pytest", "tests"],
+        cwd=tree,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=600,
     )
     new = Local(tree / ".shrug").runs()[before:]
     if not new:
@@ -67,7 +72,9 @@ def qualifies(project: str, variant: str, results: list[tuple[str, str]]) -> str
     if not failed or any(name_of(t) not in seen for _, t in failed):
         return None
     before = [t for t, _ in results[: failed[0][0]]]
-    if not any(t.startswith(GUILTY[project, variant]) or plain(t) in GUILTY[project, variant] for t in before):
+    if not any(
+        t.startswith(GUILTY[project, variant]) or plain(t) in GUILTY[project, variant] for t in before
+    ):
         return None
     if project == "crom" and any(plain(t).endswith(OTHER) for t in before):
         return None
@@ -81,7 +88,7 @@ def quote(output: str) -> str:
     at = next((i for i, x in enumerate(lines) if x.startswith("___")), None)
     summary = next((i for i, x in enumerate(lines) if "short test summary" in x), len(lines) - 1)
     first = lines[at : at + 40] if at is not None else []
-    return "\n".join(lines[:5] + ["..."] + first + ["..."] + lines[summary:]) + "\n"
+    return "\n".join([*lines[:5], "...", *first, "...", *lines[summary:]]) + "\n"
 
 
 def main() -> None:
@@ -94,7 +101,14 @@ def main() -> None:
                 tree = Path(tmp) / project
                 subprocess.run(["git", "clone", "-q", str(base), str(tree)], check=True)
                 subprocess.run(
-                    ["git", "-C", str(tree), "checkout", "-q", "main" if variant == "main" else "origin/split"],
+                    [
+                        "git",
+                        "-C",
+                        str(tree),
+                        "checkout",
+                        "-q",
+                        "main" if variant == "main" else "origin/split",
+                    ],
                     check=True,
                 )
                 rows: list[dict[str, object]] = []
@@ -126,7 +140,10 @@ def replace_invalid() -> None:
     """
     found = json.loads(OUT.read_text("utf-8"))
     base = make("crom")
-    for variant, keep, after in (("split", [], 9), ("main", [r for r in found["crom-main"] if r["seed"] != 40], 40)):
+    for variant, keep, after in (
+        ("split", [], 9),
+        ("main", [r for r in found["crom-main"] if r["seed"] != 40], 40),
+    ):
         want = WANT[variant]
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
             tree = Path(tmp) / "crom"

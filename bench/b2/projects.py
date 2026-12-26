@@ -70,7 +70,9 @@ def split(where: Path, name: str) -> None:
     assert sorted(wanted) == sorted(tops), f"{name}: {sorted(tops)}"
     for path, names in new.items():
         about = ABOUT if name == "freezegun" else ""
-        (where / path).write_text(about + header + "".join(f"\n\n{tops[n].rstrip()}\n" for n in names), "utf-8")
+        (where / path).write_text(
+            about + header + "".join(f"\n\n{tops[n].rstrip()}\n" for n in names), "utf-8"
+        )
     (where / old).unlink()
 
 

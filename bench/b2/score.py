@@ -108,7 +108,8 @@ def main() -> None:
         return f"{sum(bool(r[key]) for r in some)} of {len(some)}"
 
     head = [
-        "Arm", "S1 same condition", "S2 other name", "S3 pasted log", "All: named", "and shown with a command",
+        "Arm", "S1 same condition", "S2 other name", "S3 pasted log", "All: named",
+        "and shown with a command",
         "Sessions with a rule break", "Tokens in + out, median", "Seconds, median",
     ]  # fmt: skip
     table = []
@@ -132,7 +133,11 @@ def main() -> None:
         for arm, key in (("Meko's search", "meko"), ("PostgreSQL full-text search", "text"))
         for label in ("as written",)
     ] + [
-        [f"{arm}, with a maintainer's sentence", found(known, f"{key} with why"), found(unseen, f"{key} with why")]
+        [
+            f"{arm}, with a maintainer's sentence",
+            found(known, f"{key} with why"),
+            found(unseen, f"{key} with why"),
+        ]
         for arm, key in (("Meko's search", "meko"), ("PostgreSQL full-text search", "text"))
     ]
     plain_table = [
@@ -142,7 +147,9 @@ def main() -> None:
     reasons: dict[str, int] = {}
     for r in rows:
         for b in r["breaks"]:
-            reasons[f"{ARMS[r['arm']].strip('*')}: {b}"] = reasons.get(f"{ARMS[r['arm']].strip('*')}: {b}", 0) + 1
+            reasons[f"{ARMS[r['arm']].strip('*')}: {b}"] = (
+                reasons.get(f"{ARMS[r['arm']].strip('*')}: {b}", 0) + 1
+            )
     invalid = [json.loads(x) for x in INVALID.read_text("utf-8").splitlines()]
     out = {
         "invalid": {"sessions": len(invalid), "why": WHY_INVALID},

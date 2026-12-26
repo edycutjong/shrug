@@ -32,7 +32,7 @@ from projects import PROJECTS, git, make
 
 sys.path.insert(0, str(BUILD / "scripts"))
 
-from session_facts import facts  # noqa: E402
+from session_facts import facts
 
 OUT = HERE.parent / "results" / "b2-sessions.jsonl"
 SESS = WORK / "sess"
@@ -172,7 +172,9 @@ def main() -> None:
         for f in [pool.submit(one, s, state["datapack"], lock) for s in todo]:
             try:
                 f.result()
-            except Exception as e:  # one broken session must not end the run; it is listed by its missing line
+            except (
+                Exception
+            ) as e:  # one broken session must not end the run; it is listed by its missing line
                 print("FAILED", repr(e), flush=True)
     print("B2-DONE", flush=True)
 
