@@ -368,6 +368,17 @@ def test_a_pasted_log_that_finds_nothing_is_not_called_new(approved, fake, tmp_p
     assert "not proof that it is new" in r.stdout and "New." not in r.stdout, r.stdout + r.stderr
 
 
+def test_a_record_sent_later_is_still_filed_under_who_made_it(leak, fake):
+    """Two tools in one checkout, Meko away for the first: the second one sends what both have waiting."""
+    shrug(leak, "run", "--", "pytest", *order("cd"), SHRUG_MEKO="off", SHRUG_SESSION="first")
+    later = {"SHRUG_AGENT": "other-tool.author.9", "SHRUG_SESSION": "second"}
+    assert shrug(leak, "send", **later).returncode == 0
+    (conversation,) = fake()["conversations"].values()
+    assert conversation["agent_id"] == "tool.author.1" and len(conversation["thread"]) == 1
+    made = [args for tool, args in fake()["calls"] if tool == "conversation_create"]
+    assert [m["session_id"] for m in made] == ["first"]
+
+
 def test_share_refuses_guesses_and_causes(leak, fake):
     fake(memories={"m1": "[shrug guess] about run x: tests/test_b.py", "m2": "Helpers return None."})
     assert shrug(leak, "share", "m1", "--yes").returncode == 4

@@ -98,13 +98,14 @@ def open_conversation(link: Link, session: str, agent: str, title: str = "") -> 
     return str(made["id"])
 
 
-def conversation_of(link: Link, local: Local, agent: str) -> str:
+def conversation_of(link: Link, local: Local, agent: str, session: str = "") -> str:
     """The session's conversation. Meko is asked for it once per session, not once per run."""
-    here = f"{link.datapack} {local.session} {agent}"
+    session = session or local.session
+    here = f"{link.datapack} {session} {agent}"
     for e in local.lines("conversations.jsonl"):
         if e["for"] == here:
             return str(e["id"])
-    made = open_conversation(link, local.session, agent)
+    made = open_conversation(link, session, agent)
     local.append("conversations.jsonl", {"for": here, "id": made})
     return made
 
@@ -131,14 +132,17 @@ def send(link: Link, local: Local, agent: str, hold: bool = False) -> int:
     A record that Meko refuses while it takes others blocks nothing. It is tried three times in all, then it
     is set aside: `refused.jsonl` says why.
     """
-    todo = together(local.waiting(), hold)
+    made: dict[tuple[str, str], list[dict[str, Any]]] = {}  # by who made them, and in which session
+    for e in local.waiting():
+        made.setdefault((e.get("agent") or agent, e.get("session") or local.session), []).append(e)
+    todo = [(by, e, seeds) for by, theirs in made.items() for e, seeds in together(theirs, hold)]
     if not todo:
         return 0
-    conversation = conversation_of(link, local, agent)
     refused: list[tuple[list[str], MekoError]] = []
-    for e, seeds in todo:
+    for (who, session), e, seeds in todo:
+        conversation = conversation_of(link, local, who, session)
         try:
-            message = put(link, conversation, agent, e)
+            message = put(link, conversation, who, e)
         except MekoAway:
             raise
         except MekoError as why:

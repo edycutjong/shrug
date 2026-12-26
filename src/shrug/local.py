@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .card import Card, unseal
+from .scrub import scrub
 
 
 @dataclass(frozen=True)
@@ -79,8 +80,14 @@ class Local:
         return path.read_text("utf-8").strip()
 
     def queue(self, entry: dict[str, Any]) -> None:
-        """Puts a record into the outbox. Its seed is fixed, so sending it twice leaves one."""
+        """Puts a record into the outbox. Its seed is fixed, so sending it twice leaves one.
+
+        It keeps who made it, and in which session: whoever sends it later files it there.
+        """
         entry.setdefault("seed", hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest())
+        entry.setdefault("session", self.session)
+        if who := os.environ.get("SHRUG_AGENT"):  # without a name it goes under the sender's
+            entry.setdefault("agent", scrub(who))
         self.append("outbox.jsonl", entry)
 
     def waiting(self) -> list[dict[str, Any]]:
