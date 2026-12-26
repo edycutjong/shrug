@@ -13,7 +13,7 @@ const SHARE = {
   url: "/og.png",
   width: 2400,
   height: 1260,
-  alt: "A street map with 464 small figures, one for each failed test of 12 coding agents. 417 of them point at one red street pump labelled tests/test_utils.py; the others shrug.",
+  alt: "A street map with 464 small figures, one for each test failure of 12 coding agents. 417 of them point at one red street pump labelled tests/test_utils.py; the others shrug.",
 };
 
 export const metadata: Metadata = {

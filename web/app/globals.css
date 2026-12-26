@@ -182,7 +182,12 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
   .switch { width: 100%; flex-direction: column; }
   .switch label + label { border-left: 2px solid var(--ink); border-top: 0; }
   .snow { display: none; }
-  .case .command, .case .steps pre { overflow-wrap: normal; word-break: normal; overflow-x: auto; }
+  .scroll .sessions { min-width: 0; }
+  .sessions thead { display: none; }
+  .sessions tr { display: block; padding: 0.75rem; margin-bottom: 0.75rem; border: 1px solid var(--rule); }
+  .sessions tbody th, .sessions td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0; border: 0; text-align: left; }
+  .sessions .num { padding-right: 0; }
+  .sessions td::before { content: attr(data-label); font-weight: 400; color: var(--muted, inherit); }
   .strip { grid-template-columns: minmax(0, 1fr); }
   .strip li:nth-child(even) { border-left: 0; }
   .strip li + li { border-top: 1px solid var(--rule); }

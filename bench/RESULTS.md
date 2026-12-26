@@ -107,7 +107,7 @@ The helper was judged by running it, not by reading it. Every session: [`results
 
 Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any ([`b3/changes.py`](b3/changes.py)). 33 verdicts. `r5-helper` has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse. Every verdict: [`results/b3.jsonl`](results/b3.jsonl), and the run's own lines: [`results/b3-run.log`](results/b3-run.log). The agent's own word was not measured: no recorded session made a real break.
 
-| What decides | **Real breaks waved through** (of 15) | Innocent changes blamed (of 18) | No answer (of 33) |
+| What decides | **Waved a real break through** (of 15 verdicts) | Innocent changes blamed (of 18) | No answer (of 33) |
 |---|---|---|---|
 | Re-run up to 3 times, green counts as fine | 15 | 0 | 0 |
 | “It fails on the main branch too”, one run each side | 12 | 1 | 0 |

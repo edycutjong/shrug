@@ -123,7 +123,7 @@ def b3() -> dict | None:
         )
     arms.append(
         {
-            "arm": "Shrug: four cells",
+            "arm": "Shrug: with and without the change, with and without the cause",
             "waved": sum(r["word"] == "not yours" for r in real),
             "blamed": sum(r["word"] == "yours" for r in innocent),
             "unsure": sum(r["word"] not in ("yours", "not yours") for r in rows),

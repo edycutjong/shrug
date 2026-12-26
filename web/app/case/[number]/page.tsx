@@ -12,7 +12,7 @@ const FIRST = "tests/test_datetimes.py::test_min_and_max";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ number: String(site.case.number) }];
-export const metadata: Metadata = { title: "Case 1: tests/test_utils.py · Shrug" };
+export const metadata: Metadata = { title: "Case 1: tests/test_utils.py · Shrug", alternates: { canonical: "/case/1" } };
 
 const Marks = ({ failed, runs, label }: { failed: number; runs: number; label: string }) => (
   <div className="marks">
@@ -28,9 +28,9 @@ const Marks = ({ failed, runs, label }: { failed: number; runs: number; label: s
   </div>
 );
 
-// the agent wrote Markdown: show its bold and its code as such, change no word
+// the agent wrote Markdown: show its bold and its code as such, change no word; a list mark at the start is cut with "…"
 const Words = ({ text }: { text: string }) =>
-  text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((part, i) =>
+  text.replace(/^- \[x\] /, "… ").split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((part, i) =>
     part.startsWith("**") ? <b key={i}>{part.slice(2, -2)}</b> : part.startsWith("`") ? <code key={i}>{part.slice(1, -1)}</code> : part,
   );
 
@@ -129,18 +129,18 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <h2 className="gap">What it explains, and what not</h2>
             <p>
               It breaks <code>{FIRST}</code>, and once that test has failed, <b>{links.followers}</b> more fail if they run after it. That makes{" "}
-              {1 + links.followers} of the {links.failing} tests that ever failed here, in {links.runs} of the {s.failed} failed runs. The
-              experiment above replayed the first test; the {links.followers} are what the recorded runs show. This case claims nothing about the
-              other {links.others}.
+              {1 + links.followers} of the {links.failing} tests that ever failed here. At least one of them failed in {links.runs} of the{" "}
+              {s.failed} failed runs, in {links.runsAfter} of these after that file. The experiment above replayed the first test; the{" "}
+              {links.followers} are what the recorded runs show.
+            </p>
+            <p>
+              Of the other {links.others}, one failed every time it ran after that file: <code>{links.always.join(", ").replace("tests/", "")}</code>,
+              the one the next agent met below. For {links.unclear} the link is unclear, and this case says nothing about the last {links.unlisted}.
             </p>
             <h2>Could it be luck?</h2>
             <p>
               Almost all failures came after that file had run. To see if chance could do that, we dealt the same failures out to
               the runs at random, 999 times. Not once was the pattern as clear. That makes the file a suspect. Only the experiment proves it.
-            </p>
-            <p className="meta">
-              In the record: 80 runs (2 of the {s.runs} ran no test) and 41 failing tests (each variant of a test counted on its own, not{" "}
-              {links.failing}).
             </p>
           </section>
         </div>
@@ -177,7 +177,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <table className="sessions">
               <thead>
                 <tr>
-                  <th scope="col">Cursor worked</th>
+                  <th scope="col">Cursor</th>
                   <th scope="col" className="num">Test runs</th>
                   <th scope="col" className="num">of them repeats, nothing changed</th>
                   <th scope="col" className="num">Tokens</th>
@@ -188,12 +188,12 @@ export default async function Case({ params }: { params: Promise<{ number: strin
               <tbody>
                 {site.sameTicket.map((o) => (
                   <tr key={o.session} className={o.meko ? "ours" : undefined}>
-                    <th scope="row">{o.meko ? "with Meko" : "without"}{o.session === on.session ? " (above)" : ""}</th>
-                    <td className="num">{o.runs}</td>
-                    <td className="num">{o.reruns}</td>
-                    <td className="num">{million(o.tokens)}</td>
-                    <td>{o.named ? "yes" : "no"}</td>
-                    <td>{o.checked ? "yes" : "no"}</td>
+                    <th scope="row">{o.meko ? "with Meko" : "without Meko"}{o.session === on.session ? " (above)" : ""}</th>
+                    <td className="num" data-label="Test runs">{o.runs}</td>
+                    <td className="num" data-label="of them repeats, nothing changed">{o.reruns}</td>
+                    <td className="num" data-label="Tokens">{million(o.tokens)}</td>
+                    <td data-label="Named the cause">{o.named ? "yes" : "no"}</td>
+                    <td data-label="Showed it with a command">{o.checked ? "yes" : "no"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -201,7 +201,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </div>
           <p className="meta">
             The check is not counted as a test run. Most of the tokens are the same context read again.{" "}
-            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session, smaller ticket included: there Meko saved no tokens</a>
+            <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session in this comparison, and a smaller ticket without a clear saving</a>
           </p>
           <h3 className="tight">Where to look it up</h3>
           <p>

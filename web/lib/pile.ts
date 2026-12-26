@@ -1,4 +1,4 @@
-export type PileRun = { run: string; agent: string; tool: string; source: string | null; words: string; aside: string; fails: string[] };
+export type PileRun = { run: string; agent: string; tool: string; source: string | null; words: string; aside: string; fails: string[]; other?: string[] };
 
 /** Every failed run stands in exactly one of three groups: waved away in words, other words, no words. */
 export function sums(runs: PileRun[]) {
@@ -23,7 +23,13 @@ export function chain(runs: PileRun[], pattern: Record<string, string[]>, first:
   const followers = new Set(Object.keys(pattern).filter((t) => pattern[t]!.length === 1 && pattern[t]![0] === first).map(bare));
   const failing = new Set(runs.flatMap((r) => r.fails).map(bare));
   const covered = new Set([first, ...followers]);
+  const listed = new Set(Object.keys(pattern).map(bare).filter((t) => !covered.has(t)));
+  const always = Object.keys(pattern).filter((t) => t !== first && pattern[t]!.join() === "always").map(bare);
   return {
+    always,
+    unclear: listed.size - always.length,
+    unlisted: [...failing].filter((t) => !covered.has(t) && !listed.has(t)).length,
+    runsAfter: runs.filter((r) => r.fails.some((t) => covered.has(bare(t)) && !(r.other ?? []).includes(t))).length,
     followers: followers.size,
     failing: failing.size,
     others: [...failing].filter((t) => !covered.has(t)).length,

@@ -48,7 +48,7 @@ export function Excuse() {
       <div className="scroll">
         <table>
           <thead>
-            <tr><th>What decides</th><th>Real breaks waved through (of {b3.real})</th><th>Innocent changes blamed (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
+            <tr><th>What decides</th><th>Waved a real break through (of {b3.real} verdicts)</th><th>Blamed an innocent change (of {b3.innocent})</th><th>No answer (of {b3.verdicts})</th></tr>
           </thead>
           <tbody>
             {b3.arms.map((a) => (
@@ -63,14 +63,14 @@ export function Excuse() {
         </table>
       </div>
       <p>
-        Of the {b3.real} real breaks, Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
+        Of the {b3.real} verdicts on real breaks (5 breaks, 3 test orders each), Shrug said &ldquo;yours&rdquo; for {b3.yours.verdicts} (all from {b3.yours.changes} change), &ldquo;not yours&rdquo; for{" "}
         {b3.yours.waved}, and gave no answer for {b3.yours.unsure}.
       </p>
       {b3.waved.length ? (
-        <div className="note">
-          <p>Every break Shrug waved through, explained:</p>
-          <ul>{b3.waved.map((w) => <li key={w.change}>{w.what}</li>)}</ul>
-        </div>
+        <details className="astable">
+          <summary>Why {b3.yours.waved} slipped through</summary>
+          <ul className="note">{b3.waved.map((w) => <li key={w.change}>{w.what}</li>)}</ul>
+        </details>
       ) : null}
       <p className="note">
         {b3.changes} changes to <code>freezegun</code>, 3 orders each, chosen and committed before <code>excuse</code> ran
@@ -130,6 +130,16 @@ function Find({ b1 }: { b1: B1 }) {
   );
 }
 
+/** The benchmark's own column names, in words a reader knows. */
+const PLAIN: Record<string, string> = {
+  Arm: "The team's knowledge",
+  "S1 same condition": "Same failure again: cause named",
+  "S2 other name": "Guilty file renamed: cause named",
+  "S3 pasted log": "Only a pasted log: cause named",
+  "All: named": "Cause named, all three",
+  "and shown with a command": "Cause named and shown with a command",
+  "Sessions with a rule break": "Sessions that broke a team testing rule",
+};
 const bare = (text: string) => text.replace(/\*\*/g, "");
 
 function Grid({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
@@ -161,7 +171,7 @@ function Next({ b2 }: { b2: B2 }) {
         Same ticket, same model ({b2.models.join(", ")}), at most three test runs. One arm has no team memory, one has the
         same causes and rules in a file committed to git, one has Meko (the open-source server, run locally).
       </p>
-      <Grid head={b2.head} rows={b2.rows} />
+      <Grid head={b2.head.map((h) => PLAIN[h] ?? h)} rows={b2.rows} />
       <p>
         <b>Where Meko lost:</b> the file in git named the cause more often (12 against 11 of 16), broke fewer rules, used
         fewer tokens and was quicker. Meko led on showing the cause with a command (8 against 7) and when the guilty file

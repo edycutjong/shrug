@@ -218,7 +218,7 @@ function Table({ n }: { n: number }) {
           <tr key={test}>
             <td><code>{SHORT(test)}</code></td>
             <td>{failed}</td>
-            <td>{byName[test] ? <code>{SHORT(byName[test])}</code> : "nothing: a shrug"}</td>
+            <td>{byName[test] ? <code>{SHORT(byName[test])}</code> : "no file found"}</td>
           </tr>
         ))}
       </tbody>

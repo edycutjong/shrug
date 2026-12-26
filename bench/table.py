@@ -389,7 +389,7 @@ def excuse() -> list[str]:
     )
     head = [
         "What decides",
-        f"**Real breaks waved through** (of {len(real)})",
+        f"**Waved a real break through** (of {len(real)} verdicts)",
         f"Innocent changes blamed (of {len(innocent)})",
         f"No answer (of {len(rows)})",
     ]

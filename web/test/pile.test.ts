@@ -18,6 +18,9 @@ test("a run that did not fail is in no group, whatever its source says", () => {
 
 test("the chain: 1 test and 14 more, the rest are not claimed", () => {
   const c = chain(runs, site.case.pattern as Record<string, string[]>, "tests/test_datetimes.py::test_min_and_max");
-  expect(c).toEqual({ followers: 14, failing: 37, others: 22, runs: 40 });
+  expect(c).toEqual({
+    followers: 14, failing: 37, others: 22, runs: 40, runsAfter: 38,
+    always: ["tests/test_class_import.py::test_import_after_start"], unclear: 8, unlisted: 13,
+  });
   expect(site.case.pattern).toHaveProperty(["tests/test_datetimes.py::test_min_and_max"]);
 });

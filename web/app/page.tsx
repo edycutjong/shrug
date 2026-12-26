@@ -15,7 +15,7 @@ const PARTS: [string, string, string, string][] = [
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
   ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after the approval: Meko rated its answers mid to high, and low to mid"],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after the approval: Meko's own rating rose from mid to high for one, from low to mid for the other"],
   ["Decision trace", "Why the next agent did not re-run", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
@@ -58,9 +58,9 @@ export default function Page() {
             <CaseMap />
             <p className="snow">
               In 1854 John Snow stacked one mark per death at its own door, until the marks pointed at one water pump. Here
-              each figure is one test failure from the runs of 12 real agent sessions. {after} of the {failures} came after one file, and those
-              point at it. The proof is about one test. In these runs 14 more failed only once that one had: 15 of the {names} tests
-              in all. <Link href="/case/1">The case, step by step</Link>
+              each street is a test file, and each figure one test failure from the runs of 12 real agent sessions. {after} of the {failures} came after one file, and those
+              point at it. The proof is about one test. In these runs, once it had failed, 14 more failed every time
+              they ran after it: 15 of the {names} tests in all. <Link href="/case/1">The case, step by step</Link>
             </p>
           </div>
           <figure className="receipt">
@@ -114,7 +114,7 @@ export default function Page() {
           </p>
           <p className="note">
             A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run. One pair of the <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>five sessions on this ticket</a>; the other
-            three: {site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session).map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again. On a second, smaller ticket Meko saved no tokens.
+            three: {site.sameTicket.filter((o) => o.session !== off.session && o.session !== on.session).map((o) => `${o.runs} runs, ${(o.tokens / 1e6).toFixed(2)}M ${o.meko ? "with Meko" : "without"}`).join("; ")}. Most of those tokens are the same context read again. On a second, smaller ticket there was no clear saving.
           </p>
           <p className="note">
             An agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
@@ -142,7 +142,7 @@ export default function Page() {
           <p className="note">
             Eight sessions of Claude Code with a small model, two for each cell. What counts was written down before the first one. They
             show that this happens, not how often. The first zero follows from the setup: the branch is older than the notes file. The second is the
-            test: there the file was on the branch, with the old text. Merging <code>main</code> would have helped both; no agent
+            test: there the file was on the branch, with the old text. Merging <code>main</code> would have brought the newer file to both; no agent
             looked there. The Meko sessions took longer: 62 to 232 seconds, against 50 to 59.{" "}
             <a href={`${REPO}/blob/main/bench/RESULTS.md#the-old-branch-a-file-in-git-is-as-old-as-its-branch`}>The scene and its transcripts</a>
           </p>
@@ -194,9 +194,9 @@ export default function Page() {
             <li>A strong model that is told to look finds an order cause like this one cheaply. Shrug&rsquo;s gain is that the next agent does not have to look.</li>
             <li>The <code>freezegun</code> failures need a shuffled order or two files named together. In its own order the suite passes. The rule was developed on this project.</li>
             <li>Most known causes are faults in tests, not in products, so we say &ldquo;cause&rdquo;, not &ldquo;bug&rdquo;.</li>
-            <li><code>shrug excuse</code> is not a safety gate: in our test it let 7 of 15 real breaks through (3 of them a mistake in our own list).</li>
+            <li><code>shrug excuse</code> is not a safety gate: in our test, 7 of its 15 verdicts on real breaks said “not yours” (3 of the 7 about a change that was a mistake in our own list).</li>
             <li>In 3 of the 9 sessions with a known cause, Shrug&rsquo;s own answer came too late, and the agent found the cause by searching Meko itself.</li>
-            <li>It uses 20 runs. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
+            <li><code>shrug excuse</code> says “not yours” after 20 runs with your change and without the known cause, none of them failing. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
             <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;. In real use a maintainer approves.</li>
           </ul>
         </section>
