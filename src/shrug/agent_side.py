@@ -16,10 +16,10 @@ from . import collect as collecting
 from . import excuse as excusing
 from . import gaps, know, lab, memory
 from .case import Case, loads
-from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, keep_case, say
+from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, cases_here, keep_case, say
 from .engine.excuse import NOT_YOURS, YOURS
 from .local import Kept, Local
-from .meko import Link, MekoAway, MekoError, connect, switched_off
+from .meko import Link, MekoAway, MekoError, connect, setting, switched_off
 from .names import plain
 from .replay import CantReplay
 from .run import project_here, run
@@ -126,7 +126,8 @@ def do_run(command: list[str], shuffle: bool) -> int:
 
 def tell(local: Local, early: Early, kept: Kept) -> None:
     if switched_off():
-        a = know.Answer("away", test=kept.card.failures()[0].test)
+        unplugged = setting("SHRUG_MEKO") == "off"
+        a = know.Answer("away" if unplugged else "unset", test=kept.card.failures()[0].test)
     else:
         a = early.answer(kept, float(os.environ.get("SHRUG_WAIT", WAIT)))
     if a.case is not None:
@@ -134,6 +135,9 @@ def tell(local: Local, early: Early, kept: Kept) -> None:
     entry = {"run": kept.id, "state": a.state, "found_by": a.found_by, "seconds": round(a.seconds, 2)}
     entry |= {"case": a.case.number if a.case else None, "test": a.test}
     text = know.lines(a, excuse=True)
+    if a.state in ("away", "unset") and (here := know.among(cases_here(local, kept.card.project), kept)):
+        # Nobody can say whether the cause still stands, so the file only points at the command that can.
+        text += know.lines(replace(here, state="looks like"))
     local.append("answers.jsonl", {**entry, "lines": text})
     print("\n".join(text), file=sys.stderr, flush=True)
     if a.state == "known" and a.case is not None:

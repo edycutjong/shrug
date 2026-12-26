@@ -443,6 +443,9 @@ def paragraph(c: Case, proof: str) -> str:
     if c.looks_like:
         test, kind, text = c.looks_like[0]
         lines.append(f"Test output, quoted: {plain(test)} failed with {kind}: “{quote(text)}”")
+    if c.approved:  # whoever reads the entry in Meko itself has to see who said yes
+        how = ", simulated: a script said yes, no person did" if c.approved.get("simulated") else ""
+        lines.append(f"Approved by {c.approved['by']} on {c.approved['at'][:10]}{how}.")
     lines.append(
         f"Check it: shrug check {c.number} --test <the failing test>. True while that command fails."
     )

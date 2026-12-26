@@ -168,6 +168,11 @@ def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]
             f"shrug: Meko took longer than {a.seconds:g} seconds, so you are on your own for this run. "
             "You can still search the team's memory yourself. Your shrug is kept here and sent later."
         ]
+    if a.state == "unset":
+        return [
+            "shrug: Meko is not set up here (no key or datapack), so nobody else's runs are known. "
+            "Your shrug is saved in this folder."
+        ]
     if a.state == "away":
         return [
             "shrug: Meko isn't answering, so you are on your own for this run. "

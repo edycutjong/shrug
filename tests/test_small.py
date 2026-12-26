@@ -175,6 +175,15 @@ def test_what_is_shared_holds_no_brackets_and_one_short_line():
     assert Case("p", "c", Condition("workers", (), "2"), ("a.py::t",)).title == "Fails under workers=2."
 
 
+@pytest.mark.parametrize(("simulated", "words"), [(True, "no person did."), (False, "2026-12-25.")])
+def test_the_shared_entry_says_who_approved(simulated, words):
+    """Whoever reads the entry in Meko itself, without Shrug, can tell a script's yes from a person's."""
+    yes = {"by": "Kim", "at": "2026-12-25T20:28:17+00:00", "simulated": simulated}
+    line = next(x for x in paragraph(a_case(approved=yes), "ab12").splitlines() if x.startswith("Approved"))
+    assert line.startswith("Approved by Kim on 2026-12-25") and line.endswith(words)
+    assert "Approved" not in paragraph(a_case(), "ab12")
+
+
 def test_the_answer_is_at_most_five_lines():
     a = know.Answer("known", a_case(), "tests/test_e.py::u[approve me]", 2)
     said = know.lines(a, excuse=True)

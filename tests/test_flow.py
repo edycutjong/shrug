@@ -315,6 +315,22 @@ def test_no_meko_no_help(approved, fake):
     assert "KNOWN" not in r.stderr and Local(other / ".shrug").waiting()
 
 
+def test_a_case_file_in_the_folder_helps_without_a_key(approved, fake):
+    """It is offered with its check, never called known. A withdrawn one is not offered."""
+    other, no_key = clone(approved), {"MEKO_API_KEY": "", "HOME": str(approved)}
+    here = other / ".shrug" / "cases" / "case-1.json"
+    here.parent.mkdir(parents=True)
+    here.write_text((approved / ".shrug" / "cases" / "case-1.json").read_text("utf-8"), "utf-8")
+    r = shrug(other, "run", "--", "pytest", *order("cd"), **no_key)
+    assert "not set up here" in r.stderr and "isn't answering" not in r.stderr, r.stderr
+    assert "Looks like case 1, not confirmed" in r.stderr and "shrug check 1 --test" in r.stderr, r.stderr
+    assert "KNOWN CAUSE" not in r.stderr and r.returncode == 1
+    withdrawn = json.loads(here.read_text("utf-8")) | {"state": "retired"}
+    here.write_text(json.dumps(withdrawn), "utf-8")
+    r = shrug(other, "run", "--", "pytest", *order("cd"), **no_key)
+    assert "Looks like" not in r.stderr and "not set up here" in r.stderr, r.stderr
+
+
 @pytest.mark.parametrize(
     ("trouble", "words"),
     [
