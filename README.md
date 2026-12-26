@@ -83,7 +83,7 @@ Also: `shrug share` for a team decision, `shrug gaps` for failures nobody could 
 | Part of Meko | What Shrug keeps there |
 |---|---|
 | Conversations | every run card, and the sentence in which the agent waved the failure away |
-| Private memory | an agent's own guess, if it makes one (none did in these runs). Never part of an answer |
+| Private memory | what an agent keeps before a person approves it: a decision, or its own guess (none made one in these runs). A guess is never part of an answer |
 | Promoted memory and knowledge base | the approved cause, the team's rules and decisions: what the next agent searches |
 | Artifacts | the case file, versioned |
 | Self-learning | failures nobody could explain. On ours, Meko's own check rated the same two questions *mid* and *low* before the approval, *high* and *mid* after it ([before](evidence/p1b/logs/gaps-1.log), [after](evidence/p1b/logs/approve-2.log)) |

@@ -11,7 +11,7 @@ const REPO = "https://github.com/edycutjong/shrug";
 
 const PARTS: [string, string, string, string][] = [
   ["Conversations", "The shrug, word for word", "conversation_add_message", "conversation 2b5d73a78690b10eaeb0127b18e78d44"],
-  ["Private memory", "An agent's own guess, never shown as fact", "memory_add", "none in these runs: no agent made a guess"],
+  ["Private memory", "What an agent keeps before a person approves it: a decision, or its own guess", "memory_add · memory_search", "decision 3450343b-f11f-4fa7-b866-2e543e2cfa5b, saved by an agent, then shared, withdrawn since. No agent made a guess"],
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", "entry 377d09e3-9579-4069-8d4d-e534fa28d9bd"],
   ["Knowledge base", "The team's testing rules and one decision record", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", "artifact 2930e940f471 (version 1)"],
@@ -157,8 +157,14 @@ export default function Page() {
             With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
             can pass a cause on too. In our benchmark above it did a little better at getting the cause named (12 of 16 against
             11), and Meko at getting it shown with a command (8 against 7). But somebody has to find the cause first, and the
-            file stays on its branch. Meko collects the runs that get it found, and what it holds does not depend on the branch. Ids are from our datapack on Meko Cloud.
+            file stays on its branch. Meko collects the runs that get it found, and what it holds does not depend on the branch.
           </p>
+          <a className="plan" href="/architecture.html">
+            {/* eslint-disable-next-line @next/next/no-img-element -- already lossless and small, and it must stay sharp */}
+            <img src="/architecture.png" width={2400} height={2300} loading="lazy" alt="A street with three blocks: the agents, the maintainer, the next agent. Six parts of Meko run under it as pipes and are the only link between them. Below, the same street without Meko: the tests still run, and Pool, Prove, Approve and Know are struck out." />
+            <span>Open the picture and unplug Meko</span>
+          </a>
+          <p>Ids in the table are from our datapack on Meko Cloud.</p>
           <div className="scroll">
             <table>
               <thead>

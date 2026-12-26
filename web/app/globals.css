@@ -107,6 +107,10 @@ tr.ours { background: var(--card); }
 .sessions tbody th { white-space: nowrap; }
 .sessions tr.ours { font-weight: 700; }
 .sessions th { font-size: 0.85rem; }
+.plan { display: block; margin: 1.8rem 0; text-decoration: none; }
+.plan img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.plan span { display: inline-block; margin-top: 0.7rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.plan:hover span { text-decoration-thickness: 3px; }
 .scroll { overflow-x: auto; }
 .scroll table { min-width: 40rem; }
 

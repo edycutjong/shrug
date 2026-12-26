@@ -1,0 +1,81 @@
+# 2026-12-26T05:06:34Z, Python 3.12.12, network interfaces: lo
+# the checkout: 4e3ca46 a small change;92d61b3 Merge pull request #583 from atsuoishimoto/fix-as_arg
+# installed: shrug 0.1.0, mcp 1.30.0
+# key set: no
+
+# works on its own
+$ shrug run -- pytest -q tests/test_utils.py tests/test_datetimes.py
+exit 1
+  FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
+  2 failed, 67 passed, 5 skipped, 3 warnings in 1326498238.16s (15352 days, 23:43:58)
+  shrug: run c72620e6e903 failed
+  shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later.
+$ shrug wave unrelated to my change
+exit 0
+  shrug: noted for run c72620e6e903.
+  shrug: not sent, kept here: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug collect session.jsonl
+exit 0
+  c72620e6e903 said: This failure is unrelated to my change.
+  shrug: not sent, kept here: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug check 1 --test tests/test_datetimes.py::test_min_and_max
+exit 0
+  Same cause. Case 1 explains this failure. Checked just now: fails 3 of 3 times with it, 0 of 3 without.
+$ shrug recheck 1
+exit 0
+  Fails 20 of 20 times with it, 0 of 20 without, on commit 92d61b3.
+  Still holds.
+$ shrug excuse --test tests/test_datetimes.py::test_min_and_max --base 92d61b3f5c31942a1039713574487bdcfcdbbfff
+exit 0
+  Command: pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max
+  Failures             cause present   cause absent   (base: 92d61b3)
+  with your change     20 of 20        0 of 20
+  without your change  20 of 20        0 of 20
+  0 failures in 20 rules out only breaks that show in at least 14% of runs.
+$ shrug why 1
+exit 0
+  Shrug (said): run 356ddabeab93, conversation d3bb6701daa20f5d2a90d78449d588fa, message 9e6af1611e0b5635aafae2cd5a08ea1a
+  Approved by the build script at 2026-12-25T20:28:17+00:00 (simulated)
+
+# needs Meko
+$ shrug pool
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug prove
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug approve 1 --simulated
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug share some-memory
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug gaps
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug rebuild
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug retire 1
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug ask --log failure.log
+exit 7
+  shrug: Meko: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+$ shrug send
+exit 0
+  shrug: not sent, kept here: Meko is not set up here (MEKO_API_KEY, SHRUG_DATAPACK)
+
+# a new folder, no case file: what the next agent is told about the same failure
+$ shrug run -- pytest -q tests/test_utils.py tests/test_datetimes.py
+exit 1
+  FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
+  2 failed, 67 passed, 5 skipped, 3 warnings in 1326498144.06s (15352 days, 23:42:24)
+  shrug: run f3f295a49958 failed
+  shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later.
+$ shrug check 1 --test tests/test_datetimes.py::test_min_and_max
+exit 7
+  No verdict. No such case.
+$ shrug excuse --test tests/test_datetimes.py::test_min_and_max --base 92d61b3f5c31942a1039713574487bdcfcdbbfff
+exit 3
+  Not enough yet. No known cause for tests/test_datetimes.py::test_min_and_max, so nothing can be taken out of the way.
