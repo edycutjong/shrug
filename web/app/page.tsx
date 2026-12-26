@@ -155,9 +155,12 @@ export default function Page() {
               <p>This button reads the approved causes from our datapack on Meko Cloud, live.</p>
               <LiveFromMeko
                 savedOn="26 Dec 2026"
-                saved={`shared entry 377d09e3-9579-4069-8d4d-e534fa28d9bd (approval by script, "simulated")\n\n${c.because}`}
+                saved={`shared entry 377d09e3-9579-4069-8d4d-e534fa28d9bd\n\n${c.because}`}
               />
-              <p className="fine"><Link href="/numbers#records">One real record for each part</Link></p>
+              <p className="fine">
+                In this demo a script gave the maintainer&rsquo;s yes and sentence; the case file marks the approval &ldquo;simulated&rdquo;, the
+                shared entry does not. <Link href="/numbers#records">One real record for each part</Link>
+              </p>
             </div>
           </div>
         </section>
