@@ -4,7 +4,7 @@ export const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t
 const f1=v=>(+v).toFixed(1);
 // ---- figure, about 30 units tall. aim = [x,y] in page units, or null for a shrug.
 // Pointing: elbow bent, low and clear of the body, forearm on the line to the pump, the other arm hangs. A straight raised arm reads as a salute, a stepped tip as a gun: never draw either.
-// o.turn: the same pointing figure, built from parts that CSS swings out of the shrug (.swing in globals.css). At rest it is the same picture.
+// o.turn: the same pointing figure, built from parts that CSS swings out of the shrug (.points .swing in globals.css). With .points it is the same picture.
 export function figure(x,y,s,aim,o={}){
   const r=o.r||(()=>.5), col=aim==null?'var(--before,#65726C)':o.turn?'currentColor':'var(--ink,#17221E)', halo=o.halo||'var(--block,#D3DDD3)';
   const k=s*(1+(r()-.5)*.14), head=o.filled?col:halo, flip=r()<.5?-1:1;
@@ -26,7 +26,7 @@ export function figure(x,y,s,aim,o={}){
     const hx=-side*(5.6+v*1.6), hy=2.6+v, lx=-side*(5.2+v)-hx, len=Math.hypot(lx,4.8), hang=near(D(-side*4.8,-3.6)-D(lx,4.8));
     const Q=(d,w)=>`${f1(ux*d-uy*w)},${f1(uy*d+ux*w)}`;
     return open+`<g transform="rotate(${f1(side*(2+4*Math.abs(ux)))} 0 13)">`+body(-4.2)+`<path d="M${-side*4},-3 L${f1(hx)},${f1(hy)}" stroke-width="2.6"/>`+
-      swing(hx,hy,hang,`<path class="hang" d="M0,0 L${f1(lx*10.3/len)},${f1(4.8*10.3/len)}" stroke-width="2.6" stroke-dasharray="${f1(len)} 99"/>`)+
+      swing(hx,hy,hang,`<path class="hang" d="M0,0 L${f1(lx*10.3/len)},${f1(4.8*10.3/len)}" stroke-width="2.6" style="--len:${f1(len)}"/>`)+
       `<circle cx="${f1(ux*1)}" cy="${f1(-11.3+uy*.5)}" r="4.1" fill="${head}" stroke-width="2.2"/></g>`+
       swing(sx,sy,up,`<path d="M0,0 L${f1(ex-sx)},${f1(ey-sy)}" stroke-width="3.1"/>`+
         swing(ex-sx,ey-sy,fore,`<path d="M${Q(0,1.55)} L${Q(n,.95)} A.95,.95 0 0 0 ${Q(n,-.95)} L${Q(0,-1.55)} A1.55,1.55 0 0 0 ${Q(0,1.55)}Z" fill="${col}" stroke-width=".4"/>`))+`</g>`;
@@ -109,4 +109,6 @@ export function layout(cfg){
   return{underlay:o.join(''),figures,doors:Object.fromEntries(Object.entries(D).map(([t,d])=>[t,{x:+f1(d.x),y:+f1(d.y)}])),left};
 }
 // red name plate under the pump
+/** The pump's name plate: what it is, and below that which file. */
+export function sign(x,y,what,name){const w=Math.max(what.length*9.6,name.length*9.4)+26;return `<g transform="translate(${f1(x-w/2)},${f1(y)})"><rect width="${f1(w)}" height="54" rx="4" fill="var(--after)"/><text x="${f1(w/2)}" y="21" text-anchor="middle" font-size="17" style="font-family:var(--font-display);font-weight:800" fill="var(--card)">${what}</text><text x="${f1(w/2)}" y="43" text-anchor="middle" font-size="17" style="font-family:var(--font-data);font-weight:600" fill="var(--card)">${name}</text></g>`}
 export function plate(x,y,t,z){const w=t.length*z*.5+z*1.5;return `<g transform="translate(${f1(x-w/2)},${f1(y)})"><rect width="${f1(w)}" height="${f1(z*1.9)}" rx="${f1(z*.2)}" fill="var(--after)"/><text x="${f1(w/2)}" y="${f1(z*1.3)}" text-anchor="middle" font-size="${z}" style="font-family:var(--font-data);font-weight:600" fill="var(--card)">${t}</text></g>`}
