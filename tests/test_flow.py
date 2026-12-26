@@ -336,6 +336,21 @@ def test_meko_slow_full_or_away_never_holds_up_the_tests(leak, fake, trouble, wo
     assert fake()["conversations"]
 
 
+def test_a_quick_miss_is_not_new_until_the_approved_list_is_in(approved, fake):
+    """The search can miss what is shared, so only the whole approved list may say that nothing is known."""
+    fake(missed=True, slow_list=8.0)
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"), SHRUG_WAIT="3")
+    assert r.returncode == 1 and "Meko took longer than" in r.stderr, r.stderr
+    assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
+
+
+def test_a_quick_miss_is_not_new_when_the_approved_list_fails(approved, fake):
+    fake(missed=True, broken_list=True)
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"))
+    assert r.returncode == 1 and "Meko isn't answering" in r.stderr, r.stderr
+    assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
+
+
 def test_share_refuses_guesses_and_causes(leak, fake):
     fake(memories={"m1": "[shrug guess] about run x: tests/test_b.py", "m2": "Helpers return None."})
     assert shrug(leak, "share", "m1", "--yes").returncode == 4

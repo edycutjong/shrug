@@ -33,7 +33,8 @@ class Early:
         self.link: Link | None = None
         self.conversation = ""
         self.cases: list[Case] = []
-        self.listed = threading.Event()  # the approved list is in self.cases
+        self.listed = threading.Event()  # nothing more will be added to self.cases
+        self.whole = False  # and they are all the approved causes there are
         self.thread = threading.Thread(target=self._hold, daemon=True)
         if not switched_off():
             self.thread.start()
@@ -61,6 +62,7 @@ class Early:
                     c = memory.get_case(link, self.conversation, agent(), head[3], FILES)
                     if c and c.key == head[2]:
                         self.cases.append(c)
+            self.whole = not self.done.is_set()
             self.listed.set()
             self.done.wait()
 
@@ -85,7 +87,12 @@ class Early:
             return a
         self.listed.wait(max(0.0, wait - (time.monotonic() - t0)))  # a quick miss can be ahead of the list
         found = know.among(self.cases, kept)
-        return replace(found, seconds=time.monotonic() - t0) if found else a
+        if found:
+            return replace(found, seconds=time.monotonic() - t0)
+        if a.state == "new" and not self.whole:  # the search can miss: only the whole list can say "new"
+            late = not self.listed.is_set()
+            return replace(a, state="slow" if late else "away", seconds=wait if late else a.seconds)
+        return a
 
 
 def do_run(command: list[str], shuffle: bool) -> int:
