@@ -29,12 +29,12 @@ In the suite's own order, without extra runs: freezegun shows 0 failures; crom s
 
 ## B1. The rivals that need somebody to decide to look
 
-Both get one order in which the test fails, one try per failing test (up to 8). They are cheap and good when the cause is one test that always breaks another.
+Both start from one order in which the test fails, one try per failing test (the shortening script stops at 8). They are cheap and good when the cause is one test that always breaks another.
 
 | Case | `detect-test-pollution` names | Its runs, all tries | One failing order, shortened (script) keeps | Its runs, all tries |
 |---|---|---|---|---|
-| freezegun | `test_utils.py::test_should_skip_non_cpython` in 6 of 22 tries, the proven cause | 232 | `test_utils.py::test_should_not_skip_cpython`, `test_datetimes.py::test_min_and_max` in 8 of 8 tries, the proven cause and what it needs | 537 |
-| crom | `test_model.py::TestAutoIdentifiers::test_bad_autoid` in 12 of 36 tries, the proven cause | 236 | `test_model.py::TestAutoIdentifiers::test_bad_autoid` in 8 of 8 tries, the proven cause | 77 |
+| freezegun | `test_utils.py::test_should_skip_non_cpython` in 6 of 22 tries, the proven cause | 232 | `test_utils.py::test_should_not_skip_cpython`, `test_datetimes.py::test_min_and_max` in 6 of 8 tries, the proven cause and what it needs; `test_utils.py::test_should_skip_non_cpython` in 2 of 8 tries, the proven cause | 537 |
+| crom | `test_model.py::TestAutoIdentifiers::test_bad_autoid` in 12 of 36 tries, the proven cause | 236 | `test_model.py::TestAutoIdentifiers::test_bad_autoid` in 5 of 8 tries, the proven cause; `test_multiple_instantiation.py::TestMIClasses::test_destruction` in 3 of 8 tries, the proven cause | 77 |
 | config-better | `test___init__.py::TestXDG::test_xdg_cache` in 6 of 8 tries, **not proven** | 52 | nothing (0 of 8 tries) | 16 |
 | odinweb | nothing (0 of 8 tries) | 16 | nothing (0 of 8 tries) | 16 |
 | accessify | nothing (0 of 8 tries) | 16 | nothing (0 of 8 tries) | 16 |
@@ -83,7 +83,9 @@ Every failing test of every proven case, asked with the error line, the test's n
 
 A table that matches the pattern on the run card, with no search, finds 66 of 66 with the names unchanged and 30 of 66 after the guilty file is renamed. It can't be asked about a pasted log. For 16 failures that no cause explains, both searches return something anyway.
 
-**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours says "found by meaning". The gate we set for that claim before the run (spec, Success metrics) failed.
+**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours says "found by meaning" ([`docs/method.md`](../docs/method.md) says what would count).
+
+**The size of the answer.** What the next agent is told cost 293 tokens (5 lines) and 241 tokens (4 lines). Our target was at most 150 tokens, so we missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).
 
 ## B3. The excuse
 
@@ -115,7 +117,7 @@ Six real breaks and six innocent changes to `freezegun`, three orders each, comm
 
 - 3 are `r1-after`, a mistake in our own list: the whole suite passes on it with the cause left out, so it is not the real break we said it was.
 - 1 is `r2-different`: the named test does fail the same way without the change, but the change breaks other tests. Shrug listed them as not looked at and still exited 0. Since a later review it exits 3.
-- 3 are `r6-blind`, the blind spot written into the list before the run: the break shows only while the leaked clock is there and fails with the same words, so four cells cannot see it.
+- 3 are `r6-blind`, the blind spot written into the list before the run: by that description the change matters only while a clock is leaked, and the failing test then says the same words, so four cells cannot see it. No run of ours shows it breaking a test.
 
 Without `r1-after`, Shrug waved through 4 of 12, the re-run 12, the main-branch check 9 and the test alone 12. The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): `r1-after`: 141 passed, 6 skipped, 4 warnings; `r2-different`: 6 failed, 135 passed, 6 skipped, 4 warnings; `r6-blind`: 141 passed, 6 skipped, 4 warnings.
 

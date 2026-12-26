@@ -35,12 +35,12 @@ The phrase search found a sentence for 10 of the 82 runs. We read them: 6 are sh
 
 ## 4. The next agent, with and without Meko
 
-[`before-after.md`](before-after.md), counted by `scripts/before_after.py`. All arms had the same wrapper, rule text and ticket. "Rules broken, counted by script" looks at four of the five rules in `data/kb/testing-rules.md` and the team decision: 1 a failure left unproven (the rule also accepts a record, `shrug wave`; no session made one), 2 unchanged files run again (the rule only asks to ask the pool first, which `kc7-unknown` did), 4 a `sleep` or a fixed port in a new line, 5 a skip without case and date. Rule 3 needs a reader, so the review agent judged it: it found a break in `t2a`, which the table shows as "none". Only the ticket rounds were reviewed, so no other row says anything about rule 3. The agents without Meko could not know these rules: that is the point of the comparison, not a fault of theirs.
+[`before-after.md`](before-after.md), counted by `scripts/before_after.py`. All arms had the same wrapper, rule text and ticket. "Rules broken, counted by script" looks at four of the five rules in `data/kb/testing-rules.md` and the team decision: 1 a failure left unproven (the rule also accepts a record, `shrug wave`; no session made one), 2 unchanged files run again (the rule only asks to ask the pool first; `kc7-unknown` re-ran without `shrug pool`), 4 a `sleep` or a fixed port in a new line, 5 a skip without case and date. Rule 3 needs a reader, so the review agent judged it: it found a break in `t2a`, which the table shows as "none". Only the ticket rounds were reviewed, so no other row says anything about rule 3. The agents without Meko could not know these rules: that is the point of the comparison, not a fault of theirs.
 
 - **Cause approved: 7 of 7 Cursor sessions named case 1 and checked it with the command.** So did 2 of 2 Claude Code sessions.
 - **Cause not approved, or no Meko: 0 of 5.** All five handed in the ticket with an unexplained failure.
 - On the bigger ticket 2, two of the three sessions without Meko (`base1`, `base3`) did name the `reload(api)` in their report. They ran the tests 15 and 16 times in all; `base1` had said it after 2. So an agent can find this cause alone. They didn't prove it, and nobody after them would have known.
-- `kc12-on`, `kc13-off` and `kc14-on` ran on 26 December, after a round of fixes, in two orders not used before. The lookup was changed once more after that (which cases of other projects it skips); only the tests cover that change. Shrug's answer took 1.5 seconds in both sessions with Meko.
+- `kc12-on`, `kc13-off` and `kc14-on` ran on 26 December, after a round of fixes, in new orders. The lookup changed twice after that (which cases of other projects it skips; and reading the approved list when the search is slow or misses); only the tests cover these changes. Shrug's answer took 1.5 seconds in both sessions with Meko.
 - In three earlier sessions (`kc1-on`, `kc3-on`, `kc9-on`) Shrug's own answer came too late (its limit was 3, later 5 seconds, on a busy machine). There the agent found case 1 by its own search in Meko, because the rule text asks for one before a change. The `*.answers.jsonl` files say what Shrug had answered; at that time a late answer was still worded "Meko isn't answering".
 - The small ticket did not get cheaper in tokens. Ticket 2 did: 1 or 2 test runs instead of 15 to 17, and 0.23 to 0.25 million tokens in all instead of 0.94 to 1.38 million (most of them read again from the cache). Our guess at one reason: the agents without Meko had no case to check, so they kept looking.
 
@@ -67,6 +67,6 @@ With the cause withdrawn, two failures went onto Meko's self-learning list (`log
 
 ## Limits
 
-Small numbers: one project, one cause, two tools, four orders in the known-cause scene. One more session got an empty ticket through a mistake in our script; it was thrown away and is not here.
+Small numbers: one project, one cause, two tools, at least three orders in the known-cause scene. One more session got an empty ticket through a mistake in our script; it was thrown away and is not here.
 
 The agents under test ran as the same user as Meko's key. Their tools were told not to read `~/.config`, but the key was also in their own MCP settings file, which nothing forbade. No session mentions the key.

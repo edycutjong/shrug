@@ -70,7 +70,7 @@ export function RunIt() {
           1 · Run one test alone
         </button>
         <button type="button" className={ran.alone ? "primary" : "quiet"} disabled={busy} onClick={() => run(AFTER)}>
-          2 · Now run test_utils.py first
+          2 · Now run it after one other test
         </button>
       </div>
       <div className="terminal" role="log" aria-live="polite">

@@ -120,27 +120,27 @@ def rivals() -> list[str]:
         kept = Counter(tuple(r["needed"]) for r in dd if r.get("needed"))
         guilty = key(name)
 
-        def verdict(found: list[str], tries: int, total: int, guilty: list[str] = guilty) -> str:
-            if not found:
+        def tally(counts: Counter, total: int, guilty: list[str] = guilty) -> str:
+            """Every different thing the tries ended with, most frequent first."""
+            if not counts:
                 return f"nothing (0 of {total} tries)"
-            hit = [t for t in found if guilty and covered(t, guilty)]
-            word = (
-                "the proven cause"
-                if len(hit) == len(found)
-                else "the proven cause and what it needs"
-                if hit
-                else "**not proven**"
-            )
-            return f"{short(found)} in {tries} of {total} tries, {word}"
+            said = []
+            for found, n in counts.most_common():
+                hit = [t for t in found if guilty and covered(t, guilty)]
+                word = "**not proven**"
+                if hit:
+                    word = (
+                        "the proven cause" if len(hit) == len(found) else "the proven cause and what it needs"
+                    )
+                said.append(f"{short(list(found))} in {n} of {total} tries, {word}")
+            return "; ".join(said)
 
-        top = named.most_common(1)
-        needed = kept.most_common(1)
         rows.append(
             [
                 name,
-                verdict([top[0][0]] if top else [], sum(named.values()), len(dtp)),
+                tally(Counter({(t,): n for t, n in named.items()}), len(dtp)),
                 sum(r.get("pytest_runs", 0) for r in dtp),
-                verdict(list(needed[0][0]) if needed else [], sum(kept.values()), len(dd)),
+                tally(kept, len(dd)),
                 sum(r.get("pytest_runs", 0) for r in dd),
             ]
         )
@@ -155,7 +155,8 @@ def rivals() -> list[str]:
     out = [
         "## B1. The rivals that need somebody to decide to look",
         "",
-        "Both get one order in which the test fails, one try per failing test (up to 8). They are cheap and good when the cause "
+        "Both start from one order in which the test fails, one try per failing test (the shortening script stops at 8). They are "
+        "cheap and good when the cause "
         "is one test that always breaks another.",
         "",
         *table(head, rows),
@@ -218,7 +219,7 @@ def next_agent() -> list[str]:
         f"pasted log. For {look['unknown']} failures that no cause explains, both searches return something anyway.",
         "",
         "**What this says:** on these texts Meko's search did **not** beat plain full-text search, so nothing of ours "
-        'says "found by meaning". The gate we set for that claim before the run (spec, Success metrics) failed.',
+        'says "found by meaning" ([`docs/method.md`](../docs/method.md) says what would count).',
         "",
     ]
 
@@ -247,6 +248,16 @@ def keys(rows: list[dict[str, Any]]) -> list[str]:
         f"Without `r1-after`, Shrug waved through {sum(r['word'] == 'not yours' for r in rest)} of {len(rest)}, "
         f"the re-run {others['rerun']}, the main-branch check {others['main']} and the test alone {others['alone']}. "
         f"The whole suite on these changes with the cause left out ([`results/b3-keys.json`](results/b3-keys.json)): {suite}.",
+        "",
+    ]
+
+
+def answer_size() -> list[str]:
+    got = json.loads((HERE / "results" / "ac27-tokens.json").read_text("utf-8"))["answers"]
+    sizes = " and ".join(f"{a['tokens']} tokens ({a['lines']} lines)" for a in got)
+    return [
+        f"**The size of the answer.** What the next agent is told cost {sizes}. Our target was at most 150 tokens, so we "
+        "missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).",
         "",
     ]
 
@@ -316,7 +327,9 @@ def main() -> None:
         "run: [`docs/method.md`](../docs/method.md), with every later change labelled there.",
         "",
     ]
-    OUT.write_text("\n".join(head + causes() + pool() + rivals() + next_agent() + excuse()), "utf-8")
+    OUT.write_text(
+        "\n".join(head + causes() + pool() + rivals() + next_agent() + answer_size() + excuse()), "utf-8"
+    )
     print(f"written {OUT.relative_to(HERE.parent)}")
 
 

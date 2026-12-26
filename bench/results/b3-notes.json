@@ -5,6 +5,6 @@
   "waved": {
     "r1-after": "3 are `r1-after`, a mistake in our own list: the whole suite passes on it with the cause left out, so it is not the real break we said it was.",
     "r2-different": "1 is `r2-different`: the named test does fail the same way without the change, but the change breaks other tests. Shrug listed them as not looked at and still exited 0. Since a later review it exits 3.",
-    "r6-blind": "3 are `r6-blind`, the blind spot written into the list before the run: the break shows only while the leaked clock is there and fails with the same words, so four cells cannot see it."
+    "r6-blind": "3 are `r6-blind`, the blind spot written into the list before the run: by that description the change matters only while a clock is leaked, and the failing test then says the same words, so four cells cannot see it. No run of ours shows it breaking a test."
   }
 }

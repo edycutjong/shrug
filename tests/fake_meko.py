@@ -39,7 +39,7 @@ def reset() -> None:
         log=[],
     )
     S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False, refuse="")
-    S.update(missed=False, slow_search=0.0)
+    S.update(missed=False, slow_search=0.0, slow_list=0.0)
 
 
 reset()
@@ -273,6 +273,7 @@ async def api(r: Request) -> Response:
     if path.startswith("promoted-memories/") and r.method == "DELETE":
         return data({"deleted": S["shared"].pop(path.split("/")[1], None) is not None})
     if path == "promoted-memories":
+        await asyncio.sleep(S["slow_list"])
         rows, size, page = list(S["shared"].items()), S["page"], int(q.get("page", 1))
         part = [{"id": k, "data": v} for k, v in rows[(page - 1) * size : page * size]]
         return data({"promoted_memories": part, "total_pages": max(1, -(-len(rows) // size))})

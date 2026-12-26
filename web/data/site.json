@@ -1427,7 +1427,7 @@
    },
    {
     "change": "r6-blind",
-    "what": "3 are r6-blind, the blind spot written into the list before the run: the break shows only while the leaked clock is there and fails with the same words, so four cells cannot see it."
+    "what": "3 are r6-blind, the blind spot written into the list before the run: by that description the change matters only while a clock is leaked, and the failing test then says the same words, so four cells cannot see it. No run of ours shows it breaking a test."
    }
   ],
   "skipped": [

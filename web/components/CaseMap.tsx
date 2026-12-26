@@ -104,10 +104,10 @@ export function CaseMap() {
       if (f.r >= n || !inside(f.x, f.y)) return null;
       const run = pile.runs[f.r]!;
       const aim = aimFor(f.t, n, sort);
-      const said = run.source === "said";
+      const said = run.source === "said" && !run.aside;
       let svg = figure(f.x, f.y, SCALE, aim, { r: rnd(i + 11), filled: said }) as string;
       // an open head with a dash: the agent said nothing
-      if (!said) svg += `<path d="M${f.x - 2},${f.y - 10.4 * SCALE}h4" stroke="var(--ink)" stroke-width="1.1"/>`;
+      if (run.source !== "said") svg += `<path d="M${f.x - 2},${f.y - 10.4 * SCALE}h4" stroke="var(--ink)" stroke-width="1.1"/>`;
       const delay = aim ? Math.min(600, Math.hypot(f.x - map.pump.x, f.y - map.pump.y) * 1.4) : 0;
       return (
         <g
@@ -161,6 +161,7 @@ export function CaseMap() {
           <div className="shrugcard" role="status">
             <button type="button" className="close" onClick={() => setPicked(null)} aria-label="Close">×</button>
             <p className="quote">{run.source === "said" ? `“${run.words}”` : "Said nothing. The run failed and the agent went on."}</p>
+            {run.aside ? <p className="meta">Not counted as a shrug: {run.aside}.</p> : null}
             <p className="meta">
               {run.tool === "cursor" ? "Cursor" : "Claude Code"} · agent {run.agent} · {when(run.started)}
               <br />
@@ -191,6 +192,7 @@ export function CaseMap() {
       <ul className="legend">
         <li><i className="head said" /> an agent that waved it away (tap to read it)</li>
         <li><i className="head silent" /> said nothing</li>
+        <li><i className="head other" /> said something else</li>
         <li><i className="door" /> one test</li>
         <li><i className="red" /> what they had in common</li>
       </ul>

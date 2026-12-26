@@ -38,10 +38,13 @@ export default function Page() {
         <section className="first">
           <div className="pitch">
             <h1>Your coding agents shrug at failing tests. Now the next one already knows why.</h1>
+            <p className="hook">
+              Same test. Run alone, it <b className="passes">passes</b>. Run after one other test, it{" "}
+              <b className="fails">fails</b>.
+            </p>
             <p className="lead">
-              A test is a small check that code still works. When your agent calls a failing one &ldquo;unrelated to my
-              change&rdquo; and runs it again, Shrug keeps that shrug in Meko, piles it up with every other agent&rsquo;s until
-              the cause shows, proves it with one command, and tells the next agent.
+              Your AI agent calls that &ldquo;not my change&rdquo;, runs it again and moves on. Shrug keeps the shrug in Meko,
+              piles it up with every other agent&rsquo;s until the cause shows, proves it, and tells the next agent.
             </p>
             <p className="cta">
               <a className="button primary" href="#run">Run it in your browser</a>
@@ -103,8 +106,10 @@ export default function Page() {
           </div>
           <p className="note">
             One pair from <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>all the pairs</a>, shown for its
-            size. Fairness: an agent can find this cause alone. Two of the three sessions without Meko on this ticket named
-            it, after 15 and 16 runs. None of them proved it, and nobody after them would have known.
+            size. Most of those tokens are the same context read again, and on the smaller ticket Meko made them no fewer.
+            A review agent found one testing-rule break in a session with Meko; it was sent back and fixed. Fairness: an
+            agent can find this cause alone. Two of the three sessions without Meko on this ticket named it, one of them
+            after 2 test runs (they went on to 15 and 16). Neither proved it, and nobody after them would have known.
           </p>
         </section>
 
@@ -114,8 +119,10 @@ export default function Page() {
         <section id="meko">
           <h2>What Meko does here</h2>
           <p>
-            Every part carries weight. With Meko unplugged, each agent is alone again: there is no pile, no cause, no
-            decision to follow. Ids are from our datapack on Meko Cloud.
+            With Meko unplugged, each agent is alone again: there is no pile, no cause, no decision to follow. A file in git
+            can also hand the next agent a cause, and in our benchmark above it did at least as well at that. It needs
+            somebody to have found the cause first; Meko holds the runs and shrugs that get it found, and a withdrawn cause
+            stops reaching every agent without a pull. Ids are from our datapack on Meko Cloud.
           </p>
           <div className="scroll">
             <table>
@@ -135,8 +142,9 @@ export default function Page() {
             </table>
           </div>
           <p>
-            The pooling itself is SQL over a run table rebuilt from Meko&rsquo;s records, in YugabyteDB in a container. Meko&rsquo;s own
-            Postgres tools are switched off on Cloud at the moment.
+            The pile&rsquo;s verdict is computed in Python. With a database set, the same counts are recounted in SQL over a run
+            table rebuilt from Meko&rsquo;s records, here YugabyteDB in a container. Meko&rsquo;s own Postgres tools are switched off
+            on Cloud at the moment.
           </p>
           <LiveFromMeko
             savedOn="25 Dec 2026"

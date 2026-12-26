@@ -45,7 +45,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
   ).size;
   const failed = pile.runs.filter((r) => r.fails.length);
   const shrugs = pile.runs.filter((r) => r.source);
-  const said = shrugs.filter((r) => r.source === "said");
+  const said = shrugs.filter((r) => r.source === "said" && !r.aside);
+  const aside = shrugs.filter((r) => r.aside);
   const sessions = new Set(failed.map((r) => r.agent)).size;
   const answer = site.pairs[1]!.answer;
   return (
@@ -93,6 +94,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <blockquote>{c.because}</blockquote>
             <h2>The pile</h2>
             <p className="meta">{site.pool}</p>
+            <p className="meta">The map draws 82 agent runs; 2 of them ran no test and are not counted here.</p>
             <p className="meta">
               The score is a cut-off, not an exact probability: one run can count on both sides.
             </p>
@@ -131,9 +133,10 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <section id="shrugged">
           <h2>Who shrugged</h2>
           <p>
-            {shrugs.length} shrugs were recorded. {said.length} came with a sentence, {shrugs.length - said.length} with
-            nothing: the run failed and the agent went on. Sentences are word for word, the agent&rsquo;s own formatting
-            included. Running again can also be looking into it, so a silent run is never counted as waved away.
+            A phrase search found a sentence for {said.length + aside.length} of the {pile.runs.length} runs. Read by hand,{" "}
+            {said.length} wave the failure away; they are below, word for word, the agent&rsquo;s own formatting included.{" "}
+            {shrugs.length - said.length - aside.length} more failed runs were followed by no sentence: running again can also
+            be looking into it, so those are never counted as waved away.
           </p>
           <ul className="shrugs">
             {said.map((r) => (
@@ -145,13 +148,21 @@ export default async function Case({ params }: { params: Promise<{ number: strin
               </li>
             ))}
           </ul>
+          <h3 className="tight">The other {aside.length} sentences the search picked up</h3>
+          <ul className="note">
+            {aside.map((r) => (
+              <li key={r.run}>
+                <q><Words text={r.words} /></q> Not a shrug: {r.aside}.
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>
-          <h2>Meko&rsquo;s decision trace</h2>
+          <h2>Shrug&rsquo;s reasoning, as Meko&rsquo;s decision trace keeps it</h2>
           <p>
-            What Meko itself returns for the moment an agent was told the cause, read from {site.trace.where}, datapack{" "}
-            <code>{site.trace.datapack}</code>.
+            Shrug writes why it answered into the message. This is what Meko&rsquo;s trace returns for the moment an agent was
+            told the cause, read from {site.trace.where}, datapack <code>{site.trace.datapack}</code>.
           </p>
           <pre className="trace">{`conversation ${site.trace.conversation}
 message      ${site.trace.message}

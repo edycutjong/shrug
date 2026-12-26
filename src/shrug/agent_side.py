@@ -33,6 +33,7 @@ class Early:
         self.link: Link | None = None
         self.conversation = ""
         self.cases: list[Case] = []
+        self.listed = threading.Event()  # the approved list is in self.cases
         self.thread = threading.Thread(target=self._hold, daemon=True)
         if not switched_off():
             self.thread.start()
@@ -42,6 +43,7 @@ class Early:
             self._connected()
         finally:
             self.ready.set()  # also when there is no connection: then nobody has to wait
+            self.listed.set()
 
     def _connected(self) -> None:
         with (
@@ -59,6 +61,7 @@ class Early:
                     c = memory.get_case(link, self.conversation, agent(), head[3], FILES)
                     if c and c.key == head[2]:
                         self.cases.append(c)
+            self.listed.set()
             self.done.wait()
 
     def answer(self, kept: Kept, wait: float) -> know.Answer:
@@ -78,9 +81,11 @@ class Early:
         t.start()
         t.join(max(0.1, wait - (time.monotonic() - t0)))
         a = got[0] if got else know.Answer("slow", test=kept.card.failures()[0].test, seconds=wait)
-        if a.state != "known" and (listed := know.among(self.cases, kept)):
-            return replace(listed, seconds=time.monotonic() - t0)
-        return a
+        if a.state == "known":
+            return a
+        self.listed.wait(max(0.0, wait - (time.monotonic() - t0)))  # a quick miss can be ahead of the list
+        found = know.among(self.cases, kept)
+        return replace(found, seconds=time.monotonic() - t0) if found else a
 
 
 def do_run(command: list[str], shuffle: bool) -> int:

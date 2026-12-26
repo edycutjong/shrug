@@ -44,6 +44,9 @@ main > section:not(.first) > p, main > section > ul, .note { max-width: 46rem; }
 .mapwrap { grid-area: map; }
 .first .receipt { grid-area: receipt; }
 .lead { font-size: 1.15rem; }
+.hook { font: 800 clamp(1.35rem, 2.1vw, 1.7rem)/1.3 var(--font-display); margin: 0 0 1rem; text-wrap: balance; }
+.hook .passes { border-bottom: 4px solid var(--rule); }
+.hook .fails { color: var(--card); background: var(--after); padding: 0 0.3rem; }
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2rem; }
 
 button, .button {
@@ -89,6 +92,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .head { border-radius: 50%; border: 2px solid var(--ink); }
 .head.said { background: var(--ink); }
 .head.silent { background: linear-gradient(var(--ink), var(--ink)) center / 60% 2px no-repeat; }
+.head.other { background: none; }
 .door { background: var(--ink); }
 .red { background: var(--after); }
 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }

@@ -22,6 +22,8 @@ from shrug.engine.pool import Table, judge, look
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "evidence" / "p1b"
 OUT = ROOT / "web" / "data" / "pile.json"
+# the phrase search also picks up sentences that wave nothing away; which ones was decided by reading them
+ASIDE = json.loads((EVIDENCE / "read-by-hand.json").read_text("utf-8"))
 
 
 def load() -> list[dict]:
@@ -38,6 +40,7 @@ def load() -> list[dict]:
                 "started": card.started,
                 "source": source,
                 "words": words,
+                "aside": ASIDE.get(row["run"][:12], ""),
                 "fails": sorted({r.test for r in card.results("main") if r.broke})
                 if "main" in card.workers
                 else sorted({r.test for w in card.workers for r in card.results(w) if r.broke}),

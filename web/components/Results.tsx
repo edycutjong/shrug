@@ -147,11 +147,17 @@ function Next({ b2 }: { b2: B2 }) {
         same causes and rules in a file committed to git, one has Meko (the open-source server, run locally).
       </p>
       <Grid head={b2.head} rows={b2.rows} />
+      <p>
+        <b>Where Meko lost:</b> the file in git named the cause more often (12 against 11 of 16), broke fewer rules, used
+        fewer tokens and was quicker. Meko led only on showing the cause with a command (8 against 7). The answer itself cost
+        241 and 293 tokens; our target was 150, so we missed it.
+      </p>
       <p className="note">
         <a href={`${REPO}/bench/results/b2.json`}>Every session and its cause line</a> ·{" "}
         <a href={`${REPO}/bench/b2/run.py`}>how they were run</a>
       </p>
       <h3>Finding the right cause from the failure alone: search compared</h3>
+      <p>Meko&rsquo;s search lost to PostgreSQL full-text search on these texts, so we claim nothing from finding by meaning.</p>
       <Grid head={look.head} rows={look.rows} />
       <p className="note">
         The table that matches conditions on the run card, with no search at all, finds {look["plain table S1"]} while the

@@ -1,0 +1,6 @@
+# Bytes the browser downloads for the first run on https://shrug.edycu.dev (Chromium, empty cache), 2026-12-26T00:46Z
+MB over the wire: 9.2 requests 20
+3.4 https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.asm.wasm
+2.5 https://cdn.jsdelivr.net/pyodide/v314.0.8/full/python_stdlib.zip
+1.2 https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pygments-2.20.0-py3-none-any.whl
+0.7 https://cdn.jsdelivr.net/pyodide/v314.0.8/full/setuptools-82.0.1-py3-none-any.whl

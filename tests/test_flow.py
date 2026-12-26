@@ -145,12 +145,14 @@ def test_another_failure_is_not_blamed_on_the_known_cause(approved, fake):
     assert c.returncode == 3 and "not confirmed" in c.stdout
 
 
-@pytest.mark.parametrize("trouble", [{"missed": True}, {"slow_search": 30}, {"quota": True}])
+@pytest.mark.parametrize(
+    "trouble", [{"missed": True}, {"slow_search": 30}, {"quota": True}, {"missed": True, "slow_list": 1.5}]
+)
 def test_the_approved_list_answers_when_the_search_does_not(approved, fake, trouble):
     fake(**trouble)
     r = shrug(clone(approved), "run", "--", "pytest", *order("cd"), SHRUG_WAIT="6")
     assert "KNOWN CAUSE, case 1" in r.stderr, r.stderr
-    fake(missed=False, slow_search=0.0, quota=False)
+    fake(missed=False, slow_search=0.0, quota=False, slow_list=0.0)
 
 
 def test_a_withdrawn_cause_is_gone_for_a_folder_that_still_has_the_file(approved, fake):
