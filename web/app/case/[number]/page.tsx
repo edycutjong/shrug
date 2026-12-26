@@ -8,6 +8,7 @@ import { Top } from "../../../components/Top";
 import entrySaved from "../../../data/entry.json";
 import pile from "../../../data/pile.json";
 import { chain, sums, type PileRun } from "../../../lib/pile";
+import { entry } from "../../../lib/entry";
 import { CASE_FILE, REPO, site } from "../../../lib/site";
 
 const FIRST = "tests/test_datetimes.py::test_min_and_max";
@@ -95,7 +96,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <Marks failed={c.cells.with_failed} runs={c.cells.with_runs} label="with it" />
             <Marks failed={c.cells.without_failed} runs={c.cells.without_runs} label="without it" />
             <p className="stamp">
-              Approved by {c.approved.by}, {c.approved.at.slice(0, 10)} · <b>simulated</b>: no person approved this demo case
+              First approved by {c.approved.by}, {c.approved.at.slice(0, 10)}; the entry that stands now, {entry(entrySaved.causes[0]!.text)!.approvedOn} ·{" "}
+              <b>simulated</b>: no person approved this demo case
             </p>
             <p className="meta">
               {c.runs} test runs in {c.seconds} seconds, the search for the shortest command included. A suspect counts as proven at

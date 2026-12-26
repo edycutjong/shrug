@@ -118,8 +118,13 @@ export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) =>
     setBroken(false);
     const t0 = performance.now();
     const go = (args: string[]) => {
-      setNow({ args, step: "Starting Python in your browser" });
-      return once(args, (step) => setNow({ args, step }), (w) => void (worker.current = w));
+      const fresh = "A fresh Python for the second run";
+      setNow({ args, step: args === AFTER ? fresh : "Starting Python in your browser" });
+      return once(
+        args,
+        (step) => setNow({ args, step: args === AFTER ? step.replace("Fetching Python", fresh) : step }),
+        (w) => void (worker.current = w),
+      );
     };
     try {
       const first = await go(ALONE);
@@ -136,7 +141,7 @@ export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) =>
 
   const long = after?.failed ? years(after.text) : null;
   const copy = async (what: "result" | "commands") => {
-    const result = `Two tests took ${long} years.\n\n$ ${command(AFTER)}\n${told(after?.text ?? "").at(-1)}\n\nAlone, the same test passes. Try it: https://shrug.edycu.dev`;
+    const result = `Two tests took ${long} years.\n\n$ ${command(AFTER)}\n${told(after?.text ?? "").at(-1)}\n\nAlone, the failing test passes. After one other test it fails and leaves the clock frozen in 2012. Shrug remembers why, for the next coding agent: https://shrug.edycu.dev`;
     await navigator.clipboard.writeText(what === "result" ? result : `${INSTALL}\n${command(AFTER)}`);
     setCopied(what);
     setTimeout(() => setCopied(null), 2000);
@@ -149,12 +154,16 @@ export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) =>
         <button type="button" className={over ? "quiet" : "primary"} disabled={now !== null} onClick={() => void run()}>
           {over ? "Run both again" : "Make two tests take 42 years"}
         </button>
-        {long ? <button type="button" className="quiet" onClick={() => void copy("result")}>{copied === "result" ? "Copied" : "Copy this result"}</button> : null}
       </div>
       <div className="answer" ref={answer} role="log" aria-live="polite">
         {over ? (
           <>
-            {long ? <p className="years"><span>Two tests took</span> {long} years.</p> : null}
+            {long ? (
+              <div className="joke">
+                <p className="years"><span>Two tests took</span> {long} years.</p>
+                <button type="button" className="quiet" onClick={() => void copy("result")}>{copied === "result" ? "Copied" : "Copy this result"}</button>
+              </div>
+            ) : null}
             <p className="where">
               Alone, the test <b>{alone!.failed ? "failed" : "passed"}</b>. After one other test it <b>{after.failed ? "failed" : "passed"}</b>
               {long ? <> and left the clock frozen in 2012, which pytest&rsquo;s stopwatch reads as seconds since 1970</> : null}. Both ran in your
@@ -181,7 +190,7 @@ export function RunIt({ onFailed, saved }: { onFailed: (years: number | null) =>
           </p>
         ) : null}
         {runs.length || now || broken ? null : (
-          <p className="fine">Real pytest and a real library, in your browser. About 10 MB the first time. Your run stays here; the page only reads from Meko what other agents found.</p>
+          <p className="fine">Real pytest and a real library, in your browser. About 10 MB and ten seconds the first time. Your run stays here; the page only reads from Meko what other agents found.</p>
         )}
       </div>
       <details className="own">

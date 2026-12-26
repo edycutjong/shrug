@@ -222,6 +222,24 @@ def rivals() -> list[dict]:
     return found
 
 
+def small() -> list[dict]:
+    """The small ticket's sessions, counted from evidence/p1b/before-after.md."""
+    arms: dict[str, dict] = {}
+    tool = ""
+    for line in (ROOT / "evidence" / "p1b" / "before-after.md").read_text("utf-8").splitlines():
+        if line.startswith("**"):
+            tool = "" if "Ticket 2" in line else "Claude Code" if "Claude Code" in line else "Cursor"
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if tool and len(cells) == 12 and cells[0].startswith("with"):
+            new = {"arm": cells[0], "sessions": 0, "named": 0, "checked": 0, "tools": {}}
+            a = arms.setdefault(cells[0], new)
+            a["sessions"] += 1
+            a["named"] += cells[5] == "yes"
+            a["checked"] += cells[6] == "yes"
+            a["tools"][tool] = a["tools"].get(tool, 0) + 1
+    return list(arms.values())
+
+
 def main() -> None:
     case = json.loads((EVIDENCE / "case-1.json").read_text("utf-8"))
     traces = lines(EVIDENCE / "decision-traces.jsonl")
@@ -264,6 +282,7 @@ def main() -> None:
             )
             for s in [session(n)]
         ],
+        "small": small(),
         "b1": b1(),
         "b2": b2(),
         "b3": b3(),

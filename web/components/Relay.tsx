@@ -22,7 +22,7 @@ const STEPS: { who: string; at: string; did: ReactNode; quote?: string; meko?: [
     did: <>Writes a helper, <code>is_frozen()</code>. The maintainer corrects it: such helpers return <code>None</code> when the clock isn&rsquo;t frozen. The agent notes that down, for itself.</>,
     quote: r.saved, meko: ["Private memory", "memory_add"],
   },
-  { who: "Maintainer", at: "says yes", did: <>Now <mark>{ID}</mark> is the team&rsquo;s decision.</>, meko: ["Shared memory", "memory_promote"] },
+  { who: "Maintainer", at: "says yes (a script)", did: <>Now <mark>{ID}</mark> is the team&rsquo;s decision.</>, meko: ["Shared memory", "memory_promote"] },
   {
     who: "Cursor", at: "ticket 2",
     did: <>Writes another helper, in a copy without the first one. Its ticket doesn&rsquo;t mention the decision. It finds it and follows it.</>,
@@ -62,7 +62,8 @@ export function Relay() {
         </p>
         <p className="fine">
           The agents&rsquo; words are real and unedited, cuts marked &ldquo;…&rdquo;. The maintainer&rsquo;s correction and yes came from a script, and main is our own
-          copy of the library. This record was withdrawn before round 2.{" "}
+          copy of the library. Round 2 started clean: this record was withdrawn, and the same decision was shared
+          again as <code>3450343b</code>.{" "}
           <a href={`${REPO}/blob/main/evidence/p1b/README.md#5-two-tickets-one-decision`}>Both rounds, every session</a>
         </p>
       </div>

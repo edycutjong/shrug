@@ -48,7 +48,8 @@ export default function Page() {
             withRuns: c.cells.with_runs,
             withoutFailed: c.cells.without_failed,
             withoutRuns: c.cells.without_runs,
-            approvedOn: day(entry(SAVED.text)!.approvedOn),
+            approvedOn: day(c.approved.at),
+            againOn: day(entry(SAVED.text)!.approvedOn),
             answer: on.answer.lines,
             answerSeconds: on.answer.seconds,
             report: on.quotes[1]!,
@@ -68,9 +69,9 @@ export default function Page() {
           <div className="wide">
             <h2>The same ticket, with and without Meko</h2>
             <div className="tally">
-              <p><b>0 of 5</b> sessions named the cause without Meko, or with the cause withdrawn from it.</p>
+              <p><b>0 of 5</b> sessions on a small ticket named the cause without Meko, or with the cause withdrawn from it.</p>
               <p><b>9 of 9</b> named it with Meko and the approved cause, and checked it with a command.</p>
-              <small>Fourteen sessions on one small ticket. <a href={`${REPO}/blob/main/evidence/p1b/README.md#4-the-next-agent-with-and-without-meko`}>Every session</a></small>
+              <small>The same small ticket for all fourteen. <Link href="/numbers#small">The count</Link></small>
             </div>
             <p className="lede">Close up, on a bigger one: Cursor&rsquo;s ticket from above, given to it again in a copy without Meko.</p>
             <div className="pair">
@@ -91,8 +92,8 @@ export default function Page() {
               ))}
             </div>
             <p className="fine">
-              One pair of five sessions on <code>freezegun</code>. The other three: {others.map((o) => `${o.runs} runs ${o.meko ? "with" : "without"}`).join(", ")}. Two of
-              the three agents without Meko also named the file; none proved it, and nobody after them would have been told.{" "}
+              One pair of five sessions on <code>freezegun</code>. The other three: {others.map((o) => `${o.runs} runs ${o.meko ? "with" : "without"}`).join(", ")}. On this
+              bigger ticket two of the three agents without Meko named the file as well. Neither proved it, and nobody after them would have been told.{" "}
               <Link href="/case/1">All five</Link>
             </p>
             <p className="fine">

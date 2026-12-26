@@ -51,7 +51,7 @@ function Guest({ at, label, side }: { at: { x: number; y: number }; label: strin
   const y = at.y - 34;
   const w = label.length * 10.6 + 26;
   return (
-    <g className="guest">
+    <g className={side > 0 ? "guest right" : "guest"}>
       <circle cx={x} cy={y - 2} r="42" fill="var(--card)" stroke="var(--ink)" strokeWidth="3" />
       <g dangerouslySetInnerHTML={{ __html: figure(x, y, 1.75, PUMP_AIM, { r: rnd(3), filled: false, halo: "var(--card)" }) as string }} />
       <g transform={`translate(${side > 0 ? x + 44 - w : x - 44},${y - 80})`}>

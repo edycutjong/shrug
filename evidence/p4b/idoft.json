@@ -2,8 +2,9 @@
  "listed": 15,
  "failed_in_our_runs": 15,
  "explained_by_case_1": 14,
- "broken_straight_by_the_same_file": [
-  "tests/test_class_import.py::test_import_after_start"
+ "needs_only_the_file_itself": [
+  "tests/test_class_import.py::test_import_after_start",
+  "tests/test_datetimes.py::test_min_and_max"
  ],
  "trace_back_to_the_same_file": 15,
  "failed_here_with_variants": 41,

@@ -158,6 +158,8 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .terminal pre + .cmd { margin-top: 0.7rem; }
 .terminal .step-now::after { content: "…"; }
 .years { font: 800 min(6.7vw, 6.6rem)/0.95 var(--font-display); letter-spacing: -0.035em; margin: 1.1rem 0 0; white-space: nowrap; animation: arrive 500ms ease-out both; }
+.joke { position: relative; }
+.joke button { position: absolute; right: 0; top: -0.15rem; min-height: 38px; padding: 0 0.8rem; font-size: 0.92rem; }
 .years span { display: block; font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.01em; }
 /* After a run the question steps back, so that headline and answer stand in one view. */
 .title:has([data-ran]) :is(.lead, .ask) { display: none; }
@@ -388,6 +390,7 @@ blockquote + .meta { margin: -1.25rem 0 0; }
   .legend .wide { display: none; }
   .legend .narrow { display: inline; }
   .buttons button { flex: 1 1 40%; padding-inline: 0.6rem; }
+  .joke button { position: static; margin-top: 0.7rem; min-height: 44px; }
   .answer { display: flex; flex-direction: column; }
   .answer .terminal { order: 2; }
   .slip { padding: 1.2rem 1.1rem 0; }
@@ -420,6 +423,9 @@ blockquote + .meta { margin: -1.25rem 0 0; }
   .top { padding: 0 0.75rem; }
   .top nav { gap: 0 0.45rem; font-size: 0.8rem; }
   .buttons button { font-size: 0.95rem; }
+  .title h1 { font-size: 1.72rem; }
+  .title .lead { margin-bottom: 0.8rem; }
+  .guest.right { transform: translateX(-34px); animation: none; }
   .versions li { padding-inline: 0.6rem; }
   .versions b { font-size: 1rem; }
 }

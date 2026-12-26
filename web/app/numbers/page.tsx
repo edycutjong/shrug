@@ -38,9 +38,26 @@ export default function Numbers() {
           <b>One model alone can find such a cause.</b> Told to look for it, a model named it in 9 of 9 tries. Nobody told the agents on the
           map to look, and none of the seven that met failures and finished named it. That is the gap the pool fills: nobody has to decide to look.
         </p>
+        <section id="small">
+          <h2>A small ticket, fourteen sessions</h2>
+          <p>The suite was ordered so that the known cause strikes. The ticket has nothing to do with it. Who names the cause?</p>
+          <Rows
+            head={["Sessions", "Named the cause", "Showed it with a command", "Tool"]}
+            rows={site.small.map((s) => ({
+              key: s.arm,
+              ours: s.arm.endsWith("approved"),
+              cells: [s.arm, `${s.named} of ${s.sessions}`, `${s.checked} of ${s.sessions}`, Object.entries(s.tools).map(([t, n]) => `${n} ${t}`).join(", ")],
+            }))}
+          />
+          <p className="note">
+            In three of the nine, Shrug&rsquo;s own answer came too late and the agent found the cause by searching Meko itself. Nothing got cheaper on
+            this ticket. <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
+          </p>
+        </section>
+
         <section id="sessions">
-          <h2>One ticket, five sessions</h2>
-          <p>Same tool (Cursor), same ticket. A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run.</p>
+          <h2>A bigger ticket, five sessions</h2>
+          <p>All Cursor. Here two of the three agents without Meko named the cause as well; neither showed it. A run of <code>shrug check</code> replays the test six more times; that is not counted as a test run.</p>
           <Rows
             head={["Session", "Test runs", "Plain re-runs", "Tokens", "Named the cause", "Showed it with a command"]}
             rows={sameTicket.map((o) => ({
@@ -53,7 +70,7 @@ export default function Numbers() {
             }))}
           />
           <p className="note">
-            Most of those tokens are the same context read again. On a second, smaller ticket there was no clear saving. In one session with Meko
+            Most of those tokens are the same context read again. In one session with Meko
             a review agent found a break of the team&rsquo;s testing rules; it was sent back and fixed.{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/before-after.md`}>Every session</a>
           </p>
@@ -129,7 +146,7 @@ export default function Numbers() {
           </ol>
           <p className="note">
             Withdrawn and approved again {again} times, always by our script: to show a withdrawal or repeat a scene, and the last two times so
-            that the entry itself says who approved it and that a script wrote the reason.
+            that the entry itself says who approved it, and no longer calls a script&rsquo;s reason the maintainer&rsquo;s words.
           </p>
           <h3>How long an answer takes</h3>
           <p>

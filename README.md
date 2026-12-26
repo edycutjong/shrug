@@ -43,9 +43,9 @@ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py
 
 ## 📸 See it in Action
 
-<img src="docs/broll.gif" width="830" alt="A 20-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py, proven on one test: 20 of 20 fail with it, 0 without. A pointer presses Run it alone: passed. It presses Run it after the other: failed, and the page says, two tests took 42 years. Under it: now you are the next agent, somebody knows why, and the known cause as Meko returned it. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; an approval is stamped &quot;simulated&quot;; the next agent is told the cause.">
+<img src="docs/broll.gif" width="830" alt="A 22-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py, proven on one test: 20 of 20 fail with it, 0 without. A pointer presses one button, Make two tests take 42 years. The test passes alone, then fails after one other test, and the page says, two tests took 42 years. Under it: now you are the next agent, somebody knows why, and the known cause as Meko returned it. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; an approval is stamped &quot;simulated&quot;; the next agent is told the cause. Last, one decision, record 6fce6f87, on its way from Claude Code to the maintainer to Cursor.">
 
-The film shows the live page with two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
+The film shows the live page: one press, two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
 
 ## 💡 The Problem & Solution
 
@@ -53,7 +53,7 @@ The film shows the live page with two real test runs. The failed test leaves the
 
 We gave 12 agents (Claude Code and Cursor) small tickets on `freezegun`, ran their tests in shuffled order (in its own order the suite passes), and only recorded them. Nine met a failure, and seven of those finished their ticket on their own. **None of the seven named the cause.** In their final reports five said "flaky" or "not mine", which was true and helped nobody after them. Two ran the tests again until they passed ([the sessions](evidence/p1b/README.md)).
 
-We ordered the tests, we didn't make the failures up. [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list of flaky tests, names 15 tests of `freezegun`, at an earlier version, that another test can break. All 15 failed in our runs too, and all 15 trace back to this one file ([the comparison](evidence/p4b/idoft.json)). The list says which tests, not why.
+We ordered the tests, we didn't make the failures up. [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list of flaky tests, names 15 tests of `freezegun`, at an earlier version, that another test can break. All 15 failed in our runs too, and all 15 trace back to this one file: each fails 5 of 5 times after it, 0 of 5 without it ([the comparison](evidence/p4b/README.md)). The list says which tests, not why.
 
 ### The Solution
 
@@ -74,6 +74,7 @@ Same wrapper, same rule text, same ticket in both columns ([every session](evide
 |---|---|---|
 | Sessions on a small ticket that named the known cause and checked it | **9 of 9** (7 Cursor, 2 Claude Code) | 0 of 5 (3 without Meko, 2 with Meko and the cause withdrawn) |
 | The next ticket follows a decision made in the other tool | **2 of 2** rounds | 0 of 3 sessions |
+| Sessions on the bigger ticket that named the cause | **2 of 2**, both checked it | 2 of 3, none checked it |
 | Test runs on the bigger ticket | **1 and 2** | 15, 16 and 17 |
 | Tokens in all on the bigger ticket | 0.23 to 0.25 million | 0.94 to 1.38 million |
 
@@ -296,7 +297,7 @@ bash scripts/ci_local.sh
 cd web && pnpm install && pnpm build && pnpm e2e
 ```
 
-228 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p4b/ci_local.log`](evidence/p4b/ci_local.log), with the database tests in [`evidence/p4b/yugabyte.log`](evidence/p4b/yugabyte.log). Shuffling our own suite found real defects in Shrug, [listed with their fixes](evidence/p3/README.md#what-the-shuffled-runs-found).
+228 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p4b/suite.log`](evidence/p4b/suite.log). The database tests last ran in [`evidence/p3/yugabyte.log`](evidence/p3/yugabyte.log); that code hasn't changed since. Shuffling our own suite found real defects in Shrug, [listed with their fixes](evidence/p3/README.md#what-the-shuffled-runs-found).
 
 ## 📁 Project Structure
 

@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "evidence" / "p4b"
 P1B = ROOT / "evidence" / "p1b"
-CHAINS = ROOT / "evidence" / "spike" / "chains-freezegun.log"
+CHAINS = [ROOT / "evidence" / "spike" / "chains-freezegun.log", OUT / "logs" / "chains-two.log"]
 
 # The rows of the IDoFT list (https://github.com/TestingResearchIllinois/idoft, py-data.csv) for
 # https://github.com/spulec/freezegun with the category OD-Vic: a test that another test can break.
@@ -51,18 +51,17 @@ def listed() -> dict:
     case = {plain(t) for t, needs in pattern.items() if needs == [first]} | {plain(first)}
     pile = json.loads((ROOT / "web" / "data" / "pile.json").read_text("utf-8"))["runs"]
     failed = {t for r in pile for t in r["fails"]}
-    # "test | with 5/5 | without 0/5 | what ran": the guilty file and this one test, nothing in between
-    chains = [x.split(" | ") for x in CHAINS.read_text("utf-8").splitlines() if " | with " in x]
-    straight = {
-        t for t, w, wo, ran in chains
-        if (w, wo) == ("with 5/5", "without 0/5") and ran.split() == ["tests/test_utils.py", t]
-    }  # fmt: skip
+    # "test | with 5/5 | without 0/5 | what ran": the same runs with the guilty file and without it
+    chains = [
+        x.split(" | ") for log in CHAINS for x in log.read_text("utf-8").splitlines() if " | with " in x
+    ]
+    paired = {t: ran.split() for t, w, wo, ran in chains if (w, wo) == ("with 5/5", "without 0/5")}
     return {
         "listed": len(IDOFT),
         "failed_in_our_runs": sum(t in failed for t in IDOFT),
         "explained_by_case_1": sum(plain(t) in case for t in IDOFT),
-        "broken_straight_by_the_same_file": [t for t in IDOFT if plain(t) not in case and t in straight],
-        "trace_back_to_the_same_file": sum(plain(t) in case or t in straight for t in IDOFT),
+        "needs_only_the_file_itself": [t for t in IDOFT if paired.get(t) == ["tests/test_utils.py", t]],
+        "trace_back_to_the_same_file": sum(t in paired for t in IDOFT),
         "failed_here_with_variants": len(failed),
         "failed_here_variants_counted_once": len({plain(t) for t in failed}),
     }
