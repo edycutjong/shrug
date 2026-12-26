@@ -18,6 +18,7 @@ for (const path of ["/", "/case/1", "/architecture.html"]) {
     const answer = await page.goto(path);
     expect(answer?.status()).toBe(200);
     await expect(page.locator("h1").first()).toBeVisible();
+    await page.waitForLoadState("networkidle"); // hydration errors come after the first paint
     expect(errors).toEqual([]);
   });
 
@@ -54,6 +55,7 @@ test("the test passes alone and fails after one other test", async ({ page }) =>
   const after = await run("2 · Now run it after one other test", 1);
   await expect(after.locator(".where")).toContainText("Failed");
   await expect(after.locator("pre")).toContainText("1 failed");
+  await expect(after.locator("pre")).toContainText("FAILED tests/test_datetimes.py::test_min_and_max");
 });
 
 test("when Meko does not answer, the page says so and dates what it shows instead", async ({ page }) => {

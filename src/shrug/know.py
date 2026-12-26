@@ -23,7 +23,8 @@ MOST = 3  # cases of this project looked at for one search
 
 @dataclass(frozen=True)
 class Answer:
-    """`state`: known, looks like, new, away or full. `found_by`: which of the two searches found it."""
+    """`state`: known, looks like, new, unmatched, unread, away, slow or full.
+    `found_by`: which of the two searches found it."""
 
     state: str
     case: Case | None = None
@@ -151,6 +152,15 @@ def lines(a: Answer, pile: int | None = None, excuse: bool = False) -> list[str]
             f"shrug: Looks like case {a.case.number}, not confirmed: {a.case.title}",
             f"Run the check before you rely on it: shrug check {a.case.number} --test {t}",
         ]
+    if a.state == "unmatched":
+        return [
+            "shrug: No approved cause matched this log. A search can miss: this is not proof that it is new."
+        ]
+    if a.state == "unread":
+        return [
+            "shrug: An approved cause could not be read from Meko, so this failure may not be new. "
+            "You are on your own for this run."
+        ]
     if a.state == "full":
         return ["shrug: Meko's allowance for searches is used up, so you are on your own for this run."]
     if a.state == "slow":
@@ -183,4 +193,4 @@ def looks_like(link: Link, conversation: str, agent: str, log: str, project: str
             continue
         if c.state == "approved" and c.cells.proven and hit.score >= LOOKS_LIKE:
             return Answer("looks like", c, "<the failing test>")
-    return Answer("new")
+    return Answer("unmatched")  # one search, no run card, no list: not enough to say "new"

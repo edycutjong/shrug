@@ -351,6 +351,21 @@ def test_a_quick_miss_is_not_new_when_the_approved_list_fails(approved, fake):
     assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
 
 
+def test_an_approved_cause_that_cannot_be_opened_is_not_called_new(approved, fake):
+    fake(broken_artifact=True)
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"))
+    assert r.returncode == 1 and "could not be read" in r.stderr, r.stderr
+    assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
+
+
+def test_a_pasted_log_that_finds_nothing_is_not_called_new(approved, fake, tmp_path):
+    fake(missed=True)
+    log = tmp_path / "failure.log"
+    log.write_text("E   AssertionError: assert 1 == 2\n")
+    r = shrug(clone(approved), "ask", "--log", str(log))
+    assert "not proof that it is new" in r.stdout and "New." not in r.stdout, r.stdout + r.stderr
+
+
 def test_share_refuses_guesses_and_causes(leak, fake):
     fake(memories={"m1": "[shrug guess] about run x: tests/test_b.py", "m2": "Helpers return None."})
     assert shrug(leak, "share", "m1", "--yes").returncode == 4

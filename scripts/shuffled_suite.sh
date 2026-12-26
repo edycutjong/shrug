@@ -7,7 +7,8 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 unset MEKO_API_KEY SHRUG_DATAPACK                 # never send anything from here
 export SHRUG_MEKO_ENV="$PWD/.shrug/no-meko.env"   # a file that does not exist
-out=${3:-shuffled.tsv}
+out=${3:-.shrug/shuffled.tsv}
+mkdir -p "$(dirname "$out")"
 code=0
 log=$(mktemp)
 for seed in $(seq "$1" "$2"); do
