@@ -4,8 +4,9 @@ export const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t
 const f1=v=>(+v).toFixed(1);
 // ---- figure, about 30 units tall. aim = [x,y] in page units, or null for a shrug.
 // Pointing: elbow bent, low and clear of the body, forearm on the line to the pump, the other arm hangs. A straight raised arm reads as a salute, a stepped tip as a gun: never draw either.
+// o.turn: the same pointing figure, built from parts that CSS swings out of the shrug (.swing in globals.css). At rest it is the same picture.
 export function figure(x,y,s,aim,o={}){
-  const r=o.r||(()=>.5), col=aim==null?'var(--before,#65726C)':'var(--ink,#17221E)', halo=o.halo||'var(--block,#D3DDD3)';
+  const r=o.r||(()=>.5), col=aim==null?'var(--before,#65726C)':o.turn?'currentColor':'var(--ink,#17221E)', halo=o.halo||'var(--block,#D3DDD3)';
   const k=s*(1+(r()-.5)*.14), head=o.filled?col:halo, flip=r()<.5?-1:1;
   const open=`<g transform="translate(${f1(x)},${f1(y)}) scale(${k.toFixed(3)})" fill="none" stroke="${col}" stroke-linecap="round" stroke-linejoin="round">`;
   const body=t=>`<path d="M-4.4,${t} Q0,${t-1.9} 4.4,${t} L3.7,5 L3.5,13.6 L.9,13.6 L0,7 L-.9,13.6 L-3.5,13.6 L-3.7,5Z" fill="${col}" stroke-width=".8"/>`;
@@ -18,6 +19,18 @@ export function figure(x,y,s,aim,o={}){
   const v=r(), ex=side*(9.3+v*1.1), ey=0.9+r()*1.3, dx=(aim[0]-x)/k-ex, dy=(aim[1]-y)/k-ey, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, n=(12.6+r()*1.4)*(1-.16*uy*uy);
   const P=(d,w)=>`${f1(ex+ux*d-uy*w)},${f1(ey+uy*d+ux*w)}`;
   const other=`M${-side*4},-3 L${-side*(5.6+v*1.6)},${f1(2.6+v)} L${-side*(5.2+v)},${f1(7.4+v)}`;
+  if(o.turn){
+    // Shrugging: the upper arm goes along (3.8,6.8), the forearm along (4.8,-3.6), each on its own side. --a is the way back to there.
+    const D=(a,b)=>Math.atan2(b,a)*180/Math.PI, near=d=>((d%360)+540)%360-180, swing=(px,py,a,inner)=>`<g transform="translate(${f1(px)},${f1(py)})"><g class="swing" style="--a:${a.toFixed(0)}deg">${inner}</g></g>`;
+    const up=near(D(side*3.8,6.8)-D(ex-sx,ey-sy)), fore=near(D(side*4.8,-3.6)-D(ux,uy)-up);
+    const hx=-side*(5.6+v*1.6), hy=2.6+v, lx=-side*(5.2+v)-hx, len=Math.hypot(lx,4.8), hang=near(D(-side*4.8,-3.6)-D(lx,4.8));
+    const Q=(d,w)=>`${f1(ux*d-uy*w)},${f1(uy*d+ux*w)}`;
+    return open+`<g transform="rotate(${f1(side*(2+4*Math.abs(ux)))} 0 13)">`+body(-4.2)+`<path d="M${-side*4},-3 L${f1(hx)},${f1(hy)}" stroke-width="2.6"/>`+
+      swing(hx,hy,hang,`<path class="hang" d="M0,0 L${f1(lx*10.3/len)},${f1(4.8*10.3/len)}" stroke-width="2.6" stroke-dasharray="${f1(len)} 99"/>`)+
+      `<circle cx="${f1(ux*1)}" cy="${f1(-11.3+uy*.5)}" r="4.1" fill="${head}" stroke-width="2.2"/></g>`+
+      swing(sx,sy,up,`<path d="M0,0 L${f1(ex-sx)},${f1(ey-sy)}" stroke-width="3.1"/>`+
+        swing(ex-sx,ey-sy,fore,`<path d="M${Q(0,1.55)} L${Q(n,.95)} A.95,.95 0 0 0 ${Q(n,-.95)} L${Q(0,-1.55)} A1.55,1.55 0 0 0 ${Q(0,1.55)}Z" fill="${col}" stroke-width=".4"/>`))+`</g>`;
+  }
   return open+`<g transform="rotate(${f1(side*(2+4*Math.abs(ux)))} 0 13)">`+body(-4.2)+`<path d="${other}" stroke-width="2.6"/><circle cx="${f1(ux*1)}" cy="${f1(-11.3+uy*.5)}" r="4.1" fill="${head}" stroke-width="2.2"/></g>`+
     `<path d="M${sx},${sy} L${f1(ex)},${f1(ey)}" stroke-width="3.1"/>`+
     `<path d="M${P(0,1.55)} L${P(n,.95)} A.95,.95 0 0 0 ${P(n,-.95)} L${P(0,-1.55)} A1.55,1.55 0 0 0 ${P(0,1.55)}Z" fill="${col}" stroke-width=".4"/></g>`;

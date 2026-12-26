@@ -10,6 +10,8 @@ type Sort = "cause" | "name";
 type Box = { x: number; y: number; w: number; h: number };
 
 const RUNS = pile.runs.length;
+/** The first run at which the pile names a suspect. */
+const NAMED = pile.sizes.findIndex((s) => s.suspects.length > 0) + 1;
 const SCALE = 0.68;
 const SHORT = (test: string) => test.replace(/^tests\//, "");
 const FULL: Box = { x: 0, y: 0, w: map.w, h: map.h };
@@ -62,25 +64,26 @@ export function CaseMap() {
   const ready = useSyncExternalStore(never, () => true, () => false);
   const narrow = useSyncExternalStore(onResize, () => window.matchMedia(SMALL).matches, () => false);
   const [turns, setTurns] = useState(false);
-  const playing = useRef<ReturnType<typeof setInterval> | null>(null);
+  const playing = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stop = useCallback(() => {
-    if (playing.current) clearInterval(playing.current);
+    if (playing.current) clearTimeout(playing.current);
     playing.current = null;
   }, []);
 
-  // The runs drop in once, in the order in which they were made.
+  // The runs drop in once, in the order in which they were made. The replay slows down where it matters:
+  // the shrugs gather one run at a time, the hands turn at the run that names a suspect, then the rest pour in.
   const play = useCallback(() => {
     stop();
     setTurns(true);
     setPicked(null);
-    let at = 1;
-    setN(at);
-    playing.current = setInterval(() => {
-      at += 1;
+    const step = (at: number) => {
       setN(at);
-      if (at >= RUNS) stop();
-    }, 40);
+      if (at >= RUNS) return stop();
+      const [wait, next] = at < NAMED - 1 ? [110, at + 1] : at === NAMED - 1 ? [350, NAMED] : at === NAMED ? [1300, at + 2] : [40, at + 2];
+      playing.current = setTimeout(() => step(Math.min(next, RUNS)), wait);
+    };
+    step(1);
   }, [stop]);
 
   useEffect(() => {
@@ -105,18 +108,20 @@ export function CaseMap() {
       const run = pile.runs[f.r]!;
       const aim = aimFor(f.t, f.r, n, sort);
       const said = run.source === "said" && !run.aside;
-      let svg = figure(f.x, f.y, SCALE, aim, { r: rnd(i + 11), filled: said }) as string;
+      const turn = turns && aim !== null;
+      let svg = figure(f.x, f.y, SCALE, aim, { r: rnd(i + 11), filled: said, turn }) as string;
       // an open head with a dash: the agent said nothing
       if (run.source !== "said") svg += `<path d="M${f.x - 2},${f.y - 10.4 * SCALE}h4" stroke="var(--ink)" stroke-width="1.1"/>`;
       const delay = aim ? Math.min(600, Math.hypot(f.x - map.pump.x, f.y - map.pump.y) * 1.4) : 0;
       return (
-        <g
-          key={`${i}-${aim ? 1 : 0}-${sort}`}
-          className={turns && aim ? "fig turn" : "fig"}
-          style={turns && aim ? { animationDelay: `${Math.round(delay)}ms` } : undefined}
-          data-i={i}
-          dangerouslySetInnerHTML={{ __html: svg }}
-        />
+        <g key={i} className={turns ? "fig arrive" : "fig"} data-i={i}>
+          <g
+            key={`${aim ? 1 : 0}-${sort}`}
+            className={turn ? "turn" : undefined}
+            style={turn ? ({ "--d": `${Math.round(delay)}ms` } as React.CSSProperties) : undefined}
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />
+        </g>
       );
     }),
     [n, sort, turns, inside],
@@ -152,9 +157,12 @@ export function CaseMap() {
             </g>
           ) : null}
           {sort === "cause" && proven ? (
-            <g className="pumped" dangerouslySetInnerHTML={{
-              __html: pump(map.pump.x, map.pump.y, 0.78) + plate(map.pump.x, map.pump.y + 6, "tests/test_utils.py", 14),
-            }} />
+            <g>
+              <circle className="ring" cx={map.pump.x} cy={map.pump.y - 34} r="40" />
+              <g className="pumped" dangerouslySetInnerHTML={{
+                __html: pump(map.pump.x, map.pump.y, 0.78) + plate(map.pump.x, map.pump.y + 6, "tests/test_utils.py", 14),
+              }} />
+            </g>
           ) : null}
         </svg>
         {run && chosen ? (

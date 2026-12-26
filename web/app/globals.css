@@ -70,9 +70,19 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .casemap svg text.street { font: 800 14px var(--font-display); letter-spacing: 0.14em; fill: var(--muted); }
 .plate-q { font: 800 22px var(--font-display); fill: var(--ink); }
 .fig { cursor: pointer; }
-.fig.turn { animation: turn 420ms ease-out both; }
-.pumped { animation: turn 500ms ease-out both; }
-@keyframes turn { from { opacity: 0.15; } to { opacity: 1; } }
+/* The hands. A figure arrives shrugging; when the pile names a suspect its arm swings round and points, nearest first (--d). */
+.fig.arrive { animation: arrive 180ms ease-out both; }
+.turn { color: var(--ink); animation: inked 520ms ease-out var(--d, 0ms) both; }
+.swing { transform-origin: 0 0; animation: swing 520ms cubic-bezier(0.3, 0.7, 0.3, 1) var(--d, 0ms) both; }
+.hang { animation: hang 520ms ease-out var(--d, 0ms) both; }
+.pumped { animation: land 380ms cubic-bezier(0.5, 0, 0.8, 0.6) both; }
+.ring { transform-box: fill-box; transform-origin: center; fill: none; stroke: var(--after); stroke-width: 3; opacity: 0; animation: ring 700ms ease-out 360ms; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes inked { from { color: var(--before); } }
+@keyframes swing { from { transform: rotate(var(--a)); } }
+@keyframes hang { from { stroke-dasharray: 10.3 99; } }
+@keyframes land { from { opacity: 0; transform: translateY(-70px); } 40% { opacity: 1; } }
+@keyframes ring { from { opacity: 0.9; transform: none; } to { opacity: 0; stroke-width: 1; transform: scale(2.6); } }
 .shrugcard { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; background: var(--card); border: 2px solid var(--ink); padding: 0.75rem 3.25rem 0.75rem 1rem; }
 .shrugcard .quote { margin: 0 0 0.35rem; font-weight: 600; }
 .shrugcard .meta { margin: 0; }
@@ -198,7 +208,7 @@ blockquote { margin-bottom: 2rem; margin-left: 0; margin-right: 0; margin-top: 0
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, .fig.turn, .pumped { animation: none !important; transition: none !important; }
+  * { animation: none !important; transition: none !important; }
 }
 @media print {
   .controls, .top, .cta, #run { display: none; }
