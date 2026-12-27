@@ -9,6 +9,7 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-shrug.edycu.dev-e5484d?style=for-the-badge)](https://shrug.edycu.dev)
+  [![Demo video](https://img.shields.io/badge/🎬_Film-3_min_18_s-ef4444?style=for-the-badge)](https://youtu.be/8TF_tLNEyVo)
   [![For judges](https://img.shields.io/badge/⚖️_For-judges-f59e0b?style=for-the-badge)](https://shrug.edycu.dev/judge)
   [![How it fits together](https://img.shields.io/badge/🗺️_How_it-fits_together-0891b2?style=for-the-badge)](https://shrug.edycu.dev/architecture.html)
   [![Built for ContextCon](https://img.shields.io/badge/🏆_ContextCon-Theme_01-8b5cf6?style=for-the-badge)](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/)

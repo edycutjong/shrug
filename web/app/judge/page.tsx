@@ -48,7 +48,7 @@ export default function Judge() {
     {
       name: "Presentation",
       weight: "10%",
-      see: <><a href="/deck.html">Twelve slides</a>, with the story in order.</>,
+      see: <><a href="https://youtu.be/8TF_tLNEyVo">The film</a>, 3 minutes 18, and <a href="/deck.html">twelve slides</a>.</>,
       proof: <a href={`${REPO}#readme`}>The README</a>,
     },
   ];

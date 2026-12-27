@@ -268,7 +268,7 @@ shrug run -- pytest tests`}</pre>
         </p>
         <p>
           Built for ContextCon: Remember Everything, theme 01, &ldquo;One Memory, Every Coding Agent&rdquo;. <Link href="/judge">For judges</Link> ·{" "}
-          <a href="/deck.html">Slides</a> · <a href={REPO}>Code and logs</a>, Apache-2.0. <a href="https://github.com/spulec/freezegun">freezegun</a> is Apache-2.0 too and ships here
+          <a href="https://youtu.be/8TF_tLNEyVo">Film</a> · <a href="/deck.html">Slides</a> · <a href={REPO}>Code and logs</a>, Apache-2.0. <a href="https://github.com/spulec/freezegun">freezegun</a> is Apache-2.0 too and ships here
           unmodified, with its licence.
         </p>
       </footer>
