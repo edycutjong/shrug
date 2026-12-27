@@ -1,5 +1,6 @@
 """The engine against piles whose cause we made up ourselves (docs/method.md, "The pool")."""
 
+import math
 import random
 from pathlib import Path
 
@@ -23,6 +24,22 @@ def test_fisher_against_known_values():
     assert fisher(3, 0, 0, 3) == pytest.approx(1 / 20)
     assert fisher(1, 9, 11, 3) == pytest.approx(0.99996634, abs=1e-7)
     assert fisher(0, 5, 5, 0) == 1.0
+
+
+def test_fisher_is_right_for_every_table_of_up_to_40_runs():
+    """All 135,750 ways to split 1 to 40 runs into failed and passed with and without X, in whole numbers."""
+    tables = 0
+    for n in range(1, 41):
+        for row in range(n + 1):
+            for col in range(n + 1):
+                ways, tail = math.comb(n, col), 0
+                for a in range(min(row, col), max(0, row + col - n) - 1, -1):
+                    tail += math.comb(row, a) * math.comb(n - row, col - a)
+                    assert fisher(a, row - a, col - a, n - row - col + a) == pytest.approx(
+                        tail / ways, rel=1e-9
+                    )
+                    tables += 1
+    assert tables == 135_750
 
 
 def test_one_culprit_many_victims():
