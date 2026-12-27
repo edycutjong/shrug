@@ -53,7 +53,7 @@ The film shows the live page: one press, two real test runs. The failed test lea
 
 We gave 12 agents (Claude Code and Cursor) small tickets on `freezegun`, ran their tests in shuffled order (in its own order the suite passes), and only recorded them. Nine met a failure, and seven of those finished their ticket on their own. **None of the seven named the cause.** In their final reports five said "flaky" or "not mine", which was true and helped nobody after them. Two ran the tests again until they passed ([the sessions](evidence/p1b/README.md)).
 
-We ordered the tests, we didn't make the failures up. [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list of flaky tests, names 15 tests of `freezegun`, at an earlier version, that another test can break. All 15 failed in our runs too, and all 15 trace back to this one file: each fails 5 of 5 times after it, 0 of 5 without it ([the comparison](evidence/p4b/README.md)). The list says which tests, not why.
+We shuffled the tests, we didn't make the failures up. [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list of flaky tests, names 15 tests of `freezegun`, at an earlier version, that another test can break. All 15 failed in our runs too, and all 15 trace back to this one file: each fails 5 of 5 times after it, 0 of 5 without it ([the comparison](evidence/p4b/README.md)). The list says which tests, not why.
 
 ### The Solution
 
@@ -76,7 +76,7 @@ Same wrapper, same rule text, same ticket in both columns ([every session](evide
 | The next ticket follows a decision made in the other tool | **2 of 2** rounds | 0 of 3 sessions |
 | Sessions on the bigger ticket that named the cause | **2 of 2**, both checked it | 2 of 3, none checked it |
 | Test runs on the bigger ticket | **1 and 2** | 15, 16 and 17 |
-| Tokens in all on the bigger ticket | 0.23 to 0.25 million | 0.94 to 1.38 million |
+| Tokens in all on the bigger ticket, before review | 0.23 to 0.25 million (0.44 to 0.50 counting the fix after review) | 0.94 to 1.38 million |
 
 **What the next agent is told**, under pytest's own output, in [a real Cursor session](evidence/p1b/sessions/kc2-on.answers.jsonl) (lines wrapped here):
 
