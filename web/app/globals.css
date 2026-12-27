@@ -288,6 +288,11 @@ footer p { max-width: 76rem; margin: 0 auto 0.6rem; }
 .numbers > section, .case > section { padding-top: 3.5rem; }
 .numbers > section > p, .numbers > section > ul, .numbers > .lead, .numbers .note { max-width: 46rem; }
 .numbers h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.judge .path { padding-left: 1.4rem; max-width: 46rem; }
+.judge .path li { padding-left: 0.4rem; margin-bottom: 1.4rem; }
+.judge .path li::marker { font-weight: 700; }
+.judge .path h3 { margin: 0 0 0.25rem; }
+.judge .path p { margin: 0; }
 .numbers .pair { gap: 1.25rem; }
 .numbers .pair article { background: var(--card); border: 1px solid var(--rule); padding: 1.25rem; min-width: 0; }
 .four td, .four th { font-family: var(--font-data); font-size: 0.85rem; }

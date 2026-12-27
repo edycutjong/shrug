@@ -267,8 +267,8 @@ shrug run -- pytest tests`}</pre>
           The map is drawn after John Snow&rsquo;s of 1854: one mark for each death, at its own door, gathered round one water pump.
         </p>
         <p>
-          Built for ContextCon: Remember Everything, theme 01, &ldquo;One Memory, Every Coding Agent&rdquo;. <a href="/deck.html">Slides</a> ·{" "}
-          <a href={REPO}>Code and logs</a>, Apache-2.0. <a href="https://github.com/spulec/freezegun">freezegun</a> is Apache-2.0 too and ships here
+          Built for ContextCon: Remember Everything, theme 01, &ldquo;One Memory, Every Coding Agent&rdquo;. <Link href="/judge">For judges</Link> ·{" "}
+          <a href="/deck.html">Slides</a> · <a href={REPO}>Code and logs</a>, Apache-2.0. <a href="https://github.com/spulec/freezegun">freezegun</a> is Apache-2.0 too and ships here
           unmodified, with its licence.
         </p>
       </footer>

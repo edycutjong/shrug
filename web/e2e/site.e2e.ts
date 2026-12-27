@@ -14,7 +14,7 @@ function errorsOf(page: Page): string[] {
   return errors;
 }
 
-for (const path of ["/", "/numbers", "/case/1", "/architecture.html", "/deck.html"]) {
+for (const path of ["/", "/judge", "/numbers", "/case/1", "/architecture.html", "/deck.html"]) {
   test(`${path} opens with a heading and no errors`, async ({ page }) => {
     const errors = errorsOf(page);
     const answer = await page.goto(path);
@@ -78,6 +78,21 @@ for (const [name, status, words] of [
     expect(asked, "one plain read, with nothing about the run in it").toEqual(["GET"]);
   });
 }
+
+test("a judge with no account gets the claim, five weights, and links that lead somewhere", async ({ page, request }) => {
+  await page.goto("/judge");
+  expect(await page.context().cookies()).toEqual([]);
+  await expect(page.locator("main .lead")).toContainText("Shrug proves the cause once, and the next agent knows.");
+  await expect(page.locator("#criteria tbody tr td:nth-child(2)")).toHaveText(["30%", "25%", "20%", "15%", "10%"]);
+  const links = await page.locator("main a[href^='/']").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+  for (const link of new Set(links)) {
+    const [path, id] = link.split("#");
+    const html = await (await request.get(path!)).text();
+    if (id) expect(html, link).toContain(`id="${id}"`);
+  }
+  await page.getByRole("link", { name: "Make two tests take 42 years" }).click();
+  await expect(page.getByRole("button", { name: "Make two tests take 42 years" })).toBeInViewport();
+});
 
 test("one decision can be followed from tool to tool by its number", async ({ page }) => {
   await page.goto("/");
