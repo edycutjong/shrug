@@ -1,0 +1,45 @@
+name: Release
+# Push a tag such as v0.1.0. It becomes a release only if the tag is the version in pyproject.toml, CHANGELOG.md has a
+# section for it, and CI passed on that very commit.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      attestations: write
+      contents: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: The tag is the version of the package
+        run: test "$TAG" = "v$(uv version --short)"
+      - name: CI passed on this commit
+        run: |
+          passed=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq length)
+          test "$passed" = 1
+      - name: Notes from the changelog
+        run: |
+          awk -v v="## $TAG " 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' CHANGELOG.md > /tmp/notes.md
+          grep -q '[^[:space:]]' /tmp/notes.md
+      - run: uv build
+      - run: cd dist && sha256sum -- *.whl *.tar.gz > SHA256SUMS
+      # Anyone can check where a file was built: gh attestation verify <file> --repo edycutjong/shrug
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+      - run: gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/SHA256SUMS --title "Shrug $TAG" --notes-file /tmp/notes.md --verify-tag

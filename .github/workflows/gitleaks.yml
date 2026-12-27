@@ -1,8 +1,7 @@
 name: Secret scan
+# Stage 2 of ci.yml calls this. It can also be started by hand.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read

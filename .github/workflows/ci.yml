@@ -1,4 +1,7 @@
 name: CI
+# Six stages. 1 and 2 run side by side; each later stage waits for the ones it needs.
+#   1 Quality ─┬─> 3 Build ─┬─> 4 End to end ──┬─> 6 Deploy (main only, and only when the site changed)
+#   2 Security ┘            └─> 5 Performance ─┘
 on:
   push:
     branches: [main]
@@ -8,13 +11,14 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
-# While the repository is private every job is skipped (private minutes are a shared, paid quota).
+  # A newer push to a pull request replaces the older run. On main a run is left alone: it may be deploying.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+# In a private copy every job is skipped (private minutes are a shared, paid quota).
 # scripts/ci_local.sh runs lint, types, tests and the web build in containers.
 jobs:
   # The suite runs in a shuffled file order, under Shrug itself. The seed is in the log, so a failure can be replayed.
   python:
-    name: Python ${{ matrix.python }}, shuffled, under Shrug
+    name: 1 · Quality · Python ${{ matrix.python }}, shuffled, under Shrug
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -33,10 +37,154 @@ jobs:
       - run: uv run mypy
       - run: uv run scripts/shuffled_suite.sh ${{ github.run_number }} ${{ github.run_number }}
 
-  # The tests that need a database are skipped above; here they run on YugabyteDB.
-  database:
-    name: Run table on YugabyteDB
+  web:
+    name: 1 · Quality · Web page
     if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  secrets:
+    name: 2 · Security · Secrets, whole history
+    uses: ./.github/workflows/gitleaks.yml
+
+  # CodeQL is part of this stage too. It has its own file, codeql.yml, because it also runs every Monday.
+  audit:
+    name: 2 · Security · Dependency audit
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Python packages in the lock file
+        run: |
+          uv export --locked --all-extras --no-hashes --no-emit-project > /tmp/requirements.txt
+          # Twice: pins that apply only to the oldest Python we support are skipped under a newer one.
+          uvx pip-audit@2.10.1 --no-deps --disable-pip -r /tmp/requirements.txt
+          uvx --python 3.10 pip-audit@2.10.1 --no-deps --disable-pip -r /tmp/requirements.txt
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - name: Packages of the web page
+        run: cd web && pnpm audit --audit-level=high
+
+  build:
+    name: 3 · Build · Package and site
+    needs: [python, web, secrets, audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      site: ${{ steps.changed.outputs.site }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to see what this push changed
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: |
+            web/.next
+            !web/.next/cache
+          include-hidden-files: true
+          retention-days: 3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Build the Python package and start it in an empty environment
+        working-directory: .
+        run: |
+          uv build
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean dist/*.whl
+          /tmp/clean/bin/shrug --help
+      - name: Has the site changed since the last good deployment?
+        id: changed
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/deployments"
+          last=
+          for d in $(gh api "$api?environment=production&per_page=10" --jq '.[] | "\(.id):\(.sha)"'); do
+            state=$(gh api "$api/${d%%:*}/statuses?per_page=1" --jq '.[0].state')
+            case "$state" in success|inactive) last=${d#*:}; break;; esac
+          done
+          # Started by hand, or never deployed from here: deploy.
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git cat-file -e "$last^{commit}" 2>/dev/null; then site=true
+          elif git diff --quiet "$last" HEAD -- web; then site=false
+          else site=true; fi
+          echo "site=$site (last deployed: ${last:-never})"
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+
+  browser:
+    name: 4 · End to end · The page in a real browser
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: web/.next
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-test-traces
+          path: web/test-results/
+          retention-days: 7
+
+  # The tests that need a database are skipped in stage 1; here they run on YugabyteDB.
+  database:
+    name: 4 · End to end · Run table on YugabyteDB
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -60,29 +208,9 @@ jobs:
         env:
           SHRUG_TEST_DB: postgresql://yugabyte@127.0.0.1:5433/shrug_test
 
-  audit:
-    name: Dependency audit
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Python packages in the lock file
-        run: |
-          uv export --locked --all-extras --no-hashes --no-emit-project > /tmp/requirements.txt
-          # Twice: pins that apply only to the oldest Python we support are skipped under a newer one.
-          uvx pip-audit@2.10.1 --no-deps --disable-pip -r /tmp/requirements.txt
-          uvx --python 3.10 pip-audit@2.10.1 --no-deps --disable-pip -r /tmp/requirements.txt
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          package_json_file: web/package.json
-      - name: Packages of the web page
-        run: cd web && pnpm audit --audit-level=high
-
-  web:
-    name: Web page
-    if: ${{ !github.event.repository.private }}
+  performance:
+    name: 5 · Performance · Lighthouse, as a phone
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -99,15 +227,63 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: browser-test-traces
-          path: web/test-results/
-          retention-days: 7
+          name: site
+          path: web/.next
+      # The scoped package: plain "lhci" on npm is somebody else's.
+      - run: pnpm dlx @lhci/cli@0.18.0 autorun
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lighthouse
+          path: web/lighthouse/
+          retention-days: 14
+
+  deploy:
+    name: 6 · Deploy · shrug.edycu.dev
+    needs: [build, browser, database, performance]
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.site == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://shrug.edycu.dev
+    defaults:
+      run:
+        working-directory: web
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL: pnpm dlx vercel@69.10.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: What is live now
+        id: live
+        run: |
+          url=$(curl -sSf -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v13/deployments/shrug.edycu.dev?teamId=$VERCEL_ORG_ID" | jq -er .url)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      # Vercel builds it, not this job: the Meko key is write-only there and never leaves it.
+      - name: Deploy
+        id: deploy
+        run: $VERCEL deploy --prod --yes --token="$VERCEL_TOKEN"
+      - name: The same browser tests, on the live site
+        run: pnpm e2e
+        env:
+          E2E_BASE_URL: https://shrug.edycu.dev
+      # After a rollback Vercel stops moving the domain by itself: fix the cause, then `vercel promote` the next deployment.
+      - name: Put the old version back
+        if: failure() && steps.deploy.outcome == 'success'
+        run: $VERCEL rollback "${{ steps.live.outputs.url }}" --yes --token="$VERCEL_TOKEN"
