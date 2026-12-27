@@ -9,10 +9,13 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-shrug.edycu.dev-e5484d?style=for-the-badge)](https://shrug.edycu.dev)
-  [![Demo video](https://img.shields.io/badge/🎬_Film-3_min_18_s-ef4444?style=for-the-badge)](https://youtu.be/8TF_tLNEyVo)
   [![For judges](https://img.shields.io/badge/⚖️_For-judges-f59e0b?style=for-the-badge)](https://shrug.edycu.dev/judge)
   [![How it fits together](https://img.shields.io/badge/🗺️_How_it-fits_together-0891b2?style=for-the-badge)](https://shrug.edycu.dev/architecture.html)
   [![Built for ContextCon](https://img.shields.io/badge/🏆_ContextCon-Theme_01-8b5cf6?style=for-the-badge)](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/)
+
+  [![Film on YouTube, 3 min 18 s](https://img.shields.io/badge/YouTube-the_film,_3:18-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/8TF_tLNEyVo)
+  [![Article on dev.to](https://img.shields.io/badge/dev.to-the_article-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/two-tests-took-42-years-seven-coding-agents-shrugged-hkj)
+  [![Post on X](https://img.shields.io/badge/X-the_post-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2137196367462506853)
 
   <br/>
 
