@@ -143,7 +143,7 @@ def tell(local: Local, early: Early, kept: Kept) -> None:
     if a.state == "known" and a.case is not None:
         why = (
             f"Asked: has anyone explained {a.test}? Found by {a.found_by}: case {a.case.number}, approved, "
-            f"proof {a.case.key}. Its pattern is on the card of run {kept.id[:12]}. So: check, don't re-run."
+            f"key {a.case.key}. Its pattern is on the card of run {kept.id[:12]}. So: check, don't re-run."
         )
         local.queue(memory.decision_entry(f"known cause for run {kept.id}", "\n".join(text), why))
     elif a.state == "new" and os.environ.get("SHRUG_ASK") != "0":
