@@ -45,7 +45,7 @@ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py
 
 <img src="docs/broll.gif" width="830" alt="A 22-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py, proven on one test: 20 of 20 fail with it, 0 without. A pointer presses one button, Make two tests take 42 years. The test passes alone, then fails after one other test, and the page says, two tests took 42 years. Under it: now you are the next agent, somebody knows why, and the known cause as Meko returned it. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; an approval is stamped &quot;simulated&quot;; the next agent is told the cause. Last, one decision, record 6fce6f87, on its way from Claude Code to the maintainer to Cursor.">
 
-The film shows the live page: one press, two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
+This 22-second film shows the live page: one press, two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md); the recordings behind the 3-minute demo film are in [`evidence/p6/`](evidence/p6/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
 
 ## 💡 The Problem & Solution
 
