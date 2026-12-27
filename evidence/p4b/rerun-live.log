@@ -1,0 +1,21 @@
+One press on https://shrug.edycu.dev, a fresh logged-out browser each time, 2026-12-26 (UTC).
+"both runs in" is from the press to the verdict, with loading Python twice. The Mac was busy with other jobs (load average about 30).
+
+chromium 161.0.8219.4
+ run 1 | one press, both runs in 10.9s | alone: 1 passed in 1.24s | after: 1 failed, 1 passed in 1326499195.37s (15352 days, 23:59:55) | then Meko Cloud answered
+ run 2 | one press, both runs in 8.5s | alone: 1 passed in 0.58s | after: 1 failed, 1 passed in 1326499197.57s (15352 days, 23:59:57) | then Meko Cloud answered
+ run 3 | one press, both runs in 10.3s | alone: 1 passed in 0.55s | after: 1 failed, 1 passed in 1326499196.85s (15352 days, 23:59:56) | then Meko Cloud answered
+ run 4 | one press, both runs in 9.4s | alone: 1 passed in 0.43s | after: 1 failed, 1 passed in 1326499195.55s (15352 days, 23:59:55) | then Meko Cloud answered
+ run 5 | one press, both runs in 9.3s | alone: 1 passed in 0.75s | after: 1 failed, 1 passed in 1326499197.38s (15352 days, 23:59:57) | then Meko Cloud answered
+firefox 162.0.1
+ run 1 | one press, both runs in 10.9s | alone: 1 passed in 0.91s | after: 1 failed, 1 passed in 1326499197.00s (15352 days, 23:59:56) | then Meko Cloud answered
+ run 2 | one press, both runs in 11.7s | alone: 1 passed in 0.94s | after: 1 failed, 1 passed in 1326499196.00s (15352 days, 23:59:55) | then Meko Cloud answered
+ run 3 | one press, both runs in 12.6s | alone: 1 passed in 1.05s | after: 1 failed, 1 passed in 1326499195.92s (15352 days, 23:59:55) | then Meko Cloud answered
+ run 4 | one press, both runs in 11.7s | alone: 1 passed in 1.72s | after: 1 failed, 1 passed in 1326499196.29s (15352 days, 23:59:56) | then Meko Cloud answered
+ run 5 | one press, both runs in 10.7s | alone: 1 passed in 0.68s | after: 1 failed, 1 passed in 1326499195.02s (15352 days, 23:59:55) | then Meko Cloud answered
+webkit 27.2
+ run 1 | one press, both runs in 9.1s | alone: 1 passed in 0.40s | after: 1 failed, 1 passed in 1326499197.26s (15352 days, 23:59:57) | then Meko Cloud answered
+ run 2 | one press, both runs in 8.4s | alone: 1 passed in 0.71s | after: 1 failed, 1 passed in 1326499197.18s (15352 days, 23:59:57) | then Meko Cloud answered
+ run 3 | one press, both runs in 8.6s | alone: 1 passed in 1.01s | after: 1 failed, 1 passed in 1326499196.54s (15352 days, 23:59:56) | then Meko Cloud answered
+ run 4 | one press, both runs in 7.2s | alone: 1 passed in 0.52s | after: 1 failed, 1 passed in 1326499197.74s (15352 days, 23:59:57) | then Meko Cloud answered
+ run 5 | one press, both runs in 9.2s | alone: 1 passed in 0.62s | after: 1 failed, 1 passed in 1326499197.19s (15352 days, 23:59:57) | then Meko Cloud answered

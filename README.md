@@ -163,6 +163,7 @@ Calls made by the `shrug` command line and its scripts, with time and ids, are i
 | Measured | Result |
 |---|---|
 | Python tests | 228: 220 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
+| One press on the live page | [15 of 15](evidence/p4b/rerun-live.log) in Chromium, Firefox and WebKit: the test passes alone, fails after one other test, then Meko Cloud says why |
 | Our own suite, shuffled, under Shrug | [50 of 50 runs pass](evidence/p3/shuffled.tsv); earlier rounds did not, and [two of the causes were defects in Shrug](evidence/p3/README.md#what-the-shuffled-runs-found) |
 | Proof of the cause, on one test | 20 of 20 failures with it, 0 of 20 without |
 | Five projects it had never seen, rule and list written down first | [one cause named, and proven](bench/RESULTS.md#on-projects-the-rule-had-never-seen): 20 of 20 with it, 0 of 20 without. Nothing named on the other four, no innocent test named |

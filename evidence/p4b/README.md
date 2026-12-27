@@ -8,6 +8,8 @@
 | `case-versions.json` | The twelve versions of case 1 in Meko's artifacts, with their hashes: proven once, approved six times, withdrawn five times. |
 | `meko-tools.json` | The tools Meko Cloud offers our key, from `tools/list`: 49, none for Postgres. |
 | `idoft.json` | [IDoFT](https://github.com/TestingResearchIllinois/idoft), a public research list, names 15 tests of `freezegun` (at an earlier version) that another test can break. All 15 failed in our runs too, and all 15 trace back to `tests/test_utils.py`: each fails in 5 of 5 runs after that file and in 0 of 5 without it ([13 of them](../spike/chains-freezegun.log), [the other two](logs/chains-two.log)). 13 fail only when `test_min_and_max` has failed in between. |
+| `rerun-live.log` | One press on the live page, five fresh browsers each in Chromium, Firefox and WebKit: the pass, the failure, and Meko's answer, 15 of 15. |
+| `suite.log` | Formatting, lint, types and the Python tests on 3.10, 3.12 and 3.14, 220 passed and 8 skipped each (the 8 need a database). Run on the Mac itself: the container run (`scripts/ci_local.sh`) was broken off at 31% on 3.10 because the disk was nearly full. The slowness is a busy machine. |
 | `answer-times.json` | How long Shrug took to answer after a failed run in the agents' sessions, and how often it gave up. |
 
 `scripts/evidence_p4b.py` writes the JSON files from the recorded sessions and the call log.

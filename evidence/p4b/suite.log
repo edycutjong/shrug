@@ -1,0 +1,61 @@
+# commit d22bb2c, 2026-12-26T23:23Z, Darwin arm64, the Python steps of scripts/ci_local.sh, natively
+96 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 94%]
+....ssssssss                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  …/lib/python3.10/contextlib.py:103: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+220 passed, 8 skipped, 6 warnings in 787.38s (0:13:07)
+== python 3.10: pass
+96 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 94%]
+....ssssssss                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  …/lib/python3.12/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+220 passed, 8 skipped, 6 warnings in 990.14s (0:16:30)
+== python 3.12: pass
+96 files already formatted
+All checks passed!
+Success: no issues found in 31 source files
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 94%]
+....ssssssss                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_the_pile_can_be_rebuilt_from_meko
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_silent_and_said
+tests/test_flow.py::test_a_second_project_in_the_same_pool
+  …/lib/python3.14/contextlib.py:109: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+220 passed, 8 skipped, 6 warnings in 1168.42s (0:19:28)
+== python 3.14: pass
