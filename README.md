@@ -221,7 +221,7 @@ So the point is not finding a cause. It is that the next agent starts from zero 
 7. **Private memory is private to a person, not to an agent.** The [permission lists](integrations/README.md) that keep agents apart are a guard rail, and were not tried exactly as shipped.
 8. **The answer can be late or long.** In the first scenes Shrug answered [17 times](evidence/p4b/answer-times.json) after a failed run: 13 times with the cause, half of those within 1.5 seconds, and 4 times it gave up at its limit of 3, later 5 seconds. So in three sessions it came after the agent had searched itself, and in one old-branch session it named no cause. It was 241 and 293 tokens long, against our target of 150.
 9. **Small numbers:** one library and one cause for the agent scenes, two causes for the benchmark, two tools. Codex, Safari and Codespaces were not tried.
-10. **Automation not yet seen running on GitHub:** every hosted job is skipped while the repository is private. Until then lint, types, tests and the web build run in containers (`scripts/ci_local.sh`), the database job, the audits and CodeQL were run by hand ([logs](evidence/p3/README.md)), and so was the weekly proof job.
+10. **Hosted automation is new.** Until 27 December 2026 the repository was private and every hosted job was skipped; lint, types, tests and the web build ran in containers (`scripts/ci_local.sh`), the database job, the audits and CodeQL by hand ([logs](evidence/p3/README.md)). That day CI, CodeQL, the secret scan and the weekly proof job [ran on GitHub for the first time](https://github.com/edycutjong/shrug/actions), and passed.
 
 ## 🚀 Getting Started
 
