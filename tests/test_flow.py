@@ -38,7 +38,7 @@ def order(letters: str) -> list[str]:
 def fill(project: Path, orders=ORDERS, **env: str) -> None:
     for o in orders:
         shrug(project, "run", "--", "pytest", *order(o), SHRUG_ANSWER="0", **env)
-    settle(project)
+    settle(project, **env)
 
 
 @pytest.fixture(scope="session")
@@ -257,8 +257,10 @@ def test_the_pile_can_be_rebuilt_from_meko(leak, fake):
     shutil.copy(leak / ".shrug/outbox.jsonl", leak / "saved")
     (leak / ".shrug/sent.jsonl").unlink()  # as if no answer had ever arrived
     shrug(leak, "wave", "Unrelated to my change.", SHRUG_SESSION="one")
-    settle(leak)
+    settle(leak, SHRUG_SESSION="one")
     held = fake()
+    opened = [(c["agent_id"], c["title"], len(c["thread"])) for c in held["conversations"].values()]
+    assert len(opened) == 1, f"one session, so one conversation: {opened}"
     (cid,) = held["conversations"]
     cut = dict(held["conversations"][cid]["thread"][0])
     cut["output"] = cut["output"][:-40]
@@ -313,6 +315,22 @@ def test_no_meko_no_help(approved, fake):
     assert "KNOWN" not in r.stderr and Local(other / ".shrug").waiting()
 
 
+def test_a_case_file_in_the_folder_helps_without_a_key(approved, fake):
+    """It is offered with its check, never called known. A withdrawn one is not offered."""
+    other, no_key = clone(approved), {"MEKO_API_KEY": "", "HOME": str(approved)}
+    here = other / ".shrug" / "cases" / "case-1.json"
+    here.parent.mkdir(parents=True)
+    here.write_text((approved / ".shrug" / "cases" / "case-1.json").read_text("utf-8"), "utf-8")
+    r = shrug(other, "run", "--", "pytest", *order("cd"), **no_key)
+    assert "not set up here" in r.stderr and "isn't answering" not in r.stderr, r.stderr
+    assert "Looks like case 1, not confirmed" in r.stderr and "shrug check 1 --test" in r.stderr, r.stderr
+    assert "KNOWN CAUSE" not in r.stderr and r.returncode == 1
+    withdrawn = json.loads(here.read_text("utf-8")) | {"state": "retired"}
+    here.write_text(json.dumps(withdrawn), "utf-8")
+    r = shrug(other, "run", "--", "pytest", *order("cd"), **no_key)
+    assert "Looks like" not in r.stderr and "not set up here" in r.stderr, r.stderr
+
+
 @pytest.mark.parametrize(
     ("trouble", "words"),
     [
@@ -349,6 +367,32 @@ def test_a_quick_miss_is_not_new_when_the_approved_list_fails(approved, fake):
     r = shrug(clone(approved), "run", "--", "pytest", *order("cd"))
     assert r.returncode == 1 and "Meko isn't answering" in r.stderr, r.stderr
     assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
+
+
+def test_an_approved_cause_that_cannot_be_opened_is_not_called_new(approved, fake):
+    fake(broken_artifact=True)
+    r = shrug(clone(approved), "run", "--", "pytest", *order("cd"))
+    assert r.returncode == 1 and "could not be read" in r.stderr, r.stderr
+    assert "New." not in r.stderr and "KNOWN CAUSE" not in r.stderr, r.stderr
+
+
+def test_a_pasted_log_that_finds_nothing_is_not_called_new(approved, fake, tmp_path):
+    fake(missed=True)
+    log = tmp_path / "failure.log"
+    log.write_text("E   AssertionError: assert 1 == 2\n")
+    r = shrug(clone(approved), "ask", "--log", str(log))
+    assert "not proof that it is new" in r.stdout and "New." not in r.stdout, r.stdout + r.stderr
+
+
+def test_a_record_sent_later_is_still_filed_under_who_made_it(leak, fake):
+    """Two tools in one checkout, Meko away for the first: the second one sends what both have waiting."""
+    shrug(leak, "run", "--", "pytest", *order("cd"), SHRUG_MEKO="off", SHRUG_SESSION="first")
+    later = {"SHRUG_AGENT": "other-tool.author.9", "SHRUG_SESSION": "second"}
+    assert shrug(leak, "send", **later).returncode == 0
+    (conversation,) = fake()["conversations"].values()
+    assert conversation["agent_id"] == "tool.author.1" and len(conversation["thread"]) == 1
+    made = [args for tool, args in fake()["calls"] if tool == "conversation_create"]
+    assert [m["session_id"] for m in made] == ["first"]
 
 
 def test_share_refuses_guesses_and_causes(leak, fake):

@@ -39,7 +39,7 @@ def reset() -> None:
         log=[],
     )
     S.update(page=3, delay=0.0, quota=False, lag=0, forget_seed=False, down=False, refuse="")
-    S.update(missed=False, slow_search=0.0, slow_list=0.0, broken_list=False)
+    S.update(missed=False, slow_search=0.0, slow_list=0.0, broken_list=False, broken_artifact=False)
 
 
 reset()
@@ -237,6 +237,8 @@ async def artifact_get(
     datapack_id: str, content_hash: str, conversation_id: str, agent_id: str = ""
 ) -> dict[str, Any]:
     await seen("artifact_get", content_hash=content_hash)
+    if S["broken_artifact"]:
+        return {"error": "the artifact store failed"}
     found: dict[str, Any] | None = S["artifacts"].get(content_hash)
     return found or {"error": "artifact not found"}
 

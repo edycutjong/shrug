@@ -88,8 +88,18 @@ def size(n: int) -> dict:
     }
 
 
+def own(rows: list[dict]) -> None:
+    """For each run: what its agent would have known by then from its own runs only, without the pool."""
+    mine: dict[str, list] = {}
+    for r in rows:
+        runs = mine.setdefault(r["agent"], [])
+        runs.append(run_of(r["run"], r["card"]))
+        r["own"] = [s.name for s in judge(runs).suspects]
+
+
 def main() -> None:
     rows = load()
+    own(rows)
     with ProcessPoolExecutor(6) as pool:
         sizes = list(pool.map(size, range(1, len(rows) + 1)))
     houses: dict[str, set[str]] = {}

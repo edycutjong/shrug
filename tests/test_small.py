@@ -11,7 +11,18 @@ from shrug.engine.failure import Failure, read
 from shrug.engine.prove import Cells, paired, shorten
 from shrug.local import Local
 from shrug.maintainer_side import verdict_line
-from shrug.memory import Harvest, hits, opened, paragraph, quote, together, words_entry
+from shrug.meko import MekoError
+from shrug.memory import (
+    Harvest,
+    conversation_of,
+    hits,
+    opened,
+    paragraph,
+    quote,
+    send,
+    together,
+    words_entry,
+)
 from shrug.names import arrange, matches, plain
 from shrug.scrub import scrub_from
 
@@ -164,6 +175,25 @@ def test_what_is_shared_holds_no_brackets_and_one_short_line():
     assert Case("p", "c", Condition("workers", (), "2"), ("a.py::t",)).title == "Fails under workers=2."
 
 
+@pytest.mark.parametrize(("simulated", "words"), [(True, "no person did."), (False, "2026-12-25.")])
+def test_the_shared_entry_says_who_approved(simulated, words):
+    """Whoever reads the entry in Meko itself, without Shrug, can tell a script's yes from a person's."""
+    yes = {"by": "Kim", "at": "2026-12-25T20:28:17+00:00", "simulated": simulated}
+    line = next(x for x in paragraph(a_case(approved=yes), "ab12").splitlines() if x.startswith("Approved"))
+    assert line.startswith("Approved by Kim on 2026-12-25") and line.endswith(words)
+    assert "Approved" not in paragraph(a_case(), "ab12")
+
+
+@pytest.mark.parametrize(
+    ("simulated", "start"),
+    [(True, "Why, as written at the approval: "), (False, "Why, in the maintainer's words: ")],
+)
+def test_a_reason_a_script_gave_is_not_called_the_maintainers_words(simulated, start):
+    yes = {"by": "Kim", "at": "2026-12-25T20:28:17+00:00", "simulated": simulated}
+    text = paragraph(a_case(because="The clock stays frozen.", approved=yes), "ab12")
+    assert f"\n{start}The clock stays frozen.\n" in text
+
+
 def test_the_answer_is_at_most_five_lines():
     a = know.Answer("known", a_case(), "tests/test_e.py::u[approve me]", 2)
     said = know.lines(a, excuse=True)
@@ -239,3 +269,50 @@ def test_the_next_sender_waits_for_the_first(tmp_path):
             assert not second, "it gives up after the wait"
     with local.sending(wait=0.3) as third:
         assert third
+
+
+class Stub:
+    """A link that opens a new conversation each time it is asked, and knows which ones are gone."""
+
+    datapack, where = "dp", "stub"
+
+    def __init__(self) -> None:
+        self.opened, self.gone, self.took = 0, set(), []
+
+    def call(self, tool, purpose, **args):
+        if tool == "conversation_create":
+            self.opened += 1
+            return {"id": f"c{self.opened}"}
+        if args["conversation_id"] in self.gone:
+            raise MekoError("no such conversation")
+        self.took.append((args["agent_id"], args["conversation_id"], args["input"]))
+        return {"message_id": str(len(self.took))}
+
+
+def test_one_gone_conversation_costs_nobody_else_their_records(tmp_path, monkeypatch):
+    monkeypatch.setenv("SHRUG_SESSION", "s")
+    local, link = Local(tmp_path), Stub()
+    for who in ("a", "b"):
+        conversation_of(link, local, who, "s")  # c1 for a, c2 for b
+        local.queue(words_entry(f"run-{who}", "asked", "why"), by=who)
+    link.gone = {"c1"}
+    assert send(link, local, "sender") == 1
+    link.gone = {"c1"}  # still gone: the next send has to open a new one, not try it again
+    assert send(link, local, "sender") == 1
+    assert [(who, c) for who, c, _ in link.took] == [("b", "c2"), ("a", "c3")] and not local.waiting()
+
+
+def test_five_silent_shrugs_go_out_whoever_made_them(tmp_path):
+    local, link = Local(tmp_path), Stub()
+    for n in range(5):
+        local.queue(words_entry(f"run{n}", "silent", ""), by=f"agent{n % 2}")
+    assert send(link, local, "sender", hold=True) == 2 and not local.waiting()
+    assert sorted(who for who, _, _ in link.took) == ["agent0", "agent1"]
+
+
+def test_a_record_without_a_name_does_not_take_the_senders(tmp_path, monkeypatch):
+    monkeypatch.delenv("SHRUG_AGENT", raising=False)
+    local, link = Local(tmp_path), Stub()
+    local.queue(words_entry("run", "asked", "why"))
+    send(link, local, "shrug.maintainer.1")
+    assert [who for who, _, _ in link.took] == ["unknown"]

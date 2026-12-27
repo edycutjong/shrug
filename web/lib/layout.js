@@ -2,24 +2,28 @@
 // where the pump stands. Computed once on the server from data/pile.json.
 import { layout } from "./map.js";
 
-export const W = 960;
-export const H = 800;
-export const PUMP = { x: 480, y: 418 };
+export const W = 1600;
+export const H = 1000;
+export const PUMP = { x: 1120, y: 480 };
 const C = [PUMP.x, PUMP.y];
+/** How large one figure is drawn. */
+export const FIG = 0.9;
+/** The unbuilt ground on the left, where the sheet carries its title and the case slips. No figure stands here. */
+const TITLE = [0, 0, 590, 1000];
 
 // name, width, points from the crossroads outwards, where its name stands (fraction of the way)
 const STREETS = {
-  datetimes: { pts: [C, [330, 392], [150, 410], [-30, 372]], width: 34, label: "DATETIMES", at: 0.8, flip: 1 },
-  ticking: { pts: [C, [468, 280], [500, 140], [488, -30]], width: 32, label: "TICKING", at: 0.72 },
-  class_import: { pts: [C, [630, 434], [800, 398], [990, 420]], width: 32, label: "CLASS IMPORT", at: 0.76 },
-  warnings: { pts: [C, [402, 552], [318, 672], [262, 830]], width: 28, label: "WARNINGS", at: 0.72, flip: 1 },
-  errors: { pts: [C, [522, 570], [518, 690], [544, 830]], width: 28, label: "ERRORS", at: 0.76 },
-  asyncio: { pts: [C, [592, 306], [722, 196], [838, -30]], width: 28, label: "ASYNCIO", at: 0.74 },
-  uuid: { pts: [C, [352, 268], [222, 170], [96, -30]], width: 26, label: "UUID", at: 0.7, flip: 1 },
-  import_alias: { pts: [C, [622, 546], [752, 668], [884, 830]], width: 22, label: "ALIAS", at: 0.82 },
-  class_decorator: { pts: [[752, 668], [860, 636], [990, 660]], width: 16, label: "DECORATOR", at: 0.55 },
-  repr: { pts: [[800, 398], [872, 318], [990, 288]], width: 16, label: "REPR", at: 0.6 },
-  utils: { pts: [C, [350, 494], [222, 516]], width: 22, label: "UTILS", at: 0.42, flip: 1 },
+  datetimes: { pts: [C, [930, 440], [762, 484], [664, 690], [610, 1040]], width: 44, label: "DATETIMES", at: 0.79, flip: 1 },
+  ticking: { pts: [C, [1106, 320], [1146, 150], [1128, -40]], width: 40, label: "TICKING", at: 0.5 },
+  class_import: { pts: [C, [1290, 500], [1470, 452], [1650, 480]], width: 40, label: "CLASS IMPORT", at: 0.5 },
+  warnings: { pts: [C, [1036, 640], [942, 800], [890, 1040]], width: 36, label: "WARNINGS", at: 0.5, flip: 1 },
+  errors: { pts: [C, [1168, 660], [1160, 820], [1192, 1040]], width: 36, label: "ERRORS", at: 0.52 },
+  asyncio: { pts: [C, [1246, 340], [1400, 210], [1540, -40]], width: 36, label: "ASYNCIO", at: 0.5 },
+  uuid: { pts: [C, [986, 300], [846, 176], [742, -40]], width: 34, label: "UUID", at: 0.52, flip: 1 },
+  import_alias: { pts: [C, [1282, 628], [1424, 770], [1576, 1040]], width: 28, label: "ALIAS", at: 0.5 },
+  class_decorator: { pts: [[1424, 770], [1540, 732], [1650, 756]], width: 22, label: "DECORATOR", at: 0.4 },
+  repr: { pts: [[1470, 452], [1536, 336], [1650, 290]], width: 22, label: "REPR", at: 0.5 },
+  utils: { pts: [C, [966, 566], [826, 598]], width: 28, label: "UTILS", at: 0.24, flip: 1 },
 };
 
 export const street = (test) => test.split("::")[0].split("/").pop().replace(/^test_/, "").replace(/\.py$/, "");
@@ -57,19 +61,20 @@ export function caseMap(data) {
   const streets = Object.fromEntries(
     Object.entries(STREETS).map(([id, s]) => [
       id,
-      { pts: s.pts, width: s.width, names: [{ t: s.label, at: s.at, size: s.width < 24 ? 12 : 14, flip: s.flip }] },
+      { pts: s.pts, width: s.width, names: [{ t: s.label, at: s.at, size: s.width < 30 ? 14 : 17, flip: s.flip }] },
     ]),
   );
   const drawn = layout({
     w: W,
     h: H,
-    cell: [19, 23],
-    fig: 0.68,
+    cell: [25, 30],
+    fig: FIG,
     clear: 15,
     doorGap: 22,
     near: [24, 30],
     margin: 0.5,
-    plaza: 50,
+    plaza: 62,
+    house: 1.25,
     seed: 4,
     id: "m",
     streets,
@@ -77,7 +82,7 @@ export function caseMap(data) {
     houses,
     counts,
     pump: { x: PUMP.x, y: PUMP.y - 4, s: 0 },
-    keepout: [],
+    keepout: [TITLE],
   });
   // the pile of each test in the order of the runs
   const seen = {};

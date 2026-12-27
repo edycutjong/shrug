@@ -2,17 +2,18 @@
 
 ## Set up
 
-Python 3.10 or newer, [uv](https://docs.astral.sh/uv/) and git. No Meko key is needed: the tests use a stand-in ([`tests/fake_meko.py`](../tests/fake_meko.py)).
+Python 3.10 or newer, [uv](https://docs.astral.sh/uv/) and git; for the web page also Node 22 and pnpm. No Meko key is needed: the tests use a stand-in ([`tests/fake_meko.py`](../tests/fake_meko.py)).
 
 ```bash
 git clone https://github.com/edycutjong/shrug && cd shrug
 uv sync
 uv run pytest                                  # the Python tests
 uv run ruff format --check . && uv run ruff check . && uv run mypy
-cd web && pnpm install && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e
+cd web && pnpm install && pnpm exec playwright install chromium
+pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e
 ```
 
-`bash scripts/ci_local.sh` runs most of CI's steps in containers, on the committed files.
+`bash scripts/ci_local.sh` runs lint, types, tests and the web build in containers, on the committed files.
 
 ## Before a pull request
 
@@ -24,4 +25,4 @@ cd web && pnpm install && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 ## A flaky failure
 
-That is our subject. Please send the seed, the command and the run's card from `.shrug/cards.jsonl` (read it first: it holds your test names).
+That is our subject. Please send the seed, the command and the run's line from `.shrug/cards.jsonl`. **Read it first and cut what is private:** it holds your test names, your command and every error message, and only secrets of a known shape are masked.

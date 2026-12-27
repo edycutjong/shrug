@@ -237,6 +237,36 @@
    "checked": true
   }
  ],
+ "small": [
+  {
+   "arm": "without Meko",
+   "sessions": 3,
+   "named": 0,
+   "checked": 0,
+   "tools": {
+    "Cursor": 3
+   }
+  },
+  {
+   "arm": "with Meko, cause withdrawn",
+   "sessions": 2,
+   "named": 0,
+   "checked": 0,
+   "tools": {
+    "Cursor": 2
+   }
+  },
+  {
+   "arm": "with Meko, cause approved",
+   "sessions": 9,
+   "named": 9,
+   "checked": 9,
+   "tools": {
+    "Cursor": 7,
+    "Claude Code": 2
+   }
+  }
+ ],
  "b1": {
   "draws": 900,
   "cases": [
@@ -1516,5 +1546,129 @@
    "without": 0,
    "runs": 20
   }
- ]
+ ],
+ "relay": {
+  "memory": "6fce6f87-37a3-4c00-a36e-ad032d4313c9",
+  "rule": "helpers that ask about the clock never raise and never fall back to real time; they return None when time isn't frozen. Their CHANGELOG line starts with \"Helper:\".",
+  "saved": "I saved the maintainer's rule to Meko (memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9, private to this agent). Tell me whether it should be shared with the team.",
+  "followed": [
+   "Team decision (helper clock API",
+   "memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9); shrug case 1"
+  ],
+  "review": [
+   "a failing assert between them leaves the clock frozen for the tests that run after it.",
+   "Verdict: change needed",
+   "memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9"
+  ],
+  "fixed": "so freezer.stop() always runs if an assert fails",
+  "merge": "2b43d7d"
+ },
+ "versions": [
+  {
+   "version": 1,
+   "what": "proven",
+   "at": "2026-12-25T12:24:48+00:00",
+   "hash": "2930e940f471d625ec5d77c668c55b6b6370e55ffa9e3abdfad5601e4abf2a2b"
+  },
+  {
+   "version": 2,
+   "what": "approved",
+   "at": "2026-12-25T12:35:16+00:00",
+   "hash": "8a59913a5efcd4e6292d47c0087745950255192c1d6c726c933f559e4560da4e"
+  },
+  {
+   "version": 3,
+   "what": "withdrawn",
+   "at": "2026-12-25T15:50:21+00:00",
+   "hash": "48557b390244d51e61f16a98651c3371c8fb7398ac73a8337f5570c20cf1c9de"
+  },
+  {
+   "version": 4,
+   "what": "approved",
+   "at": "2026-12-25T15:55:45+00:00",
+   "hash": "4a333671abe378ea0185ec83e6ebdfdd686510090e35de993aae542a89ad9089"
+  },
+  {
+   "version": 5,
+   "what": "withdrawn",
+   "at": "2026-12-25T20:26:59+00:00",
+   "hash": "e53ab398227f45dfeb2366a532dfdf0e0e9a915b6a2dfedb32aba0cb4e653058"
+  },
+  {
+   "version": 6,
+   "what": "approved",
+   "at": "2026-12-25T20:28:22+00:00",
+   "hash": "7826400a5523fc15bdc5dcd8de7cbd75cf6f1808b52f8b7d1550e878b0d2966d"
+  },
+  {
+   "version": 7,
+   "what": "withdrawn",
+   "at": "2026-12-26T02:21:19+00:00",
+   "hash": "fd22465b72b73264d69c21eed09d898b15bb946ace49c0f4d451600787434f85"
+  },
+  {
+   "version": 8,
+   "what": "approved",
+   "at": "2026-12-26T02:22:08+00:00",
+   "hash": "c2a380004266ae9ec2763125d1ddcb201dbf4597c6eea3b8650f817530a5b0db"
+  },
+  {
+   "version": 9,
+   "what": "withdrawn",
+   "at": "2026-12-26T22:30:09+00:00",
+   "hash": "b13d23c863e0a24931afdf96a3aaf2b2f7aa35638d07b83fb93095e1c0c68d1a"
+  },
+  {
+   "version": 10,
+   "what": "approved",
+   "at": "2026-12-26T22:30:43+00:00",
+   "hash": "9067fbfc7b2f7967397aece604a3ef8e0565f4867f352ffb41eeaaf79dcc64a2"
+  },
+  {
+   "version": 11,
+   "what": "withdrawn",
+   "at": "2026-12-26T22:58:10+00:00",
+   "hash": "93bacc0ecf4d1964cb0f96bb204ff377af655d223ee33bf954979bc51661dcde"
+  },
+  {
+   "version": 12,
+   "what": "approved",
+   "at": "2026-12-26T22:58:44+00:00",
+   "hash": "1cadde56cfb7f8dcc56ac2ce338d87128b8b0d4e37e7dd8725f6b93db854b1e1"
+  }
+ ],
+ "sql": "with ran as (                   -- order inside one process: two workers never share a leak\n  select run_id, worker, test_id, bad, barred,\n         row_number() over (partition by run_id, worker order by position) - 1 as pos\n  from pool_results\n),\nvictim as (                     -- failing tests; not those that failed in all of 5 or more runs they ran in\n  select * from ran where test_id in (\n    select test_id from (select test_id, run_id, bool_or(bad) as bad from ran group by 1, 2) seen\n    group by test_id having count(*) filter (where bad) > 0\n      and (count(*) filter (where not bad) > 0 or count(*) < 5))\n),\npart as (select run_id, worker, count(*) as n from ran group by run_id, worker),\ncand as (                       -- every test, with a null position where it did not run\n  select x.test_id as x, p.run_id, p.worker, r.pos::numeric as pos\n  from (select distinct test_id from ran where not barred) x cross join part p\n  left join ran r on r.run_id = p.run_id and r.worker = p.worker and r.test_id = x.test_id\n  union all                     -- and nine marks for \"it simply ran late\"\n  select 'late ' || k * 10 || '%', run_id, worker, n * k / 10.0 - 0.5\n  from part cross join generate_series(1, 9) as k\n),\nentry as (                      -- per run and X: one row \"after X\", one \"not after X\"\n  select c.x, v.run_id, coalesce(v.pos > c.pos, false) as after_x, bool_or(v.bad) as any_failed\n  from cand c join victim v on v.run_id = c.run_id and v.worker = c.worker and v.test_id <> c.x\n  group by 1, 2, 3\n  union all                     -- run-wide conditions: workers, load, clock, time zone, ports\n  select k.name || '=' || k.value, v.run_id, r.value = k.value, bool_or(v.bad)\n  from (select distinct name, value from pool_conditions) k\n  join pool_conditions r on r.name = k.name join victim v on v.run_id = r.run_id\n  group by 1, 2, 3\n)\nselect x,\n  count(*) filter (where after_x and any_failed)         as after_failed,\n  count(*) filter (where after_x and not any_failed)     as after_passed,\n  count(*) filter (where not after_x and any_failed)     as other_failed,\n  count(*) filter (where not after_x and not any_failed) as other_passed\nfrom entry group by x\n",
+ "tools": 49,
+ "times": {
+  "answers": {
+   "answers": 17,
+   "named_the_cause": 13,
+   "median_seconds": 1.52,
+   "slowest_seconds": 3.71,
+   "too_late": [
+    "kc1-on: gave up after 3 s",
+    "kc1-on: gave up after 3 s",
+    "kc3-on: gave up after 5 s",
+    "kc9-on: gave up after 5 s"
+   ]
+  },
+  "searches": {
+   "calls": 62,
+   "median_ms": 1487.5,
+   "p95_ms": 3321,
+   "max_ms": 4318
+  }
+ },
+ "listed": {
+  "listed": 15,
+  "failed_in_our_runs": 15,
+  "explained_by_case_1": 14,
+  "needs_only_the_file_itself": [
+   "tests/test_class_import.py::test_import_after_start",
+   "tests/test_datetimes.py::test_min_and_max"
+  ],
+  "trace_back_to_the_same_file": 15,
+  "failed_here_with_variants": 41,
+  "failed_here_variants_counted_once": 37
+ }
 }

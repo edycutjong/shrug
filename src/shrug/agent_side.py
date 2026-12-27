@@ -16,10 +16,10 @@ from . import collect as collecting
 from . import excuse as excusing
 from . import gaps, know, lab, memory
 from .case import Case, loads
-from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, keep_case, say
+from .desk import FILES, NO_VERDICT, NOT_PROVEN, STORE, WAIT, agent, case_here, cases_here, keep_case, say
 from .engine.excuse import NOT_YOURS, YOURS
 from .local import Kept, Local
-from .meko import Link, MekoAway, MekoError, connect, switched_off
+from .meko import Link, MekoAway, MekoError, connect, setting, switched_off
 from .names import plain
 from .replay import CantReplay
 from .run import project_here, run
@@ -35,6 +35,7 @@ class Early:
         self.cases: list[Case] = []
         self.listed = threading.Event()  # nothing more will be added to self.cases
         self.whole = False  # and they are all the approved causes there are
+        self.unread = 0  # approved causes whose case file could not be opened
         self.thread = threading.Thread(target=self._hold, daemon=True)
         if not switched_off():
             self.thread.start()
@@ -62,7 +63,9 @@ class Early:
                     c = memory.get_case(link, self.conversation, agent(), head[3], FILES)
                     if c and c.key == head[2]:
                         self.cases.append(c)
-            self.whole = not self.done.is_set()
+                    else:
+                        self.unread += 1
+            self.whole = not self.done.is_set() and not self.unread
             self.listed.set()
             self.done.wait()
 
@@ -86,12 +89,14 @@ class Early:
         if a.state == "known":
             return a
         self.listed.wait(max(0.0, wait - (time.monotonic() - t0)))  # a quick miss can be ahead of the list
+        whole = self.whole  # read before the scan: a case added after it was not looked at
         found = know.among(self.cases, kept)
         if found:
             return replace(found, seconds=time.monotonic() - t0)
-        if a.state == "new" and not self.whole:  # the search can miss: only the whole list can say "new"
-            late = not self.listed.is_set()
-            return replace(a, state="slow" if late else "away", seconds=wait if late else a.seconds)
+        if a.state == "new" and not whole:  # the search can miss: only the whole list can say "new"
+            if not self.listed.is_set():
+                return replace(a, state="slow", seconds=wait)
+            return replace(a, state="unread" if self.unread else "away")
         return a
 
 
@@ -121,7 +126,8 @@ def do_run(command: list[str], shuffle: bool) -> int:
 
 def tell(local: Local, early: Early, kept: Kept) -> None:
     if switched_off():
-        a = know.Answer("away", test=kept.card.failures()[0].test)
+        unplugged = setting("SHRUG_MEKO") == "off"
+        a = know.Answer("away" if unplugged else "unset", test=kept.card.failures()[0].test)
     else:
         a = early.answer(kept, float(os.environ.get("SHRUG_WAIT", WAIT)))
     if a.case is not None:
@@ -129,12 +135,15 @@ def tell(local: Local, early: Early, kept: Kept) -> None:
     entry = {"run": kept.id, "state": a.state, "found_by": a.found_by, "seconds": round(a.seconds, 2)}
     entry |= {"case": a.case.number if a.case else None, "test": a.test}
     text = know.lines(a, excuse=True)
+    if a.state in ("away", "unset") and (here := know.among(cases_here(local, kept.card.project), kept)):
+        # Nobody can say whether the cause still stands, so the file only points at the command that can.
+        text += know.lines(replace(here, state="looks like"))
     local.append("answers.jsonl", {**entry, "lines": text})
     print("\n".join(text), file=sys.stderr, flush=True)
     if a.state == "known" and a.case is not None:
         why = (
             f"Asked: has anyone explained {a.test}? Found by {a.found_by}: case {a.case.number}, approved, "
-            f"proof {a.case.key}. Its pattern is on the card of run {kept.id[:12]}. So: check, don't re-run."
+            f"key {a.case.key}. Its pattern is on the card of run {kept.id[:12]}. So: check, don't re-run."
         )
         local.queue(memory.decision_entry(f"known cause for run {kept.id}", "\n".join(text), why))
     elif a.state == "new" and os.environ.get("SHRUG_ASK") != "0":

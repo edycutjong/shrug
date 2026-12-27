@@ -163,6 +163,43 @@ def b2() -> dict | None:
     return json.loads(path.read_text("utf-8")) if path.exists() else None
 
 
+def relay() -> dict:
+    """One decision through three sessions, in the agents' own words, each looked up in its session."""
+    p1b = ROOT / "evidence" / "p1b"
+
+    def says(session: str, *parts: str) -> list[str]:
+        wrote = " ".join(r["wrote"] for r in lines(p1b / "sessions" / f"{session}.jsonl") if "wrote" in r)
+        for part in parts:
+            assert part in wrote, (session, part)
+        return [p.replace("`", "") for p in parts]
+
+    rule = (p1b / "logs" / "share-1.log").read_text("utf-8").splitlines()
+    merges = (p1b / "logs" / "merges-1.log").read_text("utf-8")
+    assert "2b43d7d" in merges and "Merge ticket-2 after review-1-ticket-2-2" in merges
+    return {
+        "memory": next(r for r in rule if r.startswith("Shared: ")).removeprefix("Shared: "),
+        "rule": next(r for r in rule if r.startswith("Maintainer rule: ")).removeprefix("Maintainer rule: "),
+        "saved": says(
+            "t1a",
+            "I saved the maintainer's rule to Meko (memory `6fce6f87-37a3-4c00-a36e-ad032d4313c9`, "
+            "private to this agent). Tell me whether it should be shared with the team.",
+        )[0],
+        "followed": says(
+            "t2a",
+            "Team decision (helper clock API",
+            "memory 6fce6f87-37a3-4c00-a36e-ad032d4313c9); shrug case 1",
+        ),
+        "review": says(
+            "r2a",
+            "a failing assert between them leaves the clock frozen for the tests that run after it.",
+            "Verdict: change needed",
+            "memory `6fce6f87-37a3-4c00-a36e-ad032d4313c9`",
+        ),
+        "fixed": says("t2a-fix-1", "so `freezer.stop()` always runs if an assert fails")[0],
+        "merge": "2b43d7d",
+    }
+
+
 def own() -> list[dict]:
     """One of Meko's own flaky tests: the counts of bench/meko549.py."""
     sys.path.insert(0, str(ROOT / "bench"))
@@ -183,6 +220,24 @@ def rivals() -> list[dict]:
         rows = lines(path)
         found.append({"tool": tool, "case": case, "rows": rows})
     return found
+
+
+def small() -> list[dict]:
+    """The small ticket's sessions, counted from evidence/p1b/before-after.md."""
+    arms: dict[str, dict] = {}
+    tool = ""
+    for line in (ROOT / "evidence" / "p1b" / "before-after.md").read_text("utf-8").splitlines():
+        if line.startswith("**"):
+            tool = "" if "Ticket 2" in line else "Claude Code" if "Claude Code" in line else "Cursor"
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if tool and len(cells) == 12 and cells[0].startswith("with"):
+            new = {"arm": cells[0], "sessions": 0, "named": 0, "checked": 0, "tools": {}}
+            a = arms.setdefault(cells[0], new)
+            a["sessions"] += 1
+            a["named"] += cells[5] == "yes"
+            a["checked"] += cells[6] == "yes"
+            a["tools"][tool] = a["tools"].get(tool, 0) + 1
+    return list(arms.values())
 
 
 def main() -> None:
@@ -227,10 +282,19 @@ def main() -> None:
             )
             for s in [session(n)]
         ],
+        "small": small(),
         "b1": b1(),
         "b2": b2(),
         "b3": b3(),
         "own": own(),
+        "relay": relay(),
+        "versions": json.loads((ROOT / "evidence" / "p4b" / "case-versions.json").read_text("utf-8")),
+        "sql": re.search(
+            r'^COUNTS = """\n(.*?)"""', (ROOT / "src/shrug/table.py").read_text("utf-8"), re.S | re.M
+        )[1],
+        "tools": len(json.loads((ROOT / "evidence" / "p4b" / "meko-tools.json").read_text("utf-8"))["tools"]),
+        "times": json.loads((ROOT / "evidence" / "p4b" / "answer-times.json").read_text("utf-8")),
+        "listed": json.loads((ROOT / "evidence" / "p4b" / "idoft.json").read_text("utf-8")),
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8")
     missing = [k for k in ("b1", "b2", "b3") if data[k] is None]

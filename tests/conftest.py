@@ -63,8 +63,10 @@ def leak(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return make_project(tmp_path / "shop-project")
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def server() -> Iterator[str]:
+    """One stand-in for each test: Shrug's senders are processes of their own, and a late one from an earlier
+    test must find nobody there, not write into the next test's Meko."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -117,12 +119,13 @@ def shrug(cwd: Path, *args: str, **env: str) -> subprocess.CompletedProcess[str]
     )  # fmt: skip
 
 
-def settle(cwd: Path) -> None:
-    """Waits for the background sender, then sends what is left."""
+def settle(cwd: Path, **env: str) -> None:
+    """Waits for the background sender, then sends what is left, in the session the records are from:
+    under load the sender can lag, and another session would open a conversation of its own."""
     from shrug.local import Local
 
     for _ in range(100):
         if not Local(cwd / ".shrug").waiting():
             return
-        shrug(cwd, "send")
+        shrug(cwd, "send", **env)
         time.sleep(0.1)

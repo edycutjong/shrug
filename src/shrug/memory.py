@@ -98,13 +98,27 @@ def open_conversation(link: Link, session: str, agent: str, title: str = "") -> 
     return str(made["id"])
 
 
-def conversation_of(link: Link, local: Local, agent: str) -> str:
+def held_as(link: Link, agent: str, session: str) -> str:
+    return f"{link.datapack} {session} {agent}"
+
+
+def forget(link: Link, local: Local, agent: str, session: str) -> None:
+    """Drops the remembered conversation, so that the next send asks Meko for it again."""
+    here = held_as(link, agent, session)
+    kept = [e for e in local.lines("conversations.jsonl") if e["for"] != here]
+    (local.folder / "conversations.jsonl").unlink(missing_ok=True)
+    for e in kept:
+        local.append("conversations.jsonl", e)
+
+
+def conversation_of(link: Link, local: Local, agent: str, session: str = "") -> str:
     """The session's conversation. Meko is asked for it once per session, not once per run."""
-    here = f"{link.datapack} {local.session} {agent}"
+    session = session or local.session
+    here = held_as(link, agent, session)
     for e in local.lines("conversations.jsonl"):
         if e["for"] == here:
             return str(e["id"])
-    made = open_conversation(link, local.session, agent)
+    made = open_conversation(link, session, agent)
     local.append("conversations.jsonl", {"for": here, "id": made})
     return made
 
@@ -131,27 +145,36 @@ def send(link: Link, local: Local, agent: str, hold: bool = False) -> int:
     A record that Meko refuses while it takes others blocks nothing. It is tried three times in all, then it
     is set aside: `refused.jsonl` says why.
     """
-    todo = together(local.waiting(), hold)
+    made: dict[tuple[str, str], list[dict[str, Any]]] = {}  # by who made them, and in which session
+    for e in local.waiting():
+        made.setdefault((e.get("agent") or agent, e.get("session") or local.session), []).append(e)
+    if sum(e.get("output") == "silent" for theirs in made.values() for e in theirs) >= 5:
+        hold = False  # five silent shrugs are enough to go out, whoever made them
+    todo = [(by, e, seeds) for by, theirs in made.items() for e, seeds in together(theirs, hold)]
     if not todo:
         return 0
-    conversation = conversation_of(link, local, agent)
-    refused: list[tuple[list[str], MekoError]] = []
-    for e, seeds in todo:
+    refused: list[tuple[tuple[str, str], list[str], MekoError]] = []
+    taken: set[tuple[str, str]] = set()
+    for maker, e, seeds in todo:
         try:
-            message = put(link, conversation, agent, e)
+            conversation = conversation_of(link, local, *maker)
+            message = put(link, conversation, maker[0], e)
         except MekoAway:
             raise
         except MekoError as why:
-            refused.append((seeds, why))
+            refused.append((maker, seeds, why))
             continue
+        taken.add(maker)
         for seed in seeds:
             local.append(
                 "sent.jsonl",
                 {"seed": seed, "kind": e["kind"], "conversation": conversation, "message": message},
             )
     if len(refused) == len(todo):  # then it is not the record: the conversation may be gone
-        raise refused[0][1]
-    for seeds, reason in refused:
+        raise refused[0][2]
+    for maker in {maker for maker, _, _ in refused} - taken:  # all of theirs: their conversation may be gone
+        forget(link, local, *maker)
+    for _, seeds, reason in refused:
         for seed in seeds:
             local.append("refused.jsonl", {"seed": seed, "why": str(reason)})
     return len(todo) - len(refused)
@@ -402,8 +425,15 @@ def shared_cases(link: Link, conversation: str, agent: str, keep: Path | None = 
             yield c
 
 
+def why_line(c: Case) -> str:
+    """The reason given at the approval. It is only "the maintainer's words" when a maintainer said it."""
+    if (c.approved or {}).get("simulated"):
+        return f"Why, as written at the approval: {c.because}"
+    return f"Why, in the maintainer's words: {c.because}"
+
+
 def paragraph(c: Case, proof: str) -> str:
-    """The shared text. Code writes it from the case file; only the *why* is the maintainer's."""
+    """The shared text. Code writes it from the case file; only the *why* comes from the approval."""
     files: dict[str, set[str]] = {}
     for t in c.pattern:
         files.setdefault(t.split("::")[0], set()).add(plain(t))
@@ -413,13 +443,16 @@ def paragraph(c: Case, proof: str) -> str:
         f"Known cause of failing tests in {c.project}: {c.title}",
     ]
     if c.because:
-        lines.append(f"Why, in the maintainer's words: {c.because}")
+        lines.append(why_line(c))
     lines.append("What it looks like: a test fails in a full run and passes when it runs alone.")
     if seen:
         lines.append(f"Failing tests seen so far, by file: {seen}.")
     if c.looks_like:
         test, kind, text = c.looks_like[0]
         lines.append(f"Test output, quoted: {plain(test)} failed with {kind}: “{quote(text)}”")
+    if c.approved:  # whoever reads the entry in Meko itself has to see who said yes
+        how = ", simulated: a script said yes, no person did" if c.approved.get("simulated") else ""
+        lines.append(f"Approved by {c.approved['by']} on {c.approved['at'][:10]}{how}.")
     lines.append(
         f"Check it: shrug check {c.number} --test <the failing test>. True while that command fails."
     )

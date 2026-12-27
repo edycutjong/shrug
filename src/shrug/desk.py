@@ -45,6 +45,17 @@ def keep_case(local: Local, c: Case) -> Path:
     return path
 
 
+def cases_here(local: Local, project: str) -> list[Case]:
+    """The approved case files in the folder. Without Meko nobody knows if one was withdrawn since."""
+    found = []
+    for path in sorted((local.folder / "cases").glob("case-*.json")):
+        with contextlib.suppress(ValueError, KeyError, TypeError):
+            c = loads(path.read_text("utf-8"))
+            if c.project == project and c.state == "approved" and c.cells.proven:
+                found.append(c)
+    return found
+
+
 def case_here(local: Local, number: int) -> Case | None:
     """The copy that came with the answer, else the newest version from Meko."""
     path = local.folder / "cases" / f"case-{number}.json"

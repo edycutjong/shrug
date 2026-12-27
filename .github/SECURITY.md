@@ -6,13 +6,17 @@ Please don't open a public issue for a vulnerability. Report it privately throug
 
 ## What leaves your machine
 
-Nothing, unless `MEKO_API_KEY` and `SHRUG_DATAPACK` are set. With them, Shrug sends to your Meko datapack:
+Shrug talks to Meko only when a key and a datapack are set, in the environment (`MEKO_API_KEY`, `SHRUG_DATAPACK`) or in `~/.config/meko/meko.env`. `SHRUG_MEKO=off` switches it off. With Meko on, these go to your datapack:
 
-- a run card per test run: test names and outcomes, a fixed list of conditions, commit, branch, tool and agent name, versions of the installed packages, and the command you typed;
-- what an agent or a person said about a failure, and what Shrug answered;
-- approved causes, their case files and the documents you upload.
+- a run card per test run: which tests ran in which order and how each ended, pytest's exit code, the versions of Python and its packages, commit and branch, and a fixed list of conditions such as time zone and number of workers;
+- the names of the project, the tool and the agent, a session id, and your test command;
+- when Shrug asks about a failure: the error type and first line, the test's name and file, and on a second try the files that ran before it; or the start of the log you give to `shrug ask`;
+- what an agent says about a failure, its private guess, the line in which it says which memory it used, and Shrug's answers and verdicts;
+- when a maintainer proves a cause, its case file (test names, commands, counts, error lines), already before approval; then the approved text, and the documents you upload.
 
-Test output and the error messages of your runs stay in `.shrug/` in your checkout, with one exception: an approved case says what the failure looks like, with the failing test's name, the error type and the first line of the error. Before anything is stored or sent, known key formats, the values of variables named like secrets, e-mail addresses and home folders are masked ([`src/shrug/scrub.py`](../src/shrug/scrub.py)). **A secret in another shape is not recognised**, for example one written into a test name.
+With `SHRUG_DB` set, `shrug pool` and `shrug rebuild` write run records into the database you name there.
+
+Full test output stays in `.shrug/` in your checkout. Before anything is sent, home folders, e-mail addresses, logins inside addresses, keys in known formats and the values of variables named like secrets are masked ([`src/shrug/scrub.py`](../src/shrug/scrub.py)). **A secret in another shape is not recognised**, for example one inside an error line.
 
 ## What Shrug runs
 

@@ -1,0 +1,15 @@
+# the shared entry now says who approved it: the cause is withdrawn and approved again by the same script
+
+$ shrug retire 1
+Withdrawn: 1 shared entry.
+Asked again: it no longer comes back.
+exit 0
+
+$ shrug approve 1 --because "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it." --by "the build script" --simulated
+Running the command again on a clean checkout: 20 with tests/test_utils.py, 20 without ...
+  fails 20 of 20 times with it, 0 of 20 without
+Approved: case 1, shared entry 1f5e05a7-99c1-4cc1-bd38-6db6a30c2132. Findable after 1.5 s.
+Meko's other search, context_search: finds it too.
+Asked Meko again: tests/test_class_import.py::test_import_after_start: high before, mid now (worse). Best answer from: knowledge_base
+Asked Meko again: tests/test_ticking.py::test_ticking_monotonic: mid before, mid now (worse). Best answer from: knowledge_base
+exit 0

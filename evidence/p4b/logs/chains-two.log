@@ -1,0 +1,5 @@
+# scripts/chain_two.sh, freezegun 92d61b3, image shrug-py312, no network, 27 Dec 2026
+tests/test_errors.py::test_ignore_errors_in_start[ImportError] | with 5/5 | without 0/5 | tests/test_utils.py tests/test_datetimes.py::test_min_and_max tests/test_errors.py::test_ignore_errors_in_start[ImportError]
+tests/test_errors.py::test_ignore_errors_in_start[ImportError] | with 0/5 | without 0/5 | tests/test_utils.py tests/test_errors.py::test_ignore_errors_in_start[ImportError]
+tests/test_errors.py::test_ignore_errors_in_start[TypeError] | with 5/5 | without 0/5 | tests/test_utils.py tests/test_datetimes.py::test_min_and_max tests/test_errors.py::test_ignore_errors_in_start[TypeError]
+tests/test_errors.py::test_ignore_errors_in_start[TypeError] | with 0/5 | without 0/5 | tests/test_utils.py tests/test_errors.py::test_ignore_errors_in_start[TypeError]

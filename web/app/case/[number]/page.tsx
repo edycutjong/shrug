@@ -3,30 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Copy } from "../../../components/Copy";
+import { Marks } from "../../../components/Marks";
+import { Top } from "../../../components/Top";
+import entrySaved from "../../../data/entry.json";
 import pile from "../../../data/pile.json";
 import { chain, sums, type PileRun } from "../../../lib/pile";
-import { site } from "../../../lib/site";
+import { entry } from "../../../lib/entry";
+import { CASE_FILE, REPO, site } from "../../../lib/site";
 
-const REPO = "https://github.com/edycutjong/shrug";
 const FIRST = "tests/test_datetimes.py::test_min_and_max";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ number: String(site.case.number) }];
 export const metadata: Metadata = { title: "Case 1: tests/test_utils.py · Shrug", alternates: { canonical: "/case/1" } };
-
-const Marks = ({ failed, runs, label }: { failed: number; runs: number; label: string }) => (
-  <div className="marks">
-    <span className="label">{label}</span>
-    <span aria-hidden="true">
-      {Array.from({ length: runs }, (_, i) => (
-        <i key={i} className={i < failed ? "full" : "empty"} />
-      ))}
-    </span>
-    <b>
-      {failed} of {runs} failed
-    </b>
-  </div>
-);
 
 // the agent wrote Markdown: show its bold and its code as such, change no word; a list mark at the start is cut with "…"
 const Words = ({ text }: { text: string }) =>
@@ -48,51 +37,47 @@ export default async function Case({ params }: { params: Promise<{ number: strin
   const answer = on.answer;
   return (
     <>
-      <header className="top">
-        <p className="mark">
-          <Link href="/">
-            <span aria-hidden="true">¯\_(ツ)_/¯</span> Shrug
-          </Link>
-        </p>
-        <nav aria-label="Pages">
-          <Link href="/#run">Run it</Link>
-          <Link href="/#proof">Numbers</Link>
-          <a href={REPO}>Code</a>
-        </nav>
-      </header>
+      <Top />
       <main className="case">
         <p className="label">Case {c.number} · from many failed runs to one cause</p>
         <h1>One test file reloads the library. Clock tests that run after it can break.</h1>
         <p className="lead">
           A <b>case</b> is one cause, written down with its proof. A coding agent sees a test fail, says &ldquo;not my change&rdquo; and runs it again. We call that a <b>shrug</b>. Shrug
-          keeps every run and every shrug, from all agents, in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
+          keeps every run, and the shrugs it finds, from all agents in one <b>pile</b>, stored in Meko, a shared memory for agents. This page
           follows one cause from the pile to the agent that no longer had to guess.
         </p>
 
         <ol className="strip">
           <li>
-            <h2>The pile points</h2>
+            <h2>Shrug</h2>
+            <p>
+              A test fails, and the agent waves it away. In {s.failed} failed runs we found {s.said.length} sentences like &ldquo;flaky under
+              shuffling rather than caused by this change&rdquo;.
+            </p>
+          </li>
+          <li>
+            <h2>Pool</h2>
             <p>
               {s.sessions} agent sessions ran the tests of <code>freezegun</code>, a Python library that stops the clock, {s.runs} times.{" "}
               <b>{s.failed} runs failed</b>, mostly after one file: <code>tests/test_utils.py</code>.
             </p>
           </li>
           <li>
-            <h2>An experiment proves it</h2>
+            <h2>Prove</h2>
             <p>
               Same tests, with that file and without it, in turns. <b>{c.cells.with_failed} of {c.cells.with_runs} failed with it,{" "}
               {c.cells.without_failed} of {c.cells.without_runs} without.</b>
             </p>
           </li>
           <li>
-            <h2>It needs a yes</h2>
+            <h2>Approve</h2>
             <p>
               Only an approved cause reaches other agents. <b>In this demo our build script approved it, no person did.</b> In a real
               team that is the maintainer&rsquo;s job.
             </p>
           </li>
           <li>
-            <h2>The next agent knows</h2>
+            <h2>Know</h2>
             <p>
               Another session, another failing test. It got the cause in {answer.seconds} s, checked it with one command and{" "}
               <b>did not re-run.</b>
@@ -111,7 +96,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <Marks failed={c.cells.with_failed} runs={c.cells.with_runs} label="with it" />
             <Marks failed={c.cells.without_failed} runs={c.cells.without_runs} label="without it" />
             <p className="stamp">
-              Approved by {c.approved.by}, {c.approved.at.slice(0, 10)} · <b>simulated</b>: no person approved this demo case
+              First approved by {c.approved.by}, {c.approved.at.slice(0, 10)}; the entry that stands now, {entry(entrySaved.causes[0]!.text)!.approvedOn} ·{" "}
+              <b>simulated</b>: no person approved this demo case
             </p>
             <p className="meta">
               {c.runs} test runs in {c.seconds} seconds, the search for the shortest command included. A suspect counts as proven at
@@ -129,7 +115,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <h2 className="gap">What it explains, and what not</h2>
             <p>
               It breaks <code>{FIRST}</code>, and once that test has failed, <b>{links.followers}</b> more fail if they run after it. That makes{" "}
-              {1 + links.followers} of the {links.failing} tests that ever failed here. At least one of them failed in {links.runs} of the{" "}
+              {1 + links.followers} of the {links.failing} tests that ever failed here (variants of one test counted once; with them it is {site.listed.failed_here_with_variants}). At least one of them failed in {links.runs} of the{" "}
               {s.failed} failed runs, in {links.runsAfter} of these after that file. The experiment above replayed the first test; the{" "}
               {links.followers} are what the recorded runs show.
             </p>
@@ -205,9 +191,10 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </p>
           <h3 className="tight">Where to look it up</h3>
           <p>
-            The case is a versioned file in Meko (first version <code>2930e940f471</code>, read back by its hash) and a shared entry
-            that Meko&rsquo;s search finds (<code>377d09e3</code>).{" "}
-            <a href={`${REPO}/blob/main/evidence/p1b/case-1.json`}>The file</a> ·{" "}
+            The case is a file in Meko with {site.versions.length} versions, one for each time it was proven, approved or withdrawn, and a shared entry
+            that Meko&rsquo;s search finds (<code>{entrySaved.causes[0]!.id.slice(0, 8)}</code>).{" "}
+            <a href={CASE_FILE}>The newest version, straight from Meko</a> ·{" "}
+            <Link href="/numbers#records">every version</Link> ·{" "}
             <a href={`${REPO}/blob/main/evidence/p1b/logs/prove-1.log`}>the experiment&rsquo;s log</a>
           </p>
         </section>
@@ -215,13 +202,13 @@ export default async function Case({ params }: { params: Promise<{ number: strin
         <section id="shrugged">
           <h2>Who shrugged</h2>
           <p className="sum">
-            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> without a word ={" "}
+            <b>{s.said.length}</b> waved away in words + <b>{s.aside.length}</b> with other words + <b>{s.silent}</b> with no such sentence on record ={" "}
             <b>{s.failed}</b> failed runs
           </p>
           <p>
             The failed runs come from {s.failedSessions} of the {s.sessions} sessions. In{" "}
             {s.said.length + s.aside.length} of the {s.failed} failed runs a keyword search found a comment by the agent. We read those: {s.said.length} wave the failure away. They are below, word for
-            word. The {s.silent} without a word are never counted as waved away: running again can also be looking into it.
+            word. The other {s.silent} are never counted as waved away: running again can also be looking into it.
           </p>
           <ul className="shrugs">
             {s.said.map((r) => (
@@ -243,7 +230,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </ul>
         </section>
 
-        <section>
+        <section id="why">
           <h2>The reason, kept in Meko</h2>
           <p>
             If somebody asks later why an agent was told not to re-run, the reason is still there. Shrug writes it into the message when

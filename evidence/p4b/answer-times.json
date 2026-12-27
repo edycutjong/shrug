@@ -1,0 +1,20 @@
+{
+ "answers": {
+  "answers": 17,
+  "named_the_cause": 13,
+  "median_seconds": 1.52,
+  "slowest_seconds": 3.71,
+  "too_late": [
+   "kc1-on: gave up after 3 s",
+   "kc1-on: gave up after 3 s",
+   "kc3-on: gave up after 5 s",
+   "kc9-on: gave up after 5 s"
+  ]
+ },
+ "searches": {
+  "calls": 62,
+  "median_ms": 1487.5,
+  "p95_ms": 3321,
+  "max_ms": 4318
+ }
+}

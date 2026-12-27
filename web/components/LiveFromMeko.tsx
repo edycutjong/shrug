@@ -2,21 +2,28 @@
 
 import { useState } from "react";
 
-type Answer = { ok: true; where: string; readAt: string; causes: { id: string; text: string }[] };
+export type Answer = { ok: true; where: string; readAt: string; causes: { id: string; text: string }[] };
 type State = "idle" | "asking" | "away" | Answer;
+
+/** The approved causes as Meko Cloud holds them, or nothing if it doesn't answer. Sends nothing about the visitor. */
+export async function approved(): Promise<Answer | null> {
+  try {
+    const r = await fetch("/api/meko", { signal: AbortSignal.timeout(8000) });
+    const answer = (await r.json()) as Answer | { ok: false };
+    return answer.ok ? answer : null;
+  } catch {
+    return null;
+  }
+}
+
+export const at = (a: Answer) => `${a.readAt.slice(0, 16).replace("T", " ")} UTC`;
 
 export function LiveFromMeko({ savedOn, saved }: { savedOn: string; saved: string }) {
   const [state, setState] = useState<State>("idle");
 
   const ask = async () => {
     setState("asking");
-    try {
-      const r = await fetch("/api/meko", { signal: AbortSignal.timeout(8000) });
-      const answer = (await r.json()) as Answer | { ok: false };
-      setState(answer.ok ? answer : "away");
-    } catch {
-      setState("away");
-    }
+    setState((await approved()) ?? "away");
   };
 
   return (
@@ -34,8 +41,7 @@ export function LiveFromMeko({ savedOn, saved }: { savedOn: string; saved: strin
         {typeof state === "object" ? (
           <>
             <p className="meta">
-              Read from {state.where} at {state.readAt.slice(0, 16).replace("T", " ")} UTC. The server keeps an answer for
-              six hours.
+              Read from {state.where} at {at(state)}. The server keeps an answer for six hours.
             </p>
             {state.causes.length === 0 ? <p>No cause is approved at the moment.</p> : null}
             {state.causes.map((c) => (

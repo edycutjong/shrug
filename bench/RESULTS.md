@@ -12,7 +12,21 @@ Built by `python bench/table.py` from the files beside it. The method and its th
 | odinweb (rule changed on it) | 14 | `test_containers.py::TestApiContainer::test_extra_option`: not proven (20 of 20 with it, 20 of 20 without) | suspect | `test_swagger.py::TestSwaggerSpec::test_get_swagger` | the pool | 104 |
 | accessify | 12 | not enough | not enough | none | nobody | 0 |
 
-**The pool has not yet named a proven cause on a project it had not seen.** It names one on 2 of 5 projects. The rule was developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it named nothing, even with all 60 runs. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in [`results/b1-prove-first-rule/`](results/b1-prove-first-rule).
+On these five the pool names a proven cause on 2, and neither was new to it: the rule was developed on `freezegun` and changed after its first answer on `odinweb`, which was an innocent test. On the other three it named nothing, even with all 60 runs. Projects it had never seen are in the next table. The change is described in [`docs/method.md`](../docs/method.md), the first results are kept in [`results/b1-prove-first-rule/`](results/b1-prove-first-rule).
+
+## On projects the rule had never seen
+
+| Project | Tests | Fail now and then | Runs with such a failure | The pool says | The experiment says |
+|---|---|---|---|---|---|
+| [cloudnetpy](https://github.com/tukiains/cloudnetpy) at `26f2607` | 439 | 29 | 60 of 60 | "Not enough yet", no suspect | - |
+| [easypy](https://github.com/weka-io/easypy) at `9501c3e` | 212 | 43 | 60 of 60 | "It fails when it runs late", no suspect | - |
+| [pykicad](https://github.com/dvc94ch/pykicad) at `cdebcae` | 48 | 28 | 51 of 60 | "It fails when it runs late", no suspect | - |
+| [flask-multi-redis](https://github.com/max-k/flask-multi-redis) at `fa781d3` | 33 | 26 | 20 of 60 | a suspect | `test/unit/test_flask_multi_redis.py::test_redis_import_error`: **20 of 20 with it, 0 of 20 without** |
+| [domain2idna](https://github.com/PyFunceble/domain2idna) at `39a1c4e` | 15 | 12 | 60 of 60 | "It fails when it runs late", no suspect | - |
+
+**A proven cause on 1 of 5, and no innocent test named.** The rule, the list of projects and what counts were written down and committed before the first run ([`docs/method.md`](../docs/method.md)), and the rule had been frozen before that. 60 shuffled runs each, made by a script and not by coding agents. Tried and not usable: `mythx-cli` (its tests did not run in our setup: the timeout plugin we add does not load there); `saga` (it does not install).
+
+The cause in `flask-multi-redis`: [one test pretends that Redis isn't installed](https://github.com/max-k/flask-multi-redis/blob/fa781d3598448a6429309a686de9a8adb53f9f34/test/unit/test_flask_multi_redis.py#L10-L20) and does not put it back, so tests that need Redis fail after it. The command names the pair; the reason is what we read in the code.
 
 ## B1. Piles of runs: how often the right cause is named
 
@@ -103,11 +117,13 @@ The helper was judged by running it, not by reading it. Every session: [`results
 
 **The size of the answer.** What the next agent is told cost 293 tokens (5 lines) and 241 tokens (4 lines). Our target was at most 150 tokens, so we missed it ([`results/ac27-tokens.json`](results/ac27-tokens.json)).
 
+**Tokens with the context read again.** The table counts new input and output. With the context that is read again from the cache, the medians are 279,124 with Meko, 173,598 with the notes file and 131,998 without either ([`results/b2-sessions.jsonl`](results/b2-sessions.jsonl)).
+
 ## B3. The excuse
 
 Six real breaks and six innocent changes to `freezegun`, three orders each, committed before `excuse` ran on any ([`b3/changes.py`](b3/changes.py)). 33 verdicts. `r5-helper` has no verdict: its test failed in none of 40 shuffled orders, so there was nothing to excuse. Every verdict: [`results/b3.jsonl`](results/b3.jsonl), and the run's own lines: [`results/b3-run.log`](results/b3-run.log). The agent's own word was not measured: no recorded session made a real break.
 
-| What decides | **Waved a real break through** (of 15 verdicts) | Innocent changes blamed (of 18) | No answer (of 33) |
+| What decides | **Waved a break through** (of 15 verdicts on changes written as breaks) | Innocent changes blamed (of 18) | No answer (of 33) |
 |---|---|---|---|
 | Re-run up to 3 times, green counts as fine | 15 | 0 | 0 |
 | “It fails on the main branch too”, one run each side | 12 | 1 | 0 |
@@ -141,7 +157,7 @@ Time for one verdict, median of the 30 that replayed: 161 s. What the changes ar
 
 ## One of Meko's own flaky tests
 
-`TestMarkdownHostileShapesLinear` failed once in a job on Meko's main branch and passed on the same commit in the next try. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or 25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.
+`TestMarkdownHostileShapesLinear` failed in a job on Meko's main branch; the same commit passed it in other jobs. Its maintainers explained it in [pull request #549](https://github.com/yugabyte/meko/pull/549): the test compares two times, and its limit left room for only 2 times noise. We tried one guess of our own at a source of such noise: a limit on the CPU time the test may use, as containers often have. Our reading of the times: the 64 KiB run (21 ms at most here) fits into its share of each 100 ms (50 or 25 ms), and the 512 KiB run (about 90 ms or more) has to wait. We did not record how long it waited.
 
 | The test | Limit | Failed with it | Failed without it |
 |---|---|---|---|

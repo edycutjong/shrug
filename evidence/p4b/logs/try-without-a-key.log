@@ -1,0 +1,82 @@
+# the README's keyless steps, run in a clean container (ghcr.io/astral-sh/uv, Python 3.12), with this repository mounted instead of cloned; the case file comes from Meko through shrug.edycu.dev
++ git clone -q https://github.com/spulec/freezegun
++ cd freezegun
++ git checkout -q 92d61b3
++ uv venv -q
++ uv pip install -q /shrug python-dateutil
++ mkdir -p .shrug/cases
++ curl -sSf https://shrug.edycu.dev/api/case/1 -o .shrug/cases/case-1.json
++ uv run --no-project shrug run -- pytest tests/test_utils.py tests/test_datetimes.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /freezegun
+configfile: pyproject.toml
+plugins: shrug-0.1.0
+collected 74 items
+
+tests/test_utils.py ..                                                   [  2%]
+tests/test_datetimes.py .................s.....s.....s.s................ [ 67%]
+............F......F...s                                                 [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_min_and_max _______________________________
+
+    def test_min_and_max() -> None:
+        freezer = freeze_time("2012-01-14")
+        real_datetime = datetime.datetime
+        real_date = datetime.date
+    
+        freezer.start()
+>       assert datetime.datetime.min.__class__ == FakeDatetime
+E       AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime
+E        +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__
+E        +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min
+E        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime
+
+tests/test_datetimes.py:648: AssertionError
+_________________________________ test_time_ns _________________________________
+
+    @pytest.mark.skipif(not HAS_TIME_NS,
+                        reason="time.time_ns is present only on 3.7 and above")
+    def test_time_ns() -> None:
+        freezer = freeze_time("2012-01-14")
+        local_time = datetime.datetime(2012, 1, 14)
+        utc_time = local_time - datetime.timedelta(seconds=time.timezone)
+        expected_timestamp = time.mktime(utc_time.timetuple())
+    
+        with freezer:
+            assert time.time() == expected_timestamp
+            assert time.time_ns() == expected_timestamp * 1e9
+    
+>       assert time.time() != expected_timestamp
+E       assert 1326499200.0 != 1326499200.0
+E        +  where 1326499200.0 = <function fake_time at 0xff24a8257420>()
+E        +    where <function fake_time at 0xff24a8257420> = time.time
+
+tests/test_datetimes.py:768: AssertionError
+=============================== warnings summary ===============================
+tests/test_datetimes.py::test_simple_api
+  /freezegun/tests/test_datetimes.py:75: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert datetime.datetime.utcnow() != datetime.datetime(2012, 1, 14)
+
+tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone
+  /freezegun/tests/test_datetimes.py:795: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    assert now == datetime.datetime.utcfromtimestamp(time.time())
+
+tests/test_datetimes.py::test_timestamp_with_tzoffset
+  /freezegun/tests/test_datetimes.py:812: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    assert utcnow == datetime.datetime.utcfromtimestamp(time.time())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...
+FAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...
+= 2 failed, 67 passed, 5 skipped, 3 warnings in 1326497940.69s (15352 days, 23:39:00) =
+shrug: run a9f0f12c436f failed
+shrug: Meko is not set up here (no key or datapack), so nobody else's runs are known. Your shrug is saved in this folder.
+shrug: Looks like case 1, not confirmed: tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it.
+Run the check before you rely on it: shrug check 1 --test tests/test_datetimes.py::test_min_and_max
++ uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_max
+Same cause. Case 1 explains this failure. Checked just now: fails 3 of 3 times with it, 0 of 3 without.
++ grep '"because"' .shrug/cases/case-1.json
+ "because": "reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.",
