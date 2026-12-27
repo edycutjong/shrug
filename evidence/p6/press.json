@@ -1,0 +1,330 @@
+[
+ {
+  "name": "Chrome",
+  "version": "159.0.8154.113",
+  "url": "https://shrug.edycu.dev",
+  "date": "2026-12-27T00:42:35.167Z",
+  "click": 1798332155167,
+  "answered": 1798332167020,
+  "runs": [
+   {
+    "at": 1798332155301,
+    "messages": [
+     {
+      "at": 1798332155367,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332157349,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332157688,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332161267,
+      "data": {
+       "code": 0,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntests/test_datetimes.py::test_min_and_max PASSED                         [100%]\n\n============================== 1 passed in 1.54s ===============================",
+       "ms": 3519
+      }
+     }
+    ],
+    "args": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   },
+   {
+    "at": 1798332161267,
+    "messages": [
+     {
+      "at": 1798332161309,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332163893,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332164262,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332166755,
+      "data": {
+       "code": 1,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 2 items\n\ntests/test_utils.py::test_should_skip_non_cpython PASSED                 [ 50%]\ntests/test_datetimes.py::test_min_and_max FAILED                         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n     +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__\n     +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min\n     +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n/home/pyodide/fz/tests/test_datetimes.py:648: AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n=========================== short test summary info ============================\nFAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...\n========= 1 failed, 1 passed in 1326499195.66s (15352 days, 23:59:55) ==========",
+       "ms": 2440
+      }
+     }
+    ],
+    "args": [
+     "tests/test_utils.py::test_should_skip_non_cpython",
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   }
+  ],
+  "says": "Run both again\n\nTwo tests took\n42 years.\n\nCopy this result\n\nAlone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 11.5 s with loading Python.\n\n$ pytest tests/test_datetimes.py::test_min_and_max\n\n1 passed in 1.54s\n\n$ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max\n\ntest_utils.py::test_should_skip_non_cpython PASSED\ntest_datetimes.py::test_min_and_max FAILED\n1 failed, 1 passed in 1326499195.66s (15352 days, 23:59:55)\n\nNow you are the next agent. Somebody knows why:\n\nThe first test loads the library a second time. The second test then fails before it can stop the frozen clock.\n\nshrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nYour run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.\n\nRead from Meko Cloud, 2026-12-26 23:48 UTC. Nothing about your run was sent.\n\n82 test runs by 12 agents pointed at that first test’s file. 20 runs with it and 20 without proved it. Your run is on the map now\n\nRun it in your own terminal",
+  "where": "Alone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 11.5 s with loading Python.",
+  "errors": []
+ },
+ {
+  "name": "Firefox",
+  "version": "162.0.1",
+  "url": "https://shrug.edycu.dev",
+  "date": "2026-12-27T00:42:35.168Z",
+  "click": 1798332155168,
+  "answered": 1798332171455,
+  "runs": [
+   {
+    "at": 1798332155413,
+    "messages": [
+     {
+      "at": 1798332155494,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332158530,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332160370,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332165108,
+      "data": {
+       "code": 0,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntests/test_datetimes.py::test_min_and_max PASSED                         [100%]\n\n============================== 1 passed in 1.29s ===============================",
+       "ms": 4570
+      }
+     }
+    ],
+    "args": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   },
+   {
+    "at": 1798332165109,
+    "messages": [
+     {
+      "at": 1798332165234,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332168219,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332168734,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332171052,
+      "data": {
+       "code": 1,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 2 items\n\ntests/test_utils.py::test_should_skip_non_cpython PASSED                 [ 50%]\ntests/test_datetimes.py::test_min_and_max FAILED                         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n     +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__\n     +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min\n     +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n/home/pyodide/fz/tests/test_datetimes.py:648: AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n=========================== short test summary info ============================\nFAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...\n========= 1 failed, 1 passed in 1326499195.09s (15352 days, 23:59:55) ==========",
+       "ms": 2263
+      }
+     }
+    ],
+    "args": [
+     "tests/test_utils.py::test_should_skip_non_cpython",
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   }
+  ],
+  "says": "Run both again\n\nTwo tests took\n42 years.\n\nCopy this result\n\nAlone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 15.6 s with loading Python.\n\n$ pytest tests/test_datetimes.py::test_min_and_max\n\n1 passed in 1.29s\n\n$ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max\n\ntest_utils.py::test_should_skip_non_cpython PASSED\ntest_datetimes.py::test_min_and_max FAILED\n1 failed, 1 passed in 1326499195.09s (15352 days, 23:59:55)\n\nNow you are the next agent. Somebody knows why:\n\nThe first test loads the library a second time. The second test then fails before it can stop the frozen clock.\n\nshrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nYour run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.\n\nRead from Meko Cloud, 2026-12-26 23:48 UTC. Nothing about your run was sent.\n\n82 test runs by 12 agents pointed at that first test’s file. 20 runs with it and 20 without proved it. Your run is on the map now\n\nRun it in your own terminal",
+  "where": "Alone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 15.6 s with loading Python.",
+  "errors": []
+ },
+ {
+  "name": "WebKit",
+  "version": "27.2",
+  "url": "https://shrug.edycu.dev",
+  "date": "2026-12-27T00:42:35.168Z",
+  "click": 1798332155168,
+  "answered": 1798332165533,
+  "runs": [
+   {
+    "at": 1798332155282,
+    "messages": [
+     {
+      "at": 1798332155331,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332157169,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332157442,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332160124,
+      "data": {
+       "code": 0,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntests/test_datetimes.py::test_min_and_max PASSED                         [100%]\n\n============================== 1 passed in 1.32s ===============================",
+       "ms": 2633
+      }
+     }
+    ],
+    "args": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   },
+   {
+    "at": 1798332160125,
+    "messages": [
+     {
+      "at": 1798332160161,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332162897,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332163251,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332165396,
+      "data": {
+       "code": 1,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 2 items\n\ntests/test_utils.py::test_should_skip_non_cpython PASSED                 [ 50%]\ntests/test_datetimes.py::test_min_and_max FAILED                         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n     +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__\n     +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min\n     +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n/home/pyodide/fz/tests/test_datetimes.py:648: AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n=========================== short test summary info ============================\nFAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...\n========= 1 failed, 1 passed in 1326499195.68s (15352 days, 23:59:55) ==========",
+       "ms": 2085
+      }
+     }
+    ],
+    "args": [
+     "tests/test_utils.py::test_should_skip_non_cpython",
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   }
+  ],
+  "says": "Run both again\n\nTwo tests took\n42 years.\n\nCopy this result\n\nAlone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 10.1 s with loading Python.\n\n$ pytest tests/test_datetimes.py::test_min_and_max\n\n1 passed in 1.32s\n\n$ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max\n\ntest_utils.py::test_should_skip_non_cpython PASSED\ntest_datetimes.py::test_min_and_max FAILED\n1 failed, 1 passed in 1326499195.68s (15352 days, 23:59:55)\n\nNow you are the next agent. Somebody knows why:\n\nThe first test loads the library a second time. The second test then fails before it can stop the frozen clock.\n\nshrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nYour run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.\n\nRead from Meko Cloud, 2026-12-26 23:48 UTC. Nothing about your run was sent.\n\n82 test runs by 12 agents pointed at that first test’s file. 20 runs with it and 20 without proved it. Your run is on the map now\n\nRun it in your own terminal",
+  "where": "Alone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 10.1 s with loading Python.",
+  "errors": []
+ },
+ {
+  "name": "Chrome, a second window",
+  "version": "159.0.8154.113",
+  "url": "https://shrug.edycu.dev",
+  "date": "2026-12-27T00:42:35.168Z",
+  "click": 1798332155168,
+  "answered": 1798332167903,
+  "runs": [
+   {
+    "at": 1798332155622,
+    "messages": [
+     {
+      "at": 1798332155710,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332158365,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332158937,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332162668,
+      "data": {
+       "code": 0,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntests/test_datetimes.py::test_min_and_max PASSED                         [100%]\n\n============================== 1 passed in 1.04s ===============================",
+       "ms": 3649
+      }
+     }
+    ],
+    "args": [
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   },
+   {
+    "at": 1798332162668,
+    "messages": [
+     {
+      "at": 1798332162716,
+      "data": {
+       "step": "Fetching Python, 1 of 3"
+      }
+     },
+     {
+      "at": 1798332165000,
+      "data": {
+       "step": "Fetching pytest, 2 of 3"
+      }
+     },
+     {
+      "at": 1798332165406,
+      "data": {
+       "step": "Unpacking freezegun and running it, 3 of 3"
+      }
+     },
+     {
+      "at": 1798332167838,
+      "data": {
+       "code": 1,
+       "text": "============================= test session starts ==============================\ncollecting ... collected 2 items\n\ntests/test_utils.py::test_should_skip_non_cpython PASSED                 [ 50%]\ntests/test_datetimes.py::test_min_and_max FAILED                         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n     +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__\n     +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min\n     +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n/home/pyodide/fz/tests/test_datetimes.py:648: AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\n=========================== short test summary info ============================\nFAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...\n========= 1 failed, 1 passed in 1326499195.90s (15352 days, 23:59:55) ==========",
+       "ms": 2370
+      }
+     }
+    ],
+    "args": [
+     "tests/test_utils.py::test_should_skip_non_cpython",
+     "tests/test_datetimes.py::test_min_and_max"
+    ]
+   }
+  ],
+  "says": "Run both again\n\nTwo tests took\n42 years.\n\nCopy this result\n\nAlone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 12.2 s with loading Python.\n\n$ pytest tests/test_datetimes.py::test_min_and_max\n\n1 passed in 1.04s\n\n$ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max\n\ntest_utils.py::test_should_skip_non_cpython PASSED\ntest_datetimes.py::test_min_and_max FAILED\n1 failed, 1 passed in 1326499195.90s (15352 days, 23:59:55)\n\nNow you are the next agent. Somebody knows why:\n\nThe first test loads the library a second time. The second test then fails before it can stop the frozen clock.\n\nshrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nYour run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.\n\nRead from Meko Cloud, 2026-12-26 23:48 UTC. Nothing about your run was sent.\n\n82 test runs by 12 agents pointed at that first test’s file. 20 runs with it and 20 without proved it. Your run is on the map now\n\nRun it in your own terminal",
+  "where": "Alone, the test passed. After one other test it failed and left the clock frozen in 2012, which pytest’s stopwatch reads as seconds since 1970. Both ran in your browser, in 12.2 s with loading Python.",
+  "errors": []
+ }
+]

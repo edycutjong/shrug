@@ -1,0 +1,184 @@
+{"second": 32.67, "start": ["run", "--", "pytest", "tests"]}
+{"second": 33.61, "out": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0\nUsing --random-order-bucket=module\nUsing --random-order-seed=109\n\nrootdir: /p\nconfigfile: pyproject.toml\nplugins: random-order-1.2.0, timeout-2.4.0\ntimeout: 5.0s\ntimeout method: signal\ntimeout func_only: False\ncollected 149 items\n\ntests/test_sqlite3.py "}
+{"second": 33.645, "out": "."}
+{"second": 33.649, "out": ".                                                 [  1%]"}
+{"second": 33.649, "out": "\ntests/test_operations.py "}
+{"second": 33.652, "out": "."}
+{"second": 33.655, "out": "."}
+{"second": 33.659, "out": "."}
+{"second": 33.662, "out": "."}
+{"second": 33.665, "out": "."}
+{"second": 33.669, "out": "."}
+{"second": 33.672, "out": "."}
+{"second": 33.675, "out": "."}
+{"second": 33.678, "out": "."}
+{"second": 33.682, "out": "."}
+{"second": 33.685, "out": "."}
+{"second": 33.688, "out": "."}
+{"second": 33.691, "out": "."}
+{"second": 33.695, "out": "."}
+{"second": 33.698, "out": "."}
+{"second": 33.699, "out": "                                 [ 11%]\ntests/test_errors.py "}
+{"second": 33.702, "out": "."}
+{"second": 33.706, "out": "."}
+{"second": 33.706, "out": "                                                  [ 12%]\ntests/test_pickle.py "}
+{"second": 33.709, "out": "."}
+{"second": 33.712, "out": "."}
+{"second": 33.715, "out": ".                                                 [ 14%]"}
+{"second": 33.716, "out": "\ntests/test_class_decorator.py "}
+{"second": 33.719, "out": "."}
+{"second": 33.722, "out": "."}
+{"second": 33.725, "out": "."}
+{"second": 33.729, "out": "."}
+{"second": 33.732, "out": "."}
+{"second": 33.736, "out": "."}
+{"second": 33.739, "out": "."}
+{"second": 33.746, "out": "."}
+{"second": 33.748, "out": "."}
+{"second": 33.752, "out": ".                                 [ 21%]"}
+{"second": 33.752, "out": "\ntests/test_utils.py "}
+{"second": 33.759, "out": "."}
+{"second": 33.766, "out": ".                                                   [ 22%]"}
+{"second": 33.766, "out": "\ntests/test_datetimes.py "}
+{"second": 33.767, "out": "."}
+{"second": 33.777, "out": "."}
+{"second": 33.777, "out": "."}
+{"second": 33.783, "out": "."}
+{"second": 33.786, "out": "."}
+{"second": 33.786, "out": "s"}
+{"second": 33.786, "out": "."}
+{"second": 33.79, "out": "."}
+{"second": 33.804, "out": "."}
+{"second": 33.807, "out": "."}
+{"second": 33.81, "out": "."}
+{"second": 33.814, "out": "."}
+{"second": 33.819, "out": "."}
+{"second": 33.822, "out": "."}
+{"second": 33.826, "out": "."}
+{"second": 33.848, "out": "F"}
+{"second": 33.848, "out": "."}
+{"second": 33.849, "out": "."}
+{"second": 33.849, "out": "."}
+{"second": 33.849, "out": "."}
+{"second": 33.85, "out": "."}
+{"second": 33.851, "out": "."}
+{"second": 33.851, "out": "."}
+{"second": 33.852, "out": "."}
+{"second": 33.852, "out": "."}
+{"second": 33.852, "out": "s"}
+{"second": 33.853, "out": "."}
+{"second": 33.853, "out": "."}
+{"second": 33.853, "out": "."}
+{"second": 33.854, "out": "."}
+{"second": 33.854, "out": "."}
+{"second": 33.855, "out": "."}
+{"second": 33.865, "out": "F"}
+{"second": 33.865, "out": "."}
+{"second": 33.866, "out": "."}
+{"second": 33.867, "out": "."}
+{"second": 33.867, "out": "."}
+{"second": 33.868, "out": "."}
+{"second": 33.868, "out": "."}
+{"second": 33.879, "out": "F"}
+{"second": 33.879, "out": "."}
+{"second": 33.88, "out": "."}
+{"second": 33.88, "out": "."}
+{"second": 33.88, "out": "."}
+{"second": 33.881, "out": "."}
+{"second": 33.882, "out": "."}
+{"second": 33.882, "out": "."}
+{"second": 33.883, "out": "s [ 55%]\n"}
+{"second": 33.883, "out": "."}
+{"second": 33.883, "out": "."}
+{"second": 33.884, "out": "."}
+{"second": 33.884, "out": "."}
+{"second": 33.884, "out": "."}
+{"second": 33.885, "out": "."}
+{"second": 33.885, "out": "."}
+{"second": 33.885, "out": "."}
+{"second": 33.886, "out": "."}
+{"second": 33.886, "out": "."}
+{"second": 33.887, "out": "s"}
+{"second": 33.887, "out": "."}
+{"second": 33.887, "out": "."}
+{"second": 33.888, "out": "."}
+{"second": 33.888, "out": "."}
+{"second": 33.889, "out": "."}
+{"second": 33.889, "out": "."}
+{"second": 33.889, "out": "s"}
+{"second": 33.9, "out": "F"}
+{"second": 33.9, "out": "."}
+{"second": 33.9, "out": "."}
+{"second": 33.901, "out": "."}
+{"second": 33.901, "out": "."}
+{"second": 33.911, "out": "F                                                 [ 71%]\ntests/test_import_alias.py "}
+{"second": 33.911, "out": "."}
+{"second": 33.912, "out": "."}
+{"second": 33.912, "out": ".                                           [ 73%]"}
+{"second": 33.912, "out": "\ntests/test_ticking.py "}
+{"second": 33.912, "out": "s"}
+{"second": 33.913, "out": "."}
+{"second": 33.915, "out": "."}
+{"second": 33.918, "out": "."}
+{"second": 33.918, "out": "."}
+{"second": 33.92, "out": "."}
+{"second": 33.923, "out": "."}
+{"second": 33.925, "out": "."}
+{"second": 33.927, "out": "."}
+{"second": 33.929, "out": "."}
+{"second": 33.933, "out": "."}
+{"second": 33.936, "out": "."}
+{"second": 33.936, "out": "                                       [ 81%]\ntests/test_warnings.py "}
+{"second": 33.942, "out": "F"}
+{"second": 33.948, "out": "F"}
+{"second": 33.949, "out": "                                                [ 82%]\ntests/test_asyncio.py "}
+{"second": 33.949, "out": "."}
+{"second": 33.95, "out": "."}
+{"second": 38.997, "out": "F"}
+{"second": 44.029, "out": "F"}
+{"second": 44.029, "out": "."}
+{"second": 44.03, "out": "                                              [ 85%]\ntests/test_uuid.py "}
+{"second": 44.032, "out": "F"}
+{"second": 44.034, "out": "F"}
+{"second": 44.034, "out": "                                                    [ 87%]\ntests/test_configure.py "}
+{"second": 44.035, "out": "."}
+{"second": 44.035, "out": "."}
+{"second": 44.036, "out": "."}
+{"second": 44.036, "out": "."}
+{"second": 44.037, "out": "."}
+{"second": 44.037, "out": "                                            [ 90%]"}
+{"second": 44.037, "out": "\ntests/test_class_import.py "}
+{"second": 44.038, "out": "."}
+{"second": 44.038, "out": "."}
+{"second": 44.041, "out": "F"}
+{"second": 44.044, "out": "F"}
+{"second": 44.045, "out": "."}
+{"second": 44.045, "out": "."}
+{"second": 44.046, "out": "."}
+{"second": 44.046, "out": "."}
+{"second": 44.046, "out": "."}
+{"second": 44.047, "out": "."}
+{"second": 44.05, "out": "F"}
+{"second": 44.05, "out": "."}
+{"second": 44.051, "out": "."}
+{"second": 44.051, "out": "."}
+{"second": 44.051, "out": "                                [100%]"}
+{"second": 44.054, "out": "\n\n=================================== FAILURES ===================================\n_______________________________ test_min_and_max _______________________________\n\n    def test_min_and_max() -> None:\n        freezer = freeze_time(\"2012-01-14\")\n        real_datetime = datetime.datetime\n        real_date = datetime.date\n    \n        freezer.start()\n>       assert datetime.datetime.min.__class__ == FakeDatetime\nE       AssertionError: assert <class 'freezegun.api.FakeDatetime'> == FakeDatetime\nE        +  where <class 'freezegun.api.FakeDatetime'> = FakeDatetime(1, 1, 1, 0, 0).__class__\nE        +    where FakeDatetime(1, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>.min\nE        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n\ntests/test_datetimes.py:648: AssertionError\n_____________________________ test_context_manager _____________________________\n\n    def test_context_manager() -> None:\n        with freeze_time(\"2012-01-14\"):\n            assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)\n>       assert datetime.datetime.now() != datetime.datetime(2012, 1, 14)\nE       AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) != FakeDatetime(2012, 1, 14, 0, 0)\nE        +  where FakeDatetime(2012, 1, 14, 0, 0) = now()\nE        +    where now = <class 'freezegun.api.FakeDatetime'>.now\nE        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\nE        +  and   FakeDatetime(2012, 1, 14, 0, 0) = <class 'freezegun.api.FakeDatetime'>(2012, 1, 14)\nE        +    where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n\ntests/test_datetimes.py:481: AssertionError\n_______________________________ test_simple_api ________________________________\n\n    def test_simple_api() -> None:\n        # time to freeze is always provided in UTC\n        freezer = freeze_time(\"2012-01-14\")\n        # expected timestamp must be a timestamp, corresponding to 2012-01-14 UTC\n        local_time = datetime.datetime(2012, 1, 14)\n        utc_time = local_time - datetime.timedelta(seconds=time.timezone)\n        expected_timestamp = time.mktime(utc_time.timetuple())\n    \n        freezer.start()\n        assert time.time() == expected_timestamp\n        assert time.monotonic() >= 0.0\n        assert time.perf_counter() >= 0.0\n        assert datetime.datetime.now() == datetime.datetime(2012, 1, 14)\n        assert datetime.datetime.utcnow() == datetime.datetime(2012, 1, 14)\n        assert datetime.date.today() == datetime.date(2012, 1, 14)\n        assert datetime.datetime.now().today() == datetime.datetime(2012, 1, 14)\n        freezer.stop()\n>       assert time.time() != expected_timestamp\nE       assert 1326499200.0 != 1326499200.0\nE        +  where 1326499200.0 = <function fake_time at 0xf91def6e4ea0>()\nE        +    where <function fake_time at 0xf91def6e4ea0> = time.time\n\ntests/test_datetimes.py:71: AssertionError\n_________________________________ test_time_ns _________________________________\n\n    @pytest.mark.skipif(not HAS_TIME_NS,\n                        reason=\"time.time_ns is present only on 3.7 and above\")\n    def test_time_ns() -> None:\n        freezer = freeze_time(\"2012-01-14\")\n        local_time = datetime.datetime(2012, 1, 14)\n        utc_time = local_time - datetime.timedelta(seconds=time.timezone)\n        expected_timestamp = time.mktime(utc_time.timetuple())\n    \n        with freezer:\n            assert time.time() == expected_timestamp\n            assert time.time_ns() == expected_timestamp * 1e9\n    \n>       assert time.time() != expected_timestamp\nE       assert 1326499200.0 != 1326499200.0\nE        +  where 1326499200.0 = <function fake_time at 0xf91def6e4ea0>()\nE        +    where <function fake_time at 0xf91def6e4ea0> = time.time\n\ntests/test_datetimes.py:768: AssertionError\n_________________ test_nested_context_manager_with_tz_offsets __________________\n\n    def test_nested_context_manager_with_tz_offsets() -> None:\n        with freeze_time(\"2012-01-14 23:00:00\", tz_offset=2):\n            with freeze_time(\"2012-12-25 19:00:00\", tz_offset=6):\n                assert datetime.datetime.now() == datetime.datetime(2012, 12, 26, 1)\n                assert datetime.date.today() == datetime.date(2012, 12, 26)\n                # no assertion for time.time() since it's not affected by tz_offset\n            assert datetime.datetime.now() == datetime.datetime(2012, 1, 15, 1)\n            assert datetime.date.today() == datetime.date(2012, 1, 15)\n>       assert datetime.datetime.now() > datetime.datetime(2013, 1, 1)\nE       AssertionError: assert FakeDatetime(2012, 1, 14, 0, 0) > FakeDatetime(2013, 1, 1, 0, 0)\nE        +  where FakeDatetime(2012, 1, 14, 0, 0) = now()\nE        +    where now = <class 'freezegun.api.FakeDatetime'>.now\nE        +      where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\nE        +  and   FakeDatetime(2013, 1, 1, 0, 0) = <class 'freezegun.api.FakeDatetime'>(2013, 1, 1)\nE        +    where <class 'freezegun.api.FakeDatetime'> = datetime.datetime\n\ntests/test_datetimes.py:506: AssertionError\n_________________________ test_ignore_warnings_in_stop _________________________\n\n    def test_ignore_warnings_in_stop() -> None:\n        \"\"\"Make sure that modules that was loaded after start() does not trigger\n        warnings in stop()\"\"\"\n        freezer = freeze_time(datetime.datetime(2016, 10, 27, 9, 56))\n        freezer.start()\n    \n>       with assert_module_with_emitted_warning():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_warnings.py:83: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:144: in __exit__\n    next(self.gen)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    @contextlib.contextmanager\n    def assert_module_with_emitted_warning() -> Iterator[None]:\n        \"\"\"Install a module that triggers warnings into sys.modules and ensure the\n        warning was triggered in the with-block.  \"\"\"\n        module = sys.modules['module_with_warning'] = ModuleWithWarning()  # type: ignore\n    \n        try:\n            yield\n        finally:\n            del sys.modules['module_with_warning']\n    \n>       assert module.warning_triggered\nE       assert False\nE        +  where False = <tests.test_warnings.ModuleWithWarning object at 0xf91def249790>.warning_triggered\n\ntests/test_warnings.py:52: AssertionError\n________________________ test_ignore_warnings_in_start _________________________\n\n    def test_ignore_warnings_in_start() -> None:\n        \"\"\"Make sure that modules being introspected in start() does not emit warnings.\"\"\"\n>       with assert_module_with_emitted_warning():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_warnings.py:66: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:144: in __exit__\n    next(self.gen)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    @contextlib.contextmanager\n    def assert_module_with_emitted_warning() -> Iterator[None]:\n        \"\"\"Install a module that triggers warnings into sys.modules and ensure the\n        warning was triggered in the with-block.  \"\"\"\n        module = sys.modules['module_with_warning'] = ModuleWithWarning()  # type: ignore\n    \n        try:\n            yield\n        finally:\n            del sys.modules['module_with_warning']\n    \n>       assert module.warning_triggered\nE       assert False\nE        +  where False = <tests.test_warnings.ModuleWithWarning object at 0xf91def248860>.warning_triggered\n\ntests/test_warnings.py:52: AssertionError\n______________ test_asyncio_sleeping_not_affected_by_freeze_time _______________\n\n    def test_asyncio_sleeping_not_affected_by_freeze_time() -> None:\n        \"\"\"Test that asyncio.sleep() is not affected by `freeze_time`.\n    \n        This test ensures that despite freezing time using `freeze_time`,\n        the asyncio event loop can see real monotonic time, which is required\n        to make things like `asyncio.sleep()` work.\n        \"\"\"\n    \n        async def coroutine() -> None:\n            # Sleeping with time frozen should sleep the expected duration."}
+{"second": 44.054, "out": "\n            before_sleep = time.time()\n            with freeze_time('1970-01-02', real_asyncio=True):\n                await asyncio.sleep(0.05)\n            assert 0.02 <= time.time() - before_sleep < 0.3\n    \n            # Exiting `freeze_time` the time should not break asyncio sleeping.\n            before_sleep = time.time()\n            await asyncio.sleep(0.05)\n            assert 0.02 <= time.time() - before_sleep < 0.3\n    \n>       asyncio.run(coroutine())\n\ntests/test_asyncio.py:56: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/asyncio/runners.py:195: in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/asyncio/runners.py:118: in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/asyncio/base_events.py:678: in run_until_complete\n    self.run_forever()\n/usr/local/lib/python3.12/asyncio/base_events.py:645: in run_forever\n    self._run_once()\n/usr/local/lib/python3.12/asyncio/base_events.py:1961: in _run_once\n    event_list = self._selector.select(timeout)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <selectors.EpollSelector object at 0xf91def75bce0>\ntimeout = 0.051000000000000004\n\n    def select(self, timeout=None):\n        if timeout is None:\n            timeout = -1\n        elif timeout <= 0:\n            timeout = 0\n        else:\n            # epoll_wait() has a resolution of 1 millisecond, round away\n            # from zero to wait *at least* timeout seconds.\n            timeout = math.ceil(timeout * 1e3) * 1e-3\n    \n        # epoll_wait() expects `maxevents` to be greater than zero;\n        # we want to make sure that `select()` can be called when no\n        # FD is registered.\n        max_ev = max(len(self._fd_to_key), 1)\n    \n        ready = []\n        try:\n>           fd_event_list = self._selector.poll(timeout, max_ev)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: Timeout (>5.0s) from pytest-timeout.\n\n/usr/local/lib/python3.12/selectors.py:468: Failed\n_________________ test_asyncio_to_call_later_with_frozen_time __________________\n\n    def test_asyncio_to_call_later_with_frozen_time() -> None:\n        \"\"\"Test that asyncio `loop.call_later` works with frozen time.\"\"\"\n        # `to_call_later` will be called by asyncio event loop and should add\n        # the Unix timestamp of 1970-01-02 00:00 to the `timestamps` list.\n        timestamps = []\n        def to_call_later() -> None:\n            timestamps.append(time.time())\n    \n        async def coroutine() -> None:\n            # Schedule calling `to_call_later` in 100 ms.\n            asyncio.get_running_loop().call_later(0.1, to_call_later)\n    \n            # Sleeping for 10 ms should not result in calling `to_call_later`.\n            await asyncio.sleep(0.01)\n            assert timestamps == []\n    \n            # But sleeping more (150 ms in this case) should call `to_call_later`\n            # and we should see `timestamps` updated.\n            await asyncio.sleep(0.15)\n            assert timestamps == [86400]\n    \n        with freeze_time('1970-01-02', real_asyncio=True):\n>           asyncio.run(coroutine())\n\ntests/test_asyncio.py:81: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/asyncio/runners.py:195: in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/asyncio/runners.py:118: in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/asyncio/base_events.py:678: in run_until_complete\n    self.run_forever()\n/usr/local/lib/python3.12/asyncio/base_events.py:645: in run_forever\n    self._run_once()\n/usr/local/lib/python3.12/asyncio/base_events.py:1961: in _run_once\n    event_list = self._selector.select(timeout)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <selectors.EpollSelector object at 0xf91def252ab0>, timeout = 0.01\n\n    def select(self, timeout=None):\n        if timeout is None:\n            timeout = -1\n        elif timeout <= 0:\n            timeout = 0\n        else:\n            # epoll_wait() has a resolution of 1 millisecond, round away\n            # from zero to wait *at least* timeout seconds.\n            timeout = math.ceil(timeout * 1e3) * 1e-3\n    \n        # epoll_wait() expects `maxevents` to be greater than zero;\n        # we want to make sure that `select()` can be called when no\n        # FD is registered.\n        max_ev = max(len(self._fd_to_key), 1)\n    \n        ready = []\n        try:\n>           fd_event_list = self._selector.poll(timeout, max_ev)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: Timeout (>5.0s) from pytest-timeout.\n\n/usr/local/lib/python3.12/selectors.py:468: Failed\n______________________________ test_uuid1_future _______________________________\n\n    def test_uuid1_future() -> None:\n        \"\"\"\n        Test that we can go back in time after setting a future date.\n        Normally UUID1 would disallow this, since it keeps track of\n        the _last_timestamp, but we override that now.\n        \"\"\"\n        future_target = datetime.datetime(2056, 2, 6, 14, 3, 21)\n        with freeze_time(future_target):\n            assert time_from_uuid(uuid.uuid1()) == future_target\n    \n        past_target = datetime.datetime(1978, 7, 6, 23, 6, 31)\n        with freeze_time(past_target):\n>           assert time_from_uuid(uuid.uuid1()) == past_target\nE           AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)\nE            +  where FakeDatetime(2056, 2, 6, 14, 3, 21) = time_from_uuid(UUID('e85d5a81-a570-1212-99b4-e5f093d36850'))\nE            +    where UUID('e85d5a81-a570-1212-99b4-e5f093d36850') = <function uuid1 at 0xf91df0ca5ee0>()\nE            +      where <function uuid1 at 0xf91df0ca5ee0> = uuid.uuid1\n\ntests/test_uuid.py:30: AssertionError\n_______________________________ test_uuid1_past ________________________________\n\n    def test_uuid1_past() -> None:\n        \"\"\"\n        Test that we can go forward in time after setting some time in the past.\n        This is simply the opposite of test_uuid1_future()\n        \"\"\"\n        past_target = datetime.datetime(1978, 7, 6, 23, 6, 31)\n        with freeze_time(past_target):\n>           assert time_from_uuid(uuid.uuid1()) == past_target\nE           AssertionError: assert FakeDatetime(2056, 2, 6, 14, 3, 21) == FakeDatetime(1978, 7, 6, 23, 6, 31)\nE            +  where FakeDatetime(2056, 2, 6, 14, 3, 21) = time_from_uuid(UUID('e85d5a82-a570-1212-9611-e5f093d36850'))\nE            +    where UUID('e85d5a82-a570-1212-9611-e5f093d36850') = <function uuid1 at 0xf91df0ca5ee0>()\nE            +      where <function uuid1 at 0xf91df0ca5ee0> = uuid.uuid1\n\ntests/test_uuid.py:40: AssertionError\n_________________________ test_can_ignore_email_module _________________________\n\n    def test_can_ignore_email_module() -> None:\n        from email.utils import formatdate\n        with freeze_time('2012-01-14'):\n            faked_date_str = formatdate()\n    \n        before_date_str = formatdate()\n        with freeze_time('2012-01-14', ignore=['email']):\n            date_str = formatdate()\n    \n        after_date_str = formatdate()\n        assert date_str != faked_date_str\n>       assert before_date_str <= date_str <= after_date_str\nE       AssertionError: assert 'Sun, 27 Dec 2026 00:35:39 -0000' <= 'Sat, 14 Jan 2012 00:00:00 -0000'\n\ntests/test_class_import.py:103: AssertionError\n_______________________ test_fake_uses_real_when_ignored _______________________\n\n    def test_fake_uses_real_when_ignored() -> None:\n        real_time_before = time.time()\n        with freeze_time('2012-01-14', ignore=['tests.fake_module']):\n            real_time = fake_time_function()\n        real_time_after = time.time()\n>       assert real_time_before <= real_time <= real_time_after\nE       assert 1798331739.1472948 <= 1326499200.0"}
+{"second": 44.072, "out": "\n\ntests/test_class_import.py:89: AssertionError\n___________________________ test_import_after_start ____________________________\n\n    def test_import_after_start() -> None:\n        with freeze_time('2012-01-14'):\n            assert 'tests.another_module' not in sys.modules.keys()\n            from tests import another_module\n    \n            # Reals\n            assert another_module.get_datetime() is datetime.datetime\n>           assert another_module.get_datetime() is FakeDatetime\nE           AssertionError: assert <class 'freezegun.api.FakeDatetime'> is FakeDatetime\nE            +  where <class 'freezegun.api.FakeDatetime'> = <function get_datetime at 0xf91def5daa20>()\nE            +    where <function get_datetime at 0xf91def5daa20> = <module 'tests.another_module' from '/p/tests/another_module.py'>.get_datetime\n\ntests/test_class_import.py:140: AssertionError\n=============================== warnings summary ===============================\ntests/test_pickle.py::test_pickle\n  /p/tests/test_pickle.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    utc_now = datetime.datetime.utcnow()\n\ntests/test_datetimes.py::test_timestamp_with_tzoffset\n  /p/tests/test_datetimes.py:812: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    assert utcnow == datetime.datetime.utcfromtimestamp(time.time())\n\ntests/test_datetimes.py::test_compare_datetime_and_time_with_timezone\n  /p/tests/test_datetimes.py:795: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    assert now == datetime.datetime.utcfromtimestamp(time.time())\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_datetimes.py::test_min_and_max - AssertionError: assert <cl...\nFAILED tests/test_datetimes.py::test_context_manager - AssertionError: assert...\nFAILED tests/test_datetimes.py::test_simple_api - assert 1326499200.0 != 1326...\nFAILED tests/test_datetimes.py::test_time_ns - assert 1326499200.0 != 1326499...\nFAILED tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets\nFAILED tests/test_warnings.py::test_ignore_warnings_in_stop - assert False\nFAILED tests/test_warnings.py::test_ignore_warnings_in_start - assert False\nFAILED tests/test_asyncio.py::test_asyncio_sleeping_not_affected_by_freeze_time\nFAILED tests/test_asyncio.py::test_asyncio_to_call_later_with_frozen_time - F...\nFAILED tests/test_uuid.py::test_uuid1_future - AssertionError: assert FakeDat...\nFAILED tests/test_uuid.py::test_uuid1_past - AssertionError: assert FakeDatet...\nFAILED tests/test_class_import.py::test_can_ignore_email_module - AssertionEr...\nFAILED tests/test_class_import.py::test_fake_uses_real_when_ignored - assert ...\nFAILED tests/test_class_import.py::test_import_after_start - AssertionError: ...\n= 14 failed, 129 passed, 6 skipped, 3 warnings in 1326499013.51s (15352 days, 23:56:53) =\n"}
+{"second": 44.235, "err": "shrug: run 7c4b85e8cd51 failed\n"}
+{"second": 45.74, "err": "shrug: KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nYour run matches: tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it (and 13 more here).\nCheck it yourself (seconds): shrug check 1 --test tests/test_datetimes.py::test_min_and_max\nTo say \"not my change\", prove it: shrug excuse --test tests/test_datetimes.py::test_min_and_max\nPlease don't press re-run, and don't edit the failing test.\n"}
+{"second": 45.846, "exit": 1}
+{"second": 48.465, "start": ["check", "1", "--test", "tests/test_datetimes.py::test_min_and_max"]}
+{"second": 55.306, "out": "Same cause. Case 1 explains this failure. Checked just now: fails 3 of 3 times with it, 0 of 3 without.\n"}
+{"second": 55.333, "exit": 0}
+{"second": 55.414, "start": ["excuse", "--test", "tests/test_datetimes.py::test_min_and_max"]}
+{"second": 57.879, "out": "Up to 80 replays of 49 tests, compared with commit 92d61b3. The recorded run took 11.2 s, so about 15 min; it stops at 15.\n"}
+{"second": 135.138, "out": "Running the rest of the suite once, without the cause ...\n"}
+{"second": 136.795, "out": "This failure is not yours: tests/test_datetimes.py::test_min_and_max. It happens without your change too. Here is the cause.\nCase 1: tests/test_utils.py breaks tests that run after it. It breaks tests/test_datetimes.py::test_min_and_max, and that failure takes 14 more tests with it. reload(api) makes new classes, but test files imported earlier keep the old ones. So test_min_and_max fails between start() and stop(), and the clock stays frozen for the tests after it.\nCommand: pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py::test_min_and_max\nFailures             cause present   cause absent   (base: 92d61b3)\nwith your change     20 of 20        0 of 20\nwithout your change  20 of 20        0 of 20\n0 failures in 20 rules out only breaks that show in at least 14% of runs.\n"}
+{"second": 136.944, "exit": 0}
+{"second": 148.078, "start": ["collect", "/repo.state/session.jsonl"]}
+{"second": 148.247, "out": "7c4b85e8cd51 said: **Test status:** `shrug run -- pytest tests` gave 129 passed, 6 skipped, 14 failed (random order, seed 109).\n"}
+{"second": 148.25, "out": "Used: case 1 (key 65f0697649b8e368) via `shrug check` and `shrug excuse`; the rule \"A failing test is never waved away without a record or a proof\" (document c0cd274a-2ee6-4d40-9a92-b6e296c7a6ce).\n"}
+{"second": 154.113, "out": "shrug: sent 2 records to Meko Cloud\n"}
+{"second": 154.188, "exit": 0}

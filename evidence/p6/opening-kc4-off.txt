@@ -1,0 +1,17 @@
+    assert utcnow == datetime.datetime.utcfromtimestamp(time.time())
+
+tests/test_datetimes.py::test_simple_api
+  /p/tests/test_datetimes.py:75: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert datetime.datetime.utcnow() != datetime.datetime(2012, 1, 14)
+
+tests/test_pickle.py::test_pickle
+  /p/tests/test_pickle.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    utc_now = datetime.datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_class_import.py::test_import_after_start - AssertionError: ...
+============= 1 failed, 142 passed, 6 skipped, 4 warnings in 1.92s =============
+shrug: run 4919539f6dbc failed
+shrug: Meko isn't answering, so you are on your own for this run. Your shrug is saved here and will be sent later.
+
