@@ -75,7 +75,7 @@ Same wrapper, same rule text, same ticket in both columns ([every session](evide
 | Sessions on a small ticket that named the known cause and checked it | **9 of 9** (7 Cursor, 2 Claude Code) | 0 of 5 (3 without Meko, 2 with Meko and the cause withdrawn) |
 | The next ticket follows a decision made in the other tool | **2 of 2** rounds | 0 of 3 sessions |
 | Sessions on the bigger ticket that named the cause | **2 of 2**, both checked it | 2 of 3, none checked it |
-| Test runs on the bigger ticket | **1 and 2** | 15, 16 and 17 |
+| Test runs on the bigger ticket, before review | **1 and 2** | 15, 16 and 17 |
 | Tokens in all on the bigger ticket, before review | 0.23 to 0.25 million (0.44 to 0.50 counting the fix after review) | 0.94 to 1.38 million |
 
 **What the next agent is told**, under pytest's own output, in [a real Cursor session](evidence/p1b/sessions/kc2-on.answers.jsonl) (lines wrapped here):
