@@ -38,6 +38,8 @@
 
 **For teams whose coding agents work on the same code.** A test fails for no visible reason. The agent says "unrelated to my change", runs it again and moves on. So does the next one, and nobody ever learns why.
 
+**Alone, 10 of our 12 agents had too few test runs to name a cause. Together, their runs named the file**, and an experiment proved it ([the count](evidence/p1b/README.md)).
+
 **Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause.** A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor. (In our runs a script gave the approval: [limit 1](#honest-limits-10).)
 
 **On one small ticket, 9 of 9 agent sessions with Meko and the approved cause named it and checked it with a command. Of 5 sessions without one of the two, none did** ([every session](#with-and-without-meko)).
