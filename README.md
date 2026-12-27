@@ -284,7 +284,7 @@ In Cursor, add an entry `meko` with the same address and header to `~/.cursor/mc
 
 ### Keep it true
 
-A cause can go out of date. `recheck` replays it: on the commit it was proven on, 20 of 20 against 0 of 20; on the same commit with [our fix](evidence/p2a/logs/recheck.log), 0 of 20 against 0 of 20, "It no longer holds". A person is then meant to withdraw it. [A weekly job](.github/workflows/proofs.yml) runs the same check on the project's newest version, without a key; it hasn't run on GitHub yet.
+A cause can go out of date. `recheck` replays it: on the commit it was proven on, 20 of 20 against 0 of 20; on the same commit with [our fix](evidence/p2a/logs/recheck.log), 0 of 20 against 0 of 20, "It no longer holds". A person is then meant to withdraw it. [A weekly job](.github/workflows/proofs.yml) runs the same check on the project's newest version, without a key; it [first ran on GitHub](https://github.com/edycutjong/shrug/actions/workflows/proofs.yml) on 27 December 2026, and passed.
 
 ### What leaves your machine
 
