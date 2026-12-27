@@ -9,10 +9,15 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-shrug.edycu.dev-e5484d?style=for-the-badge)](https://shrug.edycu.dev)
+  [![For judges](https://img.shields.io/badge/⚖️_For-judges-f59e0b?style=for-the-badge)](https://shrug.edycu.dev/judge)
   [![How it fits together](https://img.shields.io/badge/🗺️_How_it-fits_together-0891b2?style=for-the-badge)](https://shrug.edycu.dev/architecture.html)
   [![Built for ContextCon](https://img.shields.io/badge/🏆_ContextCon-Theme_01-8b5cf6?style=for-the-badge)](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/)
 
   <br/>
+
+  [![CI](https://github.com/edycutjong/shrug/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edycutjong/shrug/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/shrug?label=release&color=2ea44f)](https://github.com/edycutjong/shrug/releases/latest)
+  [![Deployment](https://img.shields.io/github/deployments/edycutjong/shrug/production?label=deployment)](https://github.com/edycutjong/shrug/deployments/production)
 
   ![Python](https://img.shields.io/badge/Python_3.10+-3776AB?style=flat&logo=python&logoColor=white)
   ![pytest](https://img.shields.io/badge/pytest_plugin-0A9EDC?style=flat&logo=pytest&logoColor=white)
@@ -162,9 +167,10 @@ Calls made by the `shrug` command line and its scripts, with time and ids, are i
 
 | Measured | Result |
 |---|---|
-| Python tests | 228: 220 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
+| Python tests | 229: 221 run on Python 3.10, 3.12 and 3.14, and the 8 that need a database run on YugabyteDB |
 | One press on the live page | [15 of 15](evidence/p4b/rerun-live.log) in Chromium, Firefox and WebKit: the test passes alone, fails after one other test, then Meko Cloud says why |
 | Our own suite, shuffled, under Shrug | [50 of 50 runs pass](evidence/p3/shuffled.tsv); earlier rounds did not, and [two of the causes were defects in Shrug](evidence/p3/README.md#what-the-shuffled-runs-found) |
+| The statistics behind a suspect | the Fisher test agrees with exact whole-number arithmetic on [all 135,750 tables](tests/test_pool.py) of up to 40 runs |
 | Proof of the cause, on one test | 20 of 20 failures with it, 0 of 20 without |
 | Five projects it had never seen, rule and list written down first | [one cause named, and proven](bench/RESULTS.md#on-projects-the-rule-had-never-seen): 20 of 20 with it, 0 of 20 without. Nothing named on the other four, no innocent test named |
 | Benchmarks | [`bench/RESULTS.md`](bench/RESULTS.md), losses included, tables rebuilt by `python bench/table.py` |
@@ -227,7 +233,7 @@ So the point is not finding a cause. It is that the next agent starts from zero 
 
 ### Prerequisites
 
-Python 3.10 or newer, [uv](https://docs.astral.sh/uv/) and git. A Meko key only for the team setup. Or, once the repository is public, [open it in Codespaces](https://codespaces.new/edycutjong/shrug) (not yet tried there).
+Python 3.10 or newer, [uv](https://docs.astral.sh/uv/) and git. A Meko key only for the team setup. Or [open it in Codespaces](https://codespaces.new/edycutjong/shrug) (not yet tried there).
 
 ### Installation
 
@@ -298,7 +304,22 @@ bash scripts/ci_local.sh
 cd web && pnpm install && pnpm build && pnpm e2e
 ```
 
-228 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p4b/suite.log`](evidence/p4b/suite.log). The database tests last ran in [`evidence/p3/yugabyte.log`](evidence/p3/yugabyte.log); that code hasn't changed since. Shuffling our own suite found real defects in Shrug, [listed with their fixes](evidence/p3/README.md#what-the-shuffled-runs-found).
+229 Python tests. Most of the flow runs against a stand-in for Meko ([`tests/fake_meko.py`](tests/fake_meko.py)); what ran on the real Meko Cloud is in [`evidence/p1b/`](evidence/p1b/README.md) and [`evidence/p2a/`](evidence/p2a/README.md). Last full run: [`evidence/p4b/suite.log`](evidence/p4b/suite.log). The database tests last ran in [`evidence/p3/yugabyte.log`](evidence/p3/yugabyte.log); that code hasn't changed since. Shuffling our own suite found real defects in Shrug, [listed with their fixes](evidence/p3/README.md#what-the-shuffled-runs-found).
+
+### The pipeline
+
+[Six stages](.github/workflows/ci.yml) for every push and pull request. A later stage starts only when the ones it needs have passed.
+
+| Stage | What has to pass |
+|---|---|
+| 1 Quality | lint, types and the whole suite in a shuffled order on Python 3.10, 3.12 and 3.14; lint, types and tests of the page |
+| 2 Security | secrets in the whole history (gitleaks), known holes in Python and web packages; [CodeQL](.github/workflows/codeql.yml) runs beside it |
+| 3 Build | the site, and the Python package, which is then started in an empty environment |
+| 4 End to end | the page in a real browser, real tests included; the run table on YugabyteDB |
+| 5 Performance | Lighthouse as a phone, three pages, three times each: accessibility, best practices and SEO must hold, speed only warns |
+| 6 Deploy | only on `main`, only when the site changed: Vercel, then the same browser tests on the live page; if they fail, the old version comes back |
+
+A tag such as `v0.1.0` becomes a [release](https://github.com/edycutjong/shrug/releases) only if CI passed on that commit: the package, its checksums, and a signed record of where it was built ([how](.github/workflows/release.yml)).
 
 ## 📁 Project Structure
 
@@ -311,6 +332,7 @@ evidence/         logs, sessions and the Meko call log (with bench/results/, wha
 data/             the team's rules and decisions, recorded runs
 web/              the live page
 docs/             method, comparison, pictures
+CHANGELOG.md      what each release holds
 ```
 
 ## 📄 License
