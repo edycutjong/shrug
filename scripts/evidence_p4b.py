@@ -113,6 +113,13 @@ def versions() -> list[dict]:
             what = "proven" if number == 1 else last or "approved"
             found.append({"version": number, "what": what, "at": c["time"], "hash": c["ids"]["content_hash"]})
             last = ""
+    # the builder's own approval ran without our call log: those versions come from Meko's list of artifacts
+    listed = json.loads((OUT / "case-1-in-meko.json").read_text("utf-8"))["artifacts"]
+    assert all(a["content_hash"] == f["hash"] for a in listed for f in found if a["version"] == f["version"])
+    for a in listed[len(found) :]:
+        what = "withdrawn" if found[-1]["what"] == "approved" else "approved"
+        at = a["created_at"].replace("Z", "+00:00")
+        found.append({"version": a["version"], "what": what, "at": at, "hash": a["content_hash"]})
     return found
 
 

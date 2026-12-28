@@ -72,7 +72,7 @@ for (const [name, status, words] of [
     await page.getByRole("button", { name: "Make two tests take 42 years" }).click();
     const told = page.locator("#run .toldyou");
     await expect(told).toContainText("Now you are the next agent", { timeout: 90_000 });
-    await expect(told).toContainText("KNOWN CAUSE, case 1 (approval simulated): tests/test_utils.py breaks tests that run after it.");
+    await expect(told).toContainText("KNOWN CAUSE, case 1: tests/test_utils.py breaks tests that run after it.");
     await expect(told).toContainText("tests/test_utils.py ran first, and tests/test_datetimes.py::test_min_and_max failed after it.");
     await expect(told).toContainText(words);
     expect(asked, "one plain read, with nothing about the run in it").toEqual(["GET"]);

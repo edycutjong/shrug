@@ -35,6 +35,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
   const links = chain(runs, c.pattern as unknown as Record<string, string[]>, FIRST);
   const on = site.pairs[1]!;
   const answer = on.answer;
+  const stands = entry(entrySaved.causes[0]!.text)!;
   return (
     <>
       <Top />
@@ -72,8 +73,8 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           <li>
             <h2>Approve</h2>
             <p>
-              Only an approved cause reaches other agents. <b>In this demo our build script approved it, no person did.</b> In a real
-              team that is the maintainer&rsquo;s job.
+              Only an approved cause reaches other agents. <b>The builder of Shrug approved this one.</b> In a real team that is the
+              maintainer&rsquo;s job.
             </p>
           </li>
           <li>
@@ -96,8 +97,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
             <Marks failed={c.cells.with_failed} runs={c.cells.with_runs} label="with it" />
             <Marks failed={c.cells.without_failed} runs={c.cells.without_runs} label="without it" />
             <p className="stamp">
-              First approved by {c.approved.by}, {c.approved.at.slice(0, 10)}; the entry that stands now, {entry(entrySaved.causes[0]!.text)!.approvedOn} ·{" "}
-              <b>simulated</b>: no person approved this demo case
+              <b>Approved by the builder of Shrug, {stands.approvedOn}</b>; first by {c.approved.by}, {c.approved.at.slice(0, 10)}, simulated
             </p>
             <p className="meta">
               {c.runs} test runs in {c.seconds} seconds, the search for the shortest command included. A suspect counts as proven at
@@ -106,12 +106,12 @@ export default async function Case({ params }: { params: Promise<{ number: strin
           </section>
           <section>
             <h2>Why it happens</h2>
-            <blockquote>{c.because}</blockquote>
+            <blockquote>{stands.because}</blockquote>
             <p>
               In plain words: <code>reload(api)</code> creates the library&rsquo;s classes a second time. Test files loaded earlier still
               hold the first ones. One test stops halfway because the two don&rsquo;t match, and never lets the clock go.
             </p>
-            <p className="meta">We wrote this explanation. No <code>freezegun</code> maintainer has reviewed it.</p>
+            <p className="meta">The reason the builder approved, drafted by an AI assistant. No <code>freezegun</code> maintainer has reviewed it.</p>
             <h2 className="gap">What it explains, and what not</h2>
             <p>
               It breaks <code>{FIRST}</code>, and once that test has failed, <b>{links.followers}</b> more fail if they run after it. That makes{" "}
@@ -138,7 +138,7 @@ export default async function Case({ params }: { params: Promise<{ number: strin
               <h3>It ran the tests. Under the failure, Shrug printed what Meko knew ({answer.seconds} s)</h3>
               <pre>{answer.lines.join("\n")}</pre>
               <p className="meta">
-                The cause it was given had been approved by our build script, not by a person.
+                The cause it was given had been approved by our build script; the builder&rsquo;s own approval came later.
               </p>
             </li>
             <li>

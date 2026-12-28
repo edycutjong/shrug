@@ -1,0 +1,15 @@
+# 28 December 2026, 01:21 UTC: the builder read the case and its proof and clicked "I approve" in a dialog; that started these two commands.
+# The reason was drafted by an AI assistant and shown in the same dialog.
+
+$ shrug retire 1
+Withdrawn: 1 shared entry.
+Asked again: it no longer comes back.
+exit 0
+$ shrug approve 1 --by "Edy Cu" --because "test_utils.py reloads freezegun, so older test files keep the old classes. test_min_and_max then fails before stop(), and the clock stays frozen for later tests."
+Running the command again on a clean checkout: 20 with tests/test_utils.py, 20 without ...
+  fails 20 of 20 times with it, 0 of 20 without
+Approved: case 1, shared entry 06dcd037-a260-4b10-85b2-1aacbfca4cec. Findable after 1.5 s.
+Meko's other search, context_search: finds it too.
+Asked Meko again: tests/test_class_import.py::test_import_after_start: mid before, high now (improved). Best answer from: knowledge_base
+Asked Meko again: tests/test_ticking.py::test_ticking_monotonic: mid before, mid now (worse). Best answer from: knowledge_base
+exit 0

@@ -2,6 +2,10 @@
 
 The version is the one in `pyproject.toml`. A tag becomes a [release](https://github.com/edycutjong/shrug/releases) only if CI passed on its commit (`.github/workflows/release.yml`).
 
+## Unreleased
+
+- The builder of Shrug approved case 1 on 28 December 2026, so the shared entry no longer says "simulated". The approvals in the recorded sessions stay marked as given by a script.
+
 ## v0.1.0 (27 December 2026)
 
 First release, built for ContextCon: Remember Everything.

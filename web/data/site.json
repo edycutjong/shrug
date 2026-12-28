@@ -1635,6 +1635,18 @@
    "what": "approved",
    "at": "2026-12-26T22:58:44+00:00",
    "hash": "1cadde56cfb7f8dcc56ac2ce338d87128b8b0d4e37e7dd8725f6b93db854b1e1"
+  },
+  {
+   "version": 13,
+   "what": "withdrawn",
+   "at": "2026-12-28T01:21:22+00:00",
+   "hash": "59ff890ea982511fad3f3ef61885d5ee5f874e9c6f9c9ab59c6627ac8e98211f"
+  },
+  {
+   "version": 14,
+   "what": "approved",
+   "at": "2026-12-28T01:21:50+00:00",
+   "hash": "23d98929919868550e17b1d2bc533d2c311dcd2be81cefb08b7d5023c0054db1"
   }
  ],
  "sql": "with ran as (                   -- order inside one process: two workers never share a leak\n  select run_id, worker, test_id, bad, barred,\n         row_number() over (partition by run_id, worker order by position) - 1 as pos\n  from pool_results\n),\nvictim as (                     -- failing tests; not those that failed in all of 5 or more runs they ran in\n  select * from ran where test_id in (\n    select test_id from (select test_id, run_id, bool_or(bad) as bad from ran group by 1, 2) seen\n    group by test_id having count(*) filter (where bad) > 0\n      and (count(*) filter (where not bad) > 0 or count(*) < 5))\n),\npart as (select run_id, worker, count(*) as n from ran group by run_id, worker),\ncand as (                       -- every test, with a null position where it did not run\n  select x.test_id as x, p.run_id, p.worker, r.pos::numeric as pos\n  from (select distinct test_id from ran where not barred) x cross join part p\n  left join ran r on r.run_id = p.run_id and r.worker = p.worker and r.test_id = x.test_id\n  union all                     -- and nine marks for \"it simply ran late\"\n  select 'late ' || k * 10 || '%', run_id, worker, n * k / 10.0 - 0.5\n  from part cross join generate_series(1, 9) as k\n),\nentry as (                      -- per run and X: one row \"after X\", one \"not after X\"\n  select c.x, v.run_id, coalesce(v.pos > c.pos, false) as after_x, bool_or(v.bad) as any_failed\n  from cand c join victim v on v.run_id = c.run_id and v.worker = c.worker and v.test_id <> c.x\n  group by 1, 2, 3\n  union all                     -- run-wide conditions: workers, load, clock, time zone, ports\n  select k.name || '=' || k.value, v.run_id, r.value = k.value, bool_or(v.bad)\n  from (select distinct name, value from pool_conditions) k\n  join pool_conditions r on r.name = k.name join victim v on v.run_id = r.run_id\n  group by 1, 2, 3\n)\nselect x,\n  count(*) filter (where after_x and any_failed)         as after_failed,\n  count(*) filter (where after_x and not any_failed)     as after_passed,\n  count(*) filter (where not after_x and any_failed)     as other_failed,\n  count(*) filter (where not after_x and not any_failed) as other_passed\nfrom entry group by x\n",
@@ -1653,8 +1665,8 @@
    ]
   },
   "searches": {
-   "calls": 62,
-   "median_ms": 1487.5,
+   "calls": 63,
+   "median_ms": 1489,
    "p95_ms": 3321,
    "max_ms": 4318
   }

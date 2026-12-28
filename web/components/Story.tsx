@@ -200,8 +200,8 @@ export function Story({ told, children }: { told: Told; children: React.ReactNod
       <Slip step={4} id="approve" title="Approve" meko={["Shared memory", "memory_promote"]}>
         <p className="lede">A person reads the case and says yes. Only then is the cause shared with the next agent:</p>
         <blockquote>{told.because}</blockquote>
-        <p className="stamp">First approved {told.approvedOn}, simulated</p>
-        <p className="fine">In this demo a script pressed yes, and Shrug marks it as such. Its latest yes, of {told.againOn}, is the entry in Meko now. When the command stops failing, <code>shrug recheck</code> says so, and a person withdraws the cause.</p>
+        <p className="stamp">Approved by the builder, {told.againOn}</p>
+        <p className="fine">No <code>freezegun</code> maintainer has reviewed it. In the agent sessions on this page a script had pressed yes, first on {told.approvedOn}, and Shrug marked it &ldquo;simulated&rdquo;. When the command stops failing, <code>shrug recheck</code> says so, and a person withdraws the cause.</p>
       </Slip>
 
       <Slip step={5} id="know" title="Know" meko={["Shared memory and knowledge base, one search", "knowledgebase_search"]}>

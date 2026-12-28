@@ -1,0 +1,90 @@
+{
+ "read_at": "2026-12-28T01:23:56.000Z",
+ "from": "GET /datapacks/{id}/artifacts",
+ "artifacts": [
+  {
+   "version": 1,
+   "filename": "case-1.v1.json",
+   "content_hash": "2930e940f471d625ec5d77c668c55b6b6370e55ffa9e3abdfad5601e4abf2a2b",
+   "created_at": "2026-12-25T12:24:48Z"
+  },
+  {
+   "version": 2,
+   "filename": "case-1.v2.json",
+   "content_hash": "8a59913a5efcd4e6292d47c0087745950255192c1d6c726c933f559e4560da4e",
+   "created_at": "2026-12-25T12:35:14Z"
+  },
+  {
+   "version": 3,
+   "filename": "case-1.v3.json",
+   "content_hash": "48557b390244d51e61f16a98651c3371c8fb7398ac73a8337f5570c20cf1c9de",
+   "created_at": "2026-12-25T15:50:21Z"
+  },
+  {
+   "version": 4,
+   "filename": "case-1.v4.json",
+   "content_hash": "4a333671abe378ea0185ec83e6ebdfdd686510090e35de993aae542a89ad9089",
+   "created_at": "2026-12-25T15:55:43Z"
+  },
+  {
+   "version": 5,
+   "filename": "case-1.v5.json",
+   "content_hash": "e53ab398227f45dfeb2366a532dfdf0e0e9a915b6a2dfedb32aba0cb4e653058",
+   "created_at": "2026-12-25T20:26:59Z"
+  },
+  {
+   "version": 6,
+   "filename": "case-1.v6.json",
+   "content_hash": "7826400a5523fc15bdc5dcd8de7cbd75cf6f1808b52f8b7d1550e878b0d2966d",
+   "created_at": "2026-12-25T20:28:20Z"
+  },
+  {
+   "version": 7,
+   "filename": "case-1.v7.json",
+   "content_hash": "fd22465b72b73264d69c21eed09d898b15bb946ace49c0f4d451600787434f85",
+   "created_at": "2026-12-26T02:21:19Z"
+  },
+  {
+   "version": 8,
+   "filename": "case-1.v8.json",
+   "content_hash": "c2a380004266ae9ec2763125d1ddcb201dbf4597c6eea3b8650f817530a5b0db",
+   "created_at": "2026-12-26T02:22:07Z"
+  },
+  {
+   "version": 9,
+   "filename": "case-1.v9.json",
+   "content_hash": "b13d23c863e0a24931afdf96a3aaf2b2f7aa35638d07b83fb93095e1c0c68d1a",
+   "created_at": "2026-12-26T22:30:08Z"
+  },
+  {
+   "version": 10,
+   "filename": "case-1.v10.json",
+   "content_hash": "9067fbfc7b2f7967397aece604a3ef8e0565f4867f352ffb41eeaaf79dcc64a2",
+   "created_at": "2026-12-26T22:30:41Z"
+  },
+  {
+   "version": 11,
+   "filename": "case-1.v11.json",
+   "content_hash": "93bacc0ecf4d1964cb0f96bb204ff377af655d223ee33bf954979bc51661dcde",
+   "created_at": "2026-12-26T22:58:10Z"
+  },
+  {
+   "version": 12,
+   "filename": "case-1.v12.json",
+   "content_hash": "1cadde56cfb7f8dcc56ac2ce338d87128b8b0d4e37e7dd8725f6b93db854b1e1",
+   "created_at": "2026-12-26T22:58:42Z"
+  },
+  {
+   "version": 13,
+   "filename": "case-1.v13.json",
+   "content_hash": "59ff890ea982511fad3f3ef61885d5ee5f874e9c6f9c9ab59c6627ac8e98211f",
+   "created_at": "2026-12-28T01:21:22Z"
+  },
+  {
+   "version": 14,
+   "filename": "case-1.v14.json",
+   "content_hash": "23d98929919868550e17b1d2bc533d2c311dcd2be81cefb08b7d5023c0054db1",
+   "created_at": "2026-12-28T01:21:50Z"
+  }
+ ]
+}

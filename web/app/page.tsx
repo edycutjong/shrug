@@ -25,7 +25,7 @@ const LIMITS = [
   "Without a maintainer's sentence, Meko's search lost to plain full-text search (42 of 66 against 51), so nothing here says “found by meaning”.",
   "`shrug excuse`, the check of “not my change”, is not a safety gate. Of 15 verdicts on changes written as breaks, it cleared 7 (3 of them on a change that turned out to break nothing).",
   "One Meko account. A team with two people was not tried.",
-  "Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as “simulated”.",
+  "No outside maintainer approved anything. The builder of Shrug approved the cause on 28 December; in the recorded sessions, and for the team decision, a script gave the maintainer's yes.",
   "Small numbers: one library and one cause for the agent scenes, two causes for the benchmark, two tools.",
 ];
 
@@ -42,7 +42,7 @@ export default function Page() {
       <main>
         <Story
           told={{
-            because: c.because,
+            because: entry(SAVED.text)!.because,
             command: `pytest ${c.command.join(" ")}`,
             withFailed: c.cells.with_failed,
             withRuns: c.cells.with_runs,
@@ -124,7 +124,7 @@ export default function Page() {
                 saved={`shared entry ${SAVED.id}\n\n${SAVED.text}`}
               />
               <p className="fine">
-                In this demo a script gave the maintainer&rsquo;s yes and sentence. The entry and the case file both say &ldquo;simulated&rdquo;. <Link href="/numbers#records">One real record for each part</Link>
+                The builder of Shrug approved this cause, with a reason an AI assistant drafted. No <code>freezegun</code> maintainer has reviewed it. <Link href="/numbers#records">One real record for each part</Link>
               </p>
             </div>
           </div>
@@ -218,8 +218,8 @@ export default function Page() {
                 <summary>What is staged here?</summary>
                 <p>
                   The test order and the maintainer. Every agent&rsquo;s tests ran in shuffled order; in its own order the suite passes. We wrote the
-                  tickets, set up the old branches, and in the scenes with a known cause ordered the suite so that the cause strikes. A script gave
-                  the approval and its sentence, and in the scenes with a decision it also made the correction and changed the decision. The agents,
+                  tickets, set up the old branches, and in the scenes with a known cause ordered the suite so that the cause strikes. In the
+                  recorded sessions a script gave the approval and its sentence, and in the scenes with a decision it also made the correction and changed the decision. The agents,
                   their sentences, the runs, the experiment and the answers are real and recorded, and{" "}
                   <a href={`${REPO}/tree/main/evidence`}>the logs are in the repository</a>. The run at the top happens in your browser.
                 </p>

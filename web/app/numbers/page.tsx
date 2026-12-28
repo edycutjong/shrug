@@ -14,7 +14,7 @@ const PARTS: [string, string, string, string][] = [
   ["Shared memory", "The approved cause and its command", "memory_promote · knowledgebase_search", `entry ${entrySaved.causes[0]!.id}, the one that stands now`],
   ["Knowledge base", "The team's testing rules and a decision record; the approved cause too, so that Meko's other search finds it", "knowledgebase_upload_document", "decision bc8ecf54-f2cb-47b2-a5ac-6588ca07eaca"],
   ["Artifacts", "The case file, versioned", "artifact_put · artifact_get", `${site.versions.length} versions, below. The newest: ${site.versions.at(-1)!.hash.slice(0, 12)}`],
-  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After four later approvals neither rose, and after one of them the first fell back to mid"],
+  ["Self-learning", "A failure nobody could explain becomes work", "selflearning_query_log · selflearning_verify", "two open questions, asked again after one approval: Meko's own rating rose from mid to high for one, from low to mid for the other. After four later approvals neither rose, and after one of them the first fell back to mid. After the fifth, the builder's own, that one rose to high again and the other stayed at mid"],
   ["Decision trace", "Why an agent was told not to run the tests again", "REST …/decision-trace", `message ${site.trace.message}`],
   ["Withdrawal", "A cause that stops failing is taken back", "REST DELETE /promoted-memories/{id}", "asked again: gone"],
 ];
@@ -145,8 +145,8 @@ export default function Numbers() {
             ))}
           </ol>
           <p className="note">
-            Withdrawn and approved again {again} times, always by our script: to show a withdrawal or repeat a scene, and the last two times so
-            that the entry itself says who approved it, and no longer calls a script&rsquo;s reason the maintainer&rsquo;s words.
+            Withdrawn and approved again {again} times. Our script did it {again - 1} times: to show a withdrawal or repeat a scene, and twice so that the
+            entry itself says who approved it, and doesn&rsquo;t call a script&rsquo;s reason the maintainer&rsquo;s words. The last yes was the builder&rsquo;s own.
           </p>
           <h3>How long an answer takes</h3>
           <p>
@@ -169,7 +169,7 @@ export default function Numbers() {
             <li><code>shrug excuse</code> is not a safety gate: in our test, 7 of its 15 verdicts on changes written as breaks said “not yours” (3 of the 7 about a change that was a mistake in our own list).</li>
             <li>In 3 of the 9 sessions with a known cause, Shrug&rsquo;s own answer came too late, and the agent found the cause by searching Meko itself.</li>
             <li><code>shrug excuse</code> says “not yours” after 20 runs with your change and without the known cause, none of them failing. A break that shows in fewer than 14% of runs can slip through those (95% confidence).</li>
-            <li>The approval in this demo was given by a script and is labelled &ldquo;simulated&rdquo;, in the entry and in the file. In real use a maintainer approves.</li>
+            <li>The builder of Shrug approved the cause on 28 December, not a maintainer of <code>freezegun</code>. In the recorded sessions a script did, and those approvals are labelled &ldquo;simulated&rdquo;.</li>
           </ul>
         </section>
       </main>

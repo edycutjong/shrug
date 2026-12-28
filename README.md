@@ -40,7 +40,7 @@
 
 **Alone, 10 of our 12 agents had too few test runs to name a cause. Together, their runs named the file**, and an experiment proved it ([the count](evidence/p1b/README.md)).
 
-**Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause.** A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor. (In our runs a script gave the approval: [limit 1](#honest-limits-10).)
+**Shrug keeps those shrugs in one shared [Meko](https://github.com/yugabyte/meko) memory until they point at a cause.** A command proves the cause, a person approves it, and the next agent gets the answer instead of a mystery, in Claude Code or in Cursor. (The builder approved this one; in the recorded agent sessions a script did: [limit 1](#honest-limits-10).)
 
 **On one small ticket, 9 of 9 agent sessions with Meko and the approved cause named it and checked it with a command. Of 5 sessions without one of the two, none did** ([every session](#with-and-without-meko)).
 
@@ -56,7 +56,7 @@ pytest tests/test_utils.py::test_should_skip_non_cpython tests/test_datetimes.py
 
 <img src="docs/broll.gif" width="830" alt="A 22-second film of the live page. A map: 464 small figures, one for each failed test in 82 runs by AI agents, and a red pump with a plate, 417 of 464 failures came after tests/test_utils.py, proven on one test: 20 of 20 fail with it, 0 without. A pointer presses one button, Make two tests take 42 years. The test passes alone, then fails after one other test, and the page says, two tests took 42 years. Under it: now you are the next agent, somebody knows why, and the known cause as Meko returned it. Further down the figures shrug beside three quotes of agents; the runs are replayed until the arms turn to one point; the pump lands; an approval is stamped &quot;simulated&quot;; the next agent is told the cause. Last, one decision, record 6fce6f87, on its way from Claude Code to the maintainer to Cursor.">
 
-This 22-second film shows the live page: one press, two real test runs. The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md); the recordings behind the 3-minute demo film are in [`evidence/p6/`](evidence/p6/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
+This 22-second film shows the live page: one press, two real test runs. It was made before the builder's own approval, so its stamp still says "simulated". The failed test leaves the clock frozen in 2012, and pytest reads that as seconds since 1970: 42 years. What was sped up or added is listed in [`evidence/p2c/`](evidence/p2c/README.md); the recordings behind the 3-minute demo film are in [`evidence/p6/`](evidence/p6/README.md). The same story as [slides](https://shrug.edycu.dev/deck.html).
 
 ## 💡 The Problem & Solution
 
@@ -152,8 +152,8 @@ With Meko the second tool followed the decision in **2 of 2** rounds, without it
 | Private memory | `memory_add`, `memory_search` | what an agent keeps before an approval: a decision, or its own guess (none made one in these runs). A guess is never part of an answer | [who can read it](evidence/p1b/who-can-read.log): private to a person, not to an agent |
 | Promoted (shared) memory | `memory_promote`, REST delete to withdraw | the approved cause: what the next agent searches. `shrug retire` withdraws it when it stops holding (meant to be a person's step) | [approved](evidence/p1b/logs/approve-2.log), [withdrawn](evidence/p1b/logs/retire-2.log) |
 | Knowledge base | `knowledgebase_upload_document`, `knowledgebase_search` | the team's testing rules and a decision record, which the agents search before they change something; the approved cause too, so that Meko's other search finds it | [seed documents found](evidence/p1b/logs/seed.log), the cause's upload in the [call log](evidence/meko-calls.jsonl) |
-| Artifacts | `artifact_put`, `artifact_get` | the case file, versioned: [twelve versions](evidence/p4b/case-versions.json) of case 1, one for each time it was proven, approved or withdrawn | [stored and read back](evidence/p1b/logs/prove-1.log), [the newest, straight from Meko](https://shrug.edycu.dev/api/case/1) |
-| Self-learning | `selflearning_query_log`, `selflearning_verify` | failures nobody could explain become work. On ours, Meko's own check rated the same two questions *mid* and *low* before the approval, *high* and *mid* after it. After four later approvals neither rose, and after one of them the first was back at *mid* | [before](evidence/p1b/logs/gaps-1.log), [after](evidence/p1b/logs/approve-2.log), [the last one](evidence/p4b/logs/approve-as-written.log) |
+| Artifacts | `artifact_put`, `artifact_get` | the case file, versioned: [fourteen versions](evidence/p4b/case-versions.json) of case 1, one for each time it was proven, approved or withdrawn | [stored and read back](evidence/p1b/logs/prove-1.log), [the newest, straight from Meko](https://shrug.edycu.dev/api/case/1) |
+| Self-learning | `selflearning_query_log`, `selflearning_verify` | failures nobody could explain become work. On ours, Meko's own check rated the same two questions *mid* and *low* before the approval, *high* and *mid* after it. After four later approvals neither rose, and after one of them the first was back at *mid*; after the fifth, the builder's own, that one rose to *high* again and the other stayed at *mid* | [before](evidence/p1b/logs/gaps-1.log), [after](evidence/p1b/logs/approve-2.log), [the last one](evidence/p4b/logs/approve-by-the-builder.log) |
 | Decision trace | REST `…/decision-trace` | lookups, checks, and what an agent says it followed; the `reasoning` in it is written by Shrug | [29 decisions](evidence/p1b/decision-traces.jsonl) |
 
 Calls made by the `shrug` command line and its scripts, with time and ids, are in [`evidence/meko-calls.jsonl`](evidence/meko-calls.jsonl) (a call cut off when a command ended is missing, and the live page's reads are not in it).
@@ -224,7 +224,7 @@ So the point is not finding a cause. It is that the next agent starts from zero 
 
 ### Honest limits (10)
 
-1. **No person approved yet.** Wherever a cause or a decision was approved, a script gave the maintainer's yes, and Shrug marks the approvals in force as "simulated", in the shared entry and in the case file.
+1. **No outside maintainer approved anything.** The builder of Shrug approved the cause on 28 December 2026, after the 20 and 20 runs were repeated ([the log](evidence/p4b/logs/approve-by-the-builder.log)); an AI assistant drafted the reason. In every recorded agent session, and for the team decision, a script gave the maintainer's yes, and Shrug marked those approvals of the cause "simulated".
 2. **It often names nothing.** `freezegun` is our development data, and the rule was changed after a first, wrong answer on `odinweb`. On the eight projects we had not tuned it on, it named a cause on one, which was then proven; on the other seven it named nothing.
 3. **It needs runs.** Dozens of them, and pytest only. When the failing tests simply run late, or the evidence is thin, it usually says so and names nothing.
 4. **`shrug excuse` is not a safety gate.** Of 15 verdicts on changes written as breaks, it cleared 7 (3 of them on a change that turned out to break nothing) ([why](bench/RESULTS.md#b3-the-excuse)).

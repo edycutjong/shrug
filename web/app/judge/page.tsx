@@ -108,7 +108,7 @@ uv run --no-project shrug check 1 --test tests/test_datetimes.py::test_min_and_m
         <section id="not">
           <h2>What it does not show</h2>
           <ul>
-            <li>No person has approved a cause yet. A script gave the maintainer&rsquo;s yes, and Shrug marks it &ldquo;simulated&rdquo;.</li>
+            <li>No outside maintainer has approved a cause. The builder of Shrug approved this one on 28 December; in the recorded agent sessions a script gave the yes, marked &ldquo;simulated&rdquo;.</li>
             <li>One Meko account. A team of two people was not tried.</li>
             <li>On an up-to-date branch a notes file in git did at least as well as Meko: 12 of 16 sessions named the cause with the file, 11 with Meko.</li>
             <li>On eight projects it was not tuned on, Shrug named a cause on one, which was then proven. On the other seven it named nothing.</li>
